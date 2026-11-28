@@ -38,21 +38,22 @@
     }
   },
   "2026-11-28": {
-    "calls": 56,
+    "calls": 64,
     "errors": 1,
     "overloads": 1,
     "cache_hits": 0,
-    "seconds": 390.3,
+    "seconds": 723.0,
     "by_purpose": {
       "project_plan": 10,
       "write_tool": 8,
-      "agent:news_scout": 12,
+      "agent:news_scout": 15,
       "lesson": 5,
       "improve_doc": 6,
       "milestone": 8,
       "agent:builder": 3,
       "experiment": 3,
-      "self_review": 1
+      "self_review": 1,
+      "agent:evolver": 5
     }
   }
 }

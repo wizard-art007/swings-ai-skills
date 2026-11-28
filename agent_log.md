@@ -393,3 +393,7 @@
 - 2026-11-28 19:13 — need 4fcfce0a: internal gap routed to the evolver
 - 2026-11-28 19:13 — need ef512635: internal gap routed to the evolver
 - 2026-11-28 19:13 — need c63bee0d: internal gap routed to the evolver
+- 2026-11-28 19:13 — events: tidied 3 duplicate or stuck event(s)
+- 2026-11-28 19:13 — agent news_scout v1: OK — Fetched tech news, saved trend note regarding AI security concerns, and completed news scout run.
+- 2026-11-28 19:16 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-28 19:19 — agent evolver v1: OK — Evaluated agent stats; all agents with >=3 runs have success rates >= 0.6 (architect has 0 runs, others are >= 0.71). No agent prompt updates needed i

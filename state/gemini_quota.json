@@ -86,28 +86,38 @@
     },
     "2026-11-28": {
       "gemini-3.8-flash": {
-        "calls": 4,
-        "ok": 1,
+        "calls": 9,
+        "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 1,
-        "other": 2,
+        "overload": 3,
+        "other": 3,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.7-flash": {
-        "calls": 1,
+        "calls": 3,
         "ok": 0,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 1,
+        "overload": 3,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.6-flash": {
-        "calls": 1,
+        "calls": 3,
         "ok": 1,
+        "quota_429": 0,
+        "minute_429": 0,
+        "overload": 2,
+        "other": 0,
+        "skipped": 0,
+        "used_up": false
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 9,
+        "ok": 9,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -115,12 +125,12 @@
         "skipped": 0,
         "used_up": false
       },
-      "gemini-3.5-flash-lite": {
-        "calls": 4,
-        "ok": 4,
+      "gemini-3.5-flash": {
+        "calls": 2,
+        "ok": 0,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 0,
+        "overload": 2,
         "other": 0,
         "skipped": 0,
         "used_up": false

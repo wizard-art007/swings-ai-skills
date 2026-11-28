@@ -1,10 +1,11 @@
 {
   "2026-11-28": {
-    "calls": 2,
-    "ok": 1,
+    "calls": 3,
+    "ok": 2,
     "errors": 1,
     "by_purpose": {
-      "milestone": 2
+      "milestone": 2,
+      "agent:evolver": 1
     }
   }
 }
