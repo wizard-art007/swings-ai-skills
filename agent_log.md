@@ -383,3 +383,8 @@
 - 2026-11-28 10:13 — project proj-ci-test-flake-architecture-visualiz: milestone 2 'm2_flake_sequence_visualizer' done; skills imported ['plantuml-plantuml']
 - 2026-11-28 10:13 — project proj-ci-test-flake-architecture-visualiz: active -> finished (all 2 milestones pass; skills used ['plantuml-plantuml'])
 - 2026-11-28 10:13 — projects: pushed 1 folder(s) to swings-ai-projects: proj-ci-test-flake-architecture-visualiz
+- 2026-11-28 13:21 — quality: ahmedkhaleel2004-gitdiagram graded, grade 1.0
+- 2026-11-28 13:21 — quality: browser-use-browser-use no text tools
+- 2026-11-28 13:21 — quality: dayuanjiang-next-ai-draw-io graded, grade 1.0
+- 2026-11-28 13:21 — agent news_scout: loop detected (fetch_news), run stopped early
+- 2026-11-28 13:21 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news

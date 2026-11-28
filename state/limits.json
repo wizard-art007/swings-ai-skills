@@ -1,6 +1,6 @@
 {
-  "ts": "2026-11-28T10:13:24",
-  "run": "20261128-100826-actions",
+  "ts": "2026-11-28T13:21:31",
+  "run": "20261128-132123-actions",
   "gemini": {
     "pacific_day": "2026-11-28",
     "models": {
@@ -35,8 +35,8 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 1,
-        "ok": 1,
+        "calls": 4,
+        "ok": 4,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -68,7 +68,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 52,
+    "calls_today": 55,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 1,
@@ -77,12 +77,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 14,
+        "calls": 8,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4987,
-        "min_remaining": 4987,
-        "reset_in_min": 55.0
+        "remaining": 4993,
+        "min_remaining": 4993,
+        "reset_in_min": 59.9
       },
       "search": {
         "calls": 0,
@@ -94,27 +94,27 @@
       }
     },
     "actions": {
+      "search": {
+        "calls": 1,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 29,
+        "min_remaining": 29,
+        "reset_in_min": 1.0
+      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
         "remaining": 4997,
         "min_remaining": 4997,
-        "reset_in_min": 54.7
-      },
-      "search": {
-        "calls": 0,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 30,
-        "min_remaining": 30,
-        "reset_in_min": 1.0
+        "reset_in_min": 59.5
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 5.0,
+    "minutes": 0.1,
     "budget": 30.0,
     "near_budget": false
   },
@@ -124,7 +124,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.08,
+    "skills_git_mb": 0.98,
     "big_files": [],
     "daily": {
       "checked": "2026-11-28",
