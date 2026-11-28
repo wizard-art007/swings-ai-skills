@@ -388,3 +388,4 @@
 - 2026-11-28 13:21 — quality: dayuanjiang-next-ai-draw-io graded, grade 1.0
 - 2026-11-28 13:21 — agent news_scout: loop detected (fetch_news), run stopped early
 - 2026-11-28 13:21 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
+- 2026-11-28 19:13 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence

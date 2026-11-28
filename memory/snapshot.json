@@ -156,6 +156,26 @@
       "open",
       "Zero Success Rate and Runs for Architect Agent",
       ""
+    ],
+    "4fcfce0a": [
+      "open",
+      "Publisher Exceeds Daily Repository Creation Limit",
+      ""
+    ],
+    "cd87d144": [
+      "parked",
+      "Missing Flaky Test Pattern Detector Capability",
+      "repeats parked need c6aea0cd; no new evidence"
+    ],
+    "ef512635": [
+      "open",
+      "Repeated Tool Calls Causing Agent Stalls",
+      ""
+    ],
+    "c63bee0d": [
+      "open",
+      "Step Limit Exhaustion in Maintainer and Evolver",
+      ""
     ]
   },
   "heals": {},

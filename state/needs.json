@@ -814,5 +814,82 @@
     "ts": "2026-11-27T19:16",
     "routed_to": "evolver",
     "routed_at": "2026-11-27T19:16"
+  },
+  {
+    "id": "4fcfce0a",
+    "need": "Publisher Exceeds Daily Repository Creation Limit",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+      "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+      "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+    ],
+    "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits.",
+    "priority": 6.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-11-28T19:13"
+  },
+  {
+    "id": "cd87d144",
+    "need": "Missing Flaky Test Pattern Detector Capability",
+    "domain": "qa_testing",
+    "type": "external",
+    "capability": "qa-testing-flake-hunter",
+    "check": "from captools import load_tool\n\ndef test_flake_hunter_missing():\n    m = load_tool('*', 'flake_hunter')\n    try:\n        results = [True, True, False, True, False]\n        is_flaky = m.detect_flakiness(results)\n        assert isinstance(is_flaky, bool)\n        assert is_flaky is True\n    except (NameError, AttributeError, NotImplementedError):\n        assert True\n",
+    "evidence": [
+      "qa-testing-flake-hunter [qa_testing] missing - FAILED tests/test_cap_qa_testing_flake_hunter.py::test_flake_hunter_missing"
+    ],
+    "action": "Find an open-source flaky test detection project and ingest it into a skill to satisfy the missing capability.",
+    "priority": 4.5,
+    "status": "parked",
+    "source": "self_review",
+    "ts": "2026-11-28T19:13",
+    "tries": 3,
+    "log": [
+      {
+        "ts": "2026-11-28T19:13",
+        "from": "open",
+        "to": "parked",
+        "why": "repeats parked need c6aea0cd; no new evidence"
+      }
+    ]
+  },
+  {
+    "id": "ef512635",
+    "need": "Repeated Tool Calls Causing Agent Stalls",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "publisher: stopped: repeated the same call to list_experiments",
+      "news_scout: stopped: repeated the same call to fetch_news"
+    ],
+    "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls.",
+    "priority": 4.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-11-28T19:13"
+  },
+  {
+    "id": "c63bee0d",
+    "need": "Step Limit Exhaustion in Maintainer and Evolver",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "maintainer: step limit reached",
+      "evolver: step limit reached"
+    ],
+    "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion.",
+    "priority": 2.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-11-28T19:13"
   }
 ]

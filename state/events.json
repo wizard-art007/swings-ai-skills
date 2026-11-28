@@ -883,5 +883,41 @@
     "source": "agent",
     "status": "done",
     "ts": "2026-11-28T07:35:29"
+  },
+  {
+    "id": "a48ace6b67",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        },
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        },
+        {
+          "gap": "Step Limit Exhaustion in Maintainer and Evolver",
+          "evidence": [
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "new",
+    "ts": "2026-11-28T19:13:50"
   }
 ]
