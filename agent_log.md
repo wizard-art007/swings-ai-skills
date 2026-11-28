@@ -389,3 +389,7 @@
 - 2026-11-28 13:21 — agent news_scout: loop detected (fetch_news), run stopped early
 - 2026-11-28 13:21 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
 - 2026-11-28 19:13 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-28 19:13 — self-review: capability score 95% (18/19 strong), 4 gap(s), 4 new need(s)
+- 2026-11-28 19:13 — need 4fcfce0a: internal gap routed to the evolver
+- 2026-11-28 19:13 — need ef512635: internal gap routed to the evolver
+- 2026-11-28 19:13 — need c63bee0d: internal gap routed to the evolver
