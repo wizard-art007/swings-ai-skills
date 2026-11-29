@@ -495,11 +495,12 @@
         "name": "agent_qa_pipeline_report",
         "goal": "Combine prompt routing, token estimation, and trace sequence diagramming into a unified QA pipeline diagnostic report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_reporter import generate_qa_pipeline_report\n\ndef test_generate_qa_pipeline_report():\n    prompts = ['Analyze flaky test log']\n    trace_steps = ['Runner detects failure', 'Runner forwards log to Analyzer']\n    report = generate_qa_pipeline_report(prompts, trace_steps)\n    assert report['total_tokens'] > 0\n    assert 'summary' in report\n    assert '@startuml' in report['sequence_diagram']\n    assert len(report['prompt_analysis']) == 1\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:46"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-29T01:33",
     "objective": "O4",
     "vendored": [
@@ -545,6 +546,12 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-11-29T01:46",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
       }
     ],
     "skills_used": [
