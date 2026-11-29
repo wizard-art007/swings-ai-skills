@@ -687,8 +687,9 @@
         "name": "Flaky Pattern Detector",
         "goal": "Analyze test run histories to identify flaky test patterns such as retry passes and inconsistent commit outcomes.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import detect_flaky_patterns\n\ndef test_detect_flaky_patterns():\n    history = [\n        {\"test_id\": \"test_auth\", \"outcome\": \"fail\", \"attempt\": 1, \"commit_id\": \"c1\"},\n        {\"test_id\": \"test_auth\", \"outcome\": \"pass\", \"attempt\": 2, \"commit_id\": \"c1\"},\n        {\"test_id\": \"test_db\", \"outcome\": \"pass\", \"attempt\": 1, \"commit_id\": \"c1\"}\n    ]\n    report = detect_flaky_patterns(history)\n    assert \"test_auth\" in report[\"flaky_tests\"]\n    assert report[\"flaky_tests\"][\"test_auth\"][\"pattern\"] == \"retry_pass\"\n    assert report[\"total_flaky\"] == 1",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:39"
       },
       {
         "n": 2,
@@ -734,6 +735,7 @@
         "to": "active",
         "why": "3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
-    ]
+    ],
+    "skills_used": []
   }
 ]
