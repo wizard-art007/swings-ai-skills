@@ -939,10 +939,14 @@
     "kind": "milestone",
     "skill": "sebastianbergmann-php-code-coverage",
     "goal": "proj-flaky-test-pattern-sequence-reporte milestone 3: Flaky Execution Sequence Diagram Generator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-29T07:40",
     "project": "7279c2b2",
     "milestone": 3,
-    "objective": "O1"
+    "objective": "O1",
+    "value": 1829.445,
+    "finished": "2026-11-29T07:41",
+    "minutes": 0.74,
+    "estimate": 0.7
   }
 ]

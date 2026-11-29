@@ -681,5 +681,51 @@
     "published": "2026-11-29T04:26",
     "pushed": "2026-11-29T04:26",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor"
+  },
+  "proj-flaky-test-pattern-sequence-reporte": {
+    "title": "Flaky Test Pattern & Sequence Reporter",
+    "description": "Detect flaky test execution patterns in test history and combine coverage delta analysis with sequence diagrams to pinpoint volatile test flows.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "plantuml-plantuml",
+      "sebastianbergmann-php-code-coverage"
+    ],
+    "milestones": [
+      {
+        "name": "Flaky Pattern Detector",
+        "done": true
+      },
+      {
+        "name": "Flaky Coverage Impact Assessment",
+        "done": true
+      },
+      {
+        "name": "Flaky Execution Sequence Diagram Generator",
+        "done": true
+      }
+    ],
+    "created": "2026-11-29T07:37",
+    "finished": "2026-11-29T07:41",
+    "objective": "O1",
+    "files": [
+      "README.md",
+      "tests/test_extra_flaky_coverage_bridge.py",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_extra_flaky_detector.py",
+      "tests/test_extra_flaky_sequence_reporter.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/flaky_coverage_bridge.py",
+      "src/app/flaky_detector.py",
+      "src/app/flaky_sequence_reporter.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/__init__.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/test_coverage_analyzer.py"
+    ]
   }
 }
