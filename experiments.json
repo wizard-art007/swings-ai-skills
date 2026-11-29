@@ -370,8 +370,11 @@
     ],
     "projects_path": "experiments/proj-agentic-workflow-visualizer",
     "published": "2026-11-27T20:10",
-    "pushed": "2026-11-27T20:10",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-workflow-visualizer"
+    "pushed": "2026-11-29T01:38",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-workflow-visualizer",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-agentic-workflow-visualizer",
+    "repo_created": "2026-11-29T01:38",
+    "graduated": "2026-11-29T01:38"
   },
   "proj-qa-test-coverage-architecture-visua": {
     "title": "QA Test Coverage & Architecture Visualizer",
