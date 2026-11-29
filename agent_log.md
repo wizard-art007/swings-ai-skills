@@ -435,3 +435,6 @@
 - 2026-11-29 04:26 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agent-trace-sequence-token-auditor
 - 2026-11-29 04:26 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-11-29 04:26 — experience: rule demoted for milestone: Validate syntax locally using a linter or test run before submitting generated c
+- 2026-11-29 07:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 07:37 — project: proposal attempt 1 rejected (milestone 3: the test must be a pytest test that imports the app package)
+- 2026-11-29 07:37 — project proj-flaky-test-pattern-sequence-reporte: proposed -> active (3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
