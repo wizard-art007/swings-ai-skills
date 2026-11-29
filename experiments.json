@@ -626,5 +626,56 @@
     "published": "2026-11-29T01:46",
     "pushed": "2026-11-29T01:46",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-qa-suite-budget-trace-inspe"
+  },
+  "proj-agent-trace-sequence-token-auditor": {
+    "title": "Agent Trace Sequence & Token Auditor",
+    "description": "Analyze multi-agent execution traces to generate token cost estimates, step summaries, and PlantUML sequence diagrams for AI system auditing.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "affaan-m-ecc",
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
+    ],
+    "milestones": [
+      {
+        "name": "trace_summary_and_tokens",
+        "done": true
+      },
+      {
+        "name": "trace_sequence_exporter",
+        "done": true
+      },
+      {
+        "name": "audit_report_generator",
+        "done": true
+      }
+    ],
+    "created": "2026-11-29T04:20",
+    "finished": "2026-11-29T04:26",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_extra_report_builder.py",
+      "tests/test_extra_sequence_exporter.py",
+      "tests/test_extra_auditor.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/trace_auditor.py",
+      "src/app/sequence_exporter.py",
+      "src/app/report_builder.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py",
+      "src/vendor/affaan_m_ecc/__init__.py",
+      "src/vendor/affaan_m_ecc/ecc_agent_harness.py",
+      "src/vendor/affaan_m_ecc/ecc_diagram.py",
+      "src/vendor/affaan_m_ecc/agent_memory_summarizer.py"
+    ]
   }
 }

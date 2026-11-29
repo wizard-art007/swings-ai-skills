@@ -894,10 +894,14 @@
     "kind": "milestone",
     "skill": "affaan-m-ecc",
     "goal": "proj-agent-trace-sequence-token-auditor milestone 3: audit_report_generator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-29T04:25",
     "project": "4d4a469d",
     "milestone": 3,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 1982.984,
+    "finished": "2026-11-29T04:26",
+    "minutes": 0.98,
+    "estimate": 2.9
   }
 ]
