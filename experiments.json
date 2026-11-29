@@ -569,5 +569,58 @@
     "published": "2026-11-29T01:38",
     "pushed": "2026-11-29T01:38",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/affrescoui-native-ai-reprogrammable-app-"
+  },
+  "proj-agentic-qa-suite-budget-trace-inspe": {
+    "title": "Agentic QA Suite Budget & Trace Inspector",
+    "description": "Analyze AI agent prompts to estimate token budgets and summarize execution traces into PlantUML sequence diagrams for QA pipelines.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "affaan-m-ecc",
+      "deepset-ai-haystack",
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
+    ],
+    "milestones": [
+      {
+        "name": "prompt_router_estimator",
+        "done": true
+      },
+      {
+        "name": "trace_summarizer_diagram",
+        "done": true
+      },
+      {
+        "name": "agent_qa_pipeline_report",
+        "done": true
+      }
+    ],
+    "created": "2026-11-29T01:33",
+    "finished": "2026-11-29T01:46",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_extra_router_budget.py",
+      "tests/test_m1.py",
+      "tests/test_extra_pipeline_report.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/router_budget.py",
+      "src/app/pipeline_reporter.py",
+      "src/app/trace_diagrammer.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py",
+      "src/vendor/affaan_m_ecc/__init__.py",
+      "src/vendor/affaan_m_ecc/ecc_agent_harness.py",
+      "src/vendor/affaan_m_ecc/ecc_diagram.py",
+      "src/vendor/affaan_m_ecc/agent_memory_summarizer.py"
+    ]
   }
 }

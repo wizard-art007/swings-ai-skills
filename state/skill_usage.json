@@ -4,12 +4,12 @@
     "success": 3
   },
   "deepset-ai-haystack": {
-    "used": 6,
-    "success": 6
+    "used": 7,
+    "success": 7
   },
   "juliusbrussee-caveman": {
-    "used": 3,
-    "success": 3
+    "used": 4,
+    "success": 4
   },
   "agents365-ai-drawio-skill": {
     "used": 4,
@@ -20,16 +20,16 @@
     "success": 1
   },
   "affaan-m-ecc": {
-    "used": 2,
-    "success": 2
+    "used": 3,
+    "success": 3
   },
   "sebastianbergmann-php-code-coverage": {
     "used": 8,
     "success": 8
   },
   "plantuml-plantuml": {
-    "used": 4,
-    "success": 4
+    "used": 5,
+    "success": 5
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,

@@ -849,10 +849,14 @@
     "kind": "milestone",
     "skill": "deepset-ai-haystack",
     "goal": "proj-agentic-qa-suite-budget-trace-inspe milestone 3: agent_qa_pipeline_report",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-29T01:42",
     "project": "3dc1e95a",
     "milestone": 3,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 2035.03,
+    "finished": "2026-11-29T01:46",
+    "minutes": 4.04,
+    "estimate": 2.0
   }
 ]
