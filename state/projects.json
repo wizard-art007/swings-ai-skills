@@ -705,11 +705,12 @@
         "name": "Flaky Execution Sequence Diagram Generator",
         "goal": "Generate PlantUML sequence diagrams illustrating the execution and retry steps of flaky test suites.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_sequence_reporter import generate_flaky_sequence_diagram\n\ndef test_generate_flaky_sequence_diagram():\n    flaky_report = {\n        \"flaky_tests\": {\"test_auth\": {\"pattern\": \"retry_pass\", \"attempts\": 2}},\n        \"total_flaky\": 1\n    }\n    puml = generate_flaky_sequence_diagram(flaky_report, title=\"Flaky Test Sequence\")\n    assert \"@startuml\" in puml\n    assert \"Flaky Test Sequence\" in puml\n    assert \"test_auth\" in puml",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:41"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-29T07:37",
     "objective": "O1",
     "vendored": [
@@ -735,9 +736,16 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-29T07:41",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
     ],
     "skills_used": [
+      "plantuml-plantuml",
       "sebastianbergmann-php-code-coverage"
     ]
   }

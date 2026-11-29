@@ -72,7 +72,8 @@
   },
   "21df842c2a": {
     "uses": 4,
-    "helped": 4
+    "helped": 4,
+    "promoted": "rule"
   },
   "e906ad14c0": {
     "uses": 3,
