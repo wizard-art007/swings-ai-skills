@@ -57,17 +57,17 @@
     }
   },
   "2026-11-29": {
-    "calls": 11,
+    "calls": 13,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 267.2,
+    "seconds": 269.0,
     "by_purpose": {
       "project_plan": 1,
       "milestone": 2,
       "lesson": 1,
       "agent:news_scout": 5,
-      "agent:builder": 1,
+      "agent:builder": 3,
       "experiment": 1
     }
   }

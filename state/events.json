@@ -1029,7 +1029,17 @@
       "source_url": "https://github.com/RiccardoSottini/AffrescoUI"
     },
     "source": "agent",
-    "status": "running",
+    "status": "done",
     "ts": "2026-11-29T01:37:49"
+  },
+  {
+    "id": "77c0c9115d",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "affrescoui-native-ai-reprogrammable-app-"
+    },
+    "source": "agent",
+    "status": "new",
+    "ts": "2026-11-29T01:37:57"
   }
 ]
