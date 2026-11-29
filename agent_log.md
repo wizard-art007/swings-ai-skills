@@ -454,3 +454,13 @@
 - 2026-11-29 19:16 — self-review: capability score 95% (18/19 strong), 3 gap(s), 3 new need(s)
 - 2026-11-29 19:16 — need 38460568: internal gap routed to the evolver
 - 2026-11-29 19:16 — need 26f307b0: internal gap routed to the evolver
+- 2026-11-29 19:16 — events: tidied 2 duplicate or stuck event(s)
+- 2026-11-29 19:16 — agent news_scout v1: OK — Fetched tech news, saved trend notes, and reviewed existing experiments successfully.
+- 2026-11-29 19:18 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:20 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:22 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:24 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:26 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:31 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:33 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

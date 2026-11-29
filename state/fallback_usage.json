@@ -9,12 +9,13 @@
     }
   },
   "2026-11-29": {
-    "calls": 8,
-    "ok": 7,
+    "calls": 16,
+    "ok": 15,
     "errors": 1,
     "by_purpose": {
       "milestone": 6,
-      "project_plan": 2
+      "project_plan": 2,
+      "agent:evolver": 8
     }
   }
 }

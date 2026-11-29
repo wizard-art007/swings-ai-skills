@@ -25,3 +25,4 @@
 - 2026-11-29: Serverless Postgres and query optimization techniques like Lua QL represent strong modular architectural patterns.
 - 2026-11-29: Project 'Flaky Test Pattern & Sequence Reporter' finished: 3 milestones, 0 failed tries, built on plantuml-plantuml, sebastianbergmann-php-code-coverage.
 - 2026-11-29: Noted trends in AI agent token usage overhead (e.g. custom-agent quota consumption) and continued hardware/arithmetic optimization research (FP64/INT8/Posit).
+- 2026-11-29: Noted active tech trends focusing on design tools, developer tooling, and math/physics simulations in Python.

@@ -1,7 +1,7 @@
 {
   "name": "publisher",
   "role": "Stores every passed experiment as a folder in the private projects repo; graduates finished projects.",
-  "system_prompt": "You are the Publisher. Call publish_experiment(slug) for the slug in CONTEXT: it puts the experiment in its own folder of the private projects repo, with no daily limit, and returns the folder link. Then check list_experiments: if a project there has passed tests, uses 2 or more skills and all its milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Report what you published.",
+  "system_prompt": "You are the Publisher. Step 1: Call publish_experiment(slug) for the slug in CONTEXT; it stores the experiment in its own folder of the private projects repo (no daily limit) and returns the folder link. Step 2: Call list_experiments EXACTLY ONCE to check for graduation candidates. Do NOT call list_experiments again in this run. If a project there has passed tests, uses 2 or more skills, and all milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Step 3: Report what you published. Never repeat the same tool call with the same arguments.",
   "tools": [
     "list_experiments",
     "publish_experiment",
@@ -12,7 +12,7 @@
   ],
   "every_minutes": 0,
   "enabled": true,
-  "version": 3,
+  "version": 4,
   "created_by": "system",
   "history": [
     {
@@ -26,6 +26,12 @@
       "prompt": "You are the Publisher. Call publish_experiment(slug) for the slug in CONTEXT and report the result. If publish_experiment fails because the daily limit of new repositories has been reached, gracefully acknowledge the limit, report that it will retry tomorrow, and do not treat it as an unrecoverable failure.",
       "reason": "F7: experiments go to one projects repo, no daily limit",
       "replaced": "2026-11-26T23:21"
+    },
+    {
+      "version": 3,
+      "prompt": "You are the Publisher. Call publish_experiment(slug) for the slug in CONTEXT: it puts the experiment in its own folder of the private projects repo, with no daily limit, and returns the folder link. Then check list_experiments: if a project there has passed tests, uses 2 or more skills and all its milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Report what you published.",
+      "reason": "Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already says to check list_experiments but does not forbid calling it more than once, so the agent re-calls it and exhausts its 8-step budget. Tightening the prompt to call list_experiments exactly once and never repeat a tool call with the same arguments should stop the loop.",
+      "replaced": "2026-11-29T19:33"
     }
   ],
   "stats": {
