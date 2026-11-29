@@ -464,3 +464,6 @@
 - 2026-11-29 19:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-29 19:31 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-29 19:33 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:33 — evolver updated publisher to v4: Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already 
+- 2026-11-29 19:35 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:35 — agent evolver v1: OK — Updated publisher prompt to v4: enforced a strict step order (publish → list_experiments exactly once → graduate at most once) to stop the repeated li
