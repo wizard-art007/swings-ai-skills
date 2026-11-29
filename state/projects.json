@@ -486,8 +486,9 @@
         "name": "trace_summarizer_diagram",
         "goal": "Summarize raw execution steps into a concise summary and generate a PlantUML sequence diagram.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_diagrammer import generate_trace_sequence_diagram\n\ndef test_generate_trace_sequence_diagram():\n    trace_steps = ['Client sends request to Router', 'Router forwards task to QA Agent']\n    res = generate_trace_sequence_diagram(trace_steps, title='Test Execution')\n    assert 'summary' in res\n    assert 'diagram' in res\n    assert '@startuml' in res['diagram']\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:42"
       },
       {
         "n": 3,
@@ -547,8 +548,10 @@
       }
     ],
     "skills_used": [
+      "affaan-m-ecc",
       "deepset-ai-haystack",
-      "juliusbrussee-caveman"
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
     ]
   }
 ]
