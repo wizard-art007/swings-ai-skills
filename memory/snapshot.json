@@ -176,6 +176,21 @@
       "open",
       "Step Limit Exhaustion in Maintainer and Evolver",
       ""
+    ],
+    "38460568": [
+      "open",
+      "Publisher agent loops on list_experiments",
+      ""
+    ],
+    "a7aec2d3": [
+      "parked",
+      "Missing Flaky Test Pattern Detector capability",
+      "repeats parked need c6aea0cd; no new evidence"
+    ],
+    "26f307b0": [
+      "open",
+      "News scout agent loops on fetch_news",
+      ""
     ]
   },
   "heals": {},

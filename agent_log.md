@@ -450,3 +450,4 @@
 - 2026-11-29 07:41 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-11-29 07:41 — experience: rule promoted for milestone: Export expected diagram functions and format sequence diagram labels as whole st
 - 2026-11-29 13:22 — agent news_scout v1: OK — Checked tech news and reviewed existing experiments; noted trends on AI agent token usage overhead and alternative arithmetic formats. No new diagram 
+- 2026-11-29 19:16 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence

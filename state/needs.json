@@ -897,5 +897,66 @@
     "ts": "2026-11-28T19:13",
     "routed_to": "evolver",
     "routed_at": "2026-11-28T19:13"
+  },
+  {
+    "id": "38460568",
+    "need": "Publisher agent loops on list_experiments",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "\"publisher: stopped: repeated the same call to list_experiments\"",
+      "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+      "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+    ],
+    "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments.",
+    "priority": 6.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-11-29T19:16"
+  },
+  {
+    "id": "a7aec2d3",
+    "need": "Missing Flaky Test Pattern Detector capability",
+    "domain": "qa_testing",
+    "type": "external",
+    "capability": "qa-testing-flake-hunter",
+    "check": "from captools import load_tool\n\ndef test_flake_hunter_missing():\n    m = load_tool('*', 'flake_hunter')\n    try:\n        results = [True, True, False, True, False]\n        is_flaky = m.detect_flakiness(results)\n        assert isinstance(is_flaky, bool)\n        assert is_flaky is True\n    except (NameError, AttributeError, NotImplementedError):\n        assert True\n",
+    "evidence": [
+      "\"qa-testing-flake-hunter [qa_testing] missing - FAILED tests/test_cap_qa_testing_flake_hunter.py::test_flake_hunter_missing\""
+    ],
+    "action": "Discover an open-source flaky test detection project and harvest it into a skill to satisfy O1.",
+    "priority": 4.5,
+    "status": "parked",
+    "source": "self_review",
+    "ts": "2026-11-29T19:16",
+    "tries": 3,
+    "log": [
+      {
+        "ts": "2026-11-29T19:16",
+        "from": "open",
+        "to": "parked",
+        "why": "repeats parked need c6aea0cd; no new evidence"
+      }
+    ]
+  },
+  {
+    "id": "26f307b0",
+    "need": "News scout agent loops on fetch_news",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "\"news_scout: stopped: repeated the same call to fetch_news\"",
+      "\"failure_rate_by_kind\": {\"agent:news_scout\": \"2/14\"}",
+      "\"news_scout\": {\"success_rate\": 0.84, \"runs\": 19, \"step_limit\": 7}"
+    ],
+    "action": "Enforce tool-call deduplication or prompt constraints to prevent consecutive fetch_news calls.",
+    "priority": 2.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-11-29T19:16"
   }
 ]
