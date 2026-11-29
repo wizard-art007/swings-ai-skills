@@ -904,5 +904,15 @@
     "minutes": 0.98,
     "estimate": 2.9,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "sebastianbergmann-php-code-coverage",
+    "goal": "proj-flaky-test-pattern-sequence-reporte milestone 1: Flaky Pattern Detector",
+    "status": "todo",
+    "queued": "2026-11-29T07:37",
+    "project": "7279c2b2",
+    "milestone": 1,
+    "objective": "O1"
   }
 ]
