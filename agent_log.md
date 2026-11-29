@@ -422,3 +422,4 @@
 - 2026-11-29 04:19 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-29 04:19 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
 - 2026-11-29 04:20 — project proj-agent-trace-sequence-token-auditor: proposed -> active (3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 04:22 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific

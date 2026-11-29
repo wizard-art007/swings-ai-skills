@@ -859,5 +859,15 @@
     "minutes": 4.04,
     "estimate": 2.0,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "affaan-m-ecc",
+    "goal": "proj-agent-trace-sequence-token-auditor milestone 1: trace_summary_and_tokens",
+    "status": "todo",
+    "queued": "2026-11-29T04:20",
+    "project": "4d4a469d",
+    "milestone": 1,
+    "objective": "O4"
   }
 ]
