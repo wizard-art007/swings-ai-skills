@@ -446,5 +446,104 @@
     "skills_used": [
       "plantuml-plantuml"
     ]
+  },
+  {
+    "id": "3dc1e95a",
+    "slug": "proj-agentic-qa-suite-budget-trace-inspe",
+    "title": "Agentic QA Suite Budget & Trace Inspector",
+    "goal": "Analyze AI agent prompts to estimate token budgets and summarize execution traces into PlantUML sequence diagrams for QA pipelines.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "prompt_router_estimator",
+        "goal": "Route incoming prompts to targeted agent types and calculate token budgets per prompt and batch total.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_budget import analyze_prompts_and_budget\n\ndef test_analyze_prompts_and_budget():\n    prompts = ['Find the bug in this python function', 'Draw system diagram']\n    res = analyze_prompts_and_budget(prompts, model='gpt-4')\n    assert 'routes' in res\n    assert len(res['routes']) == 2\n    assert res['total_tokens'] > 0\n    assert 'agent_type' in res['routes'][0]\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "trace_summarizer_diagram",
+        "goal": "Summarize raw execution steps into a concise summary and generate a PlantUML sequence diagram.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_diagrammer import generate_trace_sequence_diagram\n\ndef test_generate_trace_sequence_diagram():\n    trace_steps = ['Client sends request to Router', 'Router forwards task to QA Agent']\n    res = generate_trace_sequence_diagram(trace_steps, title='Test Execution')\n    assert 'summary' in res\n    assert 'diagram' in res\n    assert '@startuml' in res['diagram']\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "agent_qa_pipeline_report",
+        "goal": "Combine prompt routing, token estimation, and trace sequence diagramming into a unified QA pipeline diagnostic report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_reporter import generate_qa_pipeline_report\n\ndef test_generate_qa_pipeline_report():\n    prompts = ['Analyze flaky test log']\n    trace_steps = ['Runner detects failure', 'Runner forwards log to Analyzer']\n    report = generate_qa_pipeline_report(prompts, trace_steps)\n    assert report['total_tokens'] > 0\n    assert 'summary' in report\n    assert '@startuml' in report['sequence_diagram']\n    assert len(report['prompt_analysis']) == 1\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-11-29T01:33",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-29T01:33",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      }
+    ]
   }
 ]
