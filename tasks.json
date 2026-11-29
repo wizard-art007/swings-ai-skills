@@ -827,6 +827,17 @@
     "value": 2035.03,
     "finished": "2026-11-29T01:37",
     "minutes": 4.0,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agentic-qa-suite-budget-trace-inspe milestone 2: trace_summarizer_diagram",
+    "status": "todo",
+    "queued": "2026-11-29T01:38",
+    "project": "3dc1e95a",
+    "milestone": 2,
+    "objective": "O4"
   }
 ]

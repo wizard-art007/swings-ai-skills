@@ -406,3 +406,7 @@
 - 2026-11-29 01:37 — agent builder v1: OK — Successfully built and tested experiment for AffrescoUI Native AI-reprogrammable App Simulator and emitted experiment.ready event.
 - 2026-11-29 01:38 — projects: pushed 1 folder(s) to swings-ai-projects: affrescoui-native-ai-reprogrammable-app-
 - 2026-11-29 01:38 — projects: proj-agentic-workflow-visualizer graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agentic-workflow-visualizer
+- 2026-11-29 01:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-workflow-visualizer
+- 2026-11-29 01:38 — project proj-agentic-qa-suite-budget-trace-inspe: milestone 1 'prompt_router_estimator' done; skills imported ['deepset-ai-haystack', 'juliusbrussee-caveman']
+- 2026-11-29 01:40 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:42 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

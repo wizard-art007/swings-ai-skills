@@ -477,8 +477,9 @@
         "name": "prompt_router_estimator",
         "goal": "Route incoming prompts to targeted agent types and calculate token budgets per prompt and batch total.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_budget import analyze_prompts_and_budget\n\ndef test_analyze_prompts_and_budget():\n    prompts = ['Find the bug in this python function', 'Draw system diagram']\n    res = analyze_prompts_and_budget(prompts, model='gpt-4')\n    assert 'routes' in res\n    assert len(res['routes']) == 2\n    assert res['total_tokens'] > 0\n    assert 'agent_type' in res['routes'][0]\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:38"
       },
       {
         "n": 2,
@@ -544,6 +545,10 @@
         "to": "active",
         "why": "3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
       }
+    ],
+    "skills_used": [
+      "deepset-ai-haystack",
+      "juliusbrussee-caveman"
     ]
   }
 ]

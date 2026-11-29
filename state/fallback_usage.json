@@ -9,11 +9,11 @@
     }
   },
   "2026-11-29": {
-    "calls": 2,
-    "ok": 2,
+    "calls": 4,
+    "ok": 4,
     "errors": 0,
     "by_purpose": {
-      "milestone": 2
+      "milestone": 4
     }
   }
 }
