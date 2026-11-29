@@ -21,10 +21,11 @@
     {
       "text": "Validate syntax locally using a linter or test run before submitting generated code to catch string and f-string errors immediately.",
       "from": "5a5dd31b91",
-      "status": "active",
+      "status": "demoted",
       "uses": 7,
       "ok": 2,
-      "created": "2026-11-28T07:35"
+      "created": "2026-11-28T07:35",
+      "reason": "first-try rate 2/7"
     }
   ]
 }

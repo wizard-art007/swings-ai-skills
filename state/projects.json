@@ -605,11 +605,12 @@
         "name": "audit_report_generator",
         "goal": "Combine agent trace analysis, token metrics, and sequence diagram markup into a Markdown audit report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report_builder import build_audit_report\n\ndef test_build_audit_report():\n    trace_payload = {\n        \"title\": \"Pipeline Flake Audit\",\n        \"model\": \"gpt-4\",\n        \"messages\": [\n            {\"role\": \"user\", \"content\": \"Inspect test run logs\"},\n            {\"role\": \"assistant\", \"content\": \"Completed log inspection\"}\n        ],\n        \"interactions\": [\n            {\"sender\": \"Auditor\", \"receiver\": \"LogParser\", \"text\": \"Fetch log output\"},\n            {\"sender\": \"LogParser\", \"receiver\": \"Auditor\", \"text\": \"Return parsed steps\"}\n        ]\n    }\n    report = build_audit_report(trace_payload)\n    assert \"# Agent Audit: Pipeline Flake Audit\" in report\n    assert \"Token Estimate\" in report\n    assert \"@startuml\" in report\n    assert \"LogParser\" in report\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:26"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-29T04:20",
     "objective": "O4",
     "vendored": [
@@ -650,6 +651,12 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-11-29T04:26",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
       }
     ],
     "skills_used": [

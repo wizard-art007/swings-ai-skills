@@ -1,32 +1,32 @@
 {
-  "ts": "2026-11-29T01:46:17",
-  "run": "20261129-013323-actions",
+  "ts": "2026-11-29T04:26:20",
+  "run": "20261129-041707-actions",
   "gemini": {
     "pacific_day": "2026-11-28",
     "models": {
       "gemini-3.8-flash": {
-        "calls": 16,
-        "ok": 3,
-        "quota_429": 0,
+        "calls": 20,
+        "ok": 4,
+        "quota_429": 1,
         "minute_429": 0,
-        "overload": 5,
-        "other": 8,
+        "overload": 6,
+        "other": 9,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       },
       "gemini-3.7-flash": {
-        "calls": 5,
+        "calls": 6,
         "ok": 0,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
         "overload": 4,
         "other": 1,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       },
       "gemini-3.6-flash": {
-        "calls": 4,
-        "ok": 2,
+        "calls": 8,
+        "ok": 6,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 2,
@@ -35,8 +35,8 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 21,
-        "ok": 21,
+        "calls": 22,
+        "ok": 22,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -58,12 +58,12 @@
     "learned_quota": {
       "gemini-3.8-flash": {
         "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-        "learned": "2026-11-27",
+        "learned": "2026-11-28",
         "per_day": 20
       },
       "gemini-3.7-flash": {
         "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-        "learned": "2026-11-27",
+        "learned": "2026-11-28",
         "per_day": 20
       },
       "gemini-3.6-flash": {
@@ -78,21 +78,21 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 19,
+    "calls_today": 26,
     "quota_known_for_all": false,
     "learned_total": null,
-    "overloads_today": 0,
+    "overloads_today": 1,
     "all_used_up": false
   },
   "github": {
     "personal": {
       "core": {
-        "calls": 21,
-        "writes": 2,
+        "calls": 14,
+        "writes": 0,
         "limit": 5000,
-        "remaining": 4985,
-        "min_remaining": 4985,
-        "reset_in_min": 47.1
+        "remaining": 4987,
+        "min_remaining": 4987,
+        "reset_in_min": 50.8
       },
       "search": {
         "calls": 0,
@@ -104,27 +104,27 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 1,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 30,
-        "min_remaining": 29,
-        "reset_in_min": 1.0
-      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
         "remaining": 4997,
         "min_remaining": 4997,
-        "reset_in_min": 46.7
+        "reset_in_min": 50.4
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
-  "writes_last_hour": 2,
+  "writes_last_hour": 0,
   "runtime": {
-    "minutes": 12.9,
+    "minutes": 9.2,
     "budget": 30.0,
     "near_budget": false
   },
@@ -134,7 +134,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.29,
+    "skills_git_mb": 1.23,
     "big_files": [],
     "daily": {
       "checked": "2026-11-29",
@@ -145,7 +145,20 @@
     }
   },
   "queue_todo": 0,
-  "slowdowns": [],
+  "slowdowns": [
+    {
+      "ts": "2026-11-29T04:19:17",
+      "limit": "gemini daily quota",
+      "skipped": "gemini-3.7-flash skipped until midnight Pacific",
+      "quota": 20
+    },
+    {
+      "ts": "2026-11-29T04:22:14",
+      "limit": "gemini daily quota",
+      "skipped": "gemini-3.8-flash skipped until midnight Pacific",
+      "quota": 20
+    }
+  ],
   "hits": [],
   "meter_errors": 0
 }
