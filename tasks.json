@@ -819,10 +819,14 @@
     "kind": "milestone",
     "skill": "deepset-ai-haystack",
     "goal": "proj-agentic-qa-suite-budget-trace-inspe milestone 1: prompt_router_estimator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-29T01:33",
     "project": "3dc1e95a",
     "milestone": 1,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 2035.03,
+    "finished": "2026-11-29T01:37",
+    "minutes": 4.0,
+    "estimate": 0.5
   }
 ]

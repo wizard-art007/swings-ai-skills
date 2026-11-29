@@ -1019,5 +1019,17 @@
     "source": "needs",
     "status": "done",
     "ts": "2026-11-28T19:13:51"
+  },
+  {
+    "id": "bd25015f02",
+    "type": "idea.found",
+    "payload": {
+      "title": "AffrescoUI Native AI-reprogrammable App Simulator",
+      "description": "Offline Python simulation of a self-reprogrammable UI architecture based on rising GitHub project RiccardoSottini/AffrescoUI.",
+      "source_url": "https://github.com/RiccardoSottini/AffrescoUI"
+    },
+    "source": "agent",
+    "status": "running",
+    "ts": "2026-11-29T01:37:49"
   }
 ]
