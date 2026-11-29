@@ -621,6 +621,10 @@
       "src/vendor/affaan_m_ecc/ecc_agent_harness.py",
       "src/vendor/affaan_m_ecc/ecc_diagram.py",
       "src/vendor/affaan_m_ecc/agent_memory_summarizer.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-agentic-qa-suite-budget-trace-inspe",
+    "published": "2026-11-29T01:46",
+    "pushed": "2026-11-29T01:46",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-qa-suite-budget-trace-inspe"
   }
 }
