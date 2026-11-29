@@ -7,5 +7,13 @@
       "milestone": 2,
       "agent:evolver": 1
     }
+  },
+  "2026-11-29": {
+    "calls": 2,
+    "ok": 2,
+    "errors": 0,
+    "by_purpose": {
+      "milestone": 2
+    }
   }
 }

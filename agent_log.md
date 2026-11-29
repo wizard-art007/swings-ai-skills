@@ -398,3 +398,5 @@
 - 2026-11-28 19:16 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-28 19:19 — agent evolver v1: OK — Evaluated agent stats; all agents with >=3 runs have success rates >= 0.6 (architect has 0 runs, others are >= 0.71). No agent prompt updates needed i
 - 2026-11-29 01:33 — project proj-agentic-qa-suite-budget-trace-inspe: proposed -> active (3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 01:35 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

@@ -86,12 +86,12 @@
     },
     "2026-11-28": {
       "gemini-3.8-flash": {
-        "calls": 10,
+        "calls": 12,
         "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 4,
-        "other": 3,
+        "other": 5,
         "skipped": 0,
         "used_up": false
       },
