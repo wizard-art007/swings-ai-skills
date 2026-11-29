@@ -1,6 +1,6 @@
 {
   "ci": {
-    "checked": "2026-11-29T13:22",
+    "checked": "2026-11-29T16:02",
     "conclusion": "failure",
     "run": 20,
     "sha": "f4bf6ab",
@@ -145,6 +145,13 @@
     {
       "run": "20261129-132155-actions",
       "ts": "2026-11-29T13:22",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261129-160204-actions",
+      "ts": "2026-11-29T16:02",
       "useful": false,
       "done": 0,
       "kinds": []

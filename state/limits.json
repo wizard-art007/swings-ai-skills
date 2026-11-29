@@ -1,6 +1,6 @@
 {
-  "ts": "2026-11-29T13:22:07",
-  "run": "20261129-132155-actions",
+  "ts": "2026-11-29T16:02:07",
+  "run": "20261129-160204-actions",
   "gemini": {
     "pacific_day": "2026-11-29",
     "models": {
@@ -52,7 +52,7 @@
         "limit": 5000,
         "remaining": 4993,
         "min_remaining": 4993,
-        "reset_in_min": 59.8
+        "reset_in_min": 60.0
       },
       "search": {
         "calls": 0,
@@ -64,27 +64,27 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 2,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 28,
-        "min_remaining": 28,
-        "reset_in_min": 0.9
-      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
         "remaining": 4997,
         "min_remaining": 4997,
-        "reset_in_min": 59.4
+        "reset_in_min": 59.5
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 0.2,
+    "minutes": 0.1,
     "budget": 30.0,
     "near_budget": false
   },
