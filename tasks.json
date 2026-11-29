@@ -872,6 +872,17 @@
     "value": 1982.984,
     "finished": "2026-11-29T04:23",
     "minutes": 3.03,
-    "estimate": 4.0
+    "estimate": 4.0,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "affaan-m-ecc",
+    "goal": "proj-agent-trace-sequence-token-auditor milestone 2: trace_sequence_exporter",
+    "status": "todo",
+    "queued": "2026-11-29T04:23",
+    "project": "4d4a469d",
+    "milestone": 2,
+    "objective": "O4"
   }
 ]

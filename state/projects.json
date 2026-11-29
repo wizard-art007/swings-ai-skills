@@ -587,8 +587,9 @@
         "name": "trace_summary_and_tokens",
         "goal": "Parse execution messages, summarize agent steps, and estimate LLM token counts.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_auditor import analyze_trace\n\ndef test_analyze_trace():\n    messages = [\n        {\"role\": \"user\", \"content\": \"Analyze codebase for flaky tests.\"},\n        {\"role\": \"assistant\", \"content\": \"Found 2 potentially flaky test patterns in pipeline.\"}\n    ]\n    result = analyze_trace(messages, model=\"gpt-4\")\n    assert result[\"step_count\"] == 2\n    assert result[\"token_estimate\"] > 0\n    assert \"summary\" in result\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:23"
       },
       {
         "n": 2,
@@ -649,6 +650,10 @@
         "to": "active",
         "why": "3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
       }
+    ],
+    "skills_used": [
+      "affaan-m-ecc",
+      "juliusbrussee-caveman"
     ]
   }
 ]
