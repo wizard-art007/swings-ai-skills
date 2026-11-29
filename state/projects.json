@@ -696,8 +696,9 @@
         "name": "Flaky Coverage Impact Assessment",
         "goal": "Integrate code coverage delta analysis to assess risk levels associated with detected flaky test patterns.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_coverage_bridge import assess_flaky_coverage_impact\n\ndef test_assess_flaky_coverage_impact():\n    flaky_report = {\n        \"flaky_tests\": {\"test_auth\": {\"pattern\": \"retry_pass\", \"attempts\": 2}},\n        \"total_flaky\": 1\n    }\n    new_code = \"def auth():\\n    return True\\n\"\n    old_code = \"def auth():\\n    pass\\n\"\n    result = assess_flaky_coverage_impact(flaky_report, new_code, old_code)\n    assert \"coverage_delta\" in result\n    assert result[\"risk_level\"] in [\"HIGH\", \"MEDIUM\", \"LOW\"]\n    assert \"test_auth\" in result[\"flaky_summary\"]",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:40"
       },
       {
         "n": 3,
@@ -736,6 +737,8 @@
         "why": "3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
     ],
-    "skills_used": []
+    "skills_used": [
+      "sebastianbergmann-php-code-coverage"
+    ]
   }
 ]

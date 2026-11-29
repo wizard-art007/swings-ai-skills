@@ -34,8 +34,8 @@
     "helped": 0
   },
   "5a5dd31b91": {
-    "uses": 5,
-    "helped": 4,
+    "uses": 6,
+    "helped": 5,
     "promoted": "rule"
   },
   "2e5e8396c5": {
@@ -71,8 +71,8 @@
     "helped": 1
   },
   "21df842c2a": {
-    "uses": 3,
-    "helped": 3
+    "uses": 4,
+    "helped": 4
   },
   "e906ad14c0": {
     "uses": 3,
@@ -103,6 +103,10 @@
     "helped": 2
   },
   "9aeb184421": {
+    "uses": 1,
+    "helped": 1
+  },
+  "2f642b9826": {
     "uses": 1,
     "helped": 1
   }

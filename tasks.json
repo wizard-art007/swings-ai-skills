@@ -924,10 +924,25 @@
     "kind": "milestone",
     "skill": "sebastianbergmann-php-code-coverage",
     "goal": "proj-flaky-test-pattern-sequence-reporte milestone 2: Flaky Coverage Impact Assessment",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-29T07:39",
     "project": "7279c2b2",
     "milestone": 2,
+    "objective": "O1",
+    "value": 1829.445,
+    "finished": "2026-11-29T07:40",
+    "minutes": 0.84,
+    "estimate": 0.6,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "sebastianbergmann-php-code-coverage",
+    "goal": "proj-flaky-test-pattern-sequence-reporte milestone 3: Flaky Execution Sequence Diagram Generator",
+    "status": "todo",
+    "queued": "2026-11-29T07:40",
+    "project": "7279c2b2",
+    "milestone": 3,
     "objective": "O1"
   }
 ]
