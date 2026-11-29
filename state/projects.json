@@ -596,8 +596,9 @@
         "name": "trace_sequence_exporter",
         "goal": "Convert step interactions between agents into a structured PlantUML sequence diagram.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_exporter import export_trace_sequence\n\ndef test_export_trace_sequence():\n    interactions = [\n        {\"sender\": \"User\", \"receiver\": \"Orchestrator\", \"text\": \"Trigger Test Suite\"},\n        {\"sender\": \"Orchestrator\", \"receiver\": \"Runner\", \"text\": \"Run integration tests\"}\n    ]\n    puml = export_trace_sequence(interactions, title=\"Test Execution Sequence\")\n    assert \"@startuml\" in puml\n    assert \"Orchestrator\" in puml\n    assert \"Runner\" in puml\n    assert \"@enduml\" in puml\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:25"
       },
       {
         "n": 3,
@@ -653,7 +654,8 @@
     ],
     "skills_used": [
       "affaan-m-ecc",
-      "juliusbrussee-caveman"
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
     ]
   }
 ]
