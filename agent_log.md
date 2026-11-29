@@ -451,3 +451,6 @@
 - 2026-11-29 07:41 — experience: rule promoted for milestone: Export expected diagram functions and format sequence diagram labels as whole st
 - 2026-11-29 13:22 — agent news_scout v1: OK — Checked tech news and reviewed existing experiments; noted trends on AI agent token usage overhead and alternative arithmetic formats. No new diagram 
 - 2026-11-29 19:16 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-29 19:16 — self-review: capability score 95% (18/19 strong), 3 gap(s), 3 new need(s)
+- 2026-11-29 19:16 — need 38460568: internal gap routed to the evolver
+- 2026-11-29 19:16 — need 26f307b0: internal gap routed to the evolver

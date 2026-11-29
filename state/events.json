@@ -1070,5 +1070,45 @@
     "source": "self_review",
     "status": "new",
     "ts": "2026-11-29T19:16:23"
+  },
+  {
+    "id": "5379af6ec4",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent loops on list_experiments",
+          "evidence": [
+            "\"publisher: stopped: repeated the same call to list_experiments\"",
+            "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+            "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+          ],
+          "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-29T19:16:24"
+  },
+  {
+    "id": "ca1d5a4b5d",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent loops on fetch_news",
+          "evidence": [
+            "\"news_scout: stopped: repeated the same call to fetch_news\"",
+            "\"failure_rate_by_kind\": {\"agent:news_scout\": \"2/14\"}",
+            "\"news_scout\": {\"success_rate\": 0.84, \"runs\": 19, \"step_limit\": 7}"
+          ],
+          "action": "Enforce tool-call deduplication or prompt constraints to prevent consecutive fetch_news calls."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-29T19:16:24"
   }
 ]
