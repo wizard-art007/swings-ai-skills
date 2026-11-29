@@ -676,6 +676,10 @@
       "src/vendor/affaan_m_ecc/ecc_agent_harness.py",
       "src/vendor/affaan_m_ecc/ecc_diagram.py",
       "src/vendor/affaan_m_ecc/agent_memory_summarizer.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-agent-trace-sequence-token-auditor",
+    "published": "2026-11-29T04:26",
+    "pushed": "2026-11-29T04:26",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor"
   }
 }
