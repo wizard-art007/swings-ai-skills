@@ -560,5 +560,95 @@
       "juliusbrussee-caveman",
       "plantuml-plantuml"
     ]
+  },
+  {
+    "id": "4d4a469d",
+    "slug": "proj-agent-trace-sequence-token-auditor",
+    "title": "Agent Trace Sequence & Token Auditor",
+    "goal": "Analyze multi-agent execution traces to generate token cost estimates, step summaries, and PlantUML sequence diagrams for AI system auditing.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "trace_summary_and_tokens",
+        "goal": "Parse execution messages, summarize agent steps, and estimate LLM token counts.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_auditor import analyze_trace\n\ndef test_analyze_trace():\n    messages = [\n        {\"role\": \"user\", \"content\": \"Analyze codebase for flaky tests.\"},\n        {\"role\": \"assistant\", \"content\": \"Found 2 potentially flaky test patterns in pipeline.\"}\n    ]\n    result = analyze_trace(messages, model=\"gpt-4\")\n    assert result[\"step_count\"] == 2\n    assert result[\"token_estimate\"] > 0\n    assert \"summary\" in result\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "trace_sequence_exporter",
+        "goal": "Convert step interactions between agents into a structured PlantUML sequence diagram.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_exporter import export_trace_sequence\n\ndef test_export_trace_sequence():\n    interactions = [\n        {\"sender\": \"User\", \"receiver\": \"Orchestrator\", \"text\": \"Trigger Test Suite\"},\n        {\"sender\": \"Orchestrator\", \"receiver\": \"Runner\", \"text\": \"Run integration tests\"}\n    ]\n    puml = export_trace_sequence(interactions, title=\"Test Execution Sequence\")\n    assert \"@startuml\" in puml\n    assert \"Orchestrator\" in puml\n    assert \"Runner\" in puml\n    assert \"@enduml\" in puml\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "audit_report_generator",
+        "goal": "Combine agent trace analysis, token metrics, and sequence diagram markup into a Markdown audit report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report_builder import build_audit_report\n\ndef test_build_audit_report():\n    trace_payload = {\n        \"title\": \"Pipeline Flake Audit\",\n        \"model\": \"gpt-4\",\n        \"messages\": [\n            {\"role\": \"user\", \"content\": \"Inspect test run logs\"},\n            {\"role\": \"assistant\", \"content\": \"Completed log inspection\"}\n        ],\n        \"interactions\": [\n            {\"sender\": \"Auditor\", \"receiver\": \"LogParser\", \"text\": \"Fetch log output\"},\n            {\"sender\": \"LogParser\", \"receiver\": \"Auditor\", \"text\": \"Return parsed steps\"}\n        ]\n    }\n    report = build_audit_report(trace_payload)\n    assert \"# Agent Audit: Pipeline Flake Audit\" in report\n    assert \"Token Estimate\" in report\n    assert \"@startuml\" in report\n    assert \"LogParser\" in report\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-11-29T04:20",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-29T04:20",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      }
+    ]
   }
 ]

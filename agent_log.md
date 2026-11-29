@@ -419,3 +419,6 @@
 - 2026-11-29 01:46 — project proj-agentic-qa-suite-budget-trace-inspe: active -> finished (all 3 milestones pass; skills used ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml'])
 - 2026-11-29 01:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-qa-suite-budget-trace-inspe
 - 2026-11-29 01:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-29 04:19 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 04:19 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-29 04:20 — project proj-agent-trace-sequence-token-auditor: proposed -> active (3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml'])

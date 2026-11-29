@@ -7,7 +7,7 @@
     },
     "gemini-3.7-flash": {
       "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-      "learned": "2026-11-27",
+      "learned": "2026-11-28",
       "per_day": 20
     },
     "gemini-3.6-flash": {
@@ -86,28 +86,28 @@
     },
     "2026-11-28": {
       "gemini-3.8-flash": {
-        "calls": 16,
+        "calls": 18,
         "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 5,
-        "other": 8,
+        "overload": 6,
+        "other": 9,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.7-flash": {
-        "calls": 5,
+        "calls": 6,
         "ok": 0,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
         "overload": 4,
         "other": 1,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       },
       "gemini-3.6-flash": {
-        "calls": 4,
-        "ok": 2,
+        "calls": 5,
+        "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 2,
