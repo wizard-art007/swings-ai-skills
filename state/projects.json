@@ -980,11 +980,12 @@
         "name": "Flaky sequence diagram & triage report generation",
         "goal": "Synthesize detected flaky test patterns and API contract diffs into PlantUML sequence diagrams and actionable Markdown triage reports.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage_reporter import generate_flaky_triage_report\n\ndef test_generate_flaky_triage_report():\n    flaky_info = {\n        \"flaky_tests\": {\"test_auth\": {\"flake_rate\": 0.33, \"pattern\": \"intermittent_failure\"}},\n        \"contract_drift\": True\n    }\n    report = generate_flaky_triage_report(\"AuthService\", flaky_info)\n    assert \"sequence\" in report\n    assert \"@startuml\" in report[\"sequence\"]\n    assert \"AuthService\" in report[\"sequence\"]\n    assert \"intermittent_failure\" in report[\"markdown\"]\n    assert report[\"has_contract_drift\"] is True\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-30T13:44",
     "objective": "O1",
     "vendored": [
@@ -1015,10 +1016,17 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-11-30T13:46",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
       "karatelabs-karate",
+      "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
   }

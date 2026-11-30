@@ -158,7 +158,8 @@
   },
   "6b22ac1e7e": {
     "uses": 4,
-    "helped": 3
+    "helped": 3,
+    "promoted": "rule"
   },
   "96d68bcc26": {
     "uses": 1,

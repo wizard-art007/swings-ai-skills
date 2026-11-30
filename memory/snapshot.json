@@ -205,7 +205,8 @@
     "write_tool:Verify existing test assertions for Mermaid syntax formatting before modifying t": "active",
     "write_tool:Create the `tests/` directory and test files explicitly in the correct workspace": "active",
     "milestone:Validate syntax locally using a linter or test run before submitting generated c": "demoted",
-    "milestone:Export expected diagram functions and format sequence diagram labels as whole st": "active"
+    "milestone:Export expected diagram functions and format sequence diagram labels as whole st": "active",
+    "milestone:Validate object attributes and data types carefully against expected interfaces ": "active"
   },
   "objectives": {
     "O1": "active",

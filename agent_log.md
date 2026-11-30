@@ -575,3 +575,6 @@
 - 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 3: Flaky sequence diagram & triage report generation' PASSED on attempt 2 (src/app/triage_reporter.py)
 - 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 3 'Flaky sequence diagram & triage report generation' done; skills imported ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
 - 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 13:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-feature-contract
+- 2026-11-30 13:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-30 13:46 — experience: rule promoted for milestone: Validate object attributes and data types carefully against expected interfaces 
