@@ -1077,10 +1077,13 @@
     "kind": "improve_doc",
     "skill": "thedotmack-claude-mem",
     "goal": "",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-30T01:46",
     "objective": null,
-    "value": 774.697
+    "value": 774.697,
+    "finished": "2026-11-30T04:40",
+    "minutes": 0.04,
+    "estimate": 0.5
   },
   {
     "kind": "write_tool",
@@ -1136,10 +1139,25 @@
     "kind": "milestone",
     "skill": "sebastianbergmann-php-code-coverage",
     "goal": "proj-flaky-test-architecture-mapper milestone 2: Coverage Delta Integration",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-30T04:39",
     "project": "57503f21",
     "milestone": 2,
+    "objective": "O1",
+    "value": 1832.047,
+    "finished": "2026-11-30T04:40",
+    "minutes": 0.41,
+    "estimate": 0.7,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "sebastianbergmann-php-code-coverage",
+    "goal": "proj-flaky-test-architecture-mapper milestone 3: Sequence Diagram Generation",
+    "status": "todo",
+    "queued": "2026-11-30T04:40",
+    "project": "57503f21",
+    "milestone": 3,
     "objective": "O1"
   }
 ]

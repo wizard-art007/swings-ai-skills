@@ -780,8 +780,9 @@
         "name": "Coverage Delta Integration",
         "goal": "Integrate the coverage analyzer to calculate the coverage delta between a stable version and a flaky version of a test, highlighting lines that are inconsistently covered.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.coverage_delta import calculate_test_coverage_delta\nfrom vendor.sebastianbergmann_php_code_coverage.test_coverage_analyzer import calculate_delta\n\ndef test_calculate_test_coverage_delta():\n    old_code = \"def test():\\n    x = 1\\n    assert x == 1\"\n    new_code = \"def test():\\n    x = 1\\n    if x:\\n        assert x == 1\"\n    \n    # Mock the vendor function behavior for testing if needed, but we call the project wrapper\n    # The project function should wrap the vendor logic\n    delta = calculate_test_coverage_delta(old_code, new_code)\n    assert isinstance(delta, dict)\n    assert 'added_lines' in delta\n    assert 'removed_lines' in delta\n    # The new code has an extra line 'if x:' and indented assert\n    assert len(delta['added_lines']) > 0",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T04:40"
       },
       {
         "n": 3,
@@ -828,7 +829,9 @@
         "why": "4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
     ],
-    "skills_used": []
+    "skills_used": [
+      "sebastianbergmann-php-code-coverage"
+    ]
   },
   {
     "id": "a70fee3f",
