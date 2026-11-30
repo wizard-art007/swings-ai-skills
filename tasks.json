@@ -1100,5 +1100,15 @@
     "input_text": "# [Visit Our Docs Portal](https://docs.pr-agent.ai/)\n",
     "why": "empty result",
     "objective": null
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-deployment-diff-api-contract-impact milestone 1: Diff Parser & Karate Scenario Impact Assessor",
+    "status": "todo",
+    "queued": "2026-11-30T04:39",
+    "project": "a70fee3f",
+    "milestone": 1,
+    "objective": "O1"
   }
 ]
