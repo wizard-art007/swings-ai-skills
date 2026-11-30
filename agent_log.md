@@ -485,3 +485,8 @@
 - 2026-11-30 01:46 — memory: weekly summary 2026-W48 written
 - 2026-11-30 01:48 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-30 01:50 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:51 — the-pr-agent-pr-agent: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 2 (scripts/pr_agent_sim.py, tests/test_pr_agent_sim.py)
+- 2026-11-30 01:53 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:53 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-11-30 01:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-30 01:55 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
