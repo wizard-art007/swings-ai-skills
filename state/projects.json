@@ -798,11 +798,12 @@
         "name": "Unified Flaky Test Report",
         "goal": "Combine flakiness analysis, coverage delta, and sequence diagram generation into a single report function that outputs a JSON-serializable dictionary containing all insights.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report_generator import generate_flaky_report\n\ndef test_generate_flaky_report():\n    code = \"\"\"\nimport time\ndef test_flaky():\n    time.sleep(1)\n    assert True\n\"\"\"\n    old_code = \"\"\"\ndef test_flaky():\n    assert True\n\"\"\"\n    \n    report = generate_flaky_report(code, old_code)\n    assert isinstance(report, dict)\n    assert 'flakiness' in report\n    assert 'coverage_delta' in report\n    assert 'sequence_diagram' in report\n    \n    # Verify structure\n    assert 'patterns' in report['flakiness']\n    assert 'added_lines' in report['coverage_delta']\n    assert '@startuml' in report['sequence_diagram']",
-        "status": "todo",
-        "tries": 1
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-11-30T08:04"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-30T01:46",
     "objective": "O1",
     "vendored": [
@@ -828,6 +829,12 @@
         "from": "proposed",
         "to": "active",
         "why": "4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-30T08:04",
+        "from": "active",
+        "to": "finished",
+        "why": "all 4 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
     ],
     "skills_used": [
@@ -870,8 +877,9 @@
         "name": "Contract Pattern Matcher & Risk Scoring",
         "goal": "Validate API response payloads against Karate fuzzy contract patterns and score deployment failure risks based on diff changes.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_checker import evaluate_contract_risk\n\ndef test_evaluate_contract_risk():\n    actual_payload = {\"id\": 101, \"status\": \"active\"}\n    expected_pattern = {\"id\": \"#number\", \"status\": \"#string\"}\n    diff_text = \"--- a/status.py\\n+++ b/status.py\\n@@ -1 +1 @@\\n-status = 'pending'\\n+status = 'active'\\n\"\n    res = evaluate_contract_risk(actual_payload, expected_pattern, diff_text)\n    assert res[\"matches\"] is True\n    assert \"risk_score\" in res\n    assert res[\"risk_level\"] in [\"LOW\", \"MEDIUM\", \"HIGH\"]\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T08:04"
       },
       {
         "n": 3,
