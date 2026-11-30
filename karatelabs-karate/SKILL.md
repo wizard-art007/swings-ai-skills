@@ -11,10 +11,26 @@ saved: 2026-11-30
 
 # karatelabs/karate
 
-Use this skill when the task involves: api-testing, assertions, automated-testing, automation, bdd, contract-testing, cucumber, developer-tools, load-testing, microservices.
-
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
-
 ## Summary from README
-# Karate **The open-source tool that combines API testing, mocks, performance testing, and UI automation into a single, unified framework.** [](https://central.sonatype.com/namespace/io.karatelabs) [](https://github.com/karatelabs/karate/actions?query=workflow%3Acicd) [](https://github.com/karatelabs/karate/releases) [](https://twitter.com/getkarate) [](https://github.com/karatelabs/karate/stargazers) [](https://scorecard.dev/viewer/?uri=github.com/karatelabs/karate) 📖 Documentation: docs.karatelabs.io Looking for the old README? The previous README monolith is preserved at: **[github.com/karatelabs/karate/tree/v1.5.2.RC2](https://github.com/karatelabs/karate/tree/v1.5.2.RC2)** Anchor links (e.g. `#syntax-guide`, `#configuration`) can be appended to navigate directly to specific sections. Karate v2 development notes See [README_V2.md](./README_V2.md) for v2 module descriptions, feature highlights, and migration notes.
+Karate is an open-source framework that combines API testing, mocks, performance testing, and UI automation into a single, unified framework built on top of Cucumber-JVM (BDD syntax).
+
+## When to use
+- Automated API testing and behavior-driven development (BDD) using Gherkin syntax.
+- Creating mock servers for microservices and dependent APIs during integration testing.
+- Performing API load and performance testing within the same test scripts.
+- Cross-browser UI automation and end-to-end testing via WebDriver integration.
+
+## How to use
+Run the existing simulation script to verify Karate setup or execute tests:
+```bash
+python3 karate_sim.py
+```
+For standard Java/Maven execution of Karate feature files:
+```bash
+mvn test -Dtest=TestRunner
+```
+
+## Limitations
+- Requires a Java runtime environment (JRE/JDK 11+).
+- Scenarios written in Karate's Gherkin syntax can become verbose for complex state management compared to native Java/Python code.
+- Performance testing capabilities (Gatling integration) require understanding of Karate's load-testing DSL.
