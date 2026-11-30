@@ -74,11 +74,11 @@
     }
   },
   "2026-11-30": {
-    "calls": 102,
+    "calls": 106,
     "errors": 2,
     "overloads": 2,
     "cache_hits": 1,
-    "seconds": 2849.7,
+    "seconds": 2852.5,
     "by_purpose": {
       "project_plan": 9,
       "memory": 1,
@@ -88,9 +88,9 @@
       "milestone": 19,
       "improve_doc": 6,
       "fix_tool": 3,
-      "agent:builder": 8,
+      "agent:builder": 11,
       "experiment": 3,
-      "agent:evolver": 12,
+      "agent:evolver": 13,
       "self_review": 1
     }
   }

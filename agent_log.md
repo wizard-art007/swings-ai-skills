@@ -587,3 +587,7 @@
 - 2026-11-30 19:26 — events: tidied 4 duplicate or stuck event(s)
 - 2026-11-30 19:27 — agent news_scout v1: OK — Fetched tech news, saved trend notes, and emitted valid offline experiment ideas aligned with Swings AI charter.
 - 2026-11-30 19:27 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-11-30 19:27 — evolver updated news_scout to v2: Prevent repeated fetch_news calls that caused step limit exhaustion and task failures.
+- 2026-11-30 19:27 — agent evolver v1: OK — Updated news_scout system prompt to strictly enforce calling fetch_news exactly once, preventing the recurring repeated-call failure.
+- 2026-11-30 19:27 — plan: deferred off-plan idea 'AlexNot Pure-Symbolic ARC-AGI-1/2 Solver' (1 off-plan built today)
+- 2026-11-30 19:27 — agent builder v1: OK — Experiment was deferred as it does not serve current month's objectives (O1-O4).

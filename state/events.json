@@ -1404,7 +1404,7 @@
       ]
     },
     "source": "needs",
-    "status": "running",
+    "status": "done",
     "ts": "2026-11-30T19:26:56"
   },
   {
@@ -1416,7 +1416,7 @@
       "source_url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf"
     },
     "source": "agent",
-    "status": "new",
+    "status": "done",
     "ts": "2026-11-30T19:27:01"
   }
 ]
