@@ -562,3 +562,6 @@
 - 2026-11-30 10:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
 - 2026-11-30 10:54 — project: proposal attempt 2 rejected (reply was not valid JSON)
 - 2026-11-30 10:54 — project: proposal rejected (reply was not valid JSON)
+- 2026-11-30 13:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 13:44 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 13:45 — project proj-flaky-test-pattern-feature-contract: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])

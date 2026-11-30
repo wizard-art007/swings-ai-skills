@@ -935,5 +935,85 @@
       "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
+  },
+  {
+    "id": "5a0de808",
+    "slug": "proj-flaky-test-pattern-feature-contract",
+    "title": "Flaky Test Pattern & Feature Contract Guard",
+    "goal": "Analyze test execution histories for flaky test patterns, cross-verify API contract diffs, and generate sequence diagram triage reports for unstable CI pipelines.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Flaky test pattern classification & feature parsing",
+        "goal": "Parse test execution logs and Karate DSL feature scenarios to calculate flake rates and categorize intermittent test failures.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import analyze_flaky_tests\n\ndef test_analyze_flaky_tests():\n    history = [\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_auth\", \"status\": \"fail\"},\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"}\n    ]\n    feature_dsl = \"\"\"\n    Feature: Authentication API\n    Scenario: Verify Token\n        Given path '/auth'\n        When method get\n        Then status 200\n    \"\"\"\n    report = analyze_flaky_tests(history, feature_dsl)\n    assert report[\"flaky_count\"] == 1\n    assert \"test_auth\" in report[\"flaky_tests\"]\n    assert report[\"flaky_tests\"][\"test_auth\"][\"flake_rate\"] == 1 / 3\n    assert len(report[\"scenarios\"]) == 1\n    assert report[\"scenarios\"][0][\"name\"] == \"Verify Token\"\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Contract diff impact & assertion matching",
+        "goal": "Parse git code diffs and evaluate expected JSON schema patterns against actual payloads to pinpoint API contract drift in flaky steps.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import evaluate_contract_drift\n\ndef test_evaluate_contract_drift():\n    diff_text = \"\"\"diff --git a/api/schema.json b/api/schema.json\n--- a/api/schema.json\n+++ b/api/schema.json\n@@ -1,3 +1,3 @@\n-{\"status\": \"ok\", \"token\": \"abc\"}\n+{\"status\": \"ok\", \"token\": 123}\n\"\"\"\n    expected_pattern = {\"status\": \"ok\", \"token\": \"#string\"}\n    actual_payload = {\"status\": \"ok\", \"token\": 123}\n    \n    res = evaluate_contract_drift(diff_text, expected_pattern, actual_payload)\n    assert res[\"has_diff\"] is True\n    assert res[\"pattern_matched\"] is False\n    assert len(res[\"mismatches\"]) > 0\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "Flaky sequence diagram & triage report generation",
+        "goal": "Synthesize detected flaky test patterns and API contract diffs into PlantUML sequence diagrams and actionable Markdown triage reports.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage_reporter import generate_flaky_triage_report\n\ndef test_generate_flaky_triage_report():\n    flaky_info = {\n        \"flaky_tests\": {\"test_auth\": {\"flake_rate\": 0.33, \"pattern\": \"intermittent_failure\"}},\n        \"contract_drift\": True\n    }\n    report = generate_flaky_triage_report(\"AuthService\", flaky_info)\n    assert \"sequence\" in report\n    assert \"@startuml\" in report[\"sequence\"]\n    assert \"AuthService\" in report[\"sequence\"]\n    assert \"intermittent_failure\" in report[\"markdown\"]\n    assert report[\"has_contract_drift\"] is True\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-11-30T13:44",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-30T13:45",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ]
   }
 ]
