@@ -548,3 +548,17 @@
 - 2026-11-30 08:05 — project proj-deployment-diff-api-contract-impact: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
 - 2026-11-30 08:05 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-diff-api-contract-impact
 - 2026-11-30 08:05 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-30 10:41 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — agent publisher: published []; refused {}; graduation limit (1/day) reached; proj-qa-test-coverage-visualizer graduates next time (direct, no LLM call)
+- 2026-11-30 10:45 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:47 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:49 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:50 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-11-30 10:51 — agent evolver v1: OK — System review completed. All agents with >=3 runs maintain a success rate above 0.6, top repositories show no failures, and no unhandled recurring eve
+- 2026-11-30 10:53 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:53 — project: proposal attempt 1 rejected (needs tools from at least 2 different skills in the inventory)
+- 2026-11-30 10:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-30 10:54 — project: proposal attempt 2 rejected (reply was not valid JSON)
+- 2026-11-30 10:54 — project: proposal rejected (reply was not valid JSON)
