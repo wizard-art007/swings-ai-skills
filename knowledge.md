@@ -28,3 +28,4 @@
 - 2026-11-29: Noted active tech trends focusing on design tools, developer tooling, and math/physics simulations in Python.
 - 2026-11-30: Trend note: AI agent use cases continue to expand into complex discovery tasks like scientific exploration and automated analysis.
 - 2026-11-30: Developer tool trend: Focus on agentic workflows and local reasoning models.
+- 2026-11-30: Self-hosted development factories and AI agent workflows are trending in developer communities, aligning with our focus on AI agents and dev tools.

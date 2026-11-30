@@ -39,7 +39,7 @@
       "text": "Export expected diagram functions and format sequence diagram labels as whole strings rather than iterating over individual string characters.",
       "from": "21df842c2a",
       "status": "active",
-      "uses": 5,
+      "uses": 6,
       "ok": 3,
       "created": "2026-11-29T07:41"
     }

@@ -527,3 +527,7 @@
 - 2026-11-30 07:57 — quality: karatelabs-karate graded, grade 1.0
 - 2026-11-30 07:59 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 4: Unified Flaky Test Report' FAILED after 3 attempts — nothing changed
 - 2026-11-30 07:59 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-11-30 07:59 — project/proj-deployment-diff-api-contract-impact: 'proj-deployment-diff-api-contract-impact milestone 1: Diff Parser & Karate Scenario Impact Assessor' PASSED on attempt 2 (src/app/impact_analyzer.py)
+- 2026-11-30 07:59 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
+- 2026-11-30 07:59 — agent news_scout v1: OK — Fetched tech news, saved trend notes regarding self-hosted dev factories, and emitted three valid offline python experiment ideas matching charter are
+- 2026-11-30 08:00 — exp/self-hosted-software-development-factory: 'experiment self-hosted-software-development-factory' FAILED after 3 attempts — nothing changed
