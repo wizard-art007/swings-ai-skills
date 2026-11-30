@@ -1251,10 +1251,25 @@
     "kind": "milestone",
     "skill": "karatelabs-karate",
     "goal": "proj-flaky-test-pattern-feature-contract milestone 1: Flaky test pattern classification & feature parsing",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-30T13:45",
     "project": "5a0de808",
     "milestone": 1,
+    "objective": "O1",
+    "value": 1842.456,
+    "finished": "2026-11-30T13:46",
+    "minutes": 1.45,
+    "estimate": 0.7,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "karatelabs-karate",
+    "goal": "proj-flaky-test-pattern-feature-contract milestone 2: Contract diff impact & assertion matching",
+    "status": "todo",
+    "queued": "2026-11-30T13:46",
+    "project": "5a0de808",
+    "milestone": 2,
     "objective": "O1"
   }
 ]

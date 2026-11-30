@@ -565,3 +565,7 @@
 - 2026-11-30 13:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-30 13:44 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-11-30 13:45 — project proj-flaky-test-pattern-feature-contract: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 1: Flaky test pattern classification & feature parsing' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_detector.py, tests/test_extra_flaky_detector.py)
+- 2026-11-30 13:46 — agent news_scout: loop detected (fetch_news), run stopped early
+- 2026-11-30 13:46 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 1 'Flaky test pattern classification & feature parsing' done; skills imported ['karatelabs-karate']

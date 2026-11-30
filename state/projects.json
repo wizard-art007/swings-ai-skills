@@ -962,8 +962,9 @@
         "name": "Flaky test pattern classification & feature parsing",
         "goal": "Parse test execution logs and Karate DSL feature scenarios to calculate flake rates and categorize intermittent test failures.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import analyze_flaky_tests\n\ndef test_analyze_flaky_tests():\n    history = [\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_auth\", \"status\": \"fail\"},\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"}\n    ]\n    feature_dsl = \"\"\"\n    Feature: Authentication API\n    Scenario: Verify Token\n        Given path '/auth'\n        When method get\n        Then status 200\n    \"\"\"\n    report = analyze_flaky_tests(history, feature_dsl)\n    assert report[\"flaky_count\"] == 1\n    assert \"test_auth\" in report[\"flaky_tests\"]\n    assert report[\"flaky_tests\"][\"test_auth\"][\"flake_rate\"] == 1 / 3\n    assert len(report[\"scenarios\"]) == 1\n    assert report[\"scenarios\"][0][\"name\"] == \"Verify Token\"\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
       },
       {
         "n": 2,
@@ -1014,6 +1015,9 @@
         "to": "active",
         "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
       }
+    ],
+    "skills_used": [
+      "karatelabs-karate"
     ]
   }
 ]
