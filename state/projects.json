@@ -886,11 +886,12 @@
         "name": "Impact Sequence Visualizer & Pipeline Report Generator",
         "goal": "Generate PlantUML sequence diagrams depicting impacted API contract interactions and build a unified pipeline safety report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.reporter import generate_pipeline_report\n\ndef test_generate_pipeline_report():\n    diff_text = \"--- a/auth.py\\n+++ b/auth.py\\n@@ -1 +1 @@\\n-token = None\\n+token = 'xyz'\\n\"\n    feature_text = \"Feature: Auth API\\nScenario: Login\\nGiven path '/login'\\nWhen method POST\\nThen status 200\\n\"\n    actual_data = {\"token\": \"xyz\"}\n    expected_data = {\"token\": \"#string\"}\n    report = generate_pipeline_report(\"Auth Service\", diff_text, feature_text, actual_data, expected_data)\n    assert \"summary\" in report\n    assert \"@startuml\" in report[\"sequence_diagram\"]\n    assert \"Auth Service\" in report[\"sequence_diagram\"]\n    assert report[\"deployment_safe\"] is True\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T08:05"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-11-30T04:39",
     "objective": "O1",
     "vendored": [
@@ -921,10 +922,17 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-11-30T08:05",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
       "karatelabs-karate",
+      "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
   }
