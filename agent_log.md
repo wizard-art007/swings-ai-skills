@@ -467,3 +467,12 @@
 - 2026-11-29 19:33 — evolver updated publisher to v4: Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already 
 - 2026-11-29 19:35 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-29 19:35 — agent evolver v1: OK — Updated publisher prompt to v4: enforced a strict step order (publish → list_experiments exactly once → graduate at most once) to stop the repeated li
+- 2026-11-30 01:42 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-11-30 01:42 — scout: weights learned {'popularity': 21.7, 'activity': 17.8, 'health': 13.1, 'license': 9.0, 'fit': 19.1, 'usefulness': 12.2, 'language': 7.2}
+- 2026-11-30 01:42 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-11-30 01:44 — scout: new skill the-pr-agent-pr-agent (ai_agents, score 79.5)
+- 2026-11-30 01:44 — scout: new skill google-artemis (qa_testing, score 72.8)
+- 2026-11-30 01:44 — scout: new skill nousresearch-hermes-agent (ai_agents, score 78.9)
+- 2026-11-30 01:44 — scout: new skill cypress-io-cypress (qa_testing, score 72.0)
+- 2026-11-30 01:44 — scout: new skill thedotmack-claude-mem (ai_agents, score 77.4)
+- 2026-11-30 01:44 — scout: new skill karatelabs-karate (qa_testing, score 70.8)

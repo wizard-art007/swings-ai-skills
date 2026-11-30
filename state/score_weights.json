@@ -1,11 +1,11 @@
 {
-  "popularity": 22.1,
-  "activity": 18.5,
-  "health": 13.4,
-  "license": 9.2,
-  "fit": 18.6,
-  "usefulness": 10.7,
-  "language": 7.5,
+  "popularity": 21.7,
+  "activity": 17.8,
+  "health": 13.1,
+  "license": 9.0,
+  "fit": 19.1,
+  "usefulness": 12.2,
+  "language": 7.2,
   "_history": [
     {
       "ts": "2026-11-28T01:35",
@@ -18,6 +18,19 @@
         "fit": 18.6,
         "usefulness": 10.7,
         "language": 7.5
+      }
+    },
+    {
+      "ts": "2026-11-30T01:42",
+      "reason": "learned from 21 skills: {'popularity': -0.39, 'activity': -0.7, 'health': -0.26, 'license': -0.16, 'fit': 0.55, 'language': -0.31}",
+      "weights": {
+        "popularity": 21.7,
+        "activity": 17.8,
+        "health": 13.1,
+        "license": 9.0,
+        "fit": 19.1,
+        "usefulness": 12.2,
+        "language": 7.2
       }
     }
   ]
