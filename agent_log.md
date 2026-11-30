@@ -501,3 +501,9 @@
 - 2026-11-30 02:00 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-architecture-visua
 - 2026-11-30 02:00 — limits: health report 2026-W49 written (within free limits: yes), issue #2
 - 2026-11-30 02:00 — experience: rule promoted for write_tool: Create the `tests/` directory and test files explicitly in the correct workspace
+- 2026-11-30 04:38 — quality: nousresearch-hermes-agent no text tools
+- 2026-11-30 04:38 — quality: the-pr-agent-pr-agent graded, grade 0.0
+- 2026-11-30 04:38 — quality: thedotmack-claude-mem no text tools
+- 2026-11-30 04:38 — quality: queued a repair of the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff (grade 0.0, 0 earlier tries)
+- 2026-11-30 04:38 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 04:39 — project proj-deployment-diff-api-contract-impact: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])

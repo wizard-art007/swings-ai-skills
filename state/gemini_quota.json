@@ -168,8 +168,8 @@
         "used_up": true
       },
       "gemini-3.6-flash": {
-        "calls": 9,
-        "ok": 6,
+        "calls": 11,
+        "ok": 8,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 1,
