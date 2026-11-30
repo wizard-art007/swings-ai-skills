@@ -584,3 +584,6 @@
 - 2026-11-30 19:26 — need ce7df699: internal gap routed to the evolver
 - 2026-11-30 19:26 — need 2ebc0572: internal gap routed to the evolver
 - 2026-11-30 19:26 — need 881bdbc1: internal gap routed to the evolver
+- 2026-11-30 19:26 — events: tidied 4 duplicate or stuck event(s)
+- 2026-11-30 19:27 — agent news_scout v1: OK — Fetched tech news, saved trend notes, and emitted valid offline experiment ideas aligned with Swings AI charter.
+- 2026-11-30 19:27 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
