@@ -1,6 +1,6 @@
 {
-  "ts": "2026-11-30T13:46:51",
-  "run": "20261130-134222-actions",
+  "ts": "2026-11-30T16:23:09",
+  "run": "20261130-162304-actions",
   "gemini": {
     "pacific_day": "2026-11-30",
     "models": {
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 11,
+        "calls": 8,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4990,
-        "min_remaining": 4990,
-        "reset_in_min": 55.5
+        "remaining": 4993,
+        "min_remaining": 4993,
+        "reset_in_min": 59.9
       },
       "search": {
         "calls": 0,
@@ -114,27 +114,27 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 1,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 29,
-        "min_remaining": 29,
-        "reset_in_min": 0.6
-      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
         "remaining": 4997,
         "min_remaining": 4997,
-        "reset_in_min": 55.2
+        "reset_in_min": 59.5
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 4.5,
+    "minutes": 0.1,
     "budget": 30.0,
     "near_budget": false
   },
@@ -144,7 +144,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.41,
+    "skills_git_mb": 1.16,
     "big_files": [],
     "daily": {
       "checked": "2026-11-30",
@@ -155,14 +155,7 @@
     }
   },
   "queue_todo": 0,
-  "slowdowns": [
-    {
-      "ts": "2026-11-30T13:46:44",
-      "limit": "gemini daily quota",
-      "skipped": "gemini-3.6-flash skipped until midnight Pacific",
-      "quota": 20
-    }
-  ],
+  "slowdowns": [],
   "hits": [],
   "meter_errors": 0
 }
