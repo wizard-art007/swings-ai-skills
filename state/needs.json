@@ -795,7 +795,7 @@
     "source": "self_review",
     "ts": "2026-11-27T19:16",
     "routed_to": "evolver",
-    "routed_at": "2026-11-27T19:16"
+    "routed_at": "2026-11-30T19:26"
   },
   {
     "id": "881bdbc1",
@@ -813,7 +813,7 @@
     "source": "self_review",
     "ts": "2026-11-27T19:16",
     "routed_to": "evolver",
-    "routed_at": "2026-11-27T19:16"
+    "routed_at": "2026-11-30T19:26"
   },
   {
     "id": "4fcfce0a",
@@ -1003,7 +1003,9 @@
     "priority": 4.0,
     "status": "open",
     "source": "self_review",
-    "ts": "2026-11-30T19:26"
+    "ts": "2026-11-30T19:26",
+    "routed_to": "evolver",
+    "routed_at": "2026-11-30T19:26"
   },
   {
     "id": "ce7df699",
@@ -1020,6 +1022,8 @@
     "priority": 3.0,
     "status": "open",
     "source": "self_review",
-    "ts": "2026-11-30T19:26"
+    "ts": "2026-11-30T19:26",
+    "routed_to": "evolver",
+    "routed_at": "2026-11-30T19:26"
   }
 ]

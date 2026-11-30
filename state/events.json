@@ -1289,5 +1289,81 @@
     "source": "self_review",
     "status": "new",
     "ts": "2026-11-30T19:26:54"
+  },
+  {
+    "id": "cebea680a3",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "a9728b29bd",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "9329ea0cbc",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Agent Step Limits and Infinite Loops in News Scout and Evolver",
+          "evidence": [
+            "news_scout: step limit reached",
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Refine agent prompts and tool call logic to prevent redundant calls and step limit exhausts"
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "c42b4fe952",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Zero Success Rate and Runs for Architect Agent",
+          "evidence": [
+            "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+          ],
+          "action": "Investigate why the architect agent has zero runs and integrate it into active workflows"
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "new",
+    "ts": "2026-11-30T19:26:56"
   }
 ]

@@ -579,3 +579,8 @@
 - 2026-11-30 13:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-11-30 13:46 — experience: rule promoted for milestone: Validate object attributes and data types carefully against expected interfaces 
 - 2026-11-30 19:26 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-30 19:26 — self-review: capability score 95% (18/19 strong), 3 gap(s), 3 new need(s)
+- 2026-11-30 19:26 — need 0a9795fe: internal gap routed to the evolver
+- 2026-11-30 19:26 — need ce7df699: internal gap routed to the evolver
+- 2026-11-30 19:26 — need 2ebc0572: internal gap routed to the evolver
+- 2026-11-30 19:26 — need 881bdbc1: internal gap routed to the evolver
