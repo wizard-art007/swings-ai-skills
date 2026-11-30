@@ -76,12 +76,12 @@
     "promoted": "rule"
   },
   "e906ad14c0": {
-    "uses": 3,
-    "helped": 3
+    "uses": 4,
+    "helped": 4
   },
   "199d114694": {
-    "uses": 4,
-    "helped": 3
+    "uses": 5,
+    "helped": 4
   },
   "36f0ae9c14": {
     "uses": 1,
@@ -137,6 +137,10 @@
     "helped": 2
   },
   "c5f6f7bb24": {
+    "uses": 1,
+    "helped": 1
+  },
+  "23d73b5d77": {
     "uses": 1,
     "helped": 1
   }

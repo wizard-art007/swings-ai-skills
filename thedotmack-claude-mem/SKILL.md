@@ -11,10 +11,33 @@ saved: 2026-11-30
 
 # thedotmack/claude-mem
 
-Use this skill when the task involves: ai, ai-agents, ai-memory, anthropic, artificial-intelligence, chromadb, claude, claude-agent-sdk, claude-agents, claude-code.
-
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
-
 ## Summary from README
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; 🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština • 🇳🇱 Nederlands • 🇹🇷 Türkçe • 🇺🇦 Українська • 🇻🇳 Tiếng Việt • 🇵🇭 Tagalog • 🇮🇩 Indonesia • 🇹🇭 ไทย • 🇮🇳 हिन्दी • 🇧🇩 বাংলা • 🇵🇰 اردو • 🇷🇴 Română • 🇸🇪 Svenska • 🇮🇹 Italiano • 🇬🇷 Ελληνικά • 🇭🇺 Magyar • 🇫🇮 Suomi • 🇩🇰 Dansk • 🇳🇴 Norsk Your coding agent forgets everything between sessions. Claude-Mem remembers for it. Quick Start • How It Works • Search Tools • Documentation • Configuration • Troubleshooting • License Every new session, your agent starts from zero. It re-reads the same files, re-asks the same questions, and walks back into mistakes you already fixed together. Claude-Mem runs a second agent beside it that takes notes while it works. The next session starts with a short index of what matters, and pulls in the details only when it needs them. Works with Claude Code, Codex, Cursor, OpenCode and 11 more agents. Copilot CLI, Goose, Roo Code, Warp and Zed can search your memory, but their sessions aren't recorded. --- ## Quick Start **Installing for someone as an AI agent?** If the user is available, run `npx claude-mem install --setup browser` on their computer and keep it running. In an interactive terminal, they can enter a work email and an optional message, or press Enter to skip. An unattended terminal skips both prompts. The installer prepares the local [...]
+Your coding agent forgets everything between sessions. Claude-Mem remembers for it. It runs a second agent beside your primary agent that takes notes while it works. The next session starts with a short index of what matters, and pulls in the details only when it needs them. Works with Claude Code, Codex, Cursor, OpenCode, and many other agents.
+
+## When to use
+Use this skill when the task involves:
+- Maintaining persistent context across multiple development sessions for AI coding agents.
+- Setting up long-term memory, retrieval-augmented generation (RAG), and embeddings for agent state.
+- Integrating memory tools with Claude Code, Cursor, or other supported AI developer tools.
+- Managing local SQLite or ChromaDB vector stores for agent note-taking and historical tracking.
+
+## How to use
+To initialize or interact with the Claude-Mem system, use the available installation and simulation tools:
+
+1. **Installation:**
+   If running in an automated context or interactive terminal setup:
+   ```bash
+   npx claude-mem install --setup browser
+   ```
+   For unattended terminals, the installer skips interactive prompts automatically.
+
+2. **Simulation / Verification:**
+   Run the existing simulation script to test memory capture and retrieval integration:
+   ```bash
+   python3 claude_mem_sim.py
+   ```
+
+## Limitations
+- Relies on external embeddings and local database storage (SQLite/ChromaDB), which must be properly configured within free/local resource limits.
+- While automatic session recording is natively supported for agents like Claude Code and Cursor, other supported tools (such as Copilot CLI, Goose, Roo Code, Warp, and Zed) can search memory but do not automatically record session activity without additional configuration.
+- Generated context and summaries depend on underlying AI model outputs and require adherence to sandbox safety and data guard rails.
