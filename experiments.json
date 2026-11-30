@@ -812,6 +812,10 @@
       "src/vendor/plantuml_plantuml/sequence_generator.py",
       "src/vendor/sebastianbergmann_php_code_coverage/__init__.py",
       "src/vendor/sebastianbergmann_php_code_coverage/test_coverage_analyzer.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-flaky-test-architecture-mapper",
+    "published": "2026-11-30T08:04",
+    "pushed": "2026-11-30T08:04",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-architecture-mapper"
   }
 }
