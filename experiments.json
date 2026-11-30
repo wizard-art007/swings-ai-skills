@@ -914,6 +914,10 @@
       "src/vendor/plantuml_plantuml/__init__.py",
       "src/vendor/plantuml_plantuml/class_diagram_generator.py",
       "src/vendor/plantuml_plantuml/sequence_generator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-flaky-test-pattern-feature-contract",
+    "published": "2026-11-30T13:46",
+    "pushed": "2026-11-30T13:46",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-feature-contract"
   }
 }
