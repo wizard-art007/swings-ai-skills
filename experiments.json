@@ -759,6 +759,7 @@
       "src/vendor/plantuml_stdlib_c4_plantuml/__init__.py",
       "src/vendor/plantuml_stdlib_c4_plantuml/c4_plantuml_generator.py",
       "src/vendor/plantuml_stdlib_c4_plantuml/c4_generator.py"
-    ]
+    ],
+    "objective": null
   }
 }

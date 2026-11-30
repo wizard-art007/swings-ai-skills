@@ -42,5 +42,13 @@
   "tt-a1i-archify": {
     "used": 1,
     "success": 1
+  },
+  "karatelabs-karate": {
+    "used": 1,
+    "success": 1
+  },
+  "the-pr-agent-pr-agent": {
+    "used": 1,
+    "success": 1
   }
 }

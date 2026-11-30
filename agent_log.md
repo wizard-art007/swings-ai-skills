@@ -531,3 +531,9 @@
 - 2026-11-30 07:59 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
 - 2026-11-30 07:59 — agent news_scout v1: OK — Fetched tech news, saved trend notes regarding self-hosted dev factories, and emitted three valid offline python experiment ideas matching charter are
 - 2026-11-30 08:00 — exp/self-hosted-software-development-factory: 'experiment self-hosted-software-development-factory' FAILED after 3 attempts — nothing changed
+- 2026-11-30 08:00 — agent builder v1: OK — Flaky Test Pattern Detector capability gap closed via 'Flaky Test Pattern & Sequence Reporter' experiment. All O1 objectives met.
+- 2026-11-30 08:00 — plan: deferred off-plan idea 'Sudoku Solving with Uniqueness' (1 off-plan built today)
+- 2026-11-30 08:00 — agent builder v1: FAIL — The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for off-plan experiments has been me
+- 2026-11-30 08:00 — plan: deferred off-plan idea 'Looped Models as Fast Multi-Token Predictors' (1 off-plan built today)
+- 2026-11-30 08:00 — agent builder v1: FAIL — The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.
+- 2026-11-30 08:00 — project proj-deployment-diff-api-contract-impact: milestone 1 'Diff Parser & Karate Scenario Impact Assessor' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']

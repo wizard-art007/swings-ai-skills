@@ -11,6 +11,9 @@ def analyze_flakiness(code: str) -> dict:
     patterns = []
     details = []
 
+    if not isinstance(code, str):
+        code = str(code) if code is not None else ""
+
     try:
         tree = ast.parse(code)
 
@@ -63,35 +66,35 @@ def analyze_flakiness(code: str) -> dict:
                     desc = f"Time-sensitive call detected: {func_name}"
                     patterns.append(desc)
                     details.append({'type': 'time_sensitivity', 'name': func_name, 'line': line_no})
-                elif any(kw in func_name.lower() for kw in ('random.random', 'random.randint', 'random.choice', 'uuid.uuid4')):
+                elif any(kw in func_name.lower() for kw in ('random.', 'randint', 'choice', 'uuid4')):
                     desc = f"Randomness call detected: {func_name}"
                     patterns.append(desc)
                     details.append({'type': 'randomness_call', 'name': func_name, 'line': line_no})
-                elif any(net in func_name.lower() for net in ('requests.', 'urlopen', 'socket.', 'connect')):
+                elif any(net in func_name.lower() for net in ('requests.', 'urlopen', 'socket.', 'connect', 'get', 'post')):
                     desc = f"Network call detected: {func_name}"
                     patterns.append(desc)
                     details.append({'type': 'network_call', 'name': func_name, 'line': line_no})
 
     except Exception:
-        # Fallback regex/string matching for non-parseable code snippets
+        # Fallback string matching for non-parseable code snippets
         lines = code.splitlines()
         for idx, line in enumerate(lines, 1):
-            if 'sleep' in line.lower():
-                patterns.append(f"Sleep pattern found in line {idx}")
-                details.append({'type': 'sleep_call', 'line': idx, 'raw': line.strip()})
-            if any(net in line.lower() for net in ('requests', 'urllib', 'socket', 'http.client')):
-                patterns.append(f"Network pattern found in line {idx}")
-                details.append({'type': 'network_dependency', 'line': idx, 'raw': line.strip()})
-
-    # Deduplicate patterns list preserving order
-    unique_patterns = []
-    for p in patterns:
-        if p not in unique_patterns:
-            unique_patterns.append(p)
+            line_str = line.lower()
+            if 'sleep' in line_str:
+                patterns.append(f"Sleep call detected on line {idx}")
+                details.append({'type': 'sleep_call', 'name': 'sleep', 'line': idx})
+            if any(net in line_str for net in ('requests', 'urllib', 'http', 'socket', 'aiohttp', 'httpx')):
+                patterns.append(f"Network dependency detected on line {idx}")
+                details.append({'type': 'network_call', 'name': 'network', 'line': idx})
+            if any(rnd in line_str for rnd in ('random', 'uuid')):
+                patterns.append(f"Randomness detected on line {idx}")
+                details.append({'type': 'randomness_call', 'name': 'random', 'line': idx})
+            if any(conc in line_str for conc in ('threading', 'multiprocessing', 'concurrent')):
+                patterns.append(f"Concurrency detected on line {idx}")
+                details.append({'type': 'concurrency_call', 'name': 'concurrency', 'line': idx})
 
     return {
-        'patterns': unique_patterns,
-        'details': details,
-        'is_flaky': len(unique_patterns) > 0,
-        'flaky_score': min(1.0, round(len(unique_patterns) * 0.25, 2))
+        'is_flaky': len(patterns) > 0,
+        'patterns': patterns,
+        'details': details
     }
