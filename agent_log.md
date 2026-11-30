@@ -482,3 +482,6 @@
 - 2026-11-30 01:44 — quality: karatelabs-karate no text tools
 - 2026-11-30 01:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-30 01:46 — project proj-flaky-test-architecture-mapper: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-30 01:46 — memory: weekly summary 2026-W48 written
+- 2026-11-30 01:48 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:50 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

@@ -19,11 +19,12 @@
     }
   },
   "2026-11-30": {
-    "calls": 1,
-    "ok": 1,
-    "errors": 0,
+    "calls": 3,
+    "ok": 2,
+    "errors": 1,
     "by_purpose": {
-      "project_plan": 1
+      "project_plan": 1,
+      "write_tool": 2
     }
   }
 }
