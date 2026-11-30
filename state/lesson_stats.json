@@ -59,8 +59,8 @@
     "helped": 1
   },
   "65c01067c4": {
-    "uses": 2,
-    "helped": 0
+    "uses": 3,
+    "helped": 1
   },
   "0d22f0ff01": {
     "uses": 1,
@@ -120,6 +120,14 @@
     "helped": 1
   },
   "0d5437f176": {
+    "uses": 1,
+    "helped": 1
+  },
+  "33f81f1631": {
+    "uses": 1,
+    "helped": 1
+  },
+  "a6b52e7f0b": {
     "uses": 1,
     "helped": 1
   }
