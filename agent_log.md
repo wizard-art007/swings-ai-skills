@@ -511,3 +511,4 @@
 - 2026-11-30 04:39 — the-pr-agent-pr-agent: SKILL.md improved
 - 2026-11-30 04:39 — google-artemis: SKILL.md improved
 - 2026-11-30 04:39 — cypress-io-cypress: SKILL.md improved
+- 2026-11-30 04:39 — karatelabs-karate: SKILL.md improved
