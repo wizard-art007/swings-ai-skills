@@ -761,5 +761,57 @@
       "src/vendor/plantuml_stdlib_c4_plantuml/c4_generator.py"
     ],
     "objective": null
+  },
+  "proj-flaky-test-architecture-mapper": {
+    "title": "Flaky Test Architecture Mapper",
+    "description": "Combine test coverage analysis with sequence diagram generation to visualize the execution flow of flaky tests and identify coverage gaps in their critical paths.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "plantuml-plantuml",
+      "sebastianbergmann-php-code-coverage"
+    ],
+    "milestones": [
+      {
+        "name": "Flaky Pattern Extraction",
+        "done": true
+      },
+      {
+        "name": "Coverage Delta Integration",
+        "done": true
+      },
+      {
+        "name": "Sequence Diagram Generation",
+        "done": true
+      },
+      {
+        "name": "Unified Flaky Test Report",
+        "done": true
+      }
+    ],
+    "created": "2026-11-30T01:46",
+    "finished": "2026-11-30T08:04",
+    "objective": "O1",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_extra_coverage_delta.py",
+      "tests/test_m1.py",
+      "tests/test_m4.py",
+      "tests/test_extra_flaky_analyzer.py",
+      "tests/test_extra_sequence_mapper.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/flaky_analyzer.py",
+      "src/app/coverage_delta.py",
+      "src/app/sequence_mapper.py",
+      "src/app/report_generator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/__init__.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/test_coverage_analyzer.py"
+    ]
   }
 }

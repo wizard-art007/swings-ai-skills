@@ -157,11 +157,15 @@
     "helped": 0
   },
   "6b22ac1e7e": {
-    "uses": 1,
-    "helped": 0
+    "uses": 2,
+    "helped": 1
   },
   "96d68bcc26": {
     "uses": 1,
     "helped": 0
+  },
+  "7582b4a5f0": {
+    "uses": 1,
+    "helped": 1
   }
 }
