@@ -476,3 +476,9 @@
 - 2026-11-30 01:44 — scout: new skill cypress-io-cypress (qa_testing, score 72.0)
 - 2026-11-30 01:44 — scout: new skill thedotmack-claude-mem (ai_agents, score 77.4)
 - 2026-11-30 01:44 — scout: new skill karatelabs-karate (qa_testing, score 70.8)
+- 2026-11-30 01:44 — scout: {'added': ['the-pr-agent-pr-agent', 'google-artemis', 'nousresearch-hermes-agent', 'cypress-io-cypress', 'thedotmack-claude-mem', 'karatelabs-karate'], 'archived': [], 'cutoff': 63.5, 'active': 27}
+- 2026-11-30 01:44 — quality: cypress-io-cypress no text tools
+- 2026-11-30 01:44 — quality: google-artemis no text tools
+- 2026-11-30 01:44 — quality: karatelabs-karate no text tools
+- 2026-11-30 01:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:46 — project proj-flaky-test-architecture-mapper: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])

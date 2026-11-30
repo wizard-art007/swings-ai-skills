@@ -487,5 +487,26 @@
       "fixtures/agent-memory-types-style4.json",
       "fixtures/api-flow-style7.json"
     ]
+  },
+  "cypress-io-cypress": {
+    "ts": "2026-11-30T01:44",
+    "hash": "e3b0c44298fc",
+    "language": "TypeScript",
+    "tools": {},
+    "status": "no text tools"
+  },
+  "google-artemis": {
+    "ts": "2026-11-30T01:44",
+    "hash": "e3b0c44298fc",
+    "language": "Python",
+    "tools": {},
+    "status": "no text tools"
+  },
+  "karatelabs-karate": {
+    "ts": "2026-11-30T01:44",
+    "hash": "e3b0c44298fc",
+    "language": "Java",
+    "tools": {},
+    "status": "no text tools"
   }
 }

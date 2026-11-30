@@ -17,5 +17,13 @@
       "project_plan": 2,
       "agent:evolver": 9
     }
+  },
+  "2026-11-30": {
+    "calls": 1,
+    "ok": 1,
+    "errors": 0,
+    "by_purpose": {
+      "project_plan": 1
+    }
   }
 }
