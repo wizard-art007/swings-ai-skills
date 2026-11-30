@@ -868,5 +868,52 @@
     "published": "2026-11-30T08:05",
     "pushed": "2026-11-30T08:05",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-diff-api-contract-impact"
+  },
+  "proj-flaky-test-pattern-feature-contract": {
+    "title": "Flaky Test Pattern & Feature Contract Guard",
+    "description": "Analyze test execution histories for flaky test patterns, cross-verify API contract diffs, and generate sequence diagram triage reports for unstable CI pipelines.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "karatelabs-karate",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Flaky test pattern classification & feature parsing",
+        "done": true
+      },
+      {
+        "name": "Contract diff impact & assertion matching",
+        "done": true
+      },
+      {
+        "name": "Flaky sequence diagram & triage report generation",
+        "done": true
+      }
+    ],
+    "created": "2026-11-30T13:44",
+    "finished": "2026-11-30T13:46",
+    "objective": "O1",
+    "files": [
+      "README.md",
+      "tests/test_m1.py",
+      "tests/test_m3.py",
+      "tests/test_extra_flaky_detector.py",
+      "tests/test_m2.py",
+      "src/app/contract_guard.py",
+      "src/app/__init__.py",
+      "src/app/triage_reporter.py",
+      "src/app/flaky_detector.py",
+      "src/vendor/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ]
   }
 }

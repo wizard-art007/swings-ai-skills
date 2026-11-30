@@ -572,3 +572,6 @@
 - 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 2: Contract diff impact & assertion matching' PASSED on attempt 1 (src/app/contract_guard.py)
 - 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 2 'Contract diff impact & assertion matching' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
 - 2026-11-30 13:46 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 3: Flaky sequence diagram & triage report generation' PASSED on attempt 2 (src/app/triage_reporter.py)
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 3 'Flaky sequence diagram & triage report generation' done; skills imported ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])

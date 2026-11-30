@@ -1281,10 +1281,14 @@
     "kind": "milestone",
     "skill": "karatelabs-karate",
     "goal": "proj-flaky-test-pattern-feature-contract milestone 3: Flaky sequence diagram & triage report generation",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-11-30T13:46",
     "project": "5a0de808",
     "milestone": 3,
-    "objective": "O1"
+    "objective": "O1",
+    "value": 1842.456,
+    "finished": "2026-11-30T13:46",
+    "minutes": 0.16,
+    "estimate": 0.7
   }
 ]
