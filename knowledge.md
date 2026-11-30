@@ -26,3 +26,5 @@
 - 2026-11-29: Project 'Flaky Test Pattern & Sequence Reporter' finished: 3 milestones, 0 failed tries, built on plantuml-plantuml, sebastianbergmann-php-code-coverage.
 - 2026-11-29: Noted trends in AI agent token usage overhead (e.g. custom-agent quota consumption) and continued hardware/arithmetic optimization research (FP64/INT8/Posit).
 - 2026-11-29: Noted active tech trends focusing on design tools, developer tooling, and math/physics simulations in Python.
+- 2026-11-30: Trend note: AI agent use cases continue to expand into complex discovery tasks like scientific exploration and automated analysis.
+- 2026-11-30: Developer tool trend: Focus on agentic workflows and local reasoning models.

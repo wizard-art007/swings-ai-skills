@@ -491,3 +491,5 @@
 - 2026-11-30 01:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
 - 2026-11-30 01:55 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-11-30 01:56 — nousresearch-hermes-agent: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 3 (scripts/hermes_agent_sim.py, tests/test_hermes_agent_sim.py)
+- 2026-11-30 01:56 — thedotmack-claude-mem: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/claude_mem_sim.py, tests/test_claude_mem_sim.py)
+- 2026-11-30 01:56 — agent news_scout v1: OK — Fetched news, saved trend notes successfully. No matching small offline python experimental ideas found in the current batch.
