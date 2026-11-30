@@ -203,6 +203,7 @@
   "rules": {
     "write_tool:Validate Mermaid syntax and class definition formats against unit test assertion": "active",
     "write_tool:Verify existing test assertions for Mermaid syntax formatting before modifying t": "active",
+    "write_tool:Create the `tests/` directory and test files explicitly in the correct workspace": "active",
     "milestone:Validate syntax locally using a linter or test run before submitting generated c": "demoted",
     "milestone:Export expected diagram functions and format sequence diagram labels as whole st": "active"
   },

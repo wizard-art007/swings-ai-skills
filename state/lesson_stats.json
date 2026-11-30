@@ -125,7 +125,8 @@
   },
   "33f81f1631": {
     "uses": 3,
-    "helped": 3
+    "helped": 3,
+    "promoted": "rule"
   },
   "a6b52e7f0b": {
     "uses": 1,
