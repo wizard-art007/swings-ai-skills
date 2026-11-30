@@ -210,28 +210,28 @@
         "used_up": false
       },
       "gemini-3.8-flash": {
-        "calls": 2,
+        "calls": 3,
         "ok": 0,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 2,
+        "overload": 3,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.7-flash": {
-        "calls": 2,
+        "calls": 3,
         "ok": 0,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 2,
+        "overload": 3,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.6-flash": {
-        "calls": 2,
-        "ok": 2,
+        "calls": 3,
+        "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
