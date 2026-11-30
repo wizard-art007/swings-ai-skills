@@ -569,3 +569,6 @@
 - 2026-11-30 13:46 — agent news_scout: loop detected (fetch_news), run stopped early
 - 2026-11-30 13:46 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
 - 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 1 'Flaky test pattern classification & feature parsing' done; skills imported ['karatelabs-karate']
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 2: Contract diff impact & assertion matching' PASSED on attempt 1 (src/app/contract_guard.py)
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 2 'Contract diff impact & assertion matching' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-11-30 13:46 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific

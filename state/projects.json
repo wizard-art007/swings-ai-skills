@@ -971,8 +971,9 @@
         "name": "Contract diff impact & assertion matching",
         "goal": "Parse git code diffs and evaluate expected JSON schema patterns against actual payloads to pinpoint API contract drift in flaky steps.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import evaluate_contract_drift\n\ndef test_evaluate_contract_drift():\n    diff_text = \"\"\"diff --git a/api/schema.json b/api/schema.json\n--- a/api/schema.json\n+++ b/api/schema.json\n@@ -1,3 +1,3 @@\n-{\"status\": \"ok\", \"token\": \"abc\"}\n+{\"status\": \"ok\", \"token\": 123}\n\"\"\"\n    expected_pattern = {\"status\": \"ok\", \"token\": \"#string\"}\n    actual_payload = {\"status\": \"ok\", \"token\": 123}\n    \n    res = evaluate_contract_drift(diff_text, expected_pattern, actual_payload)\n    assert res[\"has_diff\"] is True\n    assert res[\"pattern_matched\"] is False\n    assert len(res[\"mismatches\"]) > 0\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
       },
       {
         "n": 3,
@@ -1017,7 +1018,8 @@
       }
     ],
     "skills_used": [
-      "karatelabs-karate"
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
     ]
   }
 ]
