@@ -578,3 +578,4 @@
 - 2026-11-30 13:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-feature-contract
 - 2026-11-30 13:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-11-30 13:46 — experience: rule promoted for milestone: Validate object attributes and data types carefully against expected interfaces 
+- 2026-11-30 19:26 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence

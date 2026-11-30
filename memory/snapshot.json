@@ -197,6 +197,21 @@
       "open",
       "News scout agent loops on fetch_news",
       ""
+    ],
+    "f49e51e1": [
+      "parked",
+      "Missing Flaky Test Pattern Detector capability",
+      "repeats parked need c6aea0cd; no new evidence"
+    ],
+    "0a9795fe": [
+      "open",
+      "News scout agent repeating identical fetch tool calls",
+      ""
+    ],
+    "ce7df699": [
+      "open",
+      "Publisher agent pipeline failures",
+      ""
     ]
   },
   "heals": {},

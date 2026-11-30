@@ -1262,5 +1262,32 @@
     "source": "system",
     "status": "done",
     "ts": "2026-11-30T10:42:46"
+  },
+  {
+    "id": "7eea9e9dba",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        },
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "new",
+    "ts": "2026-11-30T19:26:54"
   }
 ]
