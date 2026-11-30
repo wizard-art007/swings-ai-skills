@@ -28,8 +28,8 @@
     "success": 13
   },
   "plantuml-plantuml": {
-    "used": 10,
-    "success": 10
+    "used": 11,
+    "success": 11
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,
@@ -44,11 +44,11 @@
     "success": 1
   },
   "karatelabs-karate": {
-    "used": 2,
-    "success": 2
+    "used": 3,
+    "success": 3
   },
   "the-pr-agent-pr-agent": {
-    "used": 2,
-    "success": 2
+    "used": 3,
+    "success": 3
   }
 }
