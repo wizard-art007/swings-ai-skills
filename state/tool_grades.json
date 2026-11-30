@@ -489,25 +489,39 @@
     ]
   },
   "cypress-io-cypress": {
-    "ts": "2026-11-30T01:44",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-11-30T07:57",
+    "hash": "06ac43825992",
     "language": "TypeScript",
     "tools": {},
     "status": "no text tools"
   },
   "google-artemis": {
-    "ts": "2026-11-30T01:44",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-11-30T07:57",
+    "hash": "29bf1995c85c",
     "language": "Python",
     "tools": {},
     "status": "no text tools"
   },
   "karatelabs-karate": {
-    "ts": "2026-11-30T01:44",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-11-30T07:57",
+    "hash": "656001daa7c9",
     "language": "Java",
-    "tools": {},
-    "status": "no text tools"
+    "tools": {
+      "karate_sim.parse_karate_feature": {
+        "tried": 3,
+        "ok": 3,
+        "fails": [],
+        "grade": 1.0
+      }
+    },
+    "network_only": [],
+    "grade": 1.0,
+    "status": "graded",
+    "inputs": [
+      "karate-core/src/test/resources/feature/http-simple.feature",
+      "karate-core/src/test/resources/io/karatelabs/core/callonce-uri-fallback.feature",
+      "karate-core/src/test/resources/io/karatelabs/core/callsingle/cache/auth.feature"
+    ]
   },
   "nousresearch-hermes-agent": {
     "ts": "2026-11-30T04:38",
