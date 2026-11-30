@@ -771,8 +771,9 @@
         "name": "Flaky Pattern Extraction",
         "goal": "Implement a function that analyzes test code snippets to identify potential flaky patterns (e.g., sleep calls, network dependencies) and returns a structured report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_analyzer import analyze_flakiness\n\ndef test_analyze_flakiness():\n    code = \"\"\"\nimport time\ndef test_flaky():\n    time.sleep(1)\n    assert True\n\"\"\"\n    result = analyze_flakiness(code)\n    assert isinstance(result, dict)\n    assert 'patterns' in result\n    assert any('sleep' in p for p in result['patterns'])\n    \n    clean_code = \"\"\"\ndef test_stable():\n    assert 1 == 1\n\"\"\"\n    result_clean = analyze_flakiness(clean_code)\n    assert not any('sleep' in p for p in result_clean['patterns'])",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T04:39"
       },
       {
         "n": 2,
@@ -826,7 +827,8 @@
         "to": "active",
         "why": "4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
       }
-    ]
+    ],
+    "skills_used": []
   },
   {
     "id": "a70fee3f",
