@@ -1167,5 +1167,68 @@
         "why": "2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph']"
       }
     ]
+  },
+  {
+    "id": "6cdae0f7",
+    "slug": "proj-flaky-test-pattern-sequence-visuali",
+    "title": "Flaky Test Pattern & Sequence Visualizer",
+    "goal": "Detect flaky test patterns from execution traces and generate sequence diagram visual documentation.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Parse Flaky Scenarios",
+        "goal": "Parse feature or trace descriptions into flaky test detection records using karate simulator patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import parse_flaky_records\n\ndef test_parse_flaky_records():\n    text = 'Feature: flaky test\\nScenario: login flake\\n* match actual == expected'\n    res = parse_flaky_records(text)\n    assert len(res) >= 1\n    assert 'login flake' in res[0]",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Generate Sequence Visualization",
+        "goal": "Combine flaky test pattern analysis with PlantUML sequence diagram generation to produce visual reports.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import generate_flaky_sequence\n\ndef test_generate_flaky_sequence():\n    actors = ['TestRunner', 'FlakyService']\n    messages = ['TestRunner -> FlakyService: invoke()', 'FlakyService --> TestRunner: timeout']\n    puml = generate_flaky_sequence(actors, messages, 'Flaky Run', True)\n    assert 'plantuml' in puml.lower() or 'actor' in puml.lower() or 'autonumber' in puml",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-01T05:22",
+    "objective": "O2",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml']"
+      }
+    ]
   }
 ]

@@ -612,3 +612,5 @@
 - 2026-12-01 02:15 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
 - 2026-12-01 02:15 — fire drill: planting two bugs in a throwaway copy; the healer must fix, keep and revert
 - 2026-12-01 02:16 — fire drill: PASSED in 6 runs (healed 2, kept True, reverted True)
+- 2026-12-01 05:22 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml'])
