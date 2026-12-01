@@ -966,5 +966,39 @@
     "published": "2026-12-01T02:14",
     "pushed": "2026-12-01T02:14",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-coverage-delta-g"
+  },
+  "proj-agentic-prompt-route-mapper": {
+    "title": "Agentic Prompt Route Mapper",
+    "description": "Generate visual flowcharts of AI prompt routing logic to visualize how Haystack-style routers categorize complex user requests.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "yizhiyanhua-ai-fireworks-tech-graph"
+    ],
+    "milestones": [
+      {
+        "name": "Router Logic Extractor",
+        "done": true
+      },
+      {
+        "name": "Visual Documentation Generator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-01T02:14",
+    "finished": "2026-12-01T05:22",
+    "objective": "O2",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/router_mapper.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/__init__.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/diagram_helper.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py"
+    ]
   }
 }

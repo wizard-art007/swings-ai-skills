@@ -1389,20 +1389,28 @@
     "kind": "milestone",
     "skill": "deepset-ai-haystack",
     "goal": "proj-agentic-prompt-route-mapper milestone 2: Visual Documentation Generator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T05:22",
     "project": "1e7fb105",
     "milestone": 2,
-    "objective": "O2"
+    "objective": "O2",
+    "value": 2050.643,
+    "finished": "2026-12-01T05:22",
+    "minutes": 0.04,
+    "estimate": 1.1
   },
   {
     "kind": "milestone",
     "skill": "plantuml-plantuml",
     "goal": "proj-flaky-test-pattern-sequence-visuali milestone 2: Generate Sequence Visualization",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T05:22",
     "project": "6cdae0f7",
     "milestone": 2,
-    "objective": "O2"
+    "objective": "O2",
+    "value": 2152.136,
+    "finished": "2026-12-01T05:22",
+    "minutes": 0.04,
+    "estimate": 0.5
   }
 ]
