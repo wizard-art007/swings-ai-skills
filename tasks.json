@@ -1414,5 +1414,15 @@
     "minutes": 0.04,
     "estimate": 0.5,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "tt-a1i-archify",
+    "goal": "proj-architecture-spec-to-code-alignment milestone 1: Architecture Diagram & Spec Parser",
+    "status": "todo",
+    "queued": "2026-12-01T16:44",
+    "project": "1935c73f",
+    "milestone": 1,
+    "objective": "O2"
   }
 ]
