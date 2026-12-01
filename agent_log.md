@@ -616,3 +616,7 @@
 - 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml'])
 - 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
 - 2026-12-01 05:22 — project/proj-flaky-test-pattern-sequence-visuali: 'proj-flaky-test-pattern-sequence-visuali milestone 1: Parse Flaky Scenarios' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_visualizer.py, tests/test_extra_flaky_visualizer.py)
+- 2026-12-01 05:22 — project/proj-agentic-prompt-route-mapper: 'proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor' PASSED on attempt 2 (src/app/__init__.py, src/app/router_mapper.py)
+- 2026-12-01 05:22 — agent news_scout v2: OK — Saved key trend notes from tech news regarding LLM cost optimization and encrypted model execution.
+- 2026-12-01 05:22 — project proj-agentic-prompt-route-mapper: milestone 1 'Router Logic Extractor' done; skills imported ['yizhiyanhua-ai-fireworks-tech-graph']
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: milestone 1 'Parse Flaky Scenarios' done; skills imported ['karatelabs-karate']

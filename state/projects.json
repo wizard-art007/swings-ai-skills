@@ -1132,8 +1132,9 @@
         "name": "Router Logic Extractor",
         "goal": "Build a module that takes a list of route definitions and creates a graph specification representing the routing nodes and destination agents.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import extract_routes\n\ndef test_extract_routes():\n    routes = ['math: calculator', 'code: coder']\n    spec = extract_routes(routes)\n    assert 'math' in spec['nodes']\n    assert 'coder' in spec['nodes']",
-        "status": "todo",
-        "tries": 1
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-01T05:22"
       },
       {
         "n": 2,
@@ -1166,6 +1167,9 @@
         "to": "active",
         "why": "2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph']"
       }
+    ],
+    "skills_used": [
+      "yizhiyanhua-ai-fireworks-tech-graph"
     ]
   },
   {
@@ -1190,8 +1194,9 @@
         "name": "Parse Flaky Scenarios",
         "goal": "Parse feature or trace descriptions into flaky test detection records using karate simulator patterns.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import parse_flaky_records\n\ndef test_parse_flaky_records():\n    text = 'Feature: flaky test\\nScenario: login flake\\n* match actual == expected'\n    res = parse_flaky_records(text)\n    assert len(res) >= 1\n    assert 'login flake' in res[0]",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
       },
       {
         "n": 2,
@@ -1229,6 +1234,9 @@
         "to": "active",
         "why": "2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml']"
       }
+    ],
+    "skills_used": [
+      "karatelabs-karate"
     ]
   }
 ]

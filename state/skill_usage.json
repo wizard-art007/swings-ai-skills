@@ -1,7 +1,7 @@
 {
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "used": 7,
-    "success": 3
+    "used": 8,
+    "success": 4
   },
   "deepset-ai-haystack": {
     "used": 7,
@@ -44,8 +44,8 @@
     "success": 1
   },
   "karatelabs-karate": {
-    "used": 6,
-    "success": 6
+    "used": 7,
+    "success": 7
   },
   "the-pr-agent-pr-agent": {
     "used": 5,

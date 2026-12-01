@@ -1,7 +1,8 @@
-"""Flaky Visualizer module for parsing flaky scenarios using karate simulator patterns."""
+"""Flaky Visualizer module combining Karate simulator patterns and PlantUML sequence diagram generation."""
 
 from typing import List, Dict, Any
 from vendor.karatelabs_karate.karate_sim import parse_karate_feature, match_pattern
+from vendor.plantuml_plantuml.sequence_generator import make_sequence
 
 
 def parse_flaky_records(text: str) -> List[str]:
@@ -41,3 +42,24 @@ def parse_flaky_records(text: str) -> List[str]:
                 records.append(f"RawRecord: {line.strip()}")
 
     return records
+
+
+def generate_flaky_sequence(actors: List[str], messages: List[str], title: str = "", autonumber: bool = False) -> str:
+    """Generate a PlantUML sequence diagram for flaky test execution traces
+
+    using the PlantUML sequence_generator skill tool.
+    """
+    if not isinstance(actors, list):
+        actors = []
+    if not isinstance(messages, list):
+        messages = []
+    if not isinstance(title, str):
+        title = str(title) if title is not None else ""
+    if not isinstance(autonumber, bool):
+        autonumber = bool(autonumber)
+
+    # Ensure all actors and messages are validated / formatted as whole strings
+    safe_actors = [str(a) for a in actors]
+    safe_messages = [str(m) for m in messages]
+
+    return make_sequence(safe_actors, safe_messages, title=title, autonumber=autonumber)

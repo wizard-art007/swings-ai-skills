@@ -1359,20 +1359,50 @@
     "kind": "milestone",
     "skill": "deepset-ai-haystack",
     "goal": "proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T02:15",
     "project": "1e7fb105",
     "milestone": 1,
-    "objective": "O2"
+    "objective": "O2",
+    "value": 2050.643,
+    "finished": "2026-12-01T05:22",
+    "minutes": 0.08,
+    "estimate": 1.2,
+    "counted": true
   },
   {
     "kind": "milestone",
     "skill": "plantuml-plantuml",
     "goal": "proj-flaky-test-pattern-sequence-visuali milestone 1: Parse Flaky Scenarios",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T05:22",
     "project": "6cdae0f7",
     "milestone": 1,
+    "objective": "O2",
+    "value": 2152.136,
+    "finished": "2026-12-01T05:22",
+    "minutes": 0.04,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agentic-prompt-route-mapper milestone 2: Visual Documentation Generator",
+    "status": "todo",
+    "queued": "2026-12-01T05:22",
+    "project": "1e7fb105",
+    "milestone": 2,
+    "objective": "O2"
+  },
+  {
+    "kind": "milestone",
+    "skill": "plantuml-plantuml",
+    "goal": "proj-flaky-test-pattern-sequence-visuali milestone 2: Generate Sequence Visualization",
+    "status": "todo",
+    "queued": "2026-12-01T05:22",
+    "project": "6cdae0f7",
+    "milestone": 2,
     "objective": "O2"
   }
 ]
