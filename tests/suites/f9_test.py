@@ -210,8 +210,15 @@ big.unlink()
 wf = sc.SKILLS_DIR / ".github" / "workflows" / "autopilot.yml"
 wf0 = wf.read_text() if wf.exists() else None
 eight = [{"ts": now.isoformat(), "queue_todo": 0 if i < 7 else 2, "gh_min_pct": {}, "gemini_calls": 10, "gemini_cap": 225} for i in range(8)]
+def set_private(v):
+    lim = sc._jload(sc.LIMITS_FILE, {})
+    lim.setdefault("sizes", {}).setdefault("daily", {})["skills_private"] = v
+    sc._jsave(sc.LIMITS_FILE, lim)
+set_private(True)                                  # "run less often" is only advised for a private repo (fix B)
 adv = sc.schedule_advice(eight)
 expect(adv and "every 6 hours" in adv[0], f"T8 an empty queue in 7 of 8 runs gives schedule advice: {adv}")
+set_private(False)
+expect(not any("every 6 hours" in a for a in sc.schedule_advice(eight)), "T8 no 'run less often' advice for a public repo (free minutes)")
 sc.sustainability_step()
 expect((wf.read_text() if wf.exists() else None) == wf0, "T8 the workflow file is unchanged")
 

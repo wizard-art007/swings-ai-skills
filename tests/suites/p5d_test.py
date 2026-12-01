@@ -61,6 +61,11 @@ d[m] = keep; sc._jsave(sc.DRILL_FILE, d)
 
 # ---- F9's "run less often" advice is dropped while most runs do real work ----
 rows = [{"run": f"x{i}", "queue_todo": 0} for i in range(8)]
+def set_private(v):
+    lim = sc._jload(sc.LIMITS_FILE, {})
+    lim.setdefault("sizes", {}).setdefault("daily", {})["skills_private"] = v
+    sc._jsave(sc.LIMITS_FILE, lim)
+set_private(True)                                  # "run less often" is only advised for a private repo (fix B)
 st = sc._jload(sc.P5_STATE, {})
 st["runs"] = [{"run": f"x{i}", "ts": sc._now_min(), "useful": i < 5} for i in range(8)]
 sc._jsave(sc.P5_STATE, st)
