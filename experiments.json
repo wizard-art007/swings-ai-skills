@@ -1089,6 +1089,10 @@
       "src/vendor/plantuml_plantuml/__init__.py",
       "src/vendor/plantuml_plantuml/class_diagram_generator.py",
       "src/vendor/plantuml_plantuml/sequence_generator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-architecture-spec-to-code-alignment",
+    "published": "2026-12-01T16:46",
+    "pushed": "2026-12-01T16:46",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-architecture-spec-to-code-alignment"
   }
 }
