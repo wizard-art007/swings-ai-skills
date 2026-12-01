@@ -596,3 +596,7 @@
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: proposed -> active (2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
 - 2026-12-01 02:14 — memory: monthly summary 2026-11 written
 - 2026-12-01 02:14 — plan: 2026-12 objectives O1 Close the Flaky Test Pattern Detector capability gap (capability_score:qa_testing -> 1.0); O2 Graduate more real-world projects built from skills (projects_graduated -> 6.0); O3 Expand active skill utilization in experimental builds (experiments_using_skills -> 20.0); O4 Eliminate deployment and publish pipeline failures (publish_failures_7d -> 0.0)
+- 2026-12-01 02:14 — project/proj-flaky-test-pattern-coverage-delta-g: 'proj-flaky-test-pattern-coverage-delta-g milestone 1: flaky_detector' PASSED on attempt 1 (src/app/flaky_detector.py, tests/test_extra_flaky_detector.py)
+- 2026-12-01 02:14 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
+- 2026-12-01 02:14 — agent news_scout v2: OK — Fetched tech news; reviewed items for relevant tools and trends but no suitable offline Python experiment or diagram/UML repo found in the current bat
+- 2026-12-01 02:14 — projects: proj-qa-test-coverage-visualizer graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-qa-test-coverage-visualizer

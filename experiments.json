@@ -493,8 +493,11 @@
     ],
     "projects_path": "experiments/proj-qa-test-coverage-visualizer",
     "published": "2026-11-28T07:35",
-    "pushed": "2026-11-28T07:35",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-qa-test-coverage-visualizer"
+    "pushed": "2026-12-01T02:14",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-qa-test-coverage-visualizer",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-qa-test-coverage-visualizer",
+    "repo_created": "2026-12-01T02:14",
+    "graduated": "2026-12-01T02:14"
   },
   "proj-ci-test-flake-architecture-visualiz": {
     "title": "CI Test Flake & Architecture Visualizer",

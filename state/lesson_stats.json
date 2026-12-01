@@ -108,12 +108,12 @@
     "helped": 1
   },
   "2f642b9826": {
-    "uses": 4,
-    "helped": 4
+    "uses": 5,
+    "helped": 5
   },
   "254aaa0e1d": {
-    "uses": 2,
-    "helped": 2
+    "uses": 3,
+    "helped": 3
   },
   "5cb4f97dbd": {
     "uses": 2,
@@ -149,8 +149,8 @@
     "helped": 1
   },
   "8cbf2cb958": {
-    "uses": 2,
-    "helped": 1
+    "uses": 3,
+    "helped": 2
   },
   "ecfdd532ac": {
     "uses": 3,
@@ -176,5 +176,9 @@
   "dc9e81ee18": {
     "uses": 2,
     "helped": 1
+  },
+  "a8cb2699d9": {
+    "uses": 1,
+    "helped": 0
   }
 }
