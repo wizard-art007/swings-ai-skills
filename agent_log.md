@@ -632,3 +632,10 @@
 - 2026-12-01 08:48 — agent news_scout v2: OK — Completed news scout run: fetched news, saved a trend note, and processed items according to the charter objectives.
 - 2026-12-01 13:18 — fallback test: OK - qwen/qwen3.8-27b at api.groq.com answered 'OK' in 0.2 s
 - 2026-12-01 13:18 — agent news_scout v2: OK — Fetched tech news and saved notable trends note. No diagram/UML repositories found in the fetched news list to add as skills.
+- 2026-12-01 14:16 — quality: voided 2 repair task(s) that the old grader queued on the wrong input type
+- 2026-12-01 14:16 — quality: affaan-m-ecc graded, grade 1.0
+- 2026-12-01 14:16 — quality: agents365-ai-drawio-skill graded, grade 1.0
+- 2026-12-01 14:16 — quality: ahmadhassan-bted-openheart graded, grade 1.0
+- 2026-12-01 14:26 — quality: deepset-ai-haystack graded, grade 1.0
+- 2026-12-01 14:26 — quality: drawdb-io-drawdb graded, grade 1.0
+- 2026-12-01 14:26 — quality: juliusbrussee-caveman no text tools
