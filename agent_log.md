@@ -595,3 +595,4 @@
 - 2026-12-01 02:14 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: proposed -> active (2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
 - 2026-12-01 02:14 — memory: monthly summary 2026-11 written
+- 2026-12-01 02:14 — plan: 2026-12 objectives O1 Close the Flaky Test Pattern Detector capability gap (capability_score:qa_testing -> 1.0); O2 Graduate more real-world projects built from skills (projects_graduated -> 6.0); O3 Expand active skill utilization in experimental builds (experiments_using_skills -> 20.0); O4 Eliminate deployment and publish pipeline failures (publish_failures_7d -> 0.0)
