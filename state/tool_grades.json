@@ -361,14 +361,15 @@
     ]
   },
   "sebastianbergmann-php-code-coverage": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "ee14778754b3",
     "language": "PHP",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "seleniumbase-seleniumbase": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "87a38468d994",
     "language": "Python",
     "tools": {
@@ -379,6 +380,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "skill_diagram.render_via_kroki"
     ],
@@ -391,10 +393,11 @@
     ]
   },
   "sickn33-agentic-awesome-skills": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "4487a4f671b4",
     "language": "Python",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "tt-a1i-archify": {

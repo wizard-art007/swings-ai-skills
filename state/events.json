@@ -1418,5 +1418,30 @@
     "source": "agent",
     "status": "done",
     "ts": "2026-11-30T19:27:01"
+  },
+  {
+    "id": "b4e75aa5a4",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Architect Agent Inactivity",
+          "evidence": [
+            "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+          ],
+          "action": "Trigger and verify the architect agent to ensure design tasks are processed."
+        },
+        {
+          "gap": "News Scout Infinite Loop Loop/Repetition",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Add deduplication checks or caching to news_scout fetch calls to prevent repetition."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "new",
+    "ts": "2026-12-01T20:25:53"
   }
 ]

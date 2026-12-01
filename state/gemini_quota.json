@@ -2,7 +2,7 @@
   "quota": {
     "gemini-3.8-flash": {
       "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-      "learned": "2026-11-30",
+      "learned": "2026-12-01",
       "per_day": 20
     },
     "gemini-3.7-flash": {
@@ -17,7 +17,7 @@
     },
     "gemini-3.5-flash": {
       "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-      "learned": "2026-11-30",
+      "learned": "2026-12-01",
       "per_day": 20
     }
   },
@@ -252,8 +252,8 @@
     },
     "2026-12-01": {
       "gemini-3.5-flash-lite": {
-        "calls": 20,
-        "ok": 20,
+        "calls": 22,
+        "ok": 22,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -262,44 +262,44 @@
         "used_up": false
       },
       "gemini-3.8-flash": {
-        "calls": 9,
+        "calls": 11,
         "ok": 0,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
-        "overload": 9,
+        "overload": 10,
         "other": 0,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       },
       "gemini-3.7-flash": {
-        "calls": 9,
+        "calls": 12,
         "ok": 1,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 8,
+        "overload": 11,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.6-flash": {
-        "calls": 8,
+        "calls": 11,
         "ok": 0,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 8,
-        "other": 0,
+        "overload": 10,
+        "other": 1,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.5-flash": {
-        "calls": 8,
+        "calls": 10,
         "ok": 0,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
-        "overload": 8,
+        "overload": 9,
         "other": 0,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       }
     }
   }

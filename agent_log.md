@@ -663,3 +663,13 @@
 - 2026-12-01 17:07 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 17:08 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 17:08 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:23 — quality: sebastianbergmann-php-code-coverage no text tools
+- 2026-12-01 20:23 — quality: seleniumbase-seleniumbase graded, grade 1.0
+- 2026-12-01 20:23 — quality: sickn33-agentic-awesome-skills no text tools
+- 2026-12-01 20:23 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:23 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-12-01 20:25 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:25 — project: proposal attempt 2 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-01 20:25 — project: proposal rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-01 20:25 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-12-01 20:25 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence

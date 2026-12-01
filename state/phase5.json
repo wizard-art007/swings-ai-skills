@@ -304,5 +304,12 @@
       "done": 0,
       "kinds": []
     }
+  ],
+  "novelty": [
+    {
+      "ts": "2026-12-01T20:25",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation"
+    }
   ]
 }

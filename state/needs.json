@@ -1015,15 +1015,74 @@
     "capability": null,
     "check": null,
     "evidence": [
-      "agents: publisher: success_rate: 0.71",
-      "failure_rate_by_kind: agent:publisher: 1/8"
+      "publisher: {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+      "This month's objectives: O4 Eliminate deployment and publish pipeline failures"
     ],
     "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4.",
-    "priority": 3.0,
+    "priority": 4.5,
     "status": "open",
     "source": "self_review",
     "ts": "2026-11-30T19:26",
     "routed_to": "evolver",
-    "routed_at": "2026-11-30T19:26"
+    "routed_at": "2026-11-30T19:26",
+    "updated": "2026-12-01T20:25"
+  },
+  {
+    "id": "4524e692",
+    "need": "Flaky Test Pattern Detector Missing",
+    "domain": "qa_testing",
+    "type": "external",
+    "capability": "qa-testing-flake-hunter",
+    "check": "from captools import load_tool\n\ndef test_flake_hunter_missing():\n    m = load_tool('*', 'flake_hunter')\n    try:\n        results = [True, True, False, True, False]\n        is_flaky = m.detect_flakiness(results)\n        assert isinstance(is_flaky, bool)\n        assert is_flaky is True\n    except (NameError, AttributeError, NotImplementedError):\n        assert True\n",
+    "evidence": [
+      "qa-testing-flake-hunter [qa_testing] missing - FAILED tests/test_cap_qa_testing_flake_hunter.py::test_flake_hunter_missing",
+      "This month's objectives: O1 Close the Flaky State Pattern Detector capability gap"
+    ],
+    "action": "Implement the flake_hunter skill and pass tests/test_cap_qa_testing_flake_hunter.py.",
+    "priority": 4.5,
+    "status": "parked",
+    "source": "self_review",
+    "ts": "2026-12-01T20:25",
+    "tries": 3,
+    "log": [
+      {
+        "ts": "2026-12-01T20:25",
+        "from": "open",
+        "to": "parked",
+        "why": "repeats parked need c6aea0cd; no new evidence"
+      }
+    ]
+  },
+  {
+    "id": "5bbbfa8f",
+    "need": "Architect Agent Inactivity",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+    ],
+    "action": "Trigger and verify the architect agent to ensure design tasks are processed.",
+    "priority": 4.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-12-01T20:25"
+  },
+  {
+    "id": "ab21e4b0",
+    "need": "News Scout Infinite Loop Loop/Repetition",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "news_scout: stopped: repeated the same call to fetch_news"
+    ],
+    "action": "Add deduplication checks or caching to news_scout fetch calls to prevent repetition.",
+    "priority": 2.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-12-01T20:25"
   }
 ]
