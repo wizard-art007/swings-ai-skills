@@ -134,15 +134,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: "${{ github.ref_name }}" }   # latest main, not the commit the run was queued at
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }   # Node 20 reached end of life in April 2026
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "17" }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .skill_repos
           key: skill-repos-${{ hashFiles('registry.json') }}
@@ -191,13 +191,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
       - run: pip install -r engine/requirements.txt
       - name: Run all tests (8 suites + 6-run simulated regression)
         run: python tests/run_tests.py --full --json test-results.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: test-results, path: test-results.json, retention-days: 14 }
 '''

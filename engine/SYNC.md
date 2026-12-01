@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-01 13:11)
+# Notebook sync report (2026-12-01 14:05)
 
 ## Self-fixes
 
@@ -41,24 +41,14 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 40: 3 line(s) on GitHub vs 33 in the notebook; you edited this cell (will be exported)
+- Cell 39: 18 line(s) on GitHub vs 81 in the notebook; you edited this cell (will be exported)
   ```diff
-  -             raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}")
-  +             raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}: {_redact(r.text)[:200]}")
-  + 
-  + FALLBACK_TEST_FILE = STATE_DIR / "fallback_test.json"
-  + 
-  -                                         else "off (no SWINGS_FALLBACK_* settings)"), ""]
-  +                                         else "off (no SWINGS_FALLBACK_* settings)")
-  +              + (lambda t: f"; last test {str(t.get('ts'))[:10]}: {'OK' if t.get('ok') else 'FAILED'}" if t else "")(_jload(FALLBACK_TEST_FILE, {})),
-  +              ""]
+  +     ".diff": "diff patch git hunk unified changes", ".patch": "diff patch git hunk unified changes",
+  +     ".log": "log trace run execution output history",
+  + # Words that name an INPUT format. A tool whose parameter (or parse_/read_/... name) carries one is graded only on
+  + # files of that format; generic Markdown/text is for tools that take free text (fix A, 1 Dec: a diff parser had been
+  + # graded on Markdown pages).
+  -              "python": ".py", "py": ".py", "text": ".txt", "": ".txt"}
+  +              "python": ".py", "py": ".py", "text": ".txt", "": ".txt", "diff": ".diff", "patch": ".diff",
+  +              "log": ".log", "console": ".log"}
   ```
-- Cell 41: 0 line(s) on GitHub vs 2 in the notebook; you edited this cell (will be exported)
-  ```diff
-  +     ("fallback_test",    lambda: fallback_selftest(),
-  +                          lambda: os.environ.get("SWINGS_FALLBACK_TEST") == "true",            "llm"),      # Cell 40: Run workflow switch
-  ```
-
-## After the export
-
-- IDENTICAL

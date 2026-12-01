@@ -6385,10 +6385,21 @@ INPUT_KINDS = {
     ".dot": "dot graphviz graph digraph", ".gv": "dot graphviz graph", ".feature": "gherkin feature scenario test",
     ".csv": "csv table rows data", ".md": "markdown text description prompt doc readme",
     ".txt": "text description prompt", ".py": "python code pytest",
+    ".diff": "diff patch git hunk unified changes", ".patch": "diff patch git hunk unified changes",
+    ".log": "log trace run execution output history",
 }
+# Words that name an INPUT format. A tool whose parameter (or parse_/read_/... name) carries one is graded only on
+# files of that format; generic Markdown/text is for tools that take free text (fix A, 1 Dec: a diff parser had been
+# graded on Markdown pages).
+FORMAT_VOCAB = {"diff", "patch", "git", "hunk", "unified", "sql", "ddl", "dbml", "json", "yaml", "yml", "openapi",
+                "xml", "drawio", "mxgraph", "bpmn", "dot", "graphviz", "digraph", "gherkin", "csv", "log", "trace",
+                "plantuml", "puml", "uml", "mermaid"}
+CONSUMER_PREFIXES = ("parse", "read", "load", "validate", "lint", "check", "analy", "extract", "summar")
+GRADER_VERSION = 2
 FENCE_EXT = {"plantuml": ".puml", "puml": ".puml", "mermaid": ".mmd", "sql": ".sql", "json": ".json", "yaml": ".yaml",
              "yml": ".yaml", "xml": ".xml", "dot": ".dot", "graphviz": ".dot", "dbml": ".dbml", "gherkin": ".feature",
-             "python": ".py", "py": ".py", "text": ".txt", "": ".txt"}
+             "python": ".py", "py": ".py", "text": ".txt", "": ".txt", "diff": ".diff", "patch": ".diff",
+             "log": ".log", "console": ".log"}
 TEXT_PARAMS = {"text", "prompt", "description", "desc", "content", "source", "src", "spec", "input", "s", "doc",
                "markdown", "md", "query", "task", "code", "data", "raw", "puml", "dsl", "xml", "sql", "yaml", "json",
                "definition", "diagram", "schema", "lines", "body", "string", "value"}
@@ -6489,8 +6500,22 @@ def _text_functions(skill):
                       any(w in first.arg.lower() for w in ("text", "prompt", "desc", "source", "content", "spec"))
             if required == 1 and textual and first.arg.lower() not in UNIT_PARAMS and not first.arg.lower().endswith(("_name", "_id", "_line", "_url", "_path")):
                 doc = (ast.get_docstring(n) or "")[:300]
-                out.append((p.stem, n.name, _words(f"{p.stem} {n.name} {first.arg} {doc}")))
+                out.append((p.stem, n.name, _words(f"{p.stem} {n.name} {first.arg} {doc}"), _input_format(n.name, first.arg)))
     return out
+
+def _input_format(fn_name, param):
+    """The input format a function names: in its parameter, or in its name when it consumes (parse_, read_, ...)."""
+    ws = _words(param)
+    if fn_name.lower().startswith(CONSUMER_PREFIXES):
+        ws |= _words(fn_name)
+    return ws & FORMAT_VOCAB
+
+def _kind_words(f):
+    return set(INPUT_KINDS[f["ext"]].split())
+
+def _fair_input(words, fmt, f):
+    """A fair real input: of the tool's own format if it names one, else any file that shares a word with the tool."""
+    return bool(_kind_words(f) & fmt) if fmt else (bool(words & _kind_words(f)) or f["ext"] in (".md", ".txt"))
 
 def _repo_inputs(skill):
     """Small text files from the skill's source repo (examples first), plus README code blocks."""
@@ -6526,13 +6551,13 @@ def _repo_inputs(skill):
                     break
     return files
 
-def _inputs_for(fn_words, files, k=GRADE_INPUTS_PER_FN):
+def _inputs_for(fn_words, files, k=GRADE_INPUTS_PER_FN, fmt=frozenset()):
     scored = []
     for f in files:
-        kind = set(INPUT_KINDS[f["ext"]].split())
-        s = len(fn_words & kind)
-        if s or f["ext"] in (".md", ".txt"):
-            scored.append((-(2 * s + f["example"]), f["name"], f))
+        if not _fair_input(fn_words, fmt, f):
+            continue
+        s = len(fn_words & _kind_words(f))
+        scored.append((-(2 * s + f["example"]), f["name"], f))
     scored.sort(key=lambda x: (x[0], x[1]))
     return [f for *_, f in scored[:k]]
 
@@ -6547,7 +6572,8 @@ def grade_skill(skill):
     """Run each text tool on up to 3 real inputs in the sandbox; the grade is the share that gives valid output."""
     name = skill["skill_name"]
     fns = _text_functions(skill)
-    entry = {"ts": _now_min(), "hash": _tools_hash(skill), "language": skill.get("language"), "tools": {}}
+    entry = {"ts": _now_min(), "hash": _tools_hash(skill), "language": skill.get("language"), "tools": {},
+             "grader": GRADER_VERSION}
     if fns and not Path(skill.get("repo_path") or repo_dir(name)).exists() and not os.environ.get("SWINGS_TESTING") \
             and time_left() > 2 * GRADE_MIN_TIME_LEFT:
         try:
@@ -6556,12 +6582,18 @@ def grade_skill(skill):
             syslog("warn", "grades", f"could not clone {name}: {type(e).__name__}")
     files = _repo_inputs(skill) if fns else []
     jobs, staged = [], {}
-    for mod, fn, words in fns:
-        for f in _inputs_for(words, files):
+    no_inputs = []
+    for mod, fn, words, fmt in fns:
+        picked = _inputs_for(words, files, fmt=fmt)
+        if not picked:
+            no_inputs.append(f"{mod}.{fn}" + (f" ({'/'.join(sorted(fmt))})" if fmt else ""))
+        for f in picked:
             if len(jobs) >= GRADE_JOBS_PER_SKILL:
                 break
             key = staged.setdefault(f["name"], f"in{len(staged)}{f['ext']}")
             jobs.append({"module": mod, "fn": fn, "input": key, "_name": f["name"], "_f": f})
+    if no_inputs:
+        entry["no_matching_inputs"] = no_inputs          # not graded: the repo has no file of the format they read
     if not jobs:
         entry["status"] = "no text tools" if not fns else "no real inputs found"
         return entry
@@ -6596,7 +6628,7 @@ def grade_skill(skill):
         t = entry["tools"].setdefault(r["k"], {"tried": 0, "ok": 0, "fails": []})
         t["tried"] += 1; t["ok"] += bool(r["ok"])
         if not r["ok"] and len(t["fails"]) < 3:
-            t["fails"].append({"input": names.get(r["i"], r["i"]), "why": r.get("w", "")})
+            t["fails"].append({"input": names.get(r["i"], r["i"]), "why": r.get("w", ""), "fair": True})
     for t in entry["tools"].values():
         t["grade"] = round(t["ok"] / t["tried"], 2)
     if not entry["tools"]:
@@ -6619,7 +6651,8 @@ def _due_for_grading(reg):
     due = []
     for n, s in reg.items():
         g = grades.get(n)
-        if not g or g.get("hash") != _tools_hash(s) or _days_ago(g.get("ts", "")) >= GRADE_EVERY_DAYS:
+        if not g or g.get("hash") != _tools_hash(s) or _days_ago(g.get("ts", "")) >= GRADE_EVERY_DAYS \
+                or g.get("grader", 1) < GRADER_VERSION:
             due.append((0 if not g else 1, g.get("ts", "") if g else "", n))
     return [n for *_, n in sorted(due)]
 
@@ -6689,16 +6722,19 @@ def plan_tool_fixes():
         return None
     reg, weak = load_registry(), []
     for n, g in load_grades().items():
-        if n not in reg or g.get("status") != "graded":
-            continue
+        if n not in reg or g.get("status") != "graded" or g.get("grader", 1) < GRADER_VERSION:
+            continue                                   # grades from the old grader may rest on the wrong input type
         for k, t in g["tools"].items():
-            tries = sum(1 for x in tasks if x.get("kind") == "fix_tool" and x.get("tool") == f"{n}/{k}")
+            if not any(f.get("fair") for f in t.get("fails", [])):
+                continue
+            tries = sum(1 for x in tasks if x.get("kind") == "fix_tool" and x.get("tool") == f"{n}/{k}"
+                        and not str(x.get("status", "")).startswith("voided"))
             if t["tried"] >= 3 and t["grade"] < FIX_GRADE_BELOW and tries < FIX_MAX_TRIES and t["fails"]:
                 weak.append((t["grade"], tries, n, k, t))
     if not weak:
         return None
     grade, tries, n, k, t = sorted(weak, key=lambda x: (x[0], x[1], x[2], x[3]))[0]
-    f0 = t["fails"][0]
+    f0 = next(f for f in t["fails"] if f.get("fair"))
     src = next((f for f in _repo_inputs(reg[n]) if f["name"] == f0["input"]), None)
     text = (src.get("text") if src and "text" in src else Path(src["path"]).read_text(encoding="utf-8", errors="replace")) if src else ""
     mod, fn = k.split(".", 1)
@@ -6759,9 +6795,36 @@ def write_leaderboard(cands, cutoff):
     LEADERBOARD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 # =========================================== in every run + report ===========================================
+def void_unfair_repairs():
+    """Repairs queued by the old grader on a Markdown/text page for a tool that reads another format were the grader's
+    fault, not the tool's: mark them voided so they no longer count as tries or make the tool look stuck."""
+    tasks, reg, n_void = _jload(TASKS_FILE, []), load_registry(), 0
+    fmts = {}
+    for t in tasks:
+        if t.get("kind") != "fix_tool" or not str(t.get("status", "")).startswith(("failed", "error")):
+            continue
+        if Path(str(t.get("input_name", ""))).suffix.lower() not in (".md", ".txt"):
+            continue
+        n = t.get("skill") or str(t.get("tool", "")).split("/", 1)[0]
+        if n not in reg:
+            continue
+        if n not in fmts:
+            try:
+                fmts[n] = {f"{m}.{f}": fmt for m, f, _w, fmt in _text_functions(reg[n])}
+            except Exception:
+                fmts[n] = {}
+        if fmts[n].get(f"{t.get('module')}.{t.get('fn')}"):
+            t["status"] = "voided: grader fault (wrong input type)"
+            n_void += 1
+    if n_void:
+        _jsave(TASKS_FILE, tasks)
+        log(f"quality: voided {n_void} repair task(s) that the old grader queued on the wrong input type")
+    return n_void
+
 def quality_step():
     if IN_COLAB or time_left() < GRADE_MIN_TIME_LEFT:
         return
+    void_unfair_repairs()
     grade_tools()
     plan_tool_fixes()
 
@@ -6793,7 +6856,7 @@ def quality_stats():
         langs[s.get("language") or "none"] = langs.get(s.get("language") or "none", 0) + 1
     fixes = [t for t in _jload(TASKS_FILE, []) if t.get("kind") == "fix_tool"]
     stuck = sorted({t["tool"] for t in fixes if sum(1 for x in fixes if x.get("tool") == t["tool"]
-                                                     and x.get("status") != "todo") >= FIX_MAX_TRIES
+                                                     and str(x.get("status", "")).startswith(("failed", "error"))) >= FIX_MAX_TRIES
                     and any(gr < FIX_GRADE_BELOW for gr, n, k, _ in tools if f"{n}/{k}" == t["tool"])})
     return {"skills": len(reg), "graded": len(graded), "tools": len(tools),
             "avg_grade": round(sum(t[0] for t in tools) / len(tools), 2) if tools else None,
@@ -6828,7 +6891,7 @@ def build_health_report(days=7):
     return head + "\n".join(lines) + "\n" + sep + "".join(f"- {d}\n" for d in decisions) + tail, verdict
 
 HEAL_PROTECTED |= {"grade_skill", "grade_tools", "plan_tool_fixes", "_fix_tool", "usefulness", "score_components",
-                   "total_score", "quality_step", "_cycle_with_quality", "_run_extras_with_quality", "build_health_report"}
+                   "total_score", "quality_step", "void_unfair_repairs", "_input_format", "_fair_input", "_cycle_with_quality", "_run_extras_with_quality", "build_health_report"}
 HIGH_VALUE = HIGH_VALUE + ("fix_tool",)          # a repair keeps its LLM budget when the day's quota runs low
 
 # ===== Cell 40: Phase 5 - stretch the LLM budget =====
