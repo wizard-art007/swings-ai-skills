@@ -1004,5 +1004,42 @@
     "published": "2026-12-01T05:22",
     "pushed": "2026-12-01T05:22",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-prompt-route-mapper"
+  },
+  "proj-flaky-test-pattern-sequence-visuali": {
+    "title": "Flaky Test Pattern & Sequence Visualizer",
+    "description": "Detect flaky test patterns from execution traces and generate sequence diagram visual documentation.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "karatelabs-karate",
+      "plantuml-plantuml"
+    ],
+    "milestones": [
+      {
+        "name": "Parse Flaky Scenarios",
+        "done": true
+      },
+      {
+        "name": "Generate Sequence Visualization",
+        "done": true
+      }
+    ],
+    "created": "2026-12-01T05:22",
+    "finished": "2026-12-01T05:22",
+    "objective": "O2",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_extra_flaky_visualizer.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/flaky_visualizer.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ]
   }
 }
