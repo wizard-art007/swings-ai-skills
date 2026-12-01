@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-01T08:48:09",
-  "run": "20261201-084801-actions",
+  "ts": "2026-12-01T11:30:15",
+  "run": "20261201-113010-actions",
   "gemini": {
     "pacific_day": "2026-12-01",
     "models": {
@@ -64,21 +64,21 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 1,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 29,
-        "min_remaining": 29,
-        "reset_in_min": 0.9
-      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4997,
-        "min_remaining": 4997,
-        "reset_in_min": 59.5
+        "remaining": 5000,
+        "min_remaining": 5000,
+        "reset_in_min": 60.0
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
