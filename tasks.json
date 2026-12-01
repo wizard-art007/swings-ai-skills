@@ -1291,5 +1291,19 @@
     "minutes": 0.16,
     "estimate": 0.7,
     "counted": true
+  },
+  {
+    "kind": "fix_tool",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result",
+    "status": "todo",
+    "queued": "2026-12-01T02:14",
+    "tool": "the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff",
+    "module": "pr_agent_sim",
+    "fn": "parse_git_diff",
+    "input_name": "docs/README.md",
+    "input_text": "# [Visit Our Docs Portal](https://docs.pr-agent.ai/)\n",
+    "why": "empty result",
+    "objective": null
   }
 ]

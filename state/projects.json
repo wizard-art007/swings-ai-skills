@@ -1029,5 +1029,73 @@
       "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
+  },
+  {
+    "id": "1f89751d",
+    "slug": "proj-flaky-test-pattern-coverage-delta-g",
+    "title": "Flaky Test Pattern & Coverage Delta Guard",
+    "goal": "Detect flaky test patterns from execution logs and calculate test coverage impact for changes within free limits.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "flaky_detector",
+        "goal": "Parse execution trace logs to summarize and detect flaky test patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import detect_flaky_patterns\n\ndef test_flaky_detector():\n    trace = [{'step': 'test_auth', 'status': 'failed'}, {'step': 'test_auth', 'status': 'passed'}]\n    res = detect_flaky_patterns(trace)\n    assert 'test_auth' in res",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "coverage_guard",
+        "goal": "Calculate code coverage delta between old and new code snippets.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.coverage_guard import check_coverage\n\ndef test_coverage_guard():\n    old_code = 'def foo(): return 1'\n    new_code = 'def foo(): return 1\\ndef bar(): return 2'\n    delta = check_coverage(new_code, old_code)\n    assert delta is not None",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-01T02:14",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
+      }
+    ]
   }
 ]

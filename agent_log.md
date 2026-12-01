@@ -591,3 +591,6 @@
 - 2026-11-30 19:27 — agent evolver v1: OK — Updated news_scout system prompt to strictly enforce calling fetch_news exactly once, preventing the recurring repeated-call failure.
 - 2026-11-30 19:27 — plan: deferred off-plan idea 'AlexNot Pure-Symbolic ARC-AGI-1/2 Solver' (1 off-plan built today)
 - 2026-11-30 19:27 — agent builder v1: OK — Experiment was deferred as it does not serve current month's objectives (O1-O4).
+- 2026-12-01 02:14 — quality: queued a repair of the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff (grade 0.0, 1 earlier tries)
+- 2026-12-01 02:14 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: proposed -> active (2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])

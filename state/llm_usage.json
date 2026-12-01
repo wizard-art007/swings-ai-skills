@@ -93,5 +93,15 @@
       "agent:evolver": 13,
       "self_review": 1
     }
+  },
+  "2026-12-01": {
+    "calls": 2,
+    "errors": 0,
+    "overloads": 0,
+    "cache_hits": 0,
+    "seconds": 2.8,
+    "by_purpose": {
+      "project_plan": 2
+    }
   }
 }
