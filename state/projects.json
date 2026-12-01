@@ -232,5 +232,1026 @@
       "deepset-ai-haystack",
       "yizhiyanhua-ai-fireworks-tech-graph"
     ]
+  },
+  {
+    "id": "c1d7beb6",
+    "slug": "proj-qa-test-coverage-architecture-visua",
+    "title": "QA Test Coverage & Architecture Visualizer",
+    "goal": "Combine test coverage analysis with architecture diagram generation to produce a visualized coverage report for software systems.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "module": "mermaid_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Analyze coverage delta and map components",
+        "goal": "Build core logic that evaluates test coverage changes and maps them to descriptive text for architectural components.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.analyzer import evaluate_coverage_changes\n\ndef test_evaluate_coverage_changes():\n    res = evaluate_coverage_changes('def new_func(): pass', 'def old_func(): pass')\n    assert 'delta' in res or isinstance(res, dict)",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T04:16"
+      },
+      {
+        "n": 2,
+        "name": "Generate visual coverage architecture report",
+        "goal": "Combine coverage delta metrics with Mermaid diagram generation to output an integrated QA architecture visualizer.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report import generate_coverage_diagram\n\ndef test_generate_coverage_diagram():\n    diagram = generate_coverage_diagram('module A changed', 'Component A -> Component B')\n    assert isinstance(diagram, str)\n    assert len(diagram) > 0",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T04:16"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-28T04:16",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "mermaid-js-mermaid",
+        "file": "mermaid_helper.py",
+        "sha256": "be60475e21f1142d"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-28T04:16",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-28T04:16",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']"
+      }
+    ],
+    "skills_used": [
+      "mermaid-js-mermaid",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "c1e23879",
+    "slug": "proj-qa-test-coverage-visualizer",
+    "title": "QA Test Coverage Visualizer",
+    "goal": "Combine test coverage analysis with dynamic Mermaid diagram generation to produce visual coverage architecture reports.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "module": "mermaid_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "M1: Coverage Parser & Metric Delta Calculator",
+        "goal": "Analyze and calculate coverage metrics between two code snippets.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.visualizer import analyze_coverage\n\ndef test_analyze_coverage():\n    res = analyze_coverage('def foo(): pass', 'def foo(): pass\\ndef bar(): pass')\n    assert isinstance(res, dict)\n    assert 'delta' in res",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T07:35"
+      },
+      {
+        "n": 2,
+        "name": "M2: Visual Coverage Report Generator",
+        "goal": "Combine coverage metrics with Mermaid generation to build a diagram representation of covered components.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.visualizer import generate_coverage_report\n\ndef test_generate_coverage_report():\n    report = generate_coverage_report('old code', 'new code with tests')\n    assert 'graph' in report or 'flowchart' in report\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T07:35"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-28T07:35",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "mermaid-js-mermaid",
+        "file": "mermaid_helper.py",
+        "sha256": "be60475e21f1142d"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-28T07:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-28T07:35",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']"
+      }
+    ],
+    "skills_used": [
+      "mermaid-js-mermaid",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "bee2d3c6",
+    "slug": "proj-ci-test-flake-architecture-visualiz",
+    "title": "CI Test Flake & Architecture Visualizer",
+    "goal": "Detect flaky test patterns from execution logs and generate an architecture sequence flow diagram of the failing test execution path.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "m1_flake_pattern_detector",
+        "goal": "Implement basic test flake detection parsing input logs for intermittent failure patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flake_detector import detect_flaky_patterns\n\ndef test_detect_flaky():\n    logs = ['test_auth PASSED', 'test_auth FAILED timeout', 'test_auth PASSED']\n    result = detect_flaky_patterns(logs)\n    assert 'test_auth' in result\n    assert result['test_auth']['flaky'] is True\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T07:35"
+      },
+      {
+        "n": 2,
+        "name": "m2_flake_sequence_visualizer",
+        "goal": "Combine flake analysis with PlantUML sequence generation to diagram the failing test interaction path.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flake_visualizer import generate_flake_sequence\n\ndef test_generate_flake_sequence():\n    analysis = {'test_auth': {'flaky': True, 'reason': 'timeout'}}\n    puml = generate_flake_sequence(analysis)\n    assert 'sequenceDiagram' in puml or 'actor' in puml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-28T10:13"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-28T07:35",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-28T07:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-28T10:13",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['plantuml-plantuml']"
+      }
+    ],
+    "skills_used": [
+      "plantuml-plantuml"
+    ]
+  },
+  {
+    "id": "3dc1e95a",
+    "slug": "proj-agentic-qa-suite-budget-trace-inspe",
+    "title": "Agentic QA Suite Budget & Trace Inspector",
+    "goal": "Analyze AI agent prompts to estimate token budgets and summarize execution traces into PlantUML sequence diagrams for QA pipelines.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "prompt_router_estimator",
+        "goal": "Route incoming prompts to targeted agent types and calculate token budgets per prompt and batch total.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_budget import analyze_prompts_and_budget\n\ndef test_analyze_prompts_and_budget():\n    prompts = ['Find the bug in this python function', 'Draw system diagram']\n    res = analyze_prompts_and_budget(prompts, model='gpt-4')\n    assert 'routes' in res\n    assert len(res['routes']) == 2\n    assert res['total_tokens'] > 0\n    assert 'agent_type' in res['routes'][0]\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:38"
+      },
+      {
+        "n": 2,
+        "name": "trace_summarizer_diagram",
+        "goal": "Summarize raw execution steps into a concise summary and generate a PlantUML sequence diagram.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_diagrammer import generate_trace_sequence_diagram\n\ndef test_generate_trace_sequence_diagram():\n    trace_steps = ['Client sends request to Router', 'Router forwards task to QA Agent']\n    res = generate_trace_sequence_diagram(trace_steps, title='Test Execution')\n    assert 'summary' in res\n    assert 'diagram' in res\n    assert '@startuml' in res['diagram']\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:42"
+      },
+      {
+        "n": 3,
+        "name": "agent_qa_pipeline_report",
+        "goal": "Combine prompt routing, token estimation, and trace sequence diagramming into a unified QA pipeline diagnostic report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_reporter import generate_qa_pipeline_report\n\ndef test_generate_qa_pipeline_report():\n    prompts = ['Analyze flaky test log']\n    trace_steps = ['Runner detects failure', 'Runner forwards log to Analyzer']\n    report = generate_qa_pipeline_report(prompts, trace_steps)\n    assert report['total_tokens'] > 0\n    assert 'summary' in report\n    assert '@startuml' in report['sequence_diagram']\n    assert len(report['prompt_analysis']) == 1\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T01:46"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-29T01:33",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-29T01:33",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-11-29T01:46",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      }
+    ],
+    "skills_used": [
+      "affaan-m-ecc",
+      "deepset-ai-haystack",
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
+    ]
+  },
+  {
+    "id": "4d4a469d",
+    "slug": "proj-agent-trace-sequence-token-auditor",
+    "title": "Agent Trace Sequence & Token Auditor",
+    "goal": "Analyze multi-agent execution traces to generate token cost estimates, step summaries, and PlantUML sequence diagrams for AI system auditing.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "trace_summary_and_tokens",
+        "goal": "Parse execution messages, summarize agent steps, and estimate LLM token counts.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.trace_auditor import analyze_trace\n\ndef test_analyze_trace():\n    messages = [\n        {\"role\": \"user\", \"content\": \"Analyze codebase for flaky tests.\"},\n        {\"role\": \"assistant\", \"content\": \"Found 2 potentially flaky test patterns in pipeline.\"}\n    ]\n    result = analyze_trace(messages, model=\"gpt-4\")\n    assert result[\"step_count\"] == 2\n    assert result[\"token_estimate\"] > 0\n    assert \"summary\" in result\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:23"
+      },
+      {
+        "n": 2,
+        "name": "trace_sequence_exporter",
+        "goal": "Convert step interactions between agents into a structured PlantUML sequence diagram.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_exporter import export_trace_sequence\n\ndef test_export_trace_sequence():\n    interactions = [\n        {\"sender\": \"User\", \"receiver\": \"Orchestrator\", \"text\": \"Trigger Test Suite\"},\n        {\"sender\": \"Orchestrator\", \"receiver\": \"Runner\", \"text\": \"Run integration tests\"}\n    ]\n    puml = export_trace_sequence(interactions, title=\"Test Execution Sequence\")\n    assert \"@startuml\" in puml\n    assert \"Orchestrator\" in puml\n    assert \"Runner\" in puml\n    assert \"@enduml\" in puml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:25"
+      },
+      {
+        "n": 3,
+        "name": "audit_report_generator",
+        "goal": "Combine agent trace analysis, token metrics, and sequence diagram markup into a Markdown audit report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report_builder import build_audit_report\n\ndef test_build_audit_report():\n    trace_payload = {\n        \"title\": \"Pipeline Flake Audit\",\n        \"model\": \"gpt-4\",\n        \"messages\": [\n            {\"role\": \"user\", \"content\": \"Inspect test run logs\"},\n            {\"role\": \"assistant\", \"content\": \"Completed log inspection\"}\n        ],\n        \"interactions\": [\n            {\"sender\": \"Auditor\", \"receiver\": \"LogParser\", \"text\": \"Fetch log output\"},\n            {\"sender\": \"LogParser\", \"receiver\": \"Auditor\", \"text\": \"Return parsed steps\"}\n        ]\n    }\n    report = build_audit_report(trace_payload)\n    assert \"# Agent Audit: Pipeline Flake Audit\" in report\n    assert \"Token Estimate\" in report\n    assert \"@startuml\" in report\n    assert \"LogParser\" in report\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T04:26"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-29T04:20",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-29T04:20",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-11-29T04:26",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']"
+      }
+    ],
+    "skills_used": [
+      "affaan-m-ecc",
+      "juliusbrussee-caveman",
+      "plantuml-plantuml"
+    ]
+  },
+  {
+    "id": "7279c2b2",
+    "slug": "proj-flaky-test-pattern-sequence-reporte",
+    "title": "Flaky Test Pattern & Sequence Reporter",
+    "goal": "Detect flaky test execution patterns in test history and combine coverage delta analysis with sequence diagrams to pinpoint volatile test flows.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Flaky Pattern Detector",
+        "goal": "Analyze test run histories to identify flaky test patterns such as retry passes and inconsistent commit outcomes.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import detect_flaky_patterns\n\ndef test_detect_flaky_patterns():\n    history = [\n        {\"test_id\": \"test_auth\", \"outcome\": \"fail\", \"attempt\": 1, \"commit_id\": \"c1\"},\n        {\"test_id\": \"test_auth\", \"outcome\": \"pass\", \"attempt\": 2, \"commit_id\": \"c1\"},\n        {\"test_id\": \"test_db\", \"outcome\": \"pass\", \"attempt\": 1, \"commit_id\": \"c1\"}\n    ]\n    report = detect_flaky_patterns(history)\n    assert \"test_auth\" in report[\"flaky_tests\"]\n    assert report[\"flaky_tests\"][\"test_auth\"][\"pattern\"] == \"retry_pass\"\n    assert report[\"total_flaky\"] == 1",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:39"
+      },
+      {
+        "n": 2,
+        "name": "Flaky Coverage Impact Assessment",
+        "goal": "Integrate code coverage delta analysis to assess risk levels associated with detected flaky test patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_coverage_bridge import assess_flaky_coverage_impact\n\ndef test_assess_flaky_coverage_impact():\n    flaky_report = {\n        \"flaky_tests\": {\"test_auth\": {\"pattern\": \"retry_pass\", \"attempts\": 2}},\n        \"total_flaky\": 1\n    }\n    new_code = \"def auth():\\n    return True\\n\"\n    old_code = \"def auth():\\n    pass\\n\"\n    result = assess_flaky_coverage_impact(flaky_report, new_code, old_code)\n    assert \"coverage_delta\" in result\n    assert result[\"risk_level\"] in [\"HIGH\", \"MEDIUM\", \"LOW\"]\n    assert \"test_auth\" in result[\"flaky_summary\"]",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:40"
+      },
+      {
+        "n": 3,
+        "name": "Flaky Execution Sequence Diagram Generator",
+        "goal": "Generate PlantUML sequence diagrams illustrating the execution and retry steps of flaky test suites.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_sequence_reporter import generate_flaky_sequence_diagram\n\ndef test_generate_flaky_sequence_diagram():\n    flaky_report = {\n        \"flaky_tests\": {\"test_auth\": {\"pattern\": \"retry_pass\", \"attempts\": 2}},\n        \"total_flaky\": 1\n    }\n    puml = generate_flaky_sequence_diagram(flaky_report, title=\"Flaky Test Sequence\")\n    assert \"@startuml\" in puml\n    assert \"Flaky Test Sequence\" in puml\n    assert \"test_auth\" in puml",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-29T07:41"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-29T07:37",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-29T07:37",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-29T07:41",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      }
+    ],
+    "skills_used": [
+      "plantuml-plantuml",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "57503f21",
+    "slug": "proj-flaky-test-architecture-mapper",
+    "title": "Flaky Test Architecture Mapper",
+    "goal": "Combine test coverage analysis with sequence diagram generation to visualize the execution flow of flaky tests and identify coverage gaps in their critical paths.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Flaky Pattern Extraction",
+        "goal": "Implement a function that analyzes test code snippets to identify potential flaky patterns (e.g., sleep calls, network dependencies) and returns a structured report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_analyzer import analyze_flakiness\n\ndef test_analyze_flakiness():\n    code = \"\"\"\nimport time\ndef test_flaky():\n    time.sleep(1)\n    assert True\n\"\"\"\n    result = analyze_flakiness(code)\n    assert isinstance(result, dict)\n    assert 'patterns' in result\n    assert any('sleep' in p for p in result['patterns'])\n    \n    clean_code = \"\"\"\ndef test_stable():\n    assert 1 == 1\n\"\"\"\n    result_clean = analyze_flakiness(clean_code)\n    assert not any('sleep' in p for p in result_clean['patterns'])",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T04:39"
+      },
+      {
+        "n": 2,
+        "name": "Coverage Delta Integration",
+        "goal": "Integrate the coverage analyzer to calculate the coverage delta between a stable version and a flaky version of a test, highlighting lines that are inconsistently covered.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.coverage_delta import calculate_test_coverage_delta\nfrom vendor.sebastianbergmann_php_code_coverage.test_coverage_analyzer import calculate_delta\n\ndef test_calculate_test_coverage_delta():\n    old_code = \"def test():\\n    x = 1\\n    assert x == 1\"\n    new_code = \"def test():\\n    x = 1\\n    if x:\\n        assert x == 1\"\n    \n    # Mock the vendor function behavior for testing if needed, but we call the project wrapper\n    # The project function should wrap the vendor logic\n    delta = calculate_test_coverage_delta(old_code, new_code)\n    assert isinstance(delta, dict)\n    assert 'added_lines' in delta\n    assert 'removed_lines' in delta\n    # The new code has an extra line 'if x:' and indented assert\n    assert len(delta['added_lines']) > 0",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T04:40"
+      },
+      {
+        "n": 3,
+        "name": "Sequence Diagram Generation",
+        "goal": "Generate a PlantUML sequence diagram from the flaky test analysis, showing the actors (Test, System, External) and the messages that represent the flaky interactions.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_mapper import generate_flaky_sequence\n\ndef test_generate_flaky_sequence():\n    flaky_report = {\n        'patterns': ['sleep', 'network'],\n        'actors': ['Test', 'API'],\n        'messages': [\n            {'from': 'Test', 'to': 'API', 'text': 'Request'},\n            {'from': 'API', 'to': 'Test', 'text': 'Response (delayed)'}\n        ]\n    }\n    \n    puml = generate_flaky_sequence(flaky_report)\n    assert isinstance(puml, str)\n    assert '@startuml' in puml\n    assert 'participant' in puml\n    assert 'Test' in puml\n    assert 'API' in puml\n    assert 'Request' in puml",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T04:44"
+      },
+      {
+        "n": 4,
+        "name": "Unified Flaky Test Report",
+        "goal": "Combine flakiness analysis, coverage delta, and sequence diagram generation into a single report function that outputs a JSON-serializable dictionary containing all insights.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.report_generator import generate_flaky_report\n\ndef test_generate_flaky_report():\n    code = \"\"\"\nimport time\ndef test_flaky():\n    time.sleep(1)\n    assert True\n\"\"\"\n    old_code = \"\"\"\ndef test_flaky():\n    assert True\n\"\"\"\n    \n    report = generate_flaky_report(code, old_code)\n    assert isinstance(report, dict)\n    assert 'flakiness' in report\n    assert 'coverage_delta' in report\n    assert 'sequence_diagram' in report\n    \n    # Verify structure\n    assert 'patterns' in report['flakiness']\n    assert 'added_lines' in report['coverage_delta']\n    assert '@startuml' in report['sequence_diagram']",
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-11-30T08:04"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-30T01:46",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-30T01:46",
+        "from": "proposed",
+        "to": "active",
+        "why": "4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-11-30T08:04",
+        "from": "active",
+        "to": "finished",
+        "why": "all 4 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']"
+      }
+    ],
+    "skills_used": [
+      "plantuml-plantuml",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "a70fee3f",
+    "slug": "proj-deployment-diff-api-contract-impact",
+    "title": "Deployment Diff & API Contract Impact Analyzer",
+    "goal": "Parse Git diffs and Karate API feature specifications to evaluate deployment risks and generate UML sequence visualizers for changed endpoints.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Diff Parser & Karate Scenario Impact Assessor",
+        "goal": "Parse unified git diffs and evaluate modified endpoints against Karate BDD API feature files to identify impacted test scenarios.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.impact_analyzer import assess_diff_impact\n\ndef test_assess_diff_impact():\n    diff_text = \"--- a/api/users.py\\n+++ b/api/users.py\\n@@ -1,3 +1,3 @@\\n-def get_user():\\n+def get_user_v2():\\n     return {'id': 1}\\n\"\n    feature_text = \"Feature: User API\\nScenario: Get User Profile\\nGiven path '/api/users'\\nWhen method GET\\nThen status 200\\n\"\n    result = assess_diff_impact(diff_text, feature_text)\n    assert result[\"modified_files_count\"] == 1\n    assert len(result[\"scenarios\"]) == 1\n    assert result[\"impacted\"] is True\n",
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-11-30T08:00"
+      },
+      {
+        "n": 2,
+        "name": "Contract Pattern Matcher & Risk Scoring",
+        "goal": "Validate API response payloads against Karate fuzzy contract patterns and score deployment failure risks based on diff changes.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_checker import evaluate_contract_risk\n\ndef test_evaluate_contract_risk():\n    actual_payload = {\"id\": 101, \"status\": \"active\"}\n    expected_pattern = {\"id\": \"#number\", \"status\": \"#string\"}\n    diff_text = \"--- a/status.py\\n+++ b/status.py\\n@@ -1 +1 @@\\n-status = 'pending'\\n+status = 'active'\\n\"\n    res = evaluate_contract_risk(actual_payload, expected_pattern, diff_text)\n    assert res[\"matches\"] is True\n    assert \"risk_score\" in res\n    assert res[\"risk_level\"] in [\"LOW\", \"MEDIUM\", \"HIGH\"]\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T08:04"
+      },
+      {
+        "n": 3,
+        "name": "Impact Sequence Visualizer & Pipeline Report Generator",
+        "goal": "Generate PlantUML sequence diagrams depicting impacted API contract interactions and build a unified pipeline safety report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.reporter import generate_pipeline_report\n\ndef test_generate_pipeline_report():\n    diff_text = \"--- a/auth.py\\n+++ b/auth.py\\n@@ -1 +1 @@\\n-token = None\\n+token = 'xyz'\\n\"\n    feature_text = \"Feature: Auth API\\nScenario: Login\\nGiven path '/login'\\nWhen method POST\\nThen status 200\\n\"\n    actual_data = {\"token\": \"xyz\"}\n    expected_data = {\"token\": \"#string\"}\n    report = generate_pipeline_report(\"Auth Service\", diff_text, feature_text, actual_data, expected_data)\n    assert \"summary\" in report\n    assert \"@startuml\" in report[\"sequence_diagram\"]\n    assert \"Auth Service\" in report[\"sequence_diagram\"]\n    assert report[\"deployment_safe\"] is True\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T08:05"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-30T04:39",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-30T04:39",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-11-30T08:05",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "5a0de808",
+    "slug": "proj-flaky-test-pattern-feature-contract",
+    "title": "Flaky Test Pattern & Feature Contract Guard",
+    "goal": "Analyze test execution histories for flaky test patterns, cross-verify API contract diffs, and generate sequence diagram triage reports for unstable CI pipelines.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Flaky test pattern classification & feature parsing",
+        "goal": "Parse test execution logs and Karate DSL feature scenarios to calculate flake rates and categorize intermittent test failures.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import analyze_flaky_tests\n\ndef test_analyze_flaky_tests():\n    history = [\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_auth\", \"status\": \"fail\"},\n        {\"test_id\": \"test_auth\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"},\n        {\"test_id\": \"test_payment\", \"status\": \"pass\"}\n    ]\n    feature_dsl = \"\"\"\n    Feature: Authentication API\n    Scenario: Verify Token\n        Given path '/auth'\n        When method get\n        Then status 200\n    \"\"\"\n    report = analyze_flaky_tests(history, feature_dsl)\n    assert report[\"flaky_count\"] == 1\n    assert \"test_auth\" in report[\"flaky_tests\"]\n    assert report[\"flaky_tests\"][\"test_auth\"][\"flake_rate\"] == 1 / 3\n    assert len(report[\"scenarios\"]) == 1\n    assert report[\"scenarios\"][0][\"name\"] == \"Verify Token\"\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
+      },
+      {
+        "n": 2,
+        "name": "Contract diff impact & assertion matching",
+        "goal": "Parse git code diffs and evaluate expected JSON schema patterns against actual payloads to pinpoint API contract drift in flaky steps.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import evaluate_contract_drift\n\ndef test_evaluate_contract_drift():\n    diff_text = \"\"\"diff --git a/api/schema.json b/api/schema.json\n--- a/api/schema.json\n+++ b/api/schema.json\n@@ -1,3 +1,3 @@\n-{\"status\": \"ok\", \"token\": \"abc\"}\n+{\"status\": \"ok\", \"token\": 123}\n\"\"\"\n    expected_pattern = {\"status\": \"ok\", \"token\": \"#string\"}\n    actual_payload = {\"status\": \"ok\", \"token\": 123}\n    \n    res = evaluate_contract_drift(diff_text, expected_pattern, actual_payload)\n    assert res[\"has_diff\"] is True\n    assert res[\"pattern_matched\"] is False\n    assert len(res[\"mismatches\"]) > 0\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
+      },
+      {
+        "n": 3,
+        "name": "Flaky sequence diagram & triage report generation",
+        "goal": "Synthesize detected flaky test patterns and API contract diffs into PlantUML sequence diagrams and actionable Markdown triage reports.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage_reporter import generate_flaky_triage_report\n\ndef test_generate_flaky_triage_report():\n    flaky_info = {\n        \"flaky_tests\": {\"test_auth\": {\"flake_rate\": 0.33, \"pattern\": \"intermittent_failure\"}},\n        \"contract_drift\": True\n    }\n    report = generate_flaky_triage_report(\"AuthService\", flaky_info)\n    assert \"sequence\" in report\n    assert \"@startuml\" in report[\"sequence\"]\n    assert \"AuthService\" in report[\"sequence\"]\n    assert \"intermittent_failure\" in report[\"markdown\"]\n    assert report[\"has_contract_drift\"] is True\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-11-30T13:46"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-11-30T13:44",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-11-30T13:45",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-11-30T13:46",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "1f89751d",
+    "slug": "proj-flaky-test-pattern-coverage-delta-g",
+    "title": "Flaky Test Pattern & Coverage Delta Guard",
+    "goal": "Detect flaky test patterns from execution logs and calculate test coverage impact for changes within free limits.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "module": "test_coverage_analyzer"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "module": "agent_memory_summarizer"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "flaky_detector",
+        "goal": "Parse execution trace logs to summarize and detect flaky test patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import detect_flaky_patterns\n\ndef test_flaky_detector():\n    trace = [{'step': 'test_auth', 'status': 'failed'}, {'step': 'test_auth', 'status': 'passed'}]\n    res = detect_flaky_patterns(trace)\n    assert 'test_auth' in res",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T02:14"
+      },
+      {
+        "n": 2,
+        "name": "coverage_guard",
+        "goal": "Calculate code coverage delta between old and new code snippets.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.coverage_guard import check_coverage\n\ndef test_coverage_guard():\n    old_code = 'def foo(): return 1'\n    new_code = 'def foo(): return 1\\ndef bar(): return 2'\n    delta = check_coverage(new_code, old_code)\n    assert delta is not None",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T02:14"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-01T02:14",
+    "objective": "O1",
+    "vendored": [
+      {
+        "skill": "affaan-m-ecc",
+        "file": "agent_memory_summarizer.py",
+        "sha256": "c64df3cca089f2cd"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_agent_harness.py",
+        "sha256": "17dcf3a7de3e1c07"
+      },
+      {
+        "skill": "affaan-m-ecc",
+        "file": "ecc_diagram.py",
+        "sha256": "d5f795e3330328d6"
+      },
+      {
+        "skill": "sebastianbergmann-php-code-coverage",
+        "file": "test_coverage_analyzer.py",
+        "sha256": "6e52a46c4b8bedde"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
+      }
+    ],
+    "skills_used": [
+      "affaan-m-ecc",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "1e7fb105",
+    "slug": "proj-agentic-prompt-route-mapper",
+    "title": "Agentic Prompt Route Mapper",
+    "goal": "Generate visual flowcharts of AI prompt routing logic to visualize how Haystack-style routers categorize complex user requests.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "module": "diagram_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Router Logic Extractor",
+        "goal": "Build a module that takes a list of route definitions and creates a graph specification representing the routing nodes and destination agents.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import extract_routes\n\ndef test_extract_routes():\n    routes = ['math: calculator', 'code: coder']\n    spec = extract_routes(routes)\n    assert 'math' in spec['nodes']\n    assert 'coder' in spec['nodes']",
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-01T05:22"
+      },
+      {
+        "n": 2,
+        "name": "Visual Documentation Generator",
+        "goal": "Integrate the diagram helper to convert the extracted routing graph into Mermaid flowchart syntax for documentation output.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import generate_map\n\ndef test_generate_map():\n    routes = ['data: sql_agent']\n    mermaid = generate_map(routes)\n    assert 'graph TD' in mermaid\n    assert 'data-->sql_agent' in mermaid.replace(' ', '')",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-01T02:14",
+    "objective": "O2",
+    "vendored": [
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "file": "diagram_helper.py",
+        "sha256": "4597fdd881b5581a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      },
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['yizhiyanhua-ai-fireworks-tech-graph']"
+      }
+    ],
+    "skills_used": [
+      "yizhiyanhua-ai-fireworks-tech-graph"
+    ]
+  },
+  {
+    "id": "6cdae0f7",
+    "slug": "proj-flaky-test-pattern-sequence-visuali",
+    "title": "Flaky Test Pattern & Sequence Visualizer",
+    "goal": "Detect flaky test patterns from execution traces and generate sequence diagram visual documentation.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Parse Flaky Scenarios",
+        "goal": "Parse feature or trace descriptions into flaky test detection records using karate simulator patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import parse_flaky_records\n\ndef test_parse_flaky_records():\n    text = 'Feature: flaky test\\nScenario: login flake\\n* match actual == expected'\n    res = parse_flaky_records(text)\n    assert len(res) >= 1\n    assert 'login flake' in res[0]",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
+      },
+      {
+        "n": 2,
+        "name": "Generate Sequence Visualization",
+        "goal": "Combine flaky test pattern analysis with PlantUML sequence diagram generation to produce visual reports.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import generate_flaky_sequence\n\ndef test_generate_flaky_sequence():\n    actors = ['TestRunner', 'FlakyService']\n    messages = ['TestRunner -> FlakyService: invoke()', 'FlakyService --> TestRunner: timeout']\n    puml = generate_flaky_sequence(actors, messages, 'Flaky Run', True)\n    assert 'plantuml' in puml.lower() or 'actor' in puml.lower() or 'autonumber' in puml",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-01T05:22",
+    "objective": "O2",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml']"
+      }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "plantuml-plantuml"
+    ]
   }
 ]

@@ -1,38 +1,54 @@
 {
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "used": 6,
-    "success": 3
+    "used": 9,
+    "success": 5
   },
   "deepset-ai-haystack": {
-    "used": 3,
-    "success": 3
+    "used": 7,
+    "success": 7
   },
   "juliusbrussee-caveman": {
-    "used": 1,
-    "success": 1
+    "used": 7,
+    "success": 7
   },
   "agents365-ai-drawio-skill": {
-    "used": 3,
-    "success": 3
+    "used": 4,
+    "success": 4
   },
   "drawdb-io-drawdb": {
     "used": 1,
     "success": 1
   },
   "affaan-m-ecc": {
-    "used": 1,
-    "success": 1
+    "used": 8,
+    "success": 8
   },
   "sebastianbergmann-php-code-coverage": {
-    "used": 4,
-    "success": 4
+    "used": 14,
+    "success": 14
   },
   "plantuml-plantuml": {
-    "used": 2,
-    "success": 2
+    "used": 13,
+    "success": 13
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,
     "success": 2
+  },
+  "mermaid-js-mermaid": {
+    "used": 3,
+    "success": 3
+  },
+  "tt-a1i-archify": {
+    "used": 1,
+    "success": 1
+  },
+  "karatelabs-karate": {
+    "used": 8,
+    "success": 8
+  },
+  "the-pr-agent-pr-agent": {
+    "used": 5,
+    "success": 5
   }
 }

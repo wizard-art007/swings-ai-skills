@@ -17,14 +17,14 @@
   "created_by": "system",
   "history": [],
   "stats": {
-    "runs": 15,
-    "ok": 15,
+    "runs": 21,
+    "ok": 19,
     "by_version": {
       "1": [
-        15,
-        15
+        21,
+        19
       ]
     }
   },
-  "last_run": "2026-11-27T10:40"
+  "last_run": "2026-11-30T19:27"
 }

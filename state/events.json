@@ -851,5 +851,572 @@
     "source": "needs",
     "status": "done",
     "ts": "2026-11-27T19:16:35"
+  },
+  {
+    "id": "b91504f602",
+    "type": "tasks.pending",
+    "payload": {
+      "count": 9
+    },
+    "source": "system",
+    "status": "done",
+    "ts": "2026-11-28T01:37:52"
+  },
+  {
+    "id": "9a69784931",
+    "type": "idea.found",
+    "payload": {
+      "title": "Unkernel WebAssembly Linux Sandbox Experiment",
+      "description": "A small offline Python experiment simulating a WebAssembly Linux environment loader/parser under 300 lines.",
+      "source_url": "https://unkernel.dev"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-28T07:35:13"
+  },
+  {
+    "id": "30b0459315",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "unkernel-webassembly-linux-sandbox-exper"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-28T07:35:29"
+  },
+  {
+    "id": "a48ace6b67",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        },
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        },
+        {
+          "gap": "Step Limit Exhaustion in Maintainer and Evolver",
+          "evidence": [
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "merged",
+    "ts": "2026-11-28T19:13:50"
+  },
+  {
+    "id": "ec355d6671",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-28T19:13:51"
+  },
+  {
+    "id": "2d2aaa356e",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-28T19:13:51"
+  },
+  {
+    "id": "822a57c080",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        },
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        },
+        {
+          "gap": "Step Limit Exhaustion in Maintainer and Evolver",
+          "evidence": [
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion."
+        },
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        },
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        },
+        {
+          "gap": "Step Limit Exhaustion in Maintainer and Evolver",
+          "evidence": [
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-11-28T19:13:51"
+  },
+  {
+    "id": "bd25015f02",
+    "type": "idea.found",
+    "payload": {
+      "title": "AffrescoUI Native AI-reprogrammable App Simulator",
+      "description": "Offline Python simulation of a self-reprogrammable UI architecture based on rising GitHub project RiccardoSottini/AffrescoUI.",
+      "source_url": "https://github.com/RiccardoSottini/AffrescoUI"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-29T01:37:49"
+  },
+  {
+    "id": "77c0c9115d",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "affrescoui-native-ai-reprogrammable-app-"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-29T01:37:57"
+  },
+  {
+    "id": "216d5ba4d6",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent loops on list_experiments",
+          "evidence": [
+            "\"publisher: stopped: repeated the same call to list_experiments\"",
+            "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+            "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+          ],
+          "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments."
+        },
+        {
+          "gap": "News scout agent loops on fetch_news",
+          "evidence": [
+            "\"news_scout: stopped: repeated the same call to fetch_news\"",
+            "\"failure_rate_by_kind\": {\"agent:news_scout\": \"2/14\"}",
+            "\"news_scout\": {\"success_rate\": 0.84, \"runs\": 19, \"step_limit\": 7}"
+          ],
+          "action": "Enforce tool-call deduplication or prompt constraints to prevent consecutive fetch_news calls."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "merged",
+    "ts": "2026-11-29T19:16:23"
+  },
+  {
+    "id": "5379af6ec4",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent loops on list_experiments",
+          "evidence": [
+            "\"publisher: stopped: repeated the same call to list_experiments\"",
+            "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+            "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+          ],
+          "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-29T19:16:24"
+  },
+  {
+    "id": "ca1d5a4b5d",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent loops on list_experiments",
+          "evidence": [
+            "\"publisher: stopped: repeated the same call to list_experiments\"",
+            "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+            "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+          ],
+          "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments."
+        },
+        {
+          "gap": "News scout agent loops on fetch_news",
+          "evidence": [
+            "\"news_scout: stopped: repeated the same call to fetch_news\"",
+            "\"failure_rate_by_kind\": {\"agent:news_scout\": \"2/14\"}",
+            "\"news_scout\": {\"success_rate\": 0.84, \"runs\": 19, \"step_limit\": 7}"
+          ],
+          "action": "Enforce tool-call deduplication or prompt constraints to prevent consecutive fetch_news calls."
+        },
+        {
+          "gap": "Publisher agent loops on list_experiments",
+          "evidence": [
+            "\"publisher: stopped: repeated the same call to list_experiments\"",
+            "\"publisher\": {\"success_rate\": 0.71, \"runs\": 14, \"step_limit\": 8}",
+            "\"failure_rate_by_kind\": {\"agent:publisher\": \"1/8\"}"
+          ],
+          "action": "Add repetition-detection handling or update publisher prompt to advance past list_experiments."
+        },
+        {
+          "gap": "News scout agent loops on fetch_news",
+          "evidence": [
+            "\"news_scout: stopped: repeated the same call to fetch_news\"",
+            "\"failure_rate_by_kind\": {\"agent:news_scout\": \"2/14\"}",
+            "\"news_scout\": {\"success_rate\": 0.84, \"runs\": 19, \"step_limit\": 7}"
+          ],
+          "action": "Enforce tool-call deduplication or prompt constraints to prevent consecutive fetch_news calls."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-11-29T19:16:24"
+  },
+  {
+    "id": "88559de183",
+    "type": "tasks.pending",
+    "payload": {
+      "count": 10
+    },
+    "source": "system",
+    "status": "done",
+    "ts": "2026-11-30T01:56:50"
+  },
+  {
+    "id": "6b3dc107d3",
+    "type": "tasks.pending",
+    "payload": {
+      "count": 6
+    },
+    "source": "system",
+    "status": "done",
+    "ts": "2026-11-30T04:39:39"
+  },
+  {
+    "id": "46a7873904",
+    "type": "idea.found",
+    "payload": {
+      "title": "Self-hosted software development factory",
+      "description": "Architecture and patterns for running an autonomous, self-hosted software factory using small Python scripts and agent pipelines.",
+      "source_url": "https://kudmitry.com/articles/self-hosted-software-development-factory/"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-30T07:59:56"
+  },
+  {
+    "id": "a0eb9439ae",
+    "type": "idea.found",
+    "payload": {
+      "title": "Sudoku Solving with Uniqueness",
+      "description": "A small offline Python script exploring Sudoku solving techniques leveraging uniqueness rules and constraint propagation.",
+      "source_url": "https://cyrusjavan.com/posts/solving-with-uniqueness/"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-30T07:59:57"
+  },
+  {
+    "id": "502cc920e3",
+    "type": "idea.found",
+    "payload": {
+      "title": "Looped Models as Fast Multi-Token Predictors",
+      "description": "Offline experiment evaluating fast multi-token prediction patterns using lightweight Python modeling approaches.",
+      "source_url": "https://arxiv.org/abs/2611.33896"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-30T07:59:58"
+  },
+  {
+    "id": "f3e3b0319c",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "flaky-test-pattern-reporter"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-30T08:00:18"
+  },
+  {
+    "id": "bdadad3748",
+    "type": "system.review",
+    "payload": {
+      "recent_failures": [
+        {
+          "agent": "news_scout",
+          "version": 1,
+          "task": "Scheduled run. Your job: Watches tech news and rising projects; turns the best into ideas and lessons.",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 10,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to fetch_news",
+          "ts": "2026-11-27T13:57"
+        },
+        {
+          "agent": "news_scout",
+          "version": 1,
+          "task": "Scheduled run. Your job: Watches tech news and rising projects; turns the best into ideas and lessons.",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 10,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to fetch_news",
+          "ts": "2026-11-28T13:21"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 6,
+          "resumed": false,
+          "summary": "The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for off-plan experiments has been met.",
+          "ts": "2026-11-30T08:00"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 6,
+          "resumed": false,
+          "summary": "The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.",
+          "ts": "2026-11-30T08:00"
+        }
+      ]
+    },
+    "source": "system",
+    "status": "done",
+    "ts": "2026-11-30T10:42:46"
+  },
+  {
+    "id": "7eea9e9dba",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        },
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "merged",
+    "ts": "2026-11-30T19:26:54"
+  },
+  {
+    "id": "cebea680a3",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "a9728b29bd",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "9329ea0cbc",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Agent Step Limits and Infinite Loops in News Scout and Evolver",
+          "evidence": [
+            "news_scout: step limit reached",
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Refine agent prompts and tool call logic to prevent redundant calls and step limit exhausts"
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "c42b4fe952",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        },
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        },
+        {
+          "gap": "News scout agent repeating identical fetch tool calls",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news",
+            "failure_rate_by_kind: agent:news_scout: 3/18"
+          ],
+          "action": "Update news_scout system prompt and tool-call loop guards to prevent repeated fetch_news calls."
+        },
+        {
+          "gap": "Publisher agent pipeline failures",
+          "evidence": [
+            "agents: publisher: success_rate: 0.71",
+            "failure_rate_by_kind: agent:publisher: 1/8"
+          ],
+          "action": "Debug publisher tool failures and strengthen publish retry logic to satisfy O4."
+        },
+        {
+          "gap": "Agent Step Limits and Infinite Loops in News Scout and Evolver",
+          "evidence": [
+            "news_scout: step limit reached",
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Refine agent prompts and tool call logic to prevent redundant calls and step limit exhausts"
+        },
+        {
+          "gap": "Zero Success Rate and Runs for Architect Agent",
+          "evidence": [
+            "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+          ],
+          "action": "Investigate why the architect agent has zero runs and integrate it into active workflows"
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-11-30T19:26:56"
+  },
+  {
+    "id": "44b4c73a89",
+    "type": "idea.found",
+    "payload": {
+      "title": "AlexNot Pure-Symbolic ARC-AGI-1/2 Solver",
+      "description": "A pure-symbolic solver concept for grid puzzle reasoning suitable for an offline python script.",
+      "source_url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-11-30T19:27:01"
   }
 ]

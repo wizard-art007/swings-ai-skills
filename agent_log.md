@@ -296,3 +296,337 @@
 - 2026-11-27 21:16 — quality: juliusbrussee-caveman no text tools
 - 2026-11-27 21:16 — fire drill: planting two bugs in a throwaway copy; the healer must fix, keep and revert
 - 2026-11-27 21:16 — fire drill: PASSED in 6 runs (healed 2, kept True, reverted True)
+- 2026-11-27 22:13 — quality: leonxlnx-taste-skill graded, grade 1.0
+- 2026-11-27 22:13 — quality: mermaid-js-mermaid graded, grade 1.0
+- 2026-11-27 22:13 — quality: microsoft-playwright no text tools
+- 2026-11-28 01:35 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-11-28 01:35 — scout: weights learned {'popularity': 22.1, 'activity': 18.5, 'health': 13.4, 'license': 9.2, 'fit': 18.6, 'usefulness': 10.7, 'language': 7.5}
+- 2026-11-28 01:35 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-11-28 01:37 — scout: new skill dayuanjiang-next-ai-draw-io (diagrams, score 75.1)
+- 2026-11-28 01:37 — scout: new skill sickn33-agentic-awesome-skills (ai_agents, score 76.9)
+- 2026-11-28 01:37 — scout: new skill e2e-inc-e2e (qa_testing, score 75.1)
+- 2026-11-28 01:37 — scout: new skill ahmedkhaleel2004-gitdiagram (diagrams, score 66.4)
+- 2026-11-28 01:37 — scout: new skill browser-use-browser-use (ai_agents, score 76.6)
+- 2026-11-28 01:37 — scout: new skill web-infra-dev-midscene (qa_testing, score 74.7)
+- 2026-11-28 01:37 — scout: {'added': ['dayuanjiang-next-ai-draw-io', 'sickn33-agentic-awesome-skills', 'e2e-inc-e2e', 'ahmedkhaleel2004-gitdiagram', 'browser-use-browser-use', 'web-infra-dev-midscene'], 'archived': [], 'cutoff': 63.5, 'active': 21}
+- 2026-11-28 01:37 — quality: ahmedkhaleel2004-gitdiagram no text tools
+- 2026-11-28 01:37 — quality: browser-use-browser-use no text tools
+- 2026-11-28 01:37 — quality: dayuanjiang-next-ai-draw-io no text tools
+- 2026-11-28 01:37 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-28 01:37 — project: proposal attempt 2 rejected (needs tools from at least 2 different skills in the inventory)
+- 2026-11-28 01:37 — project: proposal rejected (needs tools from at least 2 different skills in the inventory)
+- 2026-11-28 01:37 — sickn33-agentic-awesome-skills: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/aas_planner.py, tests/test_aas_planner.py)
+- 2026-11-28 01:37 — browser-use-browser-use: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/browser_use_sim.py, tests/test_browser_use_sim.py)
+- 2026-11-28 01:37 — dayuanjiang-next-ai-draw-io: 'a helper that turns a short text description into this skill's diagram source (e.g. PlantUML/Mermaid) and can render it via Kroki' PASSED on attempt 1 (scripts/next_ai_draw_io_helper.py, tests/test_next_ai_draw_io_helper.py)
+- 2026-11-28 01:37 — agent news_scout v1: OK — Successfully fetched tech news, saved trend notes regarding AI/skill security and verification, and completed the scheduled news scout run.
+- 2026-11-28 01:37 — e2e-inc-e2e: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 1 (scripts/e2e_simulator.py, tests/test_e2e_simulator.py)
+- 2026-11-28 01:38 — web-infra-dev-midscene: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 2 (scripts/midscene_sim.py, tests/test_midscene_sim.py)
+- 2026-11-28 01:38 — ahmedkhaleel2004-gitdiagram: 'a helper that turns a short text description into this skill's diagram source (e.g. PlantUML/Mermaid) and can render it via Kroki' PASSED on attempt 2 (scripts/gitdiagram_helper.py, tests/test_gitdiagram_helper.py)
+- 2026-11-28 01:38 — agent maintainer: ran the task queue directly (no LLM call needed)
+- 2026-11-28 01:38 — projects: proj-archdoc-kit-generator graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-archdoc-kit-generator
+- 2026-11-28 01:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-archdoc-kit-generator
+- 2026-11-28 01:38 — plan: objective O2 met (projects_graduated = 2, target 2.0)
+- 2026-11-28 01:38 — e2e-inc-e2e: SKILL.md improved
+- 2026-11-28 01:38 — web-infra-dev-midscene: SKILL.md improved
+- 2026-11-28 01:38 — sickn33-agentic-awesome-skills: SKILL.md improved
+- 2026-11-28 01:38 — browser-use-browser-use: SKILL.md improved
+- 2026-11-28 01:38 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-28 04:16 — quality: e2e-inc-e2e no text tools
+- 2026-11-28 04:16 — quality: plantuml-plantuml graded, grade 1.0
+- 2026-11-28 04:16 — quality: plantuml-stdlib-c4-plantuml graded, grade 1.0
+- 2026-11-28 04:16 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-28 04:16 — project: proposal attempt 2 rejected (reply was not valid JSON)
+- 2026-11-28 04:16 — project: proposal rejected (reply was not valid JSON)
+- 2026-11-28 04:16 — dayuanjiang-next-ai-draw-io: SKILL.md improved
+- 2026-11-28 04:16 — ahmedkhaleel2004-gitdiagram: SKILL.md improved
+- 2026-11-28 04:16 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-28 04:16 — project proj-qa-test-coverage-architecture-visua: proposed -> active (2 milestones; tools from ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-28 04:16 — project/proj-qa-test-coverage-architecture-visua: 'proj-qa-test-coverage-architecture-visua milestone 1: Analyze coverage delta and map components' PASSED on attempt 1 (src/app/__init__.py, src/app/analyzer.py, tests/test_extra_analyzer.py)
+- 2026-11-28 04:16 — project proj-qa-test-coverage-architecture-visua: milestone 1 'Analyze coverage delta and map components' done; skills imported ['sebastianbergmann-php-code-coverage']
+- 2026-11-28 04:16 — project/proj-qa-test-coverage-architecture-visua: 'proj-qa-test-coverage-architecture-visua milestone 2: Generate visual coverage architecture report' PASSED on attempt 1 (src/app/report.py)
+- 2026-11-28 04:16 — project proj-qa-test-coverage-architecture-visua: milestone 2 'Generate visual coverage architecture report' done; skills imported ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']
+- 2026-11-28 04:16 — project proj-qa-test-coverage-architecture-visua: active -> finished (all 2 milestones pass; skills used ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-28 04:16 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-architecture-visua
+- 2026-11-28 04:16 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-11-28 07:35 — quality: sebastianbergmann-php-code-coverage no text tools
+- 2026-11-28 07:35 — quality: seleniumbase-seleniumbase graded, grade 1.0
+- 2026-11-28 07:35 — quality: sickn33-agentic-awesome-skills no text tools
+- 2026-11-28 07:35 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-28 07:35 — project proj-qa-test-coverage-visualizer: proposed -> active (2 milestones; tools from ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-28 07:35 — project/proj-qa-test-coverage-visualizer: 'proj-qa-test-coverage-visualizer milestone 1: M1: Coverage Parser & Metric Delta Calculator' PASSED on attempt 1 (src/app/__init__.py, src/app/visualizer.py, tests/test_extra_visualizer.py)
+- 2026-11-28 07:35 — agent news_scout v1: OK — Fetched tech news, saved trend notes on WebAssembly/browser virtualization and developer tools, and emitted an idea event for Unkernel.
+- 2026-11-28 07:35 — exp/unkernel-webassembly-linux-sandbox-exper: 'experiment unkernel-webassembly-linux-sandbox-exper' PASSED on attempt 1 (README.md, src/unkernel_sandbox.py, tests/test_unkernel_sandbox.py)
+- 2026-11-28 07:35 — experiment unkernel-webassembly-linux-sandbox-exper: passed but uses no skill tool; one retry, told so
+- 2026-11-28 07:35 — exp/unkernel-webassembly-linux-sandbox-exper: 'experiment unkernel-webassembly-linux-sandbox-exper (skill retry)' PASSED on attempt 2 (README.md, src/unkernel_sandbox.py, tests/test_unkernel_sandbox.py)
+- 2026-11-28 07:35 — agent builder v1: OK — Successfully built the Unkernel WebAssembly Linux Sandbox Experiment and emitted experiment.ready event.
+- 2026-11-28 07:35 — projects: pushed 1 folder(s) to swings-ai-projects: unkernel-webassembly-linux-sandbox-exper
+- 2026-11-28 07:35 — project proj-qa-test-coverage-visualizer: milestone 1 'M1: Coverage Parser & Metric Delta Calculator' done; skills imported ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']
+- 2026-11-28 07:35 — project/proj-qa-test-coverage-visualizer: 'proj-qa-test-coverage-visualizer milestone 2: M2: Visual Coverage Report Generator' PASSED on attempt 1 (src/app/visualizer.py)
+- 2026-11-28 07:35 — project proj-qa-test-coverage-visualizer: milestone 2 'M2: Visual Coverage Report Generator' done; skills imported ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage']
+- 2026-11-28 07:35 — project proj-qa-test-coverage-visualizer: active -> finished (all 2 milestones pass; skills used ['mermaid-js-mermaid', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-28 07:35 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-visualizer
+- 2026-11-28 07:35 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-28 07:35 — project proj-ci-test-flake-architecture-visualiz: proposed -> active (2 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-28 07:35 — project/proj-ci-test-flake-architecture-visualiz: 'proj-ci-test-flake-architecture-visualiz milestone 1: m1_flake_pattern_detector' PASSED on attempt 1 (src/app/__init__.py, src/app/flake_detector.py)
+- 2026-11-28 07:35 — project proj-ci-test-flake-architecture-visualiz: milestone 1 'm1_flake_pattern_detector' done; skills imported []
+- 2026-11-28 07:35 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-11-28 07:35 — experience: rule promoted for milestone: Validate syntax locally using a linter or test run before submitting generated c
+- 2026-11-28 10:08 — quality: tt-a1i-archify graded, grade 1.0
+- 2026-11-28 10:08 — quality: web-infra-dev-midscene no text tools
+- 2026-11-28 10:08 — quality: yizhiyanhua-ai-fireworks-tech-graph graded, grade 1.0
+- 2026-11-28 10:08 — plan: objective O3 met (experiments_using_skills = 6, target 6.0)
+- 2026-11-28 10:10 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-28 10:12 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-28 10:13 — project/proj-ci-test-flake-architecture-visualiz: 'proj-ci-test-flake-architecture-visualiz milestone 2: m2_flake_sequence_visualizer' PASSED on attempt 2 (src/app/flake_visualizer.py)
+- 2026-11-28 10:13 — projects: pushed 1 folder(s) to swings-ai-projects: unkernel-webassembly-linux-sandbox-exper
+- 2026-11-28 10:13 — agent publisher: published ['unkernel-webassembly-linux-sandbox-exper']; refused {}; graduation limit (1/day) reached; proj-agentic-workflow-visualizer graduates next time (direct, no LLM call)
+- 2026-11-28 10:13 — project proj-ci-test-flake-architecture-visualiz: milestone 2 'm2_flake_sequence_visualizer' done; skills imported ['plantuml-plantuml']
+- 2026-11-28 10:13 — project proj-ci-test-flake-architecture-visualiz: active -> finished (all 2 milestones pass; skills used ['plantuml-plantuml'])
+- 2026-11-28 10:13 — projects: pushed 1 folder(s) to swings-ai-projects: proj-ci-test-flake-architecture-visualiz
+- 2026-11-28 13:21 — quality: ahmedkhaleel2004-gitdiagram graded, grade 1.0
+- 2026-11-28 13:21 — quality: browser-use-browser-use no text tools
+- 2026-11-28 13:21 — quality: dayuanjiang-next-ai-draw-io graded, grade 1.0
+- 2026-11-28 13:21 — agent news_scout: loop detected (fetch_news), run stopped early
+- 2026-11-28 13:21 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
+- 2026-11-28 19:13 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-28 19:13 — self-review: capability score 95% (18/19 strong), 4 gap(s), 4 new need(s)
+- 2026-11-28 19:13 — need 4fcfce0a: internal gap routed to the evolver
+- 2026-11-28 19:13 — need ef512635: internal gap routed to the evolver
+- 2026-11-28 19:13 — need c63bee0d: internal gap routed to the evolver
+- 2026-11-28 19:13 — events: tidied 3 duplicate or stuck event(s)
+- 2026-11-28 19:13 — agent news_scout v1: OK — Fetched tech news, saved trend note regarding AI security concerns, and completed news scout run.
+- 2026-11-28 19:16 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-28 19:19 — agent evolver v1: OK — Evaluated agent stats; all agents with >=3 runs have success rates >= 0.6 (architect has 0 runs, others are >= 0.71). No agent prompt updates needed i
+- 2026-11-29 01:33 — project proj-agentic-qa-suite-budget-trace-inspe: proposed -> active (3 milestones; tools from ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 01:35 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:37 — project/proj-agentic-qa-suite-budget-trace-inspe: 'proj-agentic-qa-suite-budget-trace-inspe milestone 1: prompt_router_estimator' PASSED on attempt 2 (src/app/__init__.py, src/app/router_budget.py, tests/test_extra_router_budget.py)
+- 2026-11-29 01:37 — agent news_scout v1: OK — Successfully fetched news, checked existing experiments, saved notable trend notes, and emitted valid offline experiment ideas.
+- 2026-11-29 01:37 — exp/affrescoui-native-ai-reprogrammable-app-: 'experiment affrescoui-native-ai-reprogrammable-app-' PASSED on attempt 1 (README.md, src/affresco_simulator.py, tests/test_affresco_simulator.py)
+- 2026-11-29 01:37 — agent builder v1: OK — Successfully built and tested experiment for AffrescoUI Native AI-reprogrammable App Simulator and emitted experiment.ready event.
+- 2026-11-29 01:38 — projects: pushed 1 folder(s) to swings-ai-projects: affrescoui-native-ai-reprogrammable-app-
+- 2026-11-29 01:38 — projects: proj-agentic-workflow-visualizer graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agentic-workflow-visualizer
+- 2026-11-29 01:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-workflow-visualizer
+- 2026-11-29 01:38 — project proj-agentic-qa-suite-budget-trace-inspe: milestone 1 'prompt_router_estimator' done; skills imported ['deepset-ai-haystack', 'juliusbrussee-caveman']
+- 2026-11-29 01:40 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:42 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:42 — project/proj-agentic-qa-suite-budget-trace-inspe: 'proj-agentic-qa-suite-budget-trace-inspe milestone 2: trace_summarizer_diagram' PASSED on attempt 2 (src/app/trace_diagrammer.py)
+- 2026-11-29 01:42 — project proj-agentic-qa-suite-budget-trace-inspe: milestone 2 'trace_summarizer_diagram' done; skills imported ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']
+- 2026-11-29 01:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 01:46 — project/proj-agentic-qa-suite-budget-trace-inspe: 'proj-agentic-qa-suite-budget-trace-inspe milestone 3: agent_qa_pipeline_report' PASSED on attempt 2 (src/app/pipeline_reporter.py, tests/test_extra_pipeline_report.py)
+- 2026-11-29 01:46 — project proj-agentic-qa-suite-budget-trace-inspe: milestone 3 'agent_qa_pipeline_report' done; skills imported ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml']
+- 2026-11-29 01:46 — project proj-agentic-qa-suite-budget-trace-inspe: active -> finished (all 3 milestones pass; skills used ['affaan-m-ecc', 'deepset-ai-haystack', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 01:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-qa-suite-budget-trace-inspe
+- 2026-11-29 01:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-29 04:19 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 04:19 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-29 04:20 — project proj-agent-trace-sequence-token-auditor: proposed -> active (3 milestones; tools from ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 04:22 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-11-29 04:23 — project/proj-agent-trace-sequence-token-auditor: 'proj-agent-trace-sequence-token-auditor milestone 1: trace_summary_and_tokens' PASSED on attempt 2 (src/app/__init__.py, src/app/trace_auditor.py, tests/test_extra_auditor.py)
+- 2026-11-29 04:23 — projects: pushed 1 folder(s) to swings-ai-projects: affrescoui-native-ai-reprogrammable-app-
+- 2026-11-29 04:23 — agent publisher: published ['affrescoui-native-ai-reprogrammable-app-']; refused {}; graduation limit (1/day) reached; proj-qa-test-coverage-architecture-visua graduates next time (direct, no LLM call)
+- 2026-11-29 04:23 — project proj-agent-trace-sequence-token-auditor: milestone 1 'trace_summary_and_tokens' done; skills imported ['affaan-m-ecc', 'juliusbrussee-caveman']
+- 2026-11-29 04:25 — project/proj-agent-trace-sequence-token-auditor: 'proj-agent-trace-sequence-token-auditor milestone 2: trace_sequence_exporter' PASSED on attempt 1 (src/app/sequence_exporter.py, tests/test_extra_sequence_exporter.py)
+- 2026-11-29 04:25 — project proj-agent-trace-sequence-token-auditor: milestone 2 'trace_sequence_exporter' done; skills imported ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']
+- 2026-11-29 04:26 — project/proj-agent-trace-sequence-token-auditor: 'proj-agent-trace-sequence-token-auditor milestone 3: audit_report_generator' PASSED on attempt 1 (src/app/report_builder.py, tests/test_extra_report_builder.py)
+- 2026-11-29 04:26 — project proj-agent-trace-sequence-token-auditor: milestone 3 'audit_report_generator' done; skills imported ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml']
+- 2026-11-29 04:26 — project proj-agent-trace-sequence-token-auditor: active -> finished (all 3 milestones pass; skills used ['affaan-m-ecc', 'juliusbrussee-caveman', 'plantuml-plantuml'])
+- 2026-11-29 04:26 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agent-trace-sequence-token-auditor
+- 2026-11-29 04:26 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-29 04:26 — experience: rule demoted for milestone: Validate syntax locally using a linter or test run before submitting generated c
+- 2026-11-29 07:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 07:37 — project: proposal attempt 1 rejected (milestone 3: the test must be a pytest test that imports the app package)
+- 2026-11-29 07:37 — project proj-flaky-test-pattern-sequence-reporte: proposed -> active (3 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-29 07:39 — project/proj-flaky-test-pattern-sequence-reporte: 'proj-flaky-test-pattern-sequence-reporte milestone 1: Flaky Pattern Detector' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_detector.py, tests/test_extra_flaky_detector.py)
+- 2026-11-29 07:39 — agent news_scout v1: OK — Fetched news, saved notable tech trend notes, and reviewed ongoing experiments.
+- 2026-11-29 07:39 — project proj-flaky-test-pattern-sequence-reporte: milestone 1 'Flaky Pattern Detector' done; skills imported []
+- 2026-11-29 07:40 — project/proj-flaky-test-pattern-sequence-reporte: 'proj-flaky-test-pattern-sequence-reporte milestone 2: Flaky Coverage Impact Assessment' PASSED on attempt 1 (src/app/flaky_coverage_bridge.py, tests/test_extra_flaky_coverage_bridge.py)
+- 2026-11-29 07:40 — project proj-flaky-test-pattern-sequence-reporte: milestone 2 'Flaky Coverage Impact Assessment' done; skills imported ['sebastianbergmann-php-code-coverage']
+- 2026-11-29 07:41 — project/proj-flaky-test-pattern-sequence-reporte: 'proj-flaky-test-pattern-sequence-reporte milestone 3: Flaky Execution Sequence Diagram Generator' PASSED on attempt 1 (src/app/flaky_sequence_reporter.py, tests/test_extra_flaky_sequence_reporter.py)
+- 2026-11-29 07:41 — project proj-flaky-test-pattern-sequence-reporte: milestone 3 'Flaky Execution Sequence Diagram Generator' done; skills imported ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']
+- 2026-11-29 07:41 — project proj-flaky-test-pattern-sequence-reporte: active -> finished (all 3 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-29 07:41 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-sequence-reporte
+- 2026-11-29 07:41 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-29 07:41 — experience: rule promoted for milestone: Export expected diagram functions and format sequence diagram labels as whole st
+- 2026-11-29 13:22 — agent news_scout v1: OK — Checked tech news and reviewed existing experiments; noted trends on AI agent token usage overhead and alternative arithmetic formats. No new diagram 
+- 2026-11-29 19:16 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-29 19:16 — self-review: capability score 95% (18/19 strong), 3 gap(s), 3 new need(s)
+- 2026-11-29 19:16 — need 38460568: internal gap routed to the evolver
+- 2026-11-29 19:16 — need 26f307b0: internal gap routed to the evolver
+- 2026-11-29 19:16 — events: tidied 2 duplicate or stuck event(s)
+- 2026-11-29 19:16 — agent news_scout v1: OK — Fetched tech news, saved trend notes, and reviewed existing experiments successfully.
+- 2026-11-29 19:18 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:20 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:22 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:24 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:26 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:31 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:33 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:33 — evolver updated publisher to v4: Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already 
+- 2026-11-29 19:35 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-29 19:35 — agent evolver v1: OK — Updated publisher prompt to v4: enforced a strict step order (publish → list_experiments exactly once → graduate at most once) to stop the repeated li
+- 2026-11-30 01:42 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-11-30 01:42 — scout: weights learned {'popularity': 21.7, 'activity': 17.8, 'health': 13.1, 'license': 9.0, 'fit': 19.1, 'usefulness': 12.2, 'language': 7.2}
+- 2026-11-30 01:42 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-11-30 01:44 — scout: new skill the-pr-agent-pr-agent (ai_agents, score 79.5)
+- 2026-11-30 01:44 — scout: new skill google-artemis (qa_testing, score 72.8)
+- 2026-11-30 01:44 — scout: new skill nousresearch-hermes-agent (ai_agents, score 78.9)
+- 2026-11-30 01:44 — scout: new skill cypress-io-cypress (qa_testing, score 72.0)
+- 2026-11-30 01:44 — scout: new skill thedotmack-claude-mem (ai_agents, score 77.4)
+- 2026-11-30 01:44 — scout: new skill karatelabs-karate (qa_testing, score 70.8)
+- 2026-11-30 01:44 — scout: {'added': ['the-pr-agent-pr-agent', 'google-artemis', 'nousresearch-hermes-agent', 'cypress-io-cypress', 'thedotmack-claude-mem', 'karatelabs-karate'], 'archived': [], 'cutoff': 63.5, 'active': 27}
+- 2026-11-30 01:44 — quality: cypress-io-cypress no text tools
+- 2026-11-30 01:44 — quality: google-artemis no text tools
+- 2026-11-30 01:44 — quality: karatelabs-karate no text tools
+- 2026-11-30 01:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:46 — project proj-flaky-test-architecture-mapper: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-30 01:46 — memory: weekly summary 2026-W48 written
+- 2026-11-30 01:48 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:50 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:51 — the-pr-agent-pr-agent: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 2 (scripts/pr_agent_sim.py, tests/test_pr_agent_sim.py)
+- 2026-11-30 01:53 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:53 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-11-30 01:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-30 01:55 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 01:56 — nousresearch-hermes-agent: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 3 (scripts/hermes_agent_sim.py, tests/test_hermes_agent_sim.py)
+- 2026-11-30 01:56 — thedotmack-claude-mem: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/claude_mem_sim.py, tests/test_claude_mem_sim.py)
+- 2026-11-30 01:56 — agent news_scout v1: OK — Fetched news, saved trend notes successfully. No matching small offline python experimental ideas found in the current batch.
+- 2026-11-30 01:57 — google-artemis: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 1 (scripts/artemis_sim.py, tests/test_artemis_sim.py)
+- 2026-11-30 01:59 — cypress-io-cypress: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 1 (scripts/cypress_sim.py, tests/test_cypress_sim.py)
+- 2026-11-30 02:00 — karatelabs-karate: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 1 (scripts/karate_sim.py, tests/test_karate_sim.py)
+- 2026-11-30 02:00 — agent maintainer: ran the task queue directly (no LLM call needed)
+- 2026-11-30 02:00 — projects: proj-qa-test-coverage-architecture-visua graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-qa-test-coverage-architecture-visua
+- 2026-11-30 02:00 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-architecture-visua
+- 2026-11-30 02:00 — limits: health report 2026-W49 written (within free limits: yes), issue #2
+- 2026-11-30 02:00 — experience: rule promoted for write_tool: Create the `tests/` directory and test files explicitly in the correct workspace
+- 2026-11-30 04:38 — quality: nousresearch-hermes-agent no text tools
+- 2026-11-30 04:38 — quality: the-pr-agent-pr-agent graded, grade 0.0
+- 2026-11-30 04:38 — quality: thedotmack-claude-mem no text tools
+- 2026-11-30 04:38 — quality: queued a repair of the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff (grade 0.0, 0 earlier tries)
+- 2026-11-30 04:38 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 04:39 — project proj-deployment-diff-api-contract-impact: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 04:39 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 1: Flaky Pattern Extraction' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_analyzer.py, tests/test_extra_flaky_analyzer.py)
+- 2026-11-30 04:39 — the-pr-agent-pr-agent: SKILL.md improved
+- 2026-11-30 04:39 — google-artemis: SKILL.md improved
+- 2026-11-30 04:39 — cypress-io-cypress: SKILL.md improved
+- 2026-11-30 04:39 — karatelabs-karate: SKILL.md improved
+- 2026-11-30 04:39 — nousresearch-hermes-agent: SKILL.md improved
+- 2026-11-30 04:39 — agent maintainer: ran the task queue directly (no LLM call needed)
+- 2026-11-30 04:39 — project proj-flaky-test-architecture-mapper: milestone 1 'Flaky Pattern Extraction' done; skills imported []
+- 2026-11-30 04:40 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 2: Coverage Delta Integration' PASSED on attempt 1 (src/app/coverage_delta.py, tests/test_extra_coverage_delta.py)
+- 2026-11-30 04:40 — thedotmack-claude-mem: SKILL.md improved
+- 2026-11-30 04:40 — project proj-flaky-test-architecture-mapper: milestone 2 'Coverage Delta Integration' done; skills imported ['sebastianbergmann-php-code-coverage']
+- 2026-11-30 04:40 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 3: Sequence Diagram Generation' PASSED on attempt 1 (src/app/sequence_mapper.py, tests/test_extra_sequence_mapper.py)
+- 2026-11-30 04:44 — project/proj-deployment-diff-api-contract-impact: 'proj-deployment-diff-api-contract-impact milestone 1: Diff Parser & Karate Scenario Impact Assessor' FAILED after 3 attempts — nothing changed
+- 2026-11-30 04:44 — project proj-flaky-test-architecture-mapper: milestone 3 'Sequence Diagram Generation' done; skills imported ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']
+- 2026-11-30 04:44 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-30 07:57 — quality: cypress-io-cypress no text tools
+- 2026-11-30 07:57 — quality: google-artemis no text tools
+- 2026-11-30 07:57 — quality: karatelabs-karate graded, grade 1.0
+- 2026-11-30 07:59 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 4: Unified Flaky Test Report' FAILED after 3 attempts — nothing changed
+- 2026-11-30 07:59 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-11-30 07:59 — project/proj-deployment-diff-api-contract-impact: 'proj-deployment-diff-api-contract-impact milestone 1: Diff Parser & Karate Scenario Impact Assessor' PASSED on attempt 2 (src/app/impact_analyzer.py)
+- 2026-11-30 07:59 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
+- 2026-11-30 07:59 — agent news_scout v1: OK — Fetched tech news, saved trend notes regarding self-hosted dev factories, and emitted three valid offline python experiment ideas matching charter are
+- 2026-11-30 08:00 — exp/self-hosted-software-development-factory: 'experiment self-hosted-software-development-factory' FAILED after 3 attempts — nothing changed
+- 2026-11-30 08:00 — agent builder v1: OK — Flaky Test Pattern Detector capability gap closed via 'Flaky Test Pattern & Sequence Reporter' experiment. All O1 objectives met.
+- 2026-11-30 08:00 — plan: deferred off-plan idea 'Sudoku Solving with Uniqueness' (1 off-plan built today)
+- 2026-11-30 08:00 — agent builder v1: FAIL — The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for off-plan experiments has been me
+- 2026-11-30 08:00 — plan: deferred off-plan idea 'Looped Models as Fast Multi-Token Predictors' (1 off-plan built today)
+- 2026-11-30 08:00 — agent builder v1: FAIL — The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.
+- 2026-11-30 08:00 — project proj-deployment-diff-api-contract-impact: milestone 1 'Diff Parser & Karate Scenario Impact Assessor' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-11-30 08:03 — project/proj-flaky-test-architecture-mapper: 'proj-flaky-test-architecture-mapper milestone 4: Unified Flaky Test Report' PASSED on attempt 2 (src/app/__init__.py, src/app/flaky_analyzer.py, src/app/coverage_delta.py, src/app/sequence_mapper.py, src/app/report_generator.py)
+- 2026-11-30 08:04 — project/proj-deployment-diff-api-contract-impact: 'proj-deployment-diff-api-contract-impact milestone 2: Contract Pattern Matcher & Risk Scoring' PASSED on attempt 1 (src/app/contract_checker.py, tests/test_extra_m2.py)
+- 2026-11-30 08:04 — project proj-flaky-test-architecture-mapper: milestone 4 'Unified Flaky Test Report' done; skills imported ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage']
+- 2026-11-30 08:04 — project proj-flaky-test-architecture-mapper: active -> finished (all 4 milestones pass; skills used ['plantuml-plantuml', 'sebastianbergmann-php-code-coverage'])
+- 2026-11-30 08:04 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-architecture-mapper
+- 2026-11-30 08:04 — project proj-deployment-diff-api-contract-impact: milestone 2 'Contract Pattern Matcher & Risk Scoring' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-11-30 08:05 — project/proj-deployment-diff-api-contract-impact: 'proj-deployment-diff-api-contract-impact milestone 3: Impact Sequence Visualizer & Pipeline Report Generator' PASSED on attempt 1 (src/app/reporter.py)
+- 2026-11-30 08:05 — project proj-deployment-diff-api-contract-impact: milestone 3 'Impact Sequence Visualizer & Pipeline Report Generator' done; skills imported ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
+- 2026-11-30 08:05 — project proj-deployment-diff-api-contract-impact: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 08:05 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-diff-api-contract-impact
+- 2026-11-30 08:05 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-30 10:41 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 10:42 — agent publisher: published []; refused {}; graduation limit (1/day) reached; proj-qa-test-coverage-visualizer graduates next time (direct, no LLM call)
+- 2026-11-30 10:45 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:47 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:49 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:50 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-11-30 10:51 — agent evolver v1: OK — System review completed. All agents with >=3 runs maintain a success rate above 0.6, top repositories show no failures, and no unhandled recurring eve
+- 2026-11-30 10:53 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 10:53 — project: proposal attempt 1 rejected (needs tools from at least 2 different skills in the inventory)
+- 2026-11-30 10:53 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-11-30 10:54 — project: proposal attempt 2 rejected (reply was not valid JSON)
+- 2026-11-30 10:54 — project: proposal rejected (reply was not valid JSON)
+- 2026-11-30 13:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-11-30 13:44 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-11-30 13:45 — project proj-flaky-test-pattern-feature-contract: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 1: Flaky test pattern classification & feature parsing' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_detector.py, tests/test_extra_flaky_detector.py)
+- 2026-11-30 13:46 — agent news_scout: loop detected (fetch_news), run stopped early
+- 2026-11-30 13:46 — agent news_scout v1: FAIL — stopped: repeated the same call to fetch_news
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 1 'Flaky test pattern classification & feature parsing' done; skills imported ['karatelabs-karate']
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 2: Contract diff impact & assertion matching' PASSED on attempt 1 (src/app/contract_guard.py)
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 2 'Contract diff impact & assertion matching' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-11-30 13:46 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-11-30 13:46 — project/proj-flaky-test-pattern-feature-contract: 'proj-flaky-test-pattern-feature-contract milestone 3: Flaky sequence diagram & triage report generation' PASSED on attempt 2 (src/app/triage_reporter.py)
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: milestone 3 'Flaky sequence diagram & triage report generation' done; skills imported ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
+- 2026-11-30 13:46 — project proj-flaky-test-pattern-feature-contract: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-11-30 13:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-feature-contract
+- 2026-11-30 13:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-11-30 13:46 — experience: rule promoted for milestone: Validate object attributes and data types carefully against expected interfaces 
+- 2026-11-30 19:26 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-11-30 19:26 — self-review: capability score 95% (18/19 strong), 3 gap(s), 3 new need(s)
+- 2026-11-30 19:26 — need 0a9795fe: internal gap routed to the evolver
+- 2026-11-30 19:26 — need ce7df699: internal gap routed to the evolver
+- 2026-11-30 19:26 — need 2ebc0572: internal gap routed to the evolver
+- 2026-11-30 19:26 — need 881bdbc1: internal gap routed to the evolver
+- 2026-11-30 19:26 — events: tidied 4 duplicate or stuck event(s)
+- 2026-11-30 19:27 — agent news_scout v1: OK — Fetched tech news, saved trend notes, and emitted valid offline experiment ideas aligned with Swings AI charter.
+- 2026-11-30 19:27 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-11-30 19:27 — evolver updated news_scout to v2: Prevent repeated fetch_news calls that caused step limit exhaustion and task failures.
+- 2026-11-30 19:27 — agent evolver v1: OK — Updated news_scout system prompt to strictly enforce calling fetch_news exactly once, preventing the recurring repeated-call failure.
+- 2026-11-30 19:27 — plan: deferred off-plan idea 'AlexNot Pure-Symbolic ARC-AGI-1/2 Solver' (1 off-plan built today)
+- 2026-11-30 19:27 — agent builder v1: OK — Experiment was deferred as it does not serve current month's objectives (O1-O4).
+- 2026-12-01 02:14 — quality: queued a repair of the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff (grade 0.0, 1 earlier tries)
+- 2026-12-01 02:14 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: proposed -> active (2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
+- 2026-12-01 02:14 — memory: monthly summary 2026-11 written
+- 2026-12-01 02:14 — plan: 2026-12 objectives O1 Close the Flaky Test Pattern Detector capability gap (capability_score:qa_testing -> 1.0); O2 Graduate more real-world projects built from skills (projects_graduated -> 6.0); O3 Expand active skill utilization in experimental builds (experiments_using_skills -> 20.0); O4 Eliminate deployment and publish pipeline failures (publish_failures_7d -> 0.0)
+- 2026-12-01 02:14 — project/proj-flaky-test-pattern-coverage-delta-g: 'proj-flaky-test-pattern-coverage-delta-g milestone 1: flaky_detector' PASSED on attempt 1 (src/app/flaky_detector.py, tests/test_extra_flaky_detector.py)
+- 2026-12-01 02:14 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
+- 2026-12-01 02:14 — agent news_scout v2: OK — Fetched tech news; reviewed items for relevant tools and trends but no suitable offline Python experiment or diagram/UML repo found in the current bat
+- 2026-12-01 02:14 — projects: proj-qa-test-coverage-visualizer graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-qa-test-coverage-visualizer
+- 2026-12-01 02:14 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-visualizer
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: milestone 1 'flaky_detector' done; skills imported ['affaan-m-ecc']
+- 2026-12-01 02:14 — project/proj-flaky-test-pattern-coverage-delta-g: 'proj-flaky-test-pattern-coverage-delta-g milestone 2: coverage_guard' PASSED on attempt 2 (src/app/coverage_guard.py, tests/test_extra_coverage_guard.py)
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: milestone 2 'coverage_guard' done; skills imported ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: active -> finished (all 2 milestones pass; skills used ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
+- 2026-12-01 02:14 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-coverage-delta-g
+- 2026-12-01 02:14 — project proj-agentic-prompt-route-mapper: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-01 02:15 — project proj-agentic-prompt-route-mapper: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-01 02:15 — project/proj-agentic-prompt-route-mapper: 'proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor' FAILED after 3 attempts — nothing changed
+- 2026-12-01 02:15 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-12-01 02:15 — fire drill: planting two bugs in a throwaway copy; the healer must fix, keep and revert
+- 2026-12-01 02:16 — fire drill: PASSED in 6 runs (healed 2, kept True, reverted True)
+- 2026-12-01 05:22 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml'])
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-01 05:22 — project/proj-flaky-test-pattern-sequence-visuali: 'proj-flaky-test-pattern-sequence-visuali milestone 1: Parse Flaky Scenarios' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_visualizer.py, tests/test_extra_flaky_visualizer.py)
+- 2026-12-01 05:22 — project/proj-agentic-prompt-route-mapper: 'proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor' PASSED on attempt 2 (src/app/__init__.py, src/app/router_mapper.py)
+- 2026-12-01 05:22 — agent news_scout v2: OK — Saved key trend notes from tech news regarding LLM cost optimization and encrypted model execution.
+- 2026-12-01 05:22 — project proj-agentic-prompt-route-mapper: milestone 1 'Router Logic Extractor' done; skills imported ['yizhiyanhua-ai-fireworks-tech-graph']
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: milestone 1 'Parse Flaky Scenarios' done; skills imported ['karatelabs-karate']
+- 2026-12-01 05:22 — project/proj-flaky-test-pattern-sequence-visuali: 'proj-flaky-test-pattern-sequence-visuali milestone 2: Generate Sequence Visualization' PASSED on attempt 1 (src/app/__init__.py, src/app/flaky_visualizer.py, tests/test_extra_flaky_visualizer.py)
+- 2026-12-01 05:22 — project/proj-agentic-prompt-route-mapper: 'proj-agentic-prompt-route-mapper milestone 2: Visual Documentation Generator' PASSED on attempt 1 (src/app/router_mapper.py)
+- 2026-12-01 05:22 — project proj-agentic-prompt-route-mapper: milestone 2 'Visual Documentation Generator' done; skills imported ['yizhiyanhua-ai-fireworks-tech-graph']
+- 2026-12-01 05:22 — project proj-agentic-prompt-route-mapper: active -> finished (all 2 milestones pass; skills used ['yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-01 05:22 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-prompt-route-mapper
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: milestone 2 'Generate Sequence Visualization' done; skills imported ['karatelabs-karate', 'plantuml-plantuml']
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: active -> finished (all 2 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml'])
+- 2026-12-01 05:22 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-sequence-visuali
+- 2026-12-01 05:22 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-01 08:48 — agent news_scout v2: OK — Completed news scout run: fetched news, saved a trend note, and processed items according to the charter objectives.
