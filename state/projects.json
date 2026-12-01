@@ -1294,11 +1294,12 @@
         "name": "Architecture-to-Code Alignment & Blueprint Generator",
         "goal": "Reconcile architecture components against code classes and generate a unified markdown blueprint report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.blueprint import build_alignment_blueprint\n\ndef test_build_alignment_blueprint():\n    arch_spec = 'OrderService -> PaymentGateway\\nOrderService -> NotificationWorker'\n    source_code = '''\nclass OrderService:\n    def submit(self):\n        pass\n\nclass PaymentGateway:\n    def charge(self):\n        pass\n'''\n    result = build_alignment_blueprint(arch_spec, source_code, engine='mermaid')\n    assert isinstance(result, dict)\n    assert 'aligned_components' in result\n    assert 'missing_components' in result\n    assert 'coverage_pct' in result\n    assert 'OrderService' in result['aligned_components']\n    assert 'PaymentGateway' in result['aligned_components']\n    assert 'NotificationWorker' in result['missing_components']\n    assert 60.0 <= result['coverage_pct'] <= 70.0\n    assert '# Architecture & Code Alignment Blueprint' in result['report_markdown']\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T16:46"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-01T16:44",
     "objective": "O2",
     "vendored": [
@@ -1324,6 +1325,12 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify']"
+      },
+      {
+        "ts": "2026-12-01T16:46",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['plantuml-plantuml', 'tt-a1i-archify']"
       }
     ],
     "skills_used": [
