@@ -28,8 +28,8 @@
     "success": 14
   },
   "plantuml-plantuml": {
-    "used": 13,
-    "success": 13
+    "used": 14,
+    "success": 14
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,
@@ -40,8 +40,8 @@
     "success": 3
   },
   "tt-a1i-archify": {
-    "used": 2,
-    "success": 2
+    "used": 3,
+    "success": 3
   },
   "karatelabs-karate": {
     "used": 8,

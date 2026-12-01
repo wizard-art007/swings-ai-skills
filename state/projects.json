@@ -1285,8 +1285,9 @@
         "name": "Source Code Class Model Extractor",
         "goal": "Extract class structures and PlantUML class diagrams from Python source code.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.code_model import extract_code_model\n\ndef test_extract_code_model():\n    sample_code = '''\nclass OrderService:\n    def create_order(self, order_id: str):\n        pass\n\nclass PaymentGateway:\n    def process(self, amount: float):\n        pass\n'''\n    result = extract_code_model(sample_code)\n    assert isinstance(result, dict)\n    assert 'plantuml' in result\n    assert '@startuml' in result['plantuml']\n    assert 'OrderService' in result['classes']\n    assert 'PaymentGateway' in result['classes']\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T16:45"
       },
       {
         "n": 3,
@@ -1326,6 +1327,7 @@
       }
     ],
     "skills_used": [
+      "plantuml-plantuml",
       "tt-a1i-archify"
     ]
   }

@@ -647,3 +647,5 @@
 - 2026-12-01 16:44 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 1: Architecture Diagram & Spec Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/arch_spec.py, tests/test_extra_arch_spec.py)
 - 2026-12-01 16:44 — agent news_scout v2: OK — Fetched tech news, saved notes on AI coding agent trends, and reviewed active experiments.
 - 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: milestone 1 'Architecture Diagram & Spec Parser' done; skills imported ['tt-a1i-archify']
+- 2026-12-01 16:45 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 2: Source Code Class Model Extractor' PASSED on attempt 1 (src/app/code_model.py, src/app/__init__.py, tests/test_extra_code_model.py)
+- 2026-12-01 16:45 — project proj-architecture-spec-to-code-alignment: milestone 2 'Source Code Class Model Extractor' done; skills imported ['plantuml-plantuml', 'tt-a1i-archify']
