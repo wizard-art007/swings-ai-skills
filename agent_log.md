@@ -600,3 +600,5 @@
 - 2026-12-01 02:14 — the-pr-agent-pr-agent: 'repair pr_agent_sim.parse_git_diff() on real input docs/README.md (grade 0.0): empty result' FAILED after 3 attempts — nothing changed
 - 2026-12-01 02:14 — agent news_scout v2: OK — Fetched tech news; reviewed items for relevant tools and trends but no suitable offline Python experiment or diagram/UML repo found in the current bat
 - 2026-12-01 02:14 — projects: proj-qa-test-coverage-visualizer graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-qa-test-coverage-visualizer
+- 2026-12-01 02:14 — projects: pushed 1 folder(s) to swings-ai-projects: proj-qa-test-coverage-visualizer
+- 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: milestone 1 'flaky_detector' done; skills imported ['affaan-m-ecc']

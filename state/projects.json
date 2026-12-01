@@ -1052,8 +1052,9 @@
         "name": "flaky_detector",
         "goal": "Parse execution trace logs to summarize and detect flaky test patterns.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_detector import detect_flaky_patterns\n\ndef test_flaky_detector():\n    trace = [{'step': 'test_auth', 'status': 'failed'}, {'step': 'test_auth', 'status': 'passed'}]\n    res = detect_flaky_patterns(trace)\n    assert 'test_auth' in res",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T02:14"
       },
       {
         "n": 2,
@@ -1096,6 +1097,9 @@
         "to": "active",
         "why": "2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
       }
+    ],
+    "skills_used": [
+      "affaan-m-ecc"
     ]
   }
 ]
