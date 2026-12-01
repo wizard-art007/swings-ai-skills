@@ -605,3 +605,5 @@
 - 2026-12-01 02:14 — project/proj-flaky-test-pattern-coverage-delta-g: 'proj-flaky-test-pattern-coverage-delta-g milestone 2: coverage_guard' PASSED on attempt 2 (src/app/coverage_guard.py, tests/test_extra_coverage_guard.py)
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: milestone 2 'coverage_guard' done; skills imported ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: active -> finished (all 2 milestones pass; skills used ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
+- 2026-12-01 02:14 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-coverage-delta-g
+- 2026-12-01 02:14 — project proj-agentic-prompt-route-mapper: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph'])

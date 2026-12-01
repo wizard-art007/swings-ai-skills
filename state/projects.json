@@ -1061,11 +1061,12 @@
         "name": "coverage_guard",
         "goal": "Calculate code coverage delta between old and new code snippets.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.coverage_guard import check_coverage\n\ndef test_coverage_guard():\n    old_code = 'def foo(): return 1'\n    new_code = 'def foo(): return 1\\ndef bar(): return 2'\n    delta = check_coverage(new_code, old_code)\n    assert delta is not None",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T02:14"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-01T02:14",
     "objective": "O1",
     "vendored": [
@@ -1096,10 +1097,75 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
+      },
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage']"
       }
     ],
     "skills_used": [
-      "affaan-m-ecc"
+      "affaan-m-ecc",
+      "sebastianbergmann-php-code-coverage"
+    ]
+  },
+  {
+    "id": "1e7fb105",
+    "slug": "proj-agentic-prompt-route-mapper",
+    "title": "Agentic Prompt Route Mapper",
+    "goal": "Generate visual flowcharts of AI prompt routing logic to visualize how Haystack-style routers categorize complex user requests.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "module": "diagram_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Router Logic Extractor",
+        "goal": "Build a module that takes a list of route definitions and creates a graph specification representing the routing nodes and destination agents.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import extract_routes\n\ndef test_extract_routes():\n    routes = ['math: calculator', 'code: coder']\n    spec = extract_routes(routes)\n    assert 'math' in spec['nodes']\n    assert 'coder' in spec['nodes']",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Visual Documentation Generator",
+        "goal": "Integrate the diagram helper to convert the extracted routing graph into Mermaid flowchart syntax for documentation output.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import generate_map\n\ndef test_generate_map():\n    routes = ['data: sql_agent']\n    mermaid = generate_map(routes)\n    assert 'graph TD' in mermaid\n    assert 'data-->sql_agent' in mermaid.replace(' ', '')",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-01T02:14",
+    "objective": "O2",
+    "vendored": [
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "file": "diagram_helper.py",
+        "sha256": "4597fdd881b5581a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T02:14",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      }
     ]
   }
 ]
