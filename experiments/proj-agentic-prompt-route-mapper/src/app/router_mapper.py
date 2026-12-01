@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Union
-from vendor.yizhiyanhua_ai_fireworks_tech_graph.diagram_helper import parse_text_description
+from vendor.yizhiyanhua_ai_fireworks_tech_graph.diagram_helper import parse_text_description, to_mermaid
 
 def extract_routes(routes: List[str]) -> Dict[str, Any]:
     """
@@ -53,3 +53,35 @@ def extract_routes(routes: List[str]) -> Dict[str, Any]:
         "nodes": list(nodes),
         "edges": edges
     }
+
+def generate_map(routes: List[str]) -> str:
+    """
+    Generate Mermaid flowchart markup from a list of route definitions.
+    """
+    extracted = extract_routes(routes)
+    # Build graph spec for to_mermaid
+    graph_spec = {
+        "nodes": [{"id": n} for n in extracted.get("nodes", [])],
+        "edges": extracted.get("edges", [])
+    }
+    # If edges are empty but descriptions were simple, fallback to constructing edges from node pairs or let to_mermaid handle graph_spec
+    if not graph_spec["edges"] and len(graph_spec["nodes"]) >= 2:
+        # Construct linear/simple edges if needed or rely on parse_text_description result
+        pass
+
+    # Let's also check if we can directly use parse_text_description + to_mermaid for safety
+    formatted_descriptions = []
+    for route in routes:
+        if isinstance(route, str):
+            if ":" in route:
+                parts = [p.strip() for p in route.split(":", 1)]
+                if len(parts) == 2 and parts[0] and parts[1]:
+                    formatted_descriptions.append(f"{parts[0]} -> {parts[1]}")
+            else:
+                if route.strip():
+                    formatted_descriptions.append(route.strip())
+
+    combined_desc = "; ".join(formatted_descriptions) if formatted_descriptions else ""
+    spec = parse_text_description(combined_desc)
+    mermaid_out = to_mermaid(spec, style="default", direction="TD")
+    return mermaid_out
