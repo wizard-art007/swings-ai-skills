@@ -95,11 +95,11 @@
     }
   },
   "2026-12-01": {
-    "calls": 34,
+    "calls": 38,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 101.2,
+    "seconds": 104.2,
     "by_purpose": {
       "project_plan": 5,
       "memory": 1,
@@ -107,7 +107,7 @@
       "milestone": 11,
       "fix_tool": 3,
       "lesson": 4,
-      "agent:news_scout": 9
+      "agent:news_scout": 13
     }
   }
 }

@@ -27,5 +27,13 @@
       "write_tool": 4,
       "agent:evolver": 3
     }
+  },
+  "2026-12-01": {
+    "calls": 1,
+    "ok": 1,
+    "errors": 0,
+    "by_purpose": {
+      "other": 1
+    }
   }
 }
