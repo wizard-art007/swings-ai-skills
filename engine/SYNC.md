@@ -52,3 +52,7 @@
   +              "python": ".py", "py": ".py", "text": ".txt", "": ".txt", "diff": ".diff", "patch": ".diff",
   +              "log": ".log", "console": ".log"}
   ```
+
+## After the export
+
+- IDENTICAL
