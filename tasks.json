@@ -1449,10 +1449,14 @@
     "kind": "milestone",
     "skill": "tt-a1i-archify",
     "goal": "proj-architecture-spec-to-code-alignment milestone 3: Architecture-to-Code Alignment & Blueprint Generator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T16:45",
     "project": "1935c73f",
     "milestone": 3,
-    "objective": "O2"
+    "objective": "O2",
+    "value": 2217.194,
+    "finished": "2026-12-01T16:46",
+    "minutes": 0.62,
+    "estimate": 0.5
   }
 ]
