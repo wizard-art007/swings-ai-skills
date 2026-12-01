@@ -125,7 +125,7 @@
     ]
   },
   "deepset-ai-haystack": {
-    "ts": "2026-11-27T21:16",
+    "ts": "2026-12-01T14:25",
     "hash": "75100a561274",
     "language": "Python",
     "tools": {
@@ -136,6 +136,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -146,7 +147,7 @@
     ]
   },
   "drawdb-io-drawdb": {
-    "ts": "2026-11-27T21:16",
+    "ts": "2026-12-01T14:26",
     "hash": "a8e6e6801758",
     "language": "JavaScript",
     "tools": {
@@ -157,6 +158,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -167,10 +169,11 @@
     ]
   },
   "juliusbrussee-caveman": {
-    "ts": "2026-11-27T21:16",
+    "ts": "2026-12-01T14:26",
     "hash": "268451993767",
     "language": "Go",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "leonxlnx-taste-skill": {

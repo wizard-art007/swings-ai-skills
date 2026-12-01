@@ -636,3 +636,6 @@
 - 2026-12-01 14:16 — quality: affaan-m-ecc graded, grade 1.0
 - 2026-12-01 14:16 — quality: agents365-ai-drawio-skill graded, grade 1.0
 - 2026-12-01 14:16 — quality: ahmadhassan-bted-openheart graded, grade 1.0
+- 2026-12-01 14:26 — quality: deepset-ai-haystack graded, grade 1.0
+- 2026-12-01 14:26 — quality: drawdb-io-drawdb graded, grade 1.0
+- 2026-12-01 14:26 — quality: juliusbrussee-caveman no text tools
