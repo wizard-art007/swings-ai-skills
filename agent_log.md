@@ -614,3 +614,4 @@
 - 2026-12-01 02:16 — fire drill: PASSED in 6 runs (healed 2, kept True, reverted True)
 - 2026-12-01 05:22 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml'])
+- 2026-12-01 05:22 — project proj-flaky-test-pattern-sequence-visuali: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)

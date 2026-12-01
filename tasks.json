@@ -1364,5 +1364,15 @@
     "project": "1e7fb105",
     "milestone": 1,
     "objective": "O2"
+  },
+  {
+    "kind": "milestone",
+    "skill": "plantuml-plantuml",
+    "goal": "proj-flaky-test-pattern-sequence-visuali milestone 1: Parse Flaky Scenarios",
+    "status": "todo",
+    "queued": "2026-12-01T05:22",
+    "project": "6cdae0f7",
+    "milestone": 1,
+    "objective": "O2"
   }
 ]
