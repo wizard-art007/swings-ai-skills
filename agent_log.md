@@ -690,3 +690,12 @@
 - 2026-12-01 20:30 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 20:30 — project: proposal attempt 2 rejected (reply was not valid JSON)
 - 2026-12-01 20:30 — project: proposal rejected (reply was not valid JSON)
+- 2026-12-01 22:57 — quality: tt-a1i-archify graded, grade 1.0
+- 2026-12-01 22:57 — quality: web-infra-dev-midscene no text tools
+- 2026-12-01 22:57 — quality: yizhiyanhua-ai-fireworks-tech-graph graded, grade 1.0
+- 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)

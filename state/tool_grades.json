@@ -401,7 +401,7 @@
     "status": "no text tools"
   },
   "tt-a1i-archify": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "d3a2c91d5f45",
     "language": "JavaScript",
     "tools": {
@@ -436,6 +436,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "archify_helper.render_kroki"
     ],
@@ -448,14 +449,15 @@
     ]
   },
   "web-infra-dev-midscene": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "6eb0e42dc468",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "419c02468050",
     "language": "Python",
     "tools": {
@@ -490,6 +492,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "diagram_helper.render_kroki"
     ],
