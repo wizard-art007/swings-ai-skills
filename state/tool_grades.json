@@ -177,7 +177,7 @@
     "status": "no text tools"
   },
   "leonxlnx-taste-skill": {
-    "ts": "2026-11-27T22:12",
+    "ts": "2026-12-01T16:42",
     "hash": "fbaab498cb37",
     "language": "JavaScript",
     "tools": {
@@ -188,9 +188,11 @@
         "grade": 1.0
       }
     },
-    "network_only": [
-      "taste_diagram.render_via_kroki"
+    "grader": 2,
+    "no_matching_inputs": [
+      "taste_diagram.render_via_kroki (mermaid)"
     ],
+    "network_only": [],
     "grade": 1.0,
     "status": "graded",
     "inputs": [
@@ -200,7 +202,7 @@
     ]
   },
   "mermaid-js-mermaid": {
-    "ts": "2026-11-27T22:13",
+    "ts": "2026-12-01T16:42",
     "hash": "5492612f50e9",
     "language": "TypeScript",
     "tools": {
@@ -217,6 +219,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -229,10 +232,11 @@
     ]
   },
   "microsoft-playwright": {
-    "ts": "2026-11-27T22:13",
+    "ts": "2026-12-01T16:42",
     "hash": "34c5805982d2",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "ahmedkhaleel2004-gitdiagram": {

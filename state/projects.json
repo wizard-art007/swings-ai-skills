@@ -1253,5 +1253,76 @@
       "karatelabs-karate",
       "plantuml-plantuml"
     ]
+  },
+  {
+    "id": "1935c73f",
+    "slug": "proj-architecture-spec-to-code-alignment",
+    "title": "Architecture Spec to Code Alignment Blueprint",
+    "goal": "Analyze high-level architecture specifications alongside Python source code to produce multi-engine diagrams and verify implementation alignment.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "tt-a1i-archify",
+        "module": "archify_helper"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "class_diagram_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Architecture Diagram & Spec Parser",
+        "goal": "Parse architecture descriptions and generate multi-engine diagram representations using archify_helper.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.arch_spec import generate_arch_diagram\n\ndef test_generate_arch_diagram():\n    spec_text = '# System Architecture\\nFrontend -> APIGateway\\nAPIGateway -> OrderService'\n    result = generate_arch_diagram(spec_text, engine='mermaid', kind='flowchart')\n    assert isinstance(result, dict)\n    assert 'diagram' in result\n    assert 'lines' in result\n    assert result['engine'] == 'mermaid'\n    assert 'APIGateway' in result['diagram'] or 'OrderService' in result['diagram']\n    assert len(result['lines']) >= 2\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Source Code Class Model Extractor",
+        "goal": "Extract class structures and PlantUML class diagrams from Python source code.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.code_model import extract_code_model\n\ndef test_extract_code_model():\n    sample_code = '''\nclass OrderService:\n    def create_order(self, order_id: str):\n        pass\n\nclass PaymentGateway:\n    def process(self, amount: float):\n        pass\n'''\n    result = extract_code_model(sample_code)\n    assert isinstance(result, dict)\n    assert 'plantuml' in result\n    assert '@startuml' in result['plantuml']\n    assert 'OrderService' in result['classes']\n    assert 'PaymentGateway' in result['classes']\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "Architecture-to-Code Alignment & Blueprint Generator",
+        "goal": "Reconcile architecture components against code classes and generate a unified markdown blueprint report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.blueprint import build_alignment_blueprint\n\ndef test_build_alignment_blueprint():\n    arch_spec = 'OrderService -> PaymentGateway\\nOrderService -> NotificationWorker'\n    source_code = '''\nclass OrderService:\n    def submit(self):\n        pass\n\nclass PaymentGateway:\n    def charge(self):\n        pass\n'''\n    result = build_alignment_blueprint(arch_spec, source_code, engine='mermaid')\n    assert isinstance(result, dict)\n    assert 'aligned_components' in result\n    assert 'missing_components' in result\n    assert 'coverage_pct' in result\n    assert 'OrderService' in result['aligned_components']\n    assert 'PaymentGateway' in result['aligned_components']\n    assert 'NotificationWorker' in result['missing_components']\n    assert 60.0 <= result['coverage_pct'] <= 70.0\n    assert '# Architecture & Code Alignment Blueprint' in result['report_markdown']\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-01T16:44",
+    "objective": "O2",
+    "vendored": [
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "tt-a1i-archify",
+        "file": "archify_helper.py",
+        "sha256": "c77c8c152306fa7c"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-01T16:44",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify']"
+      }
+    ]
   }
 ]

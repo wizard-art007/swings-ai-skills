@@ -639,3 +639,8 @@
 - 2026-12-01 14:26 — quality: deepset-ai-haystack graded, grade 1.0
 - 2026-12-01 14:26 — quality: drawdb-io-drawdb graded, grade 1.0
 - 2026-12-01 14:26 — quality: juliusbrussee-caveman no text tools
+- 2026-12-01 16:42 — quality: leonxlnx-taste-skill graded, grade 1.0
+- 2026-12-01 16:42 — quality: mermaid-js-mermaid graded, grade 1.0
+- 2026-12-01 16:42 — quality: microsoft-playwright no text tools
+- 2026-12-01 16:43 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: proposed -> active (3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify'])
