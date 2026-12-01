@@ -1441,7 +1441,7 @@
       ]
     },
     "source": "self_review",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-01T20:25:53"
   },
   {
@@ -1461,7 +1461,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-01T20:25:55"
   },
   {
@@ -1480,7 +1480,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-01T20:25:55"
   },
   {
@@ -1498,7 +1498,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-01T20:25:55"
   },
   {
@@ -1517,7 +1517,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-01T20:25:55"
   },
   {
@@ -1525,6 +1525,52 @@
     "type": "system.review",
     "payload": {
       "gaps": [
+        {
+          "gap": "Architect Agent Inactivity",
+          "evidence": [
+            "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+          ],
+          "action": "Trigger and verify the architect agent to ensure design tasks are processed."
+        },
+        {
+          "gap": "News Scout Infinite Loop Loop/Repetition",
+          "evidence": [
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Add deduplication checks or caching to news_scout fetch calls to prevent repetition."
+        },
+        {
+          "gap": "Publisher Exceeds Daily Repository Creation Limit",
+          "evidence": [
+            "publisher: Failed to publish experiment 'thermodynamic-radiator-dynamics-pid-cont' because the daily limit of 3 new repos has been ",
+            "publisher: Failed to publish experiment 'moat-openrouter-replacement' because the daily limit of new repositories has been reached.",
+            "publisher: Failed to publish experiment 'iphone-sms-expense-parser': daily limit of 3 new repos reached; will retry tomorrow."
+          ],
+          "action": "Add daily publication budget tracking to publisher so it defers remaining publications before hitting API rate limits."
+        },
+        {
+          "gap": "Repeated Tool Calls Causing Agent Stalls",
+          "evidence": [
+            "publisher: stopped: repeated the same call to list_experiments",
+            "news_scout: stopped: repeated the same call to fetch_news"
+          ],
+          "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls."
+        },
+        {
+          "gap": "Architect Agent Inactivity",
+          "evidence": [
+            "architect: {\"success_rate\": 0.0, \"runs\": 0, \"step_limit\": 6}"
+          ],
+          "action": "Trigger and verify the architect agent to ensure design tasks are processed."
+        },
+        {
+          "gap": "Step Limit Exhaustion in Maintainer and Evolver",
+          "evidence": [
+            "maintainer: step limit reached",
+            "evolver: step limit reached"
+          ],
+          "action": "Review step limits and plan efficiency for maintainer and evolver to allow sufficient steps for task completion."
+        },
         {
           "gap": "News Scout Infinite Loop Loop/Repetition",
           "evidence": [
@@ -1535,7 +1581,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "done",
     "ts": "2026-12-01T20:25:55"
   }
 ]

@@ -679,3 +679,14 @@
 - 2026-12-01 20:25 — need 5bbbfa8f: internal gap routed to the evolver
 - 2026-12-01 20:25 — need c63bee0d: internal gap routed to the evolver
 - 2026-12-01 20:25 — need ab21e4b0: internal gap routed to the evolver
+- 2026-12-01 20:25 — events: tidied 5 duplicate or stuck event(s)
+- 2026-12-01 20:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:30 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:30 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-12-01 20:30 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-12-01 20:30 — agent evolver v1: OK — All agents have success rates >= 0.6 or have fewer than 3 runs (architect has 0 runs but is a system-triggered creator waiting for 'agent.needed'). No
+- 2026-12-01 20:30 — agent news_scout v2: OK — Fetched tech news and reviewed recent developments, identifying no actionable open-source diagram tools or small offline Python experiment ideas from 
+- 2026-12-01 20:30 — agent evolver v1: OK — All active agents operate normally; architect has 0 runs because no 'agent.needed' events occurred yet, publisher and news_scout have anti-loop prompt
+- 2026-12-01 20:30 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:30 — project: proposal attempt 2 rejected (reply was not valid JSON)
+- 2026-12-01 20:30 — project: proposal rejected (reply was not valid JSON)
