@@ -922,5 +922,45 @@
     "published": "2026-11-30T13:46",
     "pushed": "2026-11-30T13:46",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-feature-contract"
+  },
+  "proj-flaky-test-pattern-coverage-delta-g": {
+    "title": "Flaky Test Pattern & Coverage Delta Guard",
+    "description": "Detect flaky test patterns from execution logs and calculate test coverage impact for changes within free limits.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "affaan-m-ecc",
+      "sebastianbergmann-php-code-coverage"
+    ],
+    "milestones": [
+      {
+        "name": "flaky_detector",
+        "done": true
+      },
+      {
+        "name": "coverage_guard",
+        "done": true
+      }
+    ],
+    "created": "2026-12-01T02:14",
+    "finished": "2026-12-01T02:14",
+    "objective": "O1",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_extra_coverage_guard.py",
+      "tests/test_extra_flaky_detector.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/coverage_guard.py",
+      "src/app/flaky_detector.py",
+      "src/vendor/affaan_m_ecc/__init__.py",
+      "src/vendor/affaan_m_ecc/ecc_agent_harness.py",
+      "src/vendor/affaan_m_ecc/ecc_diagram.py",
+      "src/vendor/affaan_m_ecc/agent_memory_summarizer.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/__init__.py",
+      "src/vendor/sebastianbergmann_php_code_coverage/test_coverage_analyzer.py"
+    ]
   }
 }

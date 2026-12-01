@@ -1329,10 +1329,14 @@
     "kind": "milestone",
     "skill": "sebastianbergmann-php-code-coverage",
     "goal": "proj-flaky-test-pattern-coverage-delta-g milestone 2: coverage_guard",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-01T02:14",
     "project": "1f89751d",
     "milestone": 2,
-    "objective": "O1"
+    "objective": "O1",
+    "value": 1832.047,
+    "finished": "2026-12-01T02:14",
+    "minutes": 0.05,
+    "estimate": 0.6
   }
 ]
