@@ -58,3 +58,7 @@
   +     ("fallback_test",    lambda: fallback_selftest(),
   +                          lambda: os.environ.get("SWINGS_FALLBACK_TEST") == "true",            "llm"),      # Cell 40: Run workflow switch
   ```
+
+## After the export
+
+- IDENTICAL
