@@ -51,8 +51,8 @@ r = sc.TOOLS.call("update_agent_prompt", {"name": "builder", "new_prompt": "You 
 expect("v3" in r, f"T2 an override lets it through: {r}")
 sc._jsave(sc.OVERRIDES_FILE, [])
 bad = "You are the Publisher. A BAD PROMPT that did worse and was rolled back by the system."
-sc.record_decision("agent.rollback", "news_scout", "v2 -> v3", "auto-rollback", evidence={"old_prompt": bad}, ts="2026-11-01T00:00")
-why = sc.guard_prompt_change("news_scout", bad + " ")
+sc.record_decision("agent.rollback", "lc_test_agent", "v2 -> v3", "auto-rollback", evidence={"old_prompt": bad}, ts="2026-11-01T00:00")
+why = sc.guard_prompt_change("lc_test_agent", bad + " ")      # an agent the live evolver never touches
 expect(why and "rolled back" in why, f"T2 returning to a rolled-back prompt blocked: {why}")
 
 # 3. skill churn
@@ -148,6 +148,7 @@ expect(r3["status"] == "passed" and sc.load_experiments()[r3["slug"]].get("objec
 
 # 7. weekly memory + trimming
 sc.write_daily_digest(str(datetime.date.today()))
+(sc.MEMORY_DIR / "weekly" / "2026-W48.md").unlink(missing_ok=True)   # the live repo may already have written it
 f = sc.write_summary("weekly", key="2026-W48")
 txt = f.read_text()
 expect("publisher prompt changed twice" in txt and "agent.prompt builder" in txt, "T7 weekly summary uses the LLM text plus the ledger")

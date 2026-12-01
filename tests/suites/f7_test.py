@@ -40,7 +40,7 @@ for s_, v in list(exps.items()):                # start from the pre-F7 state, w
 sc._jsave(sc.EXPERIMENTS_FILE, exps)
 expect(publisher_ok := "projects repo" in sc.load_agents()["publisher"].system_prompt and
        "graduate_project" in sc.load_agents()["publisher"].tools, "publisher agent upgraded (prompt + tool)")
-expect(sc.load_agents()["publisher"].version == 3, f"publisher prompt change is versioned: v{sc.load_agents()['publisher'].version}")
+expect(sc.load_agents()["publisher"].version >= 3, f"publisher prompt change is versioned: v{sc.load_agents()['publisher'].version}")
 
 # migration: all passed experiments go in, the 3 own-repo ones keep their links
 r = sc.publish_pending()

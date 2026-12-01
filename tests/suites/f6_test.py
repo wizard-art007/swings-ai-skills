@@ -167,6 +167,7 @@ expect(N["aaaa0005"]["status"] == "closed" and N["aaaa0007"]["status"] == "close
 # ---- test 4: 30 skills -> the lowest is archived ------------------------------------------------------------------
 stored = sc._jload(sc.REGISTRY_FILE, {})
 base = dict(stored)
+stored = dict(list(stored.items())[:sc.MAX_ACTIVE_SKILLS - 1])   # the live registry may already be full
 i = 0
 while len(stored) < sc.MAX_ACTIVE_SKILLS:
     stored[f"filler-{i}"] = {"full_name": f"f/filler-{i}", "score": 70 + i * 0.1, "domain": "diagrams"}; i += 1
