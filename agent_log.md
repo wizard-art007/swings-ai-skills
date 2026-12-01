@@ -607,3 +607,8 @@
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: active -> finished (all 2 milestones pass; skills used ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
 - 2026-12-01 02:14 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-coverage-delta-g
 - 2026-12-01 02:14 — project proj-agentic-prompt-route-mapper: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-01 02:15 — project proj-agentic-prompt-route-mapper: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-01 02:15 — project/proj-agentic-prompt-route-mapper: 'proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor' FAILED after 3 attempts — nothing changed
+- 2026-12-01 02:15 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-12-01 02:15 — fire drill: planting two bugs in a throwaway copy; the healer must fix, keep and revert
+- 2026-12-01 02:16 — fire drill: PASSED in 6 runs (healed 2, kept True, reverted True)

@@ -1339,5 +1339,30 @@
     "minutes": 0.05,
     "estimate": 0.6,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor",
+    "status": "failed",
+    "queued": "2026-12-01T02:14",
+    "project": "1e7fb105",
+    "milestone": 1,
+    "objective": "O2",
+    "value": 2050.643,
+    "finished": "2026-12-01T02:15",
+    "minutes": 1.0,
+    "estimate": 1.2,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agentic-prompt-route-mapper milestone 1: Router Logic Extractor",
+    "status": "todo",
+    "queued": "2026-12-01T02:15",
+    "project": "1e7fb105",
+    "milestone": 1,
+    "objective": "O2"
   }
 ]
