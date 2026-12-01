@@ -74,6 +74,7 @@ def fake_post(url, headers=None, json=None, timeout=None):
 plain_post = sc.requests.post
 sc.requests.post = fake_post
 expect(sc.fallback_ready(), "T4 all three settings turn the fallback on")
+u0 = dict(sc._fallback_today()[1])                 # the live data may already hold real fallback calls today
 out = sc.llm("Say hello", system="sys")
 p = POSTS[-1] if POSTS else {}
 expect(out == "fallback answer", f"T4 a Gemini outage is answered by the fallback through the normal llm(): {out!r}")
@@ -81,7 +82,7 @@ expect(p.get("url") == "https://llm.example.invalid/v1/chat/completions" and p["
        and p["json"]["model"] == "some-model" and p["json"]["messages"][1]["content"].endswith("Say hello"),
        "T4 OpenAI-compatible request: /chat/completions, bearer key, model, system + user messages")
 u = sc._fallback_today()[1]
-expect(u["calls"] == 1 and u["ok"] == 1, f"T4 fallback use is counted: {u}")
+expect(u["calls"] == u0.get("calls", 0) + 1 and u["ok"] == u0.get("ok", 0) + 1, f"T4 fallback use is counted: {u0} -> {u}")
 
 GEM["err"] = "ValueError: the prompt is malformed"
 n0 = len(POSTS)
@@ -130,6 +131,11 @@ c15 = sc.SKILLS_DIR / "engine" / "notebook_cell15.py"
 if c15.exists():
     t = c15.read_text()
     expect(all(f"secrets.{k}" in t for k in sc.FALLBACK_KEYS), "T8 the autopilot workflow passes the three fallback secrets")
+    import re as _re
+    MIN = {"checkout": 7, "setup-python": 7, "setup-node": 7, "setup-java": 6, "cache": 6, "upload-artifact": 7}
+    used = _re.findall(r"uses: actions/([\w-]+)@v(\d+)", t)
+    expect(len(used) == 8 and all(int(v) >= MIN.get(a, 0) for a, v in used),
+           f"T12 both workflows use the Node 24 action versions (fix A, 1 Dec): {used}")
 
 # ---- the Run workflow switch: one tiny call, a plain answer ----
 for k in sc.FALLBACK_KEYS:

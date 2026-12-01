@@ -60,7 +60,7 @@ expect("language" in sc.score_weights() and "fix_tool" in sc.HIGH_VALUE, "langua
 
 # ---- real inputs ----
 skill = sc.load_registry()[N]
-fns = {(m, f) for m, f, _ in sc._text_functions(skill)}
+fns = {(m, f) for m, f, *_ in sc._text_functions(skill)}
 expect(fns == {("dotgen", "to_dot"), ("pumlgen", "render_puml"), ("tidy", "tidy_markdown"), ("crash", "parse_sql"), ("net", "render_svg")},
        f"T1 only one-text-input public functions are graded: {sorted(fns)}")
 files = sc._repo_inputs(skill)
@@ -141,6 +141,64 @@ text, _ = sc.build_health_report()
 expect("## Quality (Phase 5)" in text and "Skills graded on real inputs:" in text, "T9 the weekly report has a Quality section")
 expect(f"{N}/crash.parse_sql still fails on real inputs" in text.split("## Decisions waiting for you", 1)[-1], "T9 a tool that resists 3 repairs becomes a decision")
 expect("quality" in sc._run_extras(), "T10 the run log carries the quality numbers")
+
+# ---- fix A (1 Dec): a tool that reads a named format is graded only on that format ----
+N2 = "t-diff-skill"
+SK2 = sc.SKILLS_DIR / N2
+(SK2 / "scripts").mkdir(parents=True, exist_ok=True); (SK2 / "tests").mkdir(exist_ok=True)
+(SK2 / "SKILL.md").write_text("---\nname: t-diff-skill\ndescription: test\n---\nA diff skill.\n")
+(SK2 / "scripts" / "diffp.py").write_text(
+    "def parse_git_diff(diff_text):\n    \"\"\"Files changed in a unified git diff.\"\"\"\n"
+    "    return [l[6:] for l in diff_text.splitlines() if l.startswith('+++ b/')]\n")
+(SK2 / "tests" / "test_ok.py").write_text("def test_ok():\n    assert True\n")
+reg = json.loads(sc.REGISTRY_FILE.read_text())
+reg[N2] = dict(reg[N], name="diffs", full_name="t/diffs", url="https://example.invalid/t/diffs")
+sc.REGISTRY_FILE.write_text(json.dumps(reg, indent=2))
+REPO2 = sc.repo_dir(N2)
+for rel, body in {"docs/README.md": "# Diffs\n\nThis tool reads pull request diffs and reports the files they touch.\n",
+                  "docs/usage.txt": "Run the tool on a pull request and read the summary it prints for you.\n"}.items():
+    (REPO2 / rel).parent.mkdir(parents=True, exist_ok=True); (REPO2 / rel).write_text(body)
+sk2 = sc.load_registry()[N2]
+fn2 = {f"{m}.{f}": fmt for m, f, _w, fmt in sc._text_functions(sk2)}
+expect(fn2.get("diffp.parse_git_diff") >= {"diff", "git"}, f"T12 a parse_ function's name and parameter give its input format: {fn2}")
+expect(not sc._text_functions(skill) or all(not fmt for m, f, _w, fmt in sc._text_functions(skill) if m != "crash"),
+       "T12 tools that take free text name no format")
+g12 = sc.grade_skill(sk2)
+expect(g12["status"] == "no real inputs found" and g12.get("no_matching_inputs") and "parse_git_diff" in g12["no_matching_inputs"][0]
+       and not g12["tools"], f"T12 a diff parser is not graded on Markdown or text pages: {g12.get('status')}, {g12.get('no_matching_inputs')}")
+(REPO2 / "examples").mkdir(exist_ok=True)
+(REPO2 / "examples" / "change.diff").write_text("diff --git a/x.py b/x.py\n--- a/x.py\n+++ b/x.py\n@@ -1 +1 @@\n-a = 1\n+a = 2\n")
+g12 = sc.grade_skill(sk2)
+expect(g12["status"] == "graded" and g12["tools"]["diffp.parse_git_diff"]["grade"] == 1.0 and g12["inputs"] == ["examples/change.diff"]
+       and g12["grader"] == sc.GRADER_VERSION, f"T12 with a real .diff in the repo it is graded on that file only: {g12.get('inputs')}")
+expect(sc.FENCE_EXT.get("diff") == ".diff" and sc.FENCE_EXT.get("console") == ".log", "T12 README diff and console blocks are inputs too")
+
+# old-grader grades are redone; repairs the old grader queued on the wrong input type are voided
+gs = sc.load_grades()
+gs[N2] = {"ts": sc._now_min(), "hash": sc._tools_hash(sk2), "status": "graded", "grade": 0.0, "grader": 1,
+          "tools": {"diffp.parse_git_diff": {"tried": 3, "ok": 0, "grade": 0.0,
+                                             "fails": [{"input": "docs/README.md", "why": "empty result"}]}}}
+sc._jsave(sc.GRADES_FILE, gs)
+expect(N2 in sc._due_for_grading(sc.load_registry()), "T13 a grade from the old grader is redone")
+ts = [dict(x, queued="2026-11-01T00:00") if x.get("kind") == "fix_tool" else x
+      for x in sc._jload(sc.TASKS_FILE, []) if x.get("status") != "todo"]     # no daily cap in the way
+sc._jsave(sc.TASKS_FILE, ts)
+sc.plan_tool_fixes()
+expect(not [x for x in sc._jload(sc.TASKS_FILE, []) if x.get("kind") == "fix_tool" and x.get("skill") == N2],
+       "T13 no repair is queued from an old-grader grade (it may rest on the wrong input type)")
+bad = {"kind": "fix_tool", "skill": N2, "tool": f"{N2}/diffp.parse_git_diff", "module": "diffp", "fn": "parse_git_diff",
+       "input_name": "docs/README.md", "status": "failed", "goal": "x", "queued": "2026-11-30T04:38"}
+fair = dict(bad, input_name="examples/change.diff")
+free = dict(bad, tool=f"{N}/tidy.tidy_markdown", skill=N, module="tidy", fn="tidy_markdown", input_name="docs/intro.md")
+sc._jsave(sc.TASKS_FILE, ts + [dict(bad), dict(bad), dict(bad), fair, free])
+nv = sc.void_unfair_repairs()
+after = sc._jload(sc.TASKS_FILE, [])
+st = [x["status"] for x in after[-5:]]
+expect(nv == 3 and st[:3] == ["voided: grader fault (wrong input type)"] * 3 and st[3:] == ["failed", "failed"],
+       f"T13 only repairs of a format tool on a Markdown/text page are voided: {st}")
+expect(sc.void_unfair_repairs() == 0, "T13 voiding runs once")
+text, _ = sc.build_health_report()
+expect(f"{N2}/diffp.parse_git_diff still fails" not in text, "T13 voided repairs do not make the tool look stuck")
 
 # ---- the real skills in this repo copy grade without crashing ----
 r = sc.grade_tools(limit=3)
