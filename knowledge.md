@@ -39,3 +39,4 @@
 - 2026-12-01: Project 'Agentic Prompt Route Mapper' finished: 2 milestones, 1 failed tries, built on yizhiyanhua-ai-fireworks-tech-graph.
 - 2026-12-01: Project 'Flaky Test Pattern & Sequence Visualizer' finished: 2 milestones, 0 failed tries, built on karatelabs-karate, plantuml-plantuml.
 - 2026-12-01: Trend note: Open-weight extraction models and AI agent commit signing/verification are gaining attention in tech news.
+- 2026-12-01: Noted trend: High interest in AI inference APIs, network protocols (BBR TCP multiplexing), and developer productivity tooling.

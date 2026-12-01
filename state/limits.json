@@ -1,12 +1,12 @@
 {
-  "ts": "2026-12-01T11:30:15",
-  "run": "20261201-113010-actions",
+  "ts": "2026-12-01T13:18:55",
+  "run": "20261201-131846-actions",
   "gemini": {
     "pacific_day": "2026-12-01",
     "models": {
       "gemini-3.5-flash-lite": {
-        "calls": 3,
-        "ok": 3,
+        "calls": 7,
+        "ok": 7,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -38,7 +38,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 34,
+    "calls_today": 38,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -50,9 +50,9 @@
         "calls": 8,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4993,
-        "min_remaining": 4993,
-        "reset_in_min": 59.9
+        "remaining": 4986,
+        "min_remaining": 4986,
+        "reset_in_min": 37.8
       },
       "search": {
         "calls": 0,
@@ -64,21 +64,21 @@
       }
     },
     "actions": {
+      "search": {
+        "calls": 1,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 29,
+        "min_remaining": 29,
+        "reset_in_min": 0.9
+      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
-        "remaining": 5000,
-        "min_remaining": 5000,
-        "reset_in_min": 60.0
-      },
-      "search": {
-        "calls": 0,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 30,
-        "min_remaining": 30,
-        "reset_in_min": 1.0
+        "remaining": 4997,
+        "min_remaining": 4997,
+        "reset_in_min": 59.4
       }
     }
   },

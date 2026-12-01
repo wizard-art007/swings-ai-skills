@@ -1,0 +1,9 @@
+{
+  "ts": "2026-12-01T13:18",
+  "ok": true,
+  "seconds": 0.2,
+  "model": "qwen/qwen3.8-27b",
+  "host": "api.groq.com",
+  "reply": "OK",
+  "detail": "qwen/qwen3.8-27b at api.groq.com answered 'OK' in 0.2 s"
+}
