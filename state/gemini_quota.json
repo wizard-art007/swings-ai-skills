@@ -249,6 +249,18 @@
         "skipped": 0,
         "used_up": true
       }
+    },
+    "2026-12-01": {
+      "gemini-3.5-flash-lite": {
+        "calls": 3,
+        "ok": 3,
+        "quota_429": 0,
+        "minute_429": 0,
+        "overload": 0,
+        "other": 0,
+        "skipped": 0,
+        "used_up": false
+      }
     }
   }
 }
