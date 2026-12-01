@@ -1276,8 +1276,9 @@
         "name": "Architecture Diagram & Spec Parser",
         "goal": "Parse architecture descriptions and generate multi-engine diagram representations using archify_helper.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.arch_spec import generate_arch_diagram\n\ndef test_generate_arch_diagram():\n    spec_text = '# System Architecture\\nFrontend -> APIGateway\\nAPIGateway -> OrderService'\n    result = generate_arch_diagram(spec_text, engine='mermaid', kind='flowchart')\n    assert isinstance(result, dict)\n    assert 'diagram' in result\n    assert 'lines' in result\n    assert result['engine'] == 'mermaid'\n    assert 'APIGateway' in result['diagram'] or 'OrderService' in result['diagram']\n    assert len(result['lines']) >= 2\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T16:44"
       },
       {
         "n": 2,
@@ -1323,6 +1324,9 @@
         "to": "active",
         "why": "3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify']"
       }
+    ],
+    "skills_used": [
+      "tt-a1i-archify"
     ]
   }
 ]

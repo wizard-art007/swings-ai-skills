@@ -644,3 +644,6 @@
 - 2026-12-01 16:42 — quality: microsoft-playwright no text tools
 - 2026-12-01 16:43 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: proposed -> active (3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify'])
+- 2026-12-01 16:44 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 1: Architecture Diagram & Spec Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/arch_spec.py, tests/test_extra_arch_spec.py)
+- 2026-12-01 16:44 — agent news_scout v2: OK — Fetched tech news, saved notes on AI coding agent trends, and reviewed active experiments.
+- 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: milestone 1 'Architecture Diagram & Spec Parser' done; skills imported ['tt-a1i-archify']
