@@ -1,12 +1,12 @@
 {
-  "ts": "2026-12-01T02:16:15",
-  "run": "20261201-021409-actions",
+  "ts": "2026-12-01T05:23:00",
+  "run": "20261201-052231-actions",
   "gemini": {
     "pacific_day": "2026-11-30",
     "models": {
       "gemini-3.5-flash-lite": {
-        "calls": 57,
-        "ok": 48,
+        "calls": 69,
+        "ok": 60,
         "quota_429": 0,
         "minute_429": 9,
         "overload": 0,
@@ -88,7 +88,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 19,
+    "calls_today": 31,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 18,
-        "writes": 2,
+        "calls": 14,
+        "writes": 0,
         "limit": 5000,
-        "remaining": 4988,
-        "min_remaining": 4988,
-        "reset_in_min": 57.9
+        "remaining": 4987,
+        "min_remaining": 4987,
+        "reset_in_min": 59.5
       },
       "search": {
         "calls": 0,
@@ -118,9 +118,9 @@
         "calls": 1,
         "writes": 0,
         "limit": 30,
-        "remaining": 30,
+        "remaining": 29,
         "min_remaining": 29,
-        "reset_in_min": 1.0
+        "reset_in_min": 0.8
       },
       "core": {
         "calls": 2,
@@ -128,13 +128,13 @@
         "limit": 5000,
         "remaining": 4997,
         "min_remaining": 4997,
-        "reset_in_min": 57.5
+        "reset_in_min": 59.2
       }
     }
   },
-  "writes_last_hour": 2,
+  "writes_last_hour": 0,
   "runtime": {
-    "minutes": 2.1,
+    "minutes": 0.5,
     "budget": 30.0,
     "near_budget": false
   },
@@ -144,7 +144,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.52,
+    "skills_git_mb": 1.55,
     "big_files": [],
     "daily": {
       "checked": "2026-12-01",
@@ -154,7 +154,7 @@
       "logs_mb": 0.3
     }
   },
-  "queue_todo": 1,
+  "queue_todo": 0,
   "slowdowns": [],
   "hits": [],
   "meter_errors": 0

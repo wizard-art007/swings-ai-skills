@@ -1397,7 +1397,8 @@
     "value": 2050.643,
     "finished": "2026-12-01T05:22",
     "minutes": 0.04,
-    "estimate": 1.1
+    "estimate": 1.1,
+    "counted": true
   },
   {
     "kind": "milestone",
@@ -1411,6 +1412,7 @@
     "value": 2152.136,
     "finished": "2026-12-01T05:22",
     "minutes": 0.04,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
   }
 ]

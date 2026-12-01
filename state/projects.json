@@ -1141,11 +1141,12 @@
         "name": "Visual Documentation Generator",
         "goal": "Integrate the diagram helper to convert the extracted routing graph into Mermaid flowchart syntax for documentation output.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router_mapper import generate_map\n\ndef test_generate_map():\n    routes = ['data: sql_agent']\n    mermaid = generate_map(routes)\n    assert 'graph TD' in mermaid\n    assert 'data-->sql_agent' in mermaid.replace(' ', '')",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-01T02:14",
     "objective": "O2",
     "vendored": [
@@ -1166,6 +1167,12 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['deepset-ai-haystack', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      },
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['yizhiyanhua-ai-fireworks-tech-graph']"
       }
     ],
     "skills_used": [
@@ -1203,11 +1210,12 @@
         "name": "Generate Sequence Visualization",
         "goal": "Combine flaky test pattern analysis with PlantUML sequence diagram generation to produce visual reports.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.flaky_visualizer import generate_flaky_sequence\n\ndef test_generate_flaky_sequence():\n    actors = ['TestRunner', 'FlakyService']\n    messages = ['TestRunner -> FlakyService: invoke()', 'FlakyService --> TestRunner: timeout']\n    puml = generate_flaky_sequence(actors, messages, 'Flaky Run', True)\n    assert 'plantuml' in puml.lower() or 'actor' in puml.lower() or 'autonumber' in puml",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-01T05:22"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-01T05:22",
     "objective": "O2",
     "vendored": [
@@ -1233,10 +1241,17 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['karatelabs-karate', 'plantuml-plantuml']"
+      },
+      {
+        "ts": "2026-12-01T05:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['karatelabs-karate', 'plantuml-plantuml']"
       }
     ],
     "skills_used": [
-      "karatelabs-karate"
+      "karatelabs-karate",
+      "plantuml-plantuml"
     ]
   }
 ]
