@@ -6929,7 +6929,7 @@ def _fallback_llm(prompt, system="You are an expert software engineer."):
         if r.status_code == 429 or r.status_code >= 500:
             raise RuntimeError(f"fallback LLM {r.status_code} UNAVAILABLE")          # an outage, not a task failure
         if not r.ok:
-            raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}")
+            raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}: {_redact(r.text)[:200]}")
         text = r.json()["choices"][0]["message"]["content"] or ""
         day["ok"] += 1; _fb_run()["ok"] += 1
         return text
@@ -6956,6 +6956,34 @@ def _llm_with_fallback(prompt, system="You are an expert software engineer.", mo
         log(f"llm: Gemini unavailable ({str(e)[:80]}); the fallback provider answers this call")
         return _fallback_llm(prompt, system)
 _llm_unbudgeted = _llm_with_fallback
+
+FALLBACK_TEST_FILE = STATE_DIR / "fallback_test.json"
+
+def fallback_selftest():
+    """The 'test_fallback' switch on the Run workflow button: one tiny call to the fallback provider, and a plain
+    answer in the run's log: OK with the model's reply, or what is missing or wrong (never the key)."""
+    s = _fallback_settings()
+    rec = {"ts": _now_min(), "ok": False}
+    if not s:
+        missing = [k for k in FALLBACK_KEYS if not os.environ.get(k, "").strip()]
+        rec["detail"] = "not set up: missing " + ", ".join(missing)
+    else:
+        t0 = time.time()
+        try:
+            out = _fallback_llm("Reply with the single word OK.", system="You are a health check. Answer in one word.")
+            rec.update(ok=bool(out.strip()), seconds=round(time.time() - t0, 1), model=s["SWINGS_FALLBACK_MODEL"],
+                       host=s["SWINGS_FALLBACK_BASE_URL"].split("//")[-1].split("/")[0], reply=_redact(out.strip())[:60])
+            rec["detail"] = (f"{rec['model']} at {rec['host']} answered {rec['reply']!r} in {rec['seconds']} s"
+                             if rec["ok"] else "the provider answered with an empty reply")
+        except Exception as e:
+            rec["detail"] = _redact(f"{type(e).__name__}: {e}")[:300]
+    msg = f"fallback test: {'OK' if rec['ok'] else 'FAILED'} - {rec['detail']}"
+    log(msg)
+    syslog("info" if rec["ok"] else "warn", "llm", msg)
+    _jsave(FALLBACK_TEST_FILE, rec)
+    return rec
+
+TOOLS.register("fallback_selftest", fallback_selftest, "One tiny call to the fallback LLM provider; says OK or what is wrong.")
 
 if "_llm_allowed_before_fb" not in globals():
     _llm_allowed_before_fb = llm_allowed
@@ -7012,7 +7040,9 @@ def build_health_report(days=7):
              + (f"; flash-lite share {s['lite_share']:.0%}" if s["lite_share"] is not None else ""),
              f"- Days the stronger models ran out of quota: {s['strong_models_out_days']}",
              "- Fallback provider: " + (f"on; {fb['ok']} answers, {fb['errors']} errors this week" if fb["configured"]
-                                        else "off (no SWINGS_FALLBACK_* settings)"), ""]
+                                        else "off (no SWINGS_FALLBACK_* settings)")
+             + (lambda t: f"; last test {str(t.get('ts'))[:10]}: {'OK' if t.get('ok') else 'FAILED'}" if t else "")(_jload(FALLBACK_TEST_FILE, {})),
+             ""]
     decisions = []
     if not fb["configured"] and s["strong_models_out_days"] >= 3:
         decisions.append(f"Gemini's stronger models ran out of quota on {s['strong_models_out_days']} of the last {days} days. "
@@ -7027,7 +7057,7 @@ def build_health_report(days=7):
     return head + "\n".join(lines) + "\n" + sep + "".join(f"- {d}\n" for d in decisions) + tail, verdict
 
 HEAL_PROTECTED |= {"order_models", "_gemini_models", "_fallback_llm", "_llm_with_fallback", "llm_allowed",
-                   "_run_extras_with_budget5", "build_health_report", "_fallback_settings"}
+                   "_run_extras_with_budget5", "build_health_report", "_fallback_settings", "fallback_selftest"}
 
 # ===== Cell 41: Phase 5 - one explicit run pipeline =====
 # Step 5: until now a run was nine autopilot_cycle wrappers stacked by Cells 13-40, each adding work before or after
@@ -7074,6 +7104,8 @@ def _step_coherence_end():
 
 # (name, function, when it may run, syslog component)  -- in run order
 RUN_PIPELINE = [
+    ("fallback_test",    lambda: fallback_selftest(),
+                         lambda: os.environ.get("SWINGS_FALLBACK_TEST") == "true",            "llm"),      # Cell 40: Run workflow switch
     ("quality",          lambda: quality_step(),            None,          "quality"),      # Cell 39: grade tools, plan repairs
     ("projects.start",   lambda: projects_step(),           None,          "projects.f8"),  # Cell 35: record milestones, start a project
     ("coherence.start",  lambda: coherence_step(),          _not_colab,    "coherence"),    # Cell 34: monthly plan, charter, invariants
