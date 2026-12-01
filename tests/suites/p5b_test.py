@@ -131,6 +131,29 @@ if c15.exists():
     t = c15.read_text()
     expect(all(f"secrets.{k}" in t for k in sc.FALLBACK_KEYS), "T8 the autopilot workflow passes the three fallback secrets")
 
+# ---- the Run workflow switch: one tiny call, a plain answer ----
+for k in sc.FALLBACK_KEYS:
+    os.environ.pop(k, None)
+os.environ["SWINGS_FALLBACK_MODEL"] = "some-model"
+t = sc.fallback_selftest()
+expect(not t["ok"] and "SWINGS_FALLBACK_BASE_URL" in t["detail"] and "SWINGS_FALLBACK_API_KEY" in t["detail"]
+       and "SWINGS_FALLBACK_MODEL" not in t["detail"], f"T11 the test names exactly the missing settings: {t['detail']}")
+os.environ.update(SWINGS_FALLBACK_BASE_URL="https://llm.example.invalid/v1", SWINGS_FALLBACK_API_KEY="test-key-123")
+sc.requests.post = fake_post
+REPLY["code"] = 200
+t = sc.fallback_selftest()
+expect(t["ok"] and "some-model at llm.example.invalid answered 'fallback answer'" in t["detail"], f"T11 a working provider: {t['detail']}")
+class R404(R):
+    text = '{"error": {"message": "The model `some-model` does not exist"}}'
+sc.requests.post = lambda *a, **k: R404(404, {})
+t = sc.fallback_selftest()
+expect(not t["ok"] and "HTTP 404" in t["detail"] and "does not exist" in t["detail"] and "test-key-123" not in t["detail"],
+       f"T11 a wrong model name is reported with the provider's reason, never the key: {t['detail']}")
+sc.requests.post = plain_post
+expect(sc._jload(sc.FALLBACK_TEST_FILE, {}).get("ok") is False, "T11 the last test result is kept for the report")
+for k in sc.FALLBACK_KEYS:
+    os.environ.pop(k, None)
+
 # ---- report ----
 g = {"quota": {m: {"per_day": 20} for m in M if "lite" not in m}, "days": {}}
 for i in range(3):

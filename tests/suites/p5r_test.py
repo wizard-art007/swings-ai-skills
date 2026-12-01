@@ -43,7 +43,9 @@ CALLS.clear(); steps = sc.run_pipeline(); new = list(CALLS)
 print("     legacy:   " + " > ".join(legacy))
 print("     pipeline: " + " > ".join(new))
 expect(len(legacy) >= 18 and new == legacy, f"T1 the pipeline makes the same {len(legacy)} calls in the same order as the old stack")
-expect([s["step"] for s in steps if s["status"] == "ok"] == [n for n, *_ in sc.RUN_PIPELINE], "T1 every step ran and is recorded in order")
+expect([s["step"] for s in steps if s["status"] == "ok"] == [n for n, *_ in sc.RUN_PIPELINE if n != "fallback_test"]
+       and {s["step"]: s["status"] for s in steps}.get("fallback_test", "skipped") == "skipped",
+       "T1 every step ran and is recorded in order; the fallback test only runs when switched on")
 expect(sc._NEED_RUN.get("p5r-pipeline") == {"started": 2, "verified": 0, "routed": 0}, f"T1 need totals add up over both need steps: {sc._NEED_RUN.get('p5r-pipeline')}")
 
 # ---- in Colab the same steps are skipped as before ----
@@ -71,7 +73,7 @@ expect("work_needs" not in CALLS and "self_review" not in CALLS and
        {s["step"]: s["status"] for s in steps}["needs.before"] == "skipped", "T4 steps that need 10 minutes are skipped when time is short")
 d = sc._run_extras()
 expect(set(d["steps"]) == {n for n, *_ in sc.RUN_PIPELINE} and d["steps"]["needs.before"] == "skipped", "T5 the run log lists every step")
-expect(sc.pipeline_text().splitlines()[0].endswith("quality") and len(sc.pipeline_text().splitlines()) == len(sc.RUN_PIPELINE),
+expect("quality" in sc.pipeline_text() and len(sc.pipeline_text().splitlines()) == len(sc.RUN_PIPELINE),
        "T5 the pipeline can be read as one list")
 
 for n, f in saved.items():
