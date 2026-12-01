@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-01 14:05)
+# Notebook sync report (2026-12-01 16:27)
 
 ## Self-fixes
 
@@ -41,18 +41,22 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 39: 18 line(s) on GitHub vs 81 in the notebook; you edited this cell (will be exported)
+- Cell 36: 1 line(s) on GitHub vs 4 in the notebook; you edited this cell (will be exported)
   ```diff
-  +     ".diff": "diff patch git hunk unified changes", ".patch": "diff patch git hunk unified changes",
-  +     ".log": "log trace run execution output history",
-  + # Words that name an INPUT format. A tool whose parameter (or parse_/read_/... name) carries one is graded only on
-  + # files of that format; generic Markdown/text is for tools that take free text (fix A, 1 Dec: a diff parser had been
-  + # graded on Markdown pages).
-  -              "python": ".py", "py": ".py", "text": ".txt", "": ".txt"}
-  +              "python": ".py", "py": ".py", "text": ".txt", "": ".txt", "diff": ".diff", "patch": ".diff",
-  +              "log": ".log", "console": ".log"}
+  -     if len(last8) >= 8 and sum(1 for r in last8 if not r.get("queue_todo")) >= 6:
+  +     # fix B (1 Dec): Actions minutes are free for a public repo, so "run less often" is only advised when the skills
+  +     # repo is private (or its visibility is not known yet).
+  +     private = _jload(LIMITS_FILE, {}).get("sizes", {}).get("daily", {}).get("skills_private")
   ```
-
-## After the export
-
-- IDENTICAL
+- Cell 38: 5 line(s) on GitHub vs 152 in the notebook; you edited this cell (will be exported)
+  ```diff
+  - # Step 2: keep the core loop busy with skill work - up to 3 project proposals a day, a second work pass when a run
+  - #         has time left, and news experiments must build on at least one of the system's own skill tools.
+  + # Step 2: keep the core loop busy with skill work - up to 6 new projects a day (at most 1 a run), a second work pass
+  + #         when a run has time left, and news experiments must build on at least one of the system's own skill tools.
+  + # Fix B (1 Dec): the cap of 3 a day was hit every day by mid-morning and later runs sat idle, while 7 of 15 projects
+  - P5_PROPOSALS_PER_DAY = 3
+  - P5_PROPOSAL_ATTEMPTS_PER_DAY = 5
+  + P5_PROPOSALS_PER_DAY = 6
+  + P5_PROPOSAL_ATTEMPTS_PER_DAY = 10
+  ```

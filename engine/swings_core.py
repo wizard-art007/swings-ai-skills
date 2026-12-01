@@ -5834,7 +5834,10 @@ def schedule_advice(rows=None):
     rows = rows if rows is not None else _read_history(7)
     out = []
     last8 = rows[-8:]
-    if len(last8) >= 8 and sum(1 for r in last8 if not r.get("queue_todo")) >= 6:
+    # fix B (1 Dec): Actions minutes are free for a public repo, so "run less often" is only advised when the skills
+    # repo is private (or its visibility is not known yet).
+    private = _jload(LIMITS_FILE, {}).get("sizes", {}).get("daily", {}).get("skills_private")
+    if private is not False and len(last8) >= 8 and sum(1 for r in last8 if not r.get("queue_todo")) >= 6:
         out.append("The queue was empty in 6 or more of the last 8 runs: running every 6 hours instead of 3 "
                    "would save Actions time with no loss of work (cron `23 */6 * * *`).")
     hist = _jload(QUEUE_HISTORY_FILE, {})
@@ -6079,11 +6082,14 @@ HEAL_PROTECTED |= {"sync_status", "build_health_report", "_heal_cell"}
 
 # ===== Cell 38: Phase 5 - output and proof =====
 # Step 1 (engine side): every run reads the latest result of the tests workflow (tests.yml).
-# Step 2: keep the core loop busy with skill work - up to 3 project proposals a day, a second work pass when a run
-#         has time left, and news experiments must build on at least one of the system's own skill tools.
+# Step 2: keep the core loop busy with skill work - up to 6 new projects a day (at most 1 a run), a second work pass
+#         when a run has time left, and news experiments must build on at least one of the system's own skill tools.
+# Fix B (1 Dec): the cap of 3 a day was hit every day by mid-morning and later runs sat idle, while 7 of 15 projects
+#         were variations on one idea. Now: 6 a day spread over the runs, a novelty gate, a nudge to unused skills,
+#         and new projects pause at 80% of the daily LLM cap.
 P5_STATE = STATE_DIR / "phase5.json"            # useful-run history + the latest CI result
-P5_PROPOSALS_PER_DAY = 3
-P5_PROPOSAL_ATTEMPTS_PER_DAY = 5
+P5_PROPOSALS_PER_DAY = 6
+P5_PROPOSAL_ATTEMPTS_PER_DAY = 10
 P5_EXTRA_ROUNDS = 2                             # extra work rounds at the end of a run, while time is left
 P5_EXTRA_MIN_LEFT = 900                         # seconds a run must still have before an extra round starts
 EXP_TOOLS_OFFERED = 3
@@ -6242,6 +6248,138 @@ _build_experiment_unplanned = _experienced(lambda title, description, source_url
                                            outcome_of=lambda r: {"passed": "done", "failed": "failed"}.get((r or {}).get("status"), "skip")
                                            )(build_experiment_skilled)
 
+# =========================================== fix B: more, and more varied, projects ===========================================
+PROJECTS_PER_RUN = 1                            # new projects started in one run (spreads the day's projects out)
+NOVELTY_DAYS = 14                               # a proposal is compared with the projects of the last 14 days
+NOVELTY_SIMILARITY = 0.30                       # title+goal TF-IDF similarity above this is a near-copy (calibrated
+                                                # on the first 15 projects: 8 of 8 near-copies scored 0.31-0.70,
+                                                # the 6 distinct ones at most 0.24)
+SAME_SKILLS_MAX = 2                             # the same skill set at most twice in NOVELTY_DAYS
+PROJECT_LLM_PAUSE_AT = 0.8                      # no new project once today's LLM calls reach 80% of the cap
+RECENT_IN_PROMPT = 15
+_PROPOSE = {"force": False}
+
+def _llm_share_today():
+    return _today_usage()[1].get("calls", 0) / max(LLM_DAILY_CAP, 1)
+
+def _tool_skills(p):
+    return sorted({t.get("skill") for t in p.get("tools", []) if t.get("skill")})
+
+def unused_project_skills(inv=None):
+    """Skills with ready tools that no finished project really used and no active project plans to use."""
+    inv = inv if inv is not None else project_inventory()
+    used = set()
+    for p in load_projects():
+        if p.get("status") == "finished":
+            used |= set(p.get("skills_used") or [])
+        elif p.get("status") in ("active", "proposed"):
+            used |= set(_tool_skills(p))
+    return sorted({t["skill"] for t in inv} - used)
+
+def _recent_projects(days=NOVELTY_DAYS):
+    return [p for p in load_projects() if _days_ago(p.get("created", "")) <= days]
+
+def _text_similarity(text, others):
+    """TF-IDF cosine similarity of `text` against each of `others` (word overlap if scikit-learn is missing)."""
+    if not others:
+        return []
+    try:
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
+        X = TfidfVectorizer(stop_words="english").fit_transform(list(others) + [text])
+        return [float(x) for x in cosine_similarity(X[-1], X[:-1])[0]]
+    except ValueError:                                  # nothing but stop words
+        return [0.0] * len(others)
+    except ImportError:
+        a = _words(text)
+        return [len(a & _words(o)) / max(len(a | _words(o)), 1) for o in others]
+
+def similar_project(title, goal, days=NOVELTY_DAYS):
+    """The most similar project of the last `days` days, and the score (IDF from every project so far)."""
+    allp = load_projects()
+    recent = {id(p) for p in allp if _days_ago(p.get("created", "")) <= days}
+    sims = _text_similarity(f"{title}. {goal}", [f"{p.get('title', '')}. {p.get('goal', '')}" for p in allp])
+    best = max(((s_, p) for s_, p in zip(sims, allp) if id(p) in recent), key=lambda x: x[0], default=(0.0, None))
+    return best[1], round(best[0], 2)
+
+def novelty_problem(prop, inv):
+    """Why a (valid) proposal is not new enough, or None."""
+    p, score = similar_project(str(prop.get("title", "")), str(prop.get("goal", "")))
+    if p is not None and score > NOVELTY_SIMILARITY:
+        return (f"too similar to the recent project '{p.get('title')}' (similarity {score:.2f}, limit {NOVELTY_SIMILARITY}); "
+                "propose a different problem, not a variation")
+    skills = _tool_skills(prop)
+    same = [x for x in _recent_projects() if _tool_skills(x) == skills]
+    if len(same) >= SAME_SKILLS_MAX:
+        return (f"the skill set {skills} was already used by {len(same)} projects in the last {NOVELTY_DAYS} days; "
+                "combine different skills")
+    unused = unused_project_skills(inv)
+    if unused and not set(skills) & set(unused):
+        return f"uses none of the skills no project has used yet ({', '.join(unused)}); include at least one of them"
+    return None
+
+def _note_novelty(why):
+    st = _jload(P5_STATE, {})
+    kind = "similar" if why.startswith("too similar") else "same skills" if why.startswith("the skill set") else "no unused skill"
+    st["novelty"] = (st.get("novelty", []) + [{"ts": _now_min(), "kind": kind, "why": why[:160]}])[-100:]
+    _jsave(P5_STATE, st)
+
+if "_validate_proposal_plain" not in globals():
+    _validate_proposal_plain = _validate_proposal
+def _validate_proposal(prop, inv):
+    """F8's checks, then the novelty gate (skipped with propose_project(force=True)). A reason makes F8 retry once."""
+    why = _validate_proposal_plain(prop, inv)
+    if why or _PROPOSE.get("force"):
+        return why
+    why = novelty_problem(prop, inv)
+    if why:
+        _note_novelty(why)
+    return why
+
+if "_proposal_prompt_plain" not in globals():
+    _proposal_prompt_plain = _proposal_prompt
+def _proposal_prompt(inv, avoid, feedback=""):
+    recent = load_projects()[-RECENT_IN_PROMPT:]
+    unused = unused_project_skills(inv)
+    extra = ["", "", "RECENT PROJECTS (do NOT propose a variation of any of these; pick a problem they do not cover):"]
+    extra += [f"- {p.get('title')} [{', '.join(_tool_skills(p))}]" for p in recent] or ["- none yet"]
+    if unused:
+        extra += ["", f"SKILLS NO PROJECT HAS USED YET: {', '.join(unused)}. Your project MUST use at least one of them."]
+    return _proposal_prompt_plain(inv, avoid, "") + "\n".join(extra) + feedback
+
+if "_propose_project_plain" not in globals():
+    _propose_project_plain = propose_project
+def propose_project(force=False):
+    """F8's proposal, at most PROJECTS_PER_RUN a run and paused at 80% of the LLM cap; force=True skips fix B's rules."""
+    st = _p5_run()
+    if not force:
+        if st.get("started", 0) >= PROJECTS_PER_RUN:
+            return f"proposal limit: {PROJECTS_PER_RUN} new project per run"
+        share = _llm_share_today()
+        if share >= PROJECT_LLM_PAUSE_AT:
+            return f"proposal limit: LLM calls at {share:.0%} of the daily cap; new projects wait until tomorrow"
+    _PROPOSE["force"] = bool(force)
+    try:
+        r = _propose_project_plain(force)
+    finally:
+        _PROPOSE["force"] = False
+    if r and not str(r).startswith(("rejected", "proposal limit", "fewer")):
+        st["started"] = st.get("started", 0) + 1
+    return r
+
+def project_variety(days=7):
+    """New projects per day, novelty-gate rejections and skills really used, for the report."""
+    ps = load_projects()
+    per_day = collections.Counter(p.get("created", "")[:10] for p in ps if _days_ago(p.get("created", "")) <= days)
+    nov = [n for n in _jload(P5_STATE, {}).get("novelty", []) if _days_ago(n.get("ts", "")) <= days]
+    inv_skills = {t["skill"] for t in project_inventory()}
+    used = {s for p in ps if p.get("status") == "finished" for s in p.get("skills_used") or []}
+    return {"per_day": dict(sorted(per_day.items())), "novelty_rejected": len(nov),
+            "novelty_by_kind": dict(collections.Counter(n["kind"] for n in nov)),
+            "skills_used": len(used & inv_skills), "skills_ready": len(inv_skills), "unused": unused_project_skills()}
+
+TOOLS.register("project_variety", project_variety, "New projects per day, proposals refused as not new enough, skills never used.")
+
 # =========================================== step 2b: no idle runs ===========================================
 def _todo():
     return [t for t in _jload(TASKS_FILE, []) if t.get("status") == "todo"]
@@ -6331,6 +6469,15 @@ def _run_extras_with_p5():
     return d
 _run_extras = _run_extras_with_p5
 
+def _variety_line(days=7):
+    v = project_variety(days)
+    per = ", ".join(f"{d[5:]}: {n}" for d, n in v["per_day"].items()) or "none"
+    kinds = ", ".join(f"{k} {n}" for k, n in sorted(v["novelty_by_kind"].items()))
+    return (f"- New projects a day (limit {PROPOSALS_PER_DAY}, at most {PROJECTS_PER_RUN} a run): {per}. "
+            f"Proposals refused as not new enough: {v['novelty_rejected']}" + (f" ({kinds})" if kinds else "") +
+            f". Skills used by finished projects: {v['skills_used']} of {v['skills_ready']} ready"
+            + (f"; never used: {', '.join(v['unused'])}" if v["unused"] else ""))
+
 if "_health_report_before_p5" not in globals():
     _health_report_before_p5 = build_health_report
 def build_health_report(days=7):
@@ -6343,6 +6490,7 @@ def build_health_report(days=7):
              f"- Projects finished: {o['projects_finished_7d']} this week, {o['projects_finished']} in all",
              f"- Experiments this week: {o['experiments_7d']}, of which {o['experiments_7d_with_skills']} use a skill tool",
              f"- Skills really used by code: {o['skills_used_total']} of {o['skills_active']}",
+             _variety_line(days),
              "- Tests (CI): " + (f"run #{ci.get('run')} {ci.get('conclusion')} on {str(ci.get('when', ''))[:10]}" if ci else "no result read yet"),
              ""]
     decisions = []
@@ -6356,7 +6504,9 @@ def build_health_report(days=7):
     return head + "\n".join(lines) + "\n" + sep + "".join(f"- {d}\n" for d in decisions) + tail, verdict
 
 HEAL_PROTECTED |= {"ci_status", "build_experiment_skilled", "_vendor_imports", "_no_vendor_writes", "more_work_pass",
-                   "record_useful_run", "_cycle_with_phase5", "_run_extras_with_p5", "build_health_report"}
+                   "record_useful_run", "_cycle_with_phase5", "_run_extras_with_p5", "build_health_report",
+                   "propose_project", "_validate_proposal", "_proposal_prompt", "novelty_problem", "similar_project",
+                   "unused_project_skills", "_text_similarity"}
 
 # ===== Cell 39: Phase 5 - tool quality =====
 # Step 3: every tool is graded on REAL inputs from its skill's source repo (not the tiny inputs its own tests use);
