@@ -654,3 +654,12 @@
 - 2026-12-01 16:46 — project proj-architecture-spec-to-code-alignment: active -> finished (all 3 milestones pass; skills used ['plantuml-plantuml', 'tt-a1i-archify'])
 - 2026-12-01 16:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-architecture-spec-to-code-alignment
 - 2026-12-01 16:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-01 17:06 — quality: e2e-inc-e2e no text tools
+- 2026-12-01 17:06 — quality: plantuml-plantuml graded, grade 1.0
+- 2026-12-01 17:06 — quality: plantuml-stdlib-c4-plantuml graded, grade 1.0
+- 2026-12-01 17:06 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:08 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:08 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)

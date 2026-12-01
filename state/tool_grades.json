@@ -294,14 +294,15 @@
     ]
   },
   "e2e-inc-e2e": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "ae5c1708b0ba",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "plantuml-plantuml": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "881f71fbef8c",
     "language": "Java",
     "tools": {
@@ -312,6 +313,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -322,7 +324,7 @@
     ]
   },
   "plantuml-stdlib-c4-plantuml": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "3ba02867d3cf",
     "language": "PlantUML",
     "tools": {
@@ -345,6 +347,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "c4_generator.render_via_kroki",
       "c4_plantuml_generator.render_kroki"
