@@ -833,7 +833,7 @@
     "source": "self_review",
     "ts": "2026-11-28T19:13",
     "routed_to": "evolver",
-    "routed_at": "2026-11-28T19:13"
+    "routed_at": "2026-12-01T20:25"
   },
   {
     "id": "cd87d144",
@@ -877,7 +877,7 @@
     "source": "self_review",
     "ts": "2026-11-28T19:13",
     "routed_to": "evolver",
-    "routed_at": "2026-11-28T19:13"
+    "routed_at": "2026-12-01T20:25"
   },
   {
     "id": "c63bee0d",
@@ -896,7 +896,7 @@
     "source": "self_review",
     "ts": "2026-11-28T19:13",
     "routed_to": "evolver",
-    "routed_at": "2026-11-28T19:13"
+    "routed_at": "2026-12-01T20:25"
   },
   {
     "id": "38460568",
@@ -1067,7 +1067,9 @@
     "priority": 4.0,
     "status": "open",
     "source": "self_review",
-    "ts": "2026-12-01T20:25"
+    "ts": "2026-12-01T20:25",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-01T20:25"
   },
   {
     "id": "ab21e4b0",
@@ -1083,6 +1085,8 @@
     "priority": 2.0,
     "status": "open",
     "source": "self_review",
-    "ts": "2026-12-01T20:25"
+    "ts": "2026-12-01T20:25",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-01T20:25"
   }
 ]

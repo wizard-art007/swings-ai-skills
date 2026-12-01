@@ -673,3 +673,9 @@
 - 2026-12-01 20:25 — project: proposal rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
 - 2026-12-01 20:25 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
 - 2026-12-01 20:25 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-12-01 20:25 — self-review: capability score 95% (18/19 strong), 4 gap(s), 3 new need(s)
+- 2026-12-01 20:25 — need 4fcfce0a: internal gap routed to the evolver
+- 2026-12-01 20:25 — need ef512635: internal gap routed to the evolver
+- 2026-12-01 20:25 — need 5bbbfa8f: internal gap routed to the evolver
+- 2026-12-01 20:25 — need c63bee0d: internal gap routed to the evolver
+- 2026-12-01 20:25 — need ab21e4b0: internal gap routed to the evolver
