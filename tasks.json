@@ -1305,5 +1305,15 @@
     "input_text": "# [Visit Our Docs Portal](https://docs.pr-agent.ai/)\n",
     "why": "empty result",
     "objective": null
+  },
+  {
+    "kind": "milestone",
+    "skill": "sebastianbergmann-php-code-coverage",
+    "goal": "proj-flaky-test-pattern-coverage-delta-g milestone 1: flaky_detector",
+    "status": "todo",
+    "queued": "2026-12-01T02:14",
+    "project": "1f89751d",
+    "milestone": 1,
+    "objective": "O1"
   }
 ]

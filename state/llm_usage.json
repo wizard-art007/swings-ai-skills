@@ -95,13 +95,15 @@
     }
   },
   "2026-12-01": {
-    "calls": 2,
+    "calls": 4,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 2.8,
+    "seconds": 6.0,
     "by_purpose": {
-      "project_plan": 2
+      "project_plan": 2,
+      "memory": 1,
+      "plan": 1
     }
   }
 }

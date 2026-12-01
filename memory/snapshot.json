@@ -225,8 +225,8 @@
   },
   "objectives": {
     "O1": "active",
-    "O2": "met",
-    "O3": "met",
+    "O2": "active",
+    "O3": "active",
     "O4": "active"
   }
 }

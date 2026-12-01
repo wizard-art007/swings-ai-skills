@@ -594,3 +594,4 @@
 - 2026-12-01 02:14 — quality: queued a repair of the-pr-agent-pr-agent/pr_agent_sim.parse_git_diff (grade 0.0, 1 earlier tries)
 - 2026-12-01 02:14 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 02:14 — project proj-flaky-test-pattern-coverage-delta-g: proposed -> active (2 milestones; tools from ['affaan-m-ecc', 'sebastianbergmann-php-code-coverage'])
+- 2026-12-01 02:14 — memory: monthly summary 2026-11 written
