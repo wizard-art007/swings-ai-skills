@@ -961,6 +961,10 @@
       "src/vendor/affaan_m_ecc/agent_memory_summarizer.py",
       "src/vendor/sebastianbergmann_php_code_coverage/__init__.py",
       "src/vendor/sebastianbergmann_php_code_coverage/test_coverage_analyzer.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-flaky-test-pattern-coverage-delta-g",
+    "published": "2026-12-01T02:14",
+    "pushed": "2026-12-01T02:14",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-coverage-delta-g"
   }
 }
