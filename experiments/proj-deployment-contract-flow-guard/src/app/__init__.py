@@ -1,0 +1,1 @@
+from .pipeline_doc import generate_pipeline_bpmn

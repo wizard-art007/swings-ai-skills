@@ -432,8 +432,8 @@
   "routes": {
     "2026-12-02": {
       "strong": 15,
-      "fallback": 18,
-      "lite": 9
+      "fallback": 19,
+      "lite": 10
     }
   }
 }

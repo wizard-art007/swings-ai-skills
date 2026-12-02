@@ -1780,5 +1780,15 @@
     "project": "07ef7d4d",
     "milestone": 3,
     "objective": "O4"
+  },
+  {
+    "kind": "milestone",
+    "skill": "agents365-ai-drawio-skill",
+    "goal": "proj-deployment-contract-flow-guard milestone 1: Pipeline Flow Documentation",
+    "status": "todo",
+    "queued": "2026-12-02T14:35",
+    "project": "a715838a",
+    "milestone": 1,
+    "objective": null
   }
 ]

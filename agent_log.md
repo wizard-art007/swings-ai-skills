@@ -848,3 +848,4 @@
 - 2026-12-02 14:35 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
 - 2026-12-02 14:35 — llm: Gemini unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu); the fallback provider answers this call
 - 2026-12-02 14:35 — project proj-deployment-contract-flow-guard: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate'])
+- 2026-12-02 14:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
