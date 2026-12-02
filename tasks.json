@@ -1575,5 +1575,15 @@
     "minutes": 0.02,
     "estimate": 0.5,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "seleniumbase-seleniumbase",
+    "goal": "proj-browser-automation-trace-and-flow-v milestone 1: milestone_1_parser",
+    "status": "todo",
+    "queued": "2026-12-02T01:51",
+    "project": "0f673193",
+    "milestone": 1,
+    "objective": "O3"
   }
 ]

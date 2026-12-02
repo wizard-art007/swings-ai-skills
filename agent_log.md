@@ -767,3 +767,4 @@
 - 2026-12-02 01:50 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation)
 - 2026-12-02 01:50 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: proposed -> active (3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase'])
+- 2026-12-02 01:51 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
