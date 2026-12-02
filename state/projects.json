@@ -1688,7 +1688,7 @@
         "goal": "Combine pipeline diff parsing and BPMN model generation to create a complete deployment risk audit report.",
         "test": "import sys\nimport pytest\n\nsys.path.insert(0, 'src')\n\ndef test_audit_deployment_pipeline():\n    from app.pipeline_auditor import audit_pipeline_pr\n\n    diff_data = \"\"\"--- a/pipeline.yml\n+++ b/pipeline.yml\n@@ -1,3 +1,5 @@\n - step: lint\n - step: unit_tests\n+- step: security_audit\n+- step: publish_package\n\"\"\"\n    report = audit_pipeline_pr(diff_data, base_steps=[\"lint\", \"unit_tests\"])\n    assert \"bpmn_xml\" in report\n    assert report[\"added_step_count\"] == 2\n    assert report[\"risk_level\"] in [\"LOW\", \"MEDIUM\", \"HIGH\"]\n    assert report[\"bpmn_xml\"].startswith(\"<\")",
         "status": "todo",
-        "tries": 1
+        "tries": 4
       }
     ],
     "status": "active",

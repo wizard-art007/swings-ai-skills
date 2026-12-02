@@ -831,3 +831,17 @@
 - 2026-12-02 09:05 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-12-02 09:07 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
 - 2026-12-02 09:07 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 11:34 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:34 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.35, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:35 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:35 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:40 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:41 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-02 11:44 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:47 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-02 11:47 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-12-02 11:49 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:49 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:49 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
