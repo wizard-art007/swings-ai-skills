@@ -876,3 +876,8 @@
 - 2026-12-02 17:18 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-12-02 20:17 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
 - 2026-12-02 20:17 — need ce7df699: the review found 'Publisher agent untested and potentially blocking deployment' again (publisher:errors); evidence added, no new need
+- 2026-12-02 20:17 — self-review: capability score 100% (19/19 strong), 5 gap(s), 4 new need(s)
+- 2026-12-02 20:17 — need fde9e324: knowledge gap routed to the builder
+- 2026-12-02 20:17 — need 58a2db88: internal gap routed to the evolver
+- 2026-12-02 20:17 — need 9917fac4: internal gap routed to the evolver
+- 2026-12-02 20:17 — need 644cd0f2: internal gap routed to the evolver

@@ -1310,7 +1310,9 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-02T20:17",
-    "key": null
+    "key": null,
+    "routed_to": "builder",
+    "routed_at": "2026-12-02T20:17"
   },
   {
     "id": "58a2db88",
@@ -1327,7 +1329,9 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-02T20:17",
-    "key": null
+    "key": null,
+    "routed_to": "evolver",
+    "routed_at": "2026-12-02T20:17"
   },
   {
     "id": "9917fac4",
@@ -1344,7 +1348,9 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-02T20:17",
-    "key": "builder:other"
+    "key": "builder:other",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-02T20:17"
   },
   {
     "id": "644cd0f2",
@@ -1361,6 +1367,8 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-02T20:17",
-    "key": "maintainer:errors"
+    "key": "maintainer:errors",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-02T20:17"
   }
 ]
