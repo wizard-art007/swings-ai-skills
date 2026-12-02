@@ -1602,11 +1602,12 @@
         "name": "milestone_2_pipeline_diagram",
         "goal": "Generate workflow diagrams visualizing the pipeline failure route and impacted components.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import generate_failure_diagram\ndef test_generate_failure_diagram():\n    spec = {'nodes': [{'id': 'deploy', 'label': 'Deploy'}], 'edges': []}\n    diag = generate_failure_diagram(spec)\n    assert 'graph' in diag.lower() or 'class' in diag.lower() or 'mermaid' in diag.lower()",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T05:28"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-02T05:27",
     "objective": null,
     "vendored": [
@@ -1632,11 +1633,18 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      },
+      {
+        "ts": "2026-12-02T05:28",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
       }
     ],
     "skills_used": [
       "deepset-ai-haystack",
-      "the-pr-agent-pr-agent"
+      "the-pr-agent-pr-agent",
+      "yizhiyanhua-ai-fireworks-tech-graph"
     ]
   }
 ]
