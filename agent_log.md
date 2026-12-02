@@ -881,3 +881,6 @@
 - 2026-12-02 20:17 — need 58a2db88: internal gap routed to the evolver
 - 2026-12-02 20:17 — need 9917fac4: internal gap routed to the evolver
 - 2026-12-02 20:17 — need 644cd0f2: internal gap routed to the evolver
+- 2026-12-02 20:17 — events: tidied 3 duplicate or stuck event(s)
+- 2026-12-02 20:17 — agent news_scout v2: OK — Fetched tech news, saved notes on post-quantum crypto and AI trends, and reviewed current items within constraints.
+- 2026-12-02 20:18 — exp/flaky-test-pattern-detector-capability-g: 'experiment flaky-test-pattern-detector-capability-g' FAILED after 3 attempts — nothing changed

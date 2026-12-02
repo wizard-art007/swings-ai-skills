@@ -1311,5 +1311,33 @@
     "published": "2026-12-02T17:18",
     "pushed": "2026-12-02T17:18",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-contract-flow-guard"
+  },
+  "flaky-test-pattern-detector-capability-g": {
+    "title": "Flaky Test Pattern Detector capability gap",
+    "description": "Design and run an experiment to define detection heuristics for flaky tests to close the O1 gap.",
+    "source_url": "",
+    "status": "failed",
+    "created": "2026-12-02T20:18",
+    "kind": "experiment",
+    "skills": [],
+    "tools_offered": [
+      "plantuml-plantuml/flake_hunter",
+      "karatelabs-karate/karate_sim",
+      "seleniumbase-seleniumbase/skill_diagram"
+    ],
+    "files": [
+      "README.md",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/seleniumbase_seleniumbase/__init__.py",
+      "src/vendor/seleniumbase_seleniumbase/skill_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/offline_calculator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/flake_hunter.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ]
   }
 }
