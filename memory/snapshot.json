@@ -132,9 +132,9 @@
       "capability check passes"
     ],
     "c6aea0cd": [
-      "parked",
+      "building",
       "Missing Flake Hunter",
-      "no repo passes the hard rules for ['flaky test detector', 'flaky test analyzer', 'flaky test', 'flaky test']"
+      "no repo on GitHub; tool task on plantuml-plantuml built from our project proj-ci-test-flake-architecture-visualiz (similarity 0.30)"
     ],
     "345d80bd": [
       "parked",
