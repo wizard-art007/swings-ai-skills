@@ -1182,5 +1182,41 @@
     "published": "2026-12-02T01:51",
     "pushed": "2026-12-02T01:51",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-browser-automation-trace-and-flow-v"
+  },
+  "proj-openheart-drawio-pipeline-visualize": {
+    "title": "OpenHeart DrawIO Pipeline Visualizer",
+    "description": "Combine OpenHeart diagram description parsing and Next-AI-DrawIO diagram source generation to build a robust deployment pipeline visualizer.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "ahmadhassan-bted-openheart",
+      "dayuanjiang-next-ai-draw-io"
+    ],
+    "milestones": [
+      {
+        "name": "Pipeline Description Parser",
+        "done": true
+      },
+      {
+        "name": "Multi-Format Pipeline Diagram Generator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T02:35",
+    "finished": "2026-12-02T02:35",
+    "objective": "O3",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/pipeline_generator.py",
+      "src/app/__init__.py",
+      "src/app/pipeline_parser.py",
+      "src/vendor/dayuanjiang_next_ai_draw_io/__init__.py",
+      "src/vendor/dayuanjiang_next_ai_draw_io/next_ai_draw_io_helper.py",
+      "src/vendor/ahmadhassan_bted_openheart/__init__.py",
+      "src/vendor/ahmadhassan_bted_openheart/openheart_helper.py"
+    ]
   }
 }

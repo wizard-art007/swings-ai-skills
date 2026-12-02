@@ -790,3 +790,6 @@
 - 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
 - 2026-12-02 02:35 — project/proj-openheart-drawio-pipeline-visualize: 'proj-openheart-drawio-pipeline-visualize milestone 1: Pipeline Description Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/pipeline_parser.py)
 - 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: milestone 1 'Pipeline Description Parser' done; skills imported []
+- 2026-12-02 02:35 — project/proj-openheart-drawio-pipeline-visualize: 'proj-openheart-drawio-pipeline-visualize milestone 2: Multi-Format Pipeline Diagram Generator' PASSED on attempt 2 (src/app/pipeline_generator.py)
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: milestone 2 'Multi-Format Pipeline Diagram Generator' done; skills imported ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: active -> finished (all 2 milestones pass; skills used ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])
