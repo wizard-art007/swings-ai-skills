@@ -1770,11 +1770,12 @@
         "name": "Integrated Deployment Report",
         "goal": "Combine pipeline flow documentation and contract validation into a single report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.deployment_report import generate_deployment_report\n\ndef test_generate_deployment_report():\n    pipeline_desc = \"Start -> Build -> Test -> Deploy -> End\"\n    contracts = [\n        {\"name\": \"health_check\", \"actual\": {\"status\": \"ok\"}, \"expected\": {\"status\": \"ok\"}},\n        {\"name\": \"user_api\", \"actual\": {\"id\": 1, \"name\": \"test\"}, \"expected\": {\"id\": \"?\", \"name\": \"test\"}}\n    ]\n    report = generate_deployment_report(pipeline_desc, contracts)\n    assert \"bpmn\" in report\n    assert \"contracts\" in report\n    assert report[\"contracts\"][\"health_check\"][\"valid\"] is True\n    assert report[\"contracts\"][\"user_api\"][\"valid\"] is True\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T17:18"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-02T14:35",
     "objective": null,
     "vendored": [
@@ -1800,6 +1801,12 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate']"
+      },
+      {
+        "ts": "2026-12-02T17:18",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['agents365-ai-drawio-skill', 'karatelabs-karate']"
       }
     ],
     "skills_used": [

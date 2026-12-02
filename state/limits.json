@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-02T14:38:18",
-  "run": "20261202-143524-actions",
+  "ts": "2026-12-02T17:18:44",
+  "run": "20261202-171830-actions",
   "gemini": {
     "pacific_day": "2026-12-02",
     "models": {
@@ -35,8 +35,8 @@
         "used_up": true
       },
       "gemini-3.5-flash-lite": {
-        "calls": 29,
-        "ok": 28,
+        "calls": 31,
+        "ok": 30,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 1,
@@ -88,7 +88,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 93,
+    "calls_today": 97,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 8,
+        "calls": 11,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4993,
-        "min_remaining": 4993,
-        "reset_in_min": 57.1
+        "remaining": 4990,
+        "min_remaining": 4990,
+        "reset_in_min": 59.8
       },
       "search": {
         "calls": 0,
@@ -114,14 +114,6 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 1,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 29,
-        "min_remaining": 29,
-        "reset_in_min": 0.7
-      },
       "core": {
         "calls": 2,
         "writes": 0,
@@ -129,12 +121,20 @@
         "remaining": 4999,
         "min_remaining": 4999,
         "reset_in_min": 60.0
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 2.9,
+    "minutes": 0.2,
     "budget": 30.0,
     "near_budget": false
   },
@@ -154,15 +154,8 @@
       "logs_mb": 0.2
     }
   },
-  "queue_todo": 1,
-  "slowdowns": [
-    {
-      "ts": "2026-12-02T14:35:26",
-      "limit": "gemini daily quota",
-      "skipped": "gemini-3.5-flash skipped until midnight Pacific",
-      "quota": 20
-    }
-  ],
+  "queue_todo": 0,
+  "slowdowns": [],
   "hits": [],
   "meter_errors": 0
 }
