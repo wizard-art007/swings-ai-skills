@@ -811,3 +811,6 @@
 - 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 05:28 — project/proj-pipeline-failure-impact-route-audit: 'proj-pipeline-failure-impact-route-audit milestone 1: milestone_1_diff_and_route' PASSED on attempt 1 (src/app/auditor.py)
 - 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: milestone 1 'milestone_1_diff_and_route' done; skills imported ['deepset-ai-haystack', 'the-pr-agent-pr-agent']
+- 2026-12-02 05:28 — project/proj-pipeline-failure-impact-route-audit: 'proj-pipeline-failure-impact-route-audit milestone 2: milestone_2_pipeline_diagram' PASSED on attempt 1 (src/app/auditor.py)
+- 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: milestone 2 'milestone_2_pipeline_diagram' done; skills imported ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']
+- 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: active -> finished (all 2 milestones pass; skills used ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph)

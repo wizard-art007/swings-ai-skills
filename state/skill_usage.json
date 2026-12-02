@@ -1,11 +1,11 @@
 {
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "used": 9,
-    "success": 5
+    "used": 10,
+    "success": 6
   },
   "deepset-ai-haystack": {
-    "used": 8,
-    "success": 8
+    "used": 9,
+    "success": 9
   },
   "juliusbrussee-caveman": {
     "used": 7,
@@ -48,8 +48,8 @@
     "success": 8
   },
   "the-pr-agent-pr-agent": {
-    "used": 6,
-    "success": 6
+    "used": 7,
+    "success": 7
   },
   "ahmedkhaleel2004-gitdiagram": {
     "used": 1,

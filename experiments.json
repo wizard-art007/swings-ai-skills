@@ -1222,5 +1222,43 @@
     "published": "2026-12-02T02:35",
     "pushed": "2026-12-02T02:35",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-openheart-drawio-pipeline-visualize"
+  },
+  "proj-pipeline-failure-impact-route-audit": {
+    "title": "Pipeline Failure Impact & Route Auditor",
+    "description": "Analyze git diffs of deployment publish pipelines, parse error logs, and route incidents to the appropriate remediation agent workflow with visual diagrams.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "deepset-ai-haystack",
+      "the-pr-agent-pr-agent",
+      "yizhiyanhua-ai-fireworks-tech-graph"
+    ],
+    "milestones": [
+      {
+        "name": "milestone_1_diff_and_route",
+        "done": true
+      },
+      {
+        "name": "milestone_2_pipeline_diagram",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T05:27",
+    "finished": "2026-12-02T05:28",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/auditor.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/__init__.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/diagram_helper.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py"
+    ]
   }
 }

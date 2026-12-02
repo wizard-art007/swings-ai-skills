@@ -1670,10 +1670,14 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-failure-impact-route-audit milestone 2: milestone_2_pipeline_diagram",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T05:28",
     "project": "69fce173",
     "milestone": 2,
-    "objective": null
+    "objective": null,
+    "value": 1633.469,
+    "finished": "2026-12-02T05:28",
+    "minutes": 0.05,
+    "estimate": 1.0
   }
 ]
