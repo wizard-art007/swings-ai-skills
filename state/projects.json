@@ -1439,8 +1439,9 @@
         "name": "milestone_2_generator",
         "goal": "Convert structured browser steps into both Mermaid and PlantUML diagrams using SeleniumBase and Taste Skill tools.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import generate_browser_diagram\n\ndef test_generate_browser_diagram():\n    spec = {'steps': ['Open login', 'Submit form', 'Check dashboard']}\n    diagram = generate_browser_diagram(spec, format='mermaid')\n    assert isinstance(diagram, str)\n    assert len(diagram) > 0\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
       },
       {
         "n": 3,
@@ -1484,6 +1485,9 @@
         "why": "3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
       }
     ],
-    "skills_used": []
+    "skills_used": [
+      "leonxlnx-taste-skill",
+      "seleniumbase-seleniumbase"
+    ]
   }
 ]

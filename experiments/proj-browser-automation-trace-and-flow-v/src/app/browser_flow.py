@@ -1,10 +1,11 @@
 """
-Browser Automation Trace and Flow Visualizer - Milestone 1 Parser & Milestone 2 Generator
-Parses browser automation test step descriptions into a structured flow specification
-and converts structured browser steps into Mermaid and PlantUML diagrams.
+Browser Automation Trace and Flow Visualizer - Milestone 1 Parser, Milestone 2 Generator, & Milestone 3 Exporter
+Parses browser automation test step descriptions into a structured flow specification,
+converts structured browser steps into Mermaid and PlantUML diagrams, and provides
+an execution bundle export containing spec, diagram source, and Kroki URL.
 """
 
-from vendor.leonxlnx_taste_skill.taste_diagram import description_to_mermaid
+from vendor.leonxlnx_taste_skill.taste_diagram import description_to_mermaid, render_via_kroki as taste_render_kroki
 from vendor.seleniumbase_seleniumbase.skill_diagram import text_to_diagram
 
 
@@ -115,4 +116,40 @@ def generate_browser_diagram(spec: dict, format: str = 'mermaid') -> str:
     else:
         # Default to mermaid for unknown formats
         return generate_browser_diagram(spec, format='mermaid')
+
+
+def export_test_bundle(description: str) -> dict:
+    """
+    Provide a complete pipeline that packages browser test specifications,
+    encoded diagram source, and an encoded Kroki URL into an execution bundle.
+    
+    Args:
+        description: A string description of the browser test steps.
+        
+    Returns:
+        A dict containing 'spec', 'mermaid_source', and 'kroki_url'.
+    """
+    # 1. Parse description into structured flow specification
+    spec = parse_browser_steps(description)
+    
+    # 2. Generate Mermaid diagram source from the specification
+    mermaid_source = generate_browser_diagram(spec, format='mermaid')
+    
+    # 3. Generate Kroki URL using the vendor render function
+    kroki_url = ""
+    if mermaid_source:
+        try:
+            kroki_url = taste_render_kroki(mermaid_source, format='svg')
+        except Exception:
+            try:
+                from vendor.seleniumbase_seleniumbase.skill_diagram import render_via_kroki as sb_render_kroki
+                kroki_url = sb_render_kroki(mermaid_source, diagram_type='mermaid', format_type='svg')
+            except Exception:
+                kroki_url = ""
+                
+    return {
+        "spec": spec,
+        "mermaid_source": mermaid_source,
+        "kroki_url": kroki_url
+    }
 
