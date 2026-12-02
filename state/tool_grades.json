@@ -589,5 +589,29 @@
     "language": "TypeScript",
     "tools": {},
     "status": "no text tools"
+  },
+  "appium-appium": {
+    "ts": "2026-12-02T00:41",
+    "hash": "e3b0c44298fc",
+    "language": "TypeScript",
+    "tools": {},
+    "grader": 2,
+    "status": "no text tools"
+  },
+  "builderio-agent-native": {
+    "ts": "2026-12-02T00:41",
+    "hash": "e3b0c44298fc",
+    "language": "TypeScript",
+    "tools": {},
+    "grader": 2,
+    "status": "no text tools"
+  },
+  "testsprite-testsprite-cli": {
+    "ts": "2026-12-02T00:41",
+    "hash": "e3b0c44298fc",
+    "language": "TypeScript",
+    "tools": {},
+    "grader": 2,
+    "status": "no text tools"
   }
 }

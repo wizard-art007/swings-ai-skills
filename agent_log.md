@@ -699,3 +699,46 @@
 - 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:39 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-12-02 00:39 — scout: weights learned {'popularity': 21.1, 'activity': 17.2, 'health': 13.7, 'license': 8.7, 'fit': 19.0, 'usefulness': 13.7, 'language': 6.5}
+- 2026-12-02 00:39 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-12-02 00:41 — scout: new skill builderio-agent-native (ai_agents, score 78.7)
+- 2026-12-02 00:41 — scout: new skill testsprite-testsprite-cli (qa_testing, score 71.4)
+- 2026-12-02 00:41 — scout: new skill appium-appium (qa_testing, score 68.0)
+- 2026-12-02 00:41 — scout: {'added': ['builderio-agent-native', 'testsprite-testsprite-cli', 'appium-appium'], 'archived': [], 'cutoff': 63.1, 'active': 30}
+- 2026-12-02 00:41 — quality: appium-appium no text tools
+- 2026-12-02 00:41 — quality: builderio-agent-native no text tools
+- 2026-12-02 00:41 — quality: testsprite-testsprite-cli no text tools
+- 2026-12-02 00:41 — project: proposal attempt 1 rejected (reply was not valid JSON)
+- 2026-12-02 00:41 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:41 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:41 — builderio-agent-native: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/agent_native_sim.py, tests/test_agent_native_sim.py)
+- 2026-12-02 00:41 — testsprite-testsprite-cli: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 2 (scripts/testsprite_sim.py, tests/test_testsprite_sim.py)
+- 2026-12-02 00:42 — appium-appium: 'a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests' PASSED on attempt 1 (scripts/appium_simulator.py, tests/test_appium_simulator.py)
+- 2026-12-02 00:42 — agent news_scout v2: OK — Fetched tech news once, saved trend notes regarding data protocols and cloud storage updates, and checked existing experiments.
+- 2026-12-02 00:42 — testsprite-testsprite-cli: SKILL.md improved
+- 2026-12-02 00:42 — appium-appium: SKILL.md improved
+- 2026-12-02 00:42 — builderio-agent-native: SKILL.md improved
+- 2026-12-02 00:42 — agent maintainer: ran the task queue directly (no LLM call needed)
+- 2026-12-02 00:42 — need b5c81ace: parked -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 714cbb6e: parked -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 4fcfce0a: open -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 26f307b0: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need 0a9795fe: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need ab21e4b0: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need 881bdbc1: open -> closed (by design: architect runs only when asked (agent.needed))
+- 2026-12-02 00:42 — need 5bbbfa8f: open -> closed (by design: architect runs only when asked (agent.needed))
+- 2026-12-02 00:42 — need 38460568: open -> merged (same problem as need ef512635 (publisher:repeated_call))
+- 2026-12-02 00:42 — need 2a9b20d4: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need cd87d144: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need a7aec2d3: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need f49e51e1: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need 4524e692: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — needs cleanup: 9 merged, 5 closed (7 groups)
+- 2026-12-02 00:42 — need 2ebc0572: open -> closed (resolved: no repeated call in the 8 news_scout runs since 2026-11-30T13:46)
+- 2026-12-02 00:42 — projects: proj-agentic-qa-suite-budget-trace-inspe graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agentic-qa-suite-budget-trace-inspe
+- 2026-12-02 00:42 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-qa-suite-budget-trace-inspe
+- 2026-12-02 00:42 — plan: objective O2 met (projects_graduated = 6, target 6.0)
+- 2026-12-02 00:42 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:42 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:42 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)

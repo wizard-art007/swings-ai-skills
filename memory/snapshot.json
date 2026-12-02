@@ -1,32 +1,35 @@
 {
   "skills": {
-    "plantuml-plantuml": 82.7,
-    "yizhiyanhua-ai-fireworks-tech-graph": 75.0,
-    "agents365-ai-drawio-skill": 84.0,
-    "plantuml-stdlib-c4-plantuml": 72.6,
-    "ahmadhassan-bted-openheart": 64.4,
-    "tt-a1i-archify": 85.2,
+    "plantuml-plantuml": 78.9,
+    "yizhiyanhua-ai-fireworks-tech-graph": 74.2,
+    "agents365-ai-drawio-skill": 83.3,
+    "plantuml-stdlib-c4-plantuml": 70.7,
+    "ahmadhassan-bted-openheart": 63.9,
+    "tt-a1i-archify": 86.8,
     "affaan-m-ecc": 80.1,
-    "microsoft-playwright": 82.2,
-    "mermaid-js-mermaid": 78.0,
-    "leonxlnx-taste-skill": 78.0,
-    "seleniumbase-seleniumbase": 76.8,
-    "deepset-ai-haystack": 78.8,
-    "juliusbrussee-caveman": 80.5,
-    "drawdb-io-drawdb": 63.5,
-    "sebastianbergmann-php-code-coverage": 70.4,
-    "dayuanjiang-next-ai-draw-io": 78.4,
-    "sickn33-agentic-awesome-skills": 78.3,
-    "e2e-inc-e2e": 78.3,
-    "ahmedkhaleel2004-gitdiagram": 68.9,
-    "browser-use-browser-use": 77.8,
-    "web-infra-dev-midscene": 76.5,
-    "the-pr-agent-pr-agent": 79.5,
-    "google-artemis": 72.8,
-    "nousresearch-hermes-agent": 78.9,
-    "cypress-io-cypress": 72.0,
+    "microsoft-playwright": 79.5,
+    "mermaid-js-mermaid": 76.3,
+    "leonxlnx-taste-skill": 78.1,
+    "seleniumbase-seleniumbase": 76.0,
+    "deepset-ai-haystack": 78.3,
+    "juliusbrussee-caveman": 81.3,
+    "drawdb-io-drawdb": 63.1,
+    "sebastianbergmann-php-code-coverage": 70.3,
+    "dayuanjiang-next-ai-draw-io": 76.8,
+    "sickn33-agentic-awesome-skills": 77.5,
+    "e2e-inc-e2e": 77.4,
+    "ahmedkhaleel2004-gitdiagram": 67.8,
+    "browser-use-browser-use": 77.3,
+    "web-infra-dev-midscene": 75.6,
+    "the-pr-agent-pr-agent": 81.6,
+    "google-artemis": 67.8,
+    "nousresearch-hermes-agent": 79.9,
+    "cypress-io-cypress": 71.1,
     "thedotmack-claude-mem": 77.4,
-    "karatelabs-karate": 70.8
+    "karatelabs-karate": 75.9,
+    "builderio-agent-native": 78.7,
+    "testsprite-testsprite-cli": 71.4,
+    "appium-appium": 68.0
   },
   "archived": {
     "ashishps1-awesome-low-level-design": "score 50.8 < cut-off 66.0",
@@ -73,15 +76,15 @@
     }
   },
   "weights": {
-    "popularity": 21.7,
-    "activity": 17.8,
-    "health": 13.1,
-    "license": 9.0,
-    "fit": 19.1,
-    "usefulness": 12.2,
-    "language": 7.2
+    "popularity": 21.1,
+    "activity": 17.2,
+    "health": 13.7,
+    "license": 8.7,
+    "fit": 19.0,
+    "usefulness": 13.7,
+    "language": 6.5
   },
-  "weights_why": "learned from 21 skills: {'popularity': -0.39, 'activity': -0.7, 'health': -0.26, 'license': -0.16, 'fit': 0.55, 'language': -0.31}",
+  "weights_why": "learned from 27 skills: {'popularity': -0.64, 'activity': -0.64, 'health': 0.6, 'license': -0.26, 'fit': -0.07, 'language': -0.69}",
   "needs": {
     "f1c410f5": [
       "parked",
@@ -99,9 +102,9 @@
       "capability check passes"
     ],
     "b5c81ace": [
-      "parked",
+      "closed",
       "Publisher Daily Repository Limit Reached",
-      "not a tool"
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "b3e3c2b0": [
       "closed",
@@ -144,34 +147,34 @@
       "not a tool"
     ],
     "714cbb6e": [
-      "parked",
+      "closed",
       "Publisher Daily Repository Limit Reached",
-      "repeats parked need b5c81ace; no new evidence"
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "2a9b20d4": [
-      "parked",
+      "merged",
       "Flaky Test Pattern Detector Capability Gap",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "2ebc0572": [
-      "open",
+      "closed",
       "Agent Step Limits and Infinite Loops in News Scout and Evolver",
-      ""
+      "resolved: no repeated call in the 8 news_scout runs since 2026-11-30T13:46"
     ],
     "881bdbc1": [
-      "open",
+      "closed",
       "Zero Success Rate and Runs for Architect Agent",
-      ""
+      "by design: architect runs only when asked (agent.needed)"
     ],
     "4fcfce0a": [
-      "open",
+      "closed",
       "Publisher Exceeds Daily Repository Creation Limit",
-      ""
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "cd87d144": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector Capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "ef512635": [
       "open",
@@ -184,29 +187,29 @@
       ""
     ],
     "38460568": [
-      "open",
+      "merged",
       "Publisher agent loops on list_experiments",
-      ""
+      "same problem as need ef512635 (publisher:repeated_call)"
     ],
     "a7aec2d3": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "26f307b0": [
-      "open",
+      "merged",
       "News scout agent loops on fetch_news",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ],
     "f49e51e1": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "0a9795fe": [
-      "open",
+      "merged",
       "News scout agent repeating identical fetch tool calls",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ],
     "ce7df699": [
       "open",
@@ -214,19 +217,19 @@
       ""
     ],
     "4524e692": [
-      "parked",
+      "merged",
       "Flaky Test Pattern Detector Missing",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "5bbbfa8f": [
-      "open",
+      "closed",
       "Architect Agent Inactivity",
-      ""
+      "by design: architect runs only when asked (agent.needed)"
     ],
     "ab21e4b0": [
-      "open",
+      "merged",
       "News Scout Infinite Loop Loop/Repetition",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ]
   },
   "heals": {},
@@ -240,7 +243,7 @@
   },
   "objectives": {
     "O1": "active",
-    "O2": "active",
+    "O2": "met",
     "O3": "active",
     "O4": "active"
   }
