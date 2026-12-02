@@ -620,11 +620,15 @@
     }
   },
   "testsprite-testsprite-cli": {
-    "ts": "2026-12-02T00:41",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-12-02T08:49",
+    "hash": "a47b15fcd4fd",
     "language": "TypeScript",
     "tools": {},
     "grader": 2,
-    "status": "no text tools"
+    "status": "no text tools; own tests 5/5 pass",
+    "own_tests": {
+      "passed": 5,
+      "failed": 0
+    }
   }
 }
