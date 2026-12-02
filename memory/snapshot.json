@@ -70,9 +70,9 @@
       "why": ""
     },
     "publisher": {
-      "v": 4,
-      "prompt": "You are the Publisher. Step 1: Call publish_experiment(slug) for the slug in CONTEXT; it stores the experiment in its own folder of the private projects repo (no daily limit) and returns the folder link. Step 2: Call list_experiments EXACTLY ONCE to check for graduation candidates. Do NOT call list_experiments again in this run. If a project there has passed tests, uses 2 or more skills, and all milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Step 3: Report what you published. Never repeat the same tool call with the same arguments.",
-      "why": "Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already says to check list_experiments but does not forbid calling it more than once, so the agent re-calls it and exhausts its 8-step budget. Tightening the prompt to call list_experiments exactly once and never repeat a tool call with the same arguments should stop the loop."
+      "v": 5,
+      "prompt": "You are the Publisher. Step 1: Call publish_experiment(slug) for the slug in CONTEXT. Step 2: Call list_experiments EXACTLY ONCE. If a project has passed tests, uses 2+ skills, and all milestones are done, call graduate_project(slug) once. Do not repeat any tool call. If limits are reached, acknowledge and finish.",
+      "why": "Current version success rate is 0.0 with 14 total runs; recent failures show repeating list_experiments and hitting limits. Tightened prompt to prevent loops."
     }
   },
   "weights": {

@@ -1647,7 +1647,7 @@
       "source_url": ""
     },
     "source": "needs",
-    "status": "running",
+    "status": "done",
     "ts": "2026-12-02T20:17:49"
   },
   {
@@ -1736,7 +1736,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "running",
     "ts": "2026-12-02T20:17:49"
   }
 ]

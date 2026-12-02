@@ -884,3 +884,7 @@
 - 2026-12-02 20:17 — events: tidied 3 duplicate or stuck event(s)
 - 2026-12-02 20:17 — agent news_scout v2: OK — Fetched tech news, saved notes on post-quantum crypto and AI trends, and reviewed current items within constraints.
 - 2026-12-02 20:18 — exp/flaky-test-pattern-detector-capability-g: 'experiment flaky-test-pattern-detector-capability-g' FAILED after 3 attempts — nothing changed
+- 2026-12-02 20:18 — agent builder v1: FAIL — Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

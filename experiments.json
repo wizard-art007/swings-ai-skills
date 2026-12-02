@@ -1338,6 +1338,7 @@
       "src/vendor/plantuml_plantuml/flake_hunter.py",
       "src/vendor/plantuml_plantuml/class_diagram_generator.py",
       "src/vendor/plantuml_plantuml/sequence_generator.py"
-    ]
+    ],
+    "objective": "O4"
   }
 }
