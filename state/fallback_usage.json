@@ -39,14 +39,14 @@
     }
   },
   "2026-12-02": {
-    "calls": 49,
-    "ok": 28,
+    "calls": 50,
+    "ok": 29,
     "errors": 21,
     "by_purpose": {
       "project_plan": 10,
       "milestone": 32,
       "self_review": 1,
-      "agent:evolver": 6
+      "agent:evolver": 7
     }
   }
 }

@@ -113,11 +113,11 @@
     }
   },
   "2026-12-02": {
-    "calls": 115,
+    "calls": 116,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 2335.9,
+    "seconds": 2336.7,
     "by_purpose": {
       "project_plan": 18,
       "write_tool": 5,
@@ -128,7 +128,7 @@
       "agent:builder": 5,
       "self_review": 1,
       "experiment": 3,
-      "agent:evolver": 6
+      "agent:evolver": 7
     }
   }
 }
