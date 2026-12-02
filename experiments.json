@@ -1306,6 +1306,10 @@
       "src/vendor/agents365_ai_drawio_skill/__init__.py",
       "src/vendor/agents365_ai_drawio_skill/bpmn_generator.py",
       "src/vendor/agents365_ai_drawio_skill/diagram_helper.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-deployment-contract-flow-guard",
+    "published": "2026-12-02T17:18",
+    "pushed": "2026-12-02T17:18",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-contract-flow-guard"
   }
 }
