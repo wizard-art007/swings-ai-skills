@@ -808,3 +808,4 @@
 - 2026-12-02 05:27 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
 - 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 05:27 — project proj-pipeline-failure-impact-route-audit: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
