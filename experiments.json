@@ -1264,5 +1264,48 @@
     "published": "2026-12-02T05:28",
     "pushed": "2026-12-02T05:28",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-failure-impact-route-audit"
+  },
+  "proj-deployment-contract-flow-guard": {
+    "title": "Deployment Contract & Flow Guard",
+    "description": "Automate the generation of visual deployment flow documentation and API contract validation reports from a single pipeline description.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "agents365-ai-drawio-skill",
+      "karatelabs-karate"
+    ],
+    "milestones": [
+      {
+        "name": "Pipeline Flow Documentation",
+        "done": true
+      },
+      {
+        "name": "API Contract Validation",
+        "done": true
+      },
+      {
+        "name": "Integrated Deployment Report",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T14:35",
+    "finished": "2026-12-02T17:18",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/deployment_report.py",
+      "src/app/contract_guard.py",
+      "src/app/pipeline_doc.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/agents365_ai_drawio_skill/__init__.py",
+      "src/vendor/agents365_ai_drawio_skill/bpmn_generator.py",
+      "src/vendor/agents365_ai_drawio_skill/diagram_helper.py"
+    ]
   }
 }

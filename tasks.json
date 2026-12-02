@@ -1850,10 +1850,14 @@
     "kind": "milestone",
     "skill": "agents365-ai-drawio-skill",
     "goal": "proj-deployment-contract-flow-guard milestone 3: Integrated Deployment Report",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T17:18",
     "project": "a715838a",
     "milestone": 3,
-    "objective": null
+    "objective": null,
+    "value": 1667.499,
+    "finished": "2026-12-02T17:18",
+    "minutes": 0.03,
+    "estimate": 0.5
   }
 ]
