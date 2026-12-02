@@ -1136,5 +1136,47 @@
     "published": "2026-12-02T01:25",
     "pushed": "2026-12-02T01:25",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-git-diagram-entity-relationship-tes"
+  },
+  "proj-browser-automation-trace-and-flow-v": {
+    "title": "Browser Automation Trace and Flow Visualizer",
+    "description": "Combine SeleniumBase test description capabilities with Taste Skill diagram rendering to generate interactive test flows and architecture diagrams from browser automation scenarios.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "leonxlnx-taste-skill",
+      "seleniumbase-seleniumbase"
+    ],
+    "milestones": [
+      {
+        "name": "milestone_1_parser",
+        "done": true
+      },
+      {
+        "name": "milestone_2_generator",
+        "done": true
+      },
+      {
+        "name": "milestone_3_exporter",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T01:51",
+    "finished": "2026-12-02T01:51",
+    "objective": "O3",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/browser_flow.py",
+      "src/app/__init__.py",
+      "src/vendor/leonxlnx_taste_skill/__init__.py",
+      "src/vendor/leonxlnx_taste_skill/taste_checker.py",
+      "src/vendor/leonxlnx_taste_skill/taste_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/__init__.py",
+      "src/vendor/seleniumbase_seleniumbase/skill_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/offline_calculator.py"
+    ]
   }
 }
