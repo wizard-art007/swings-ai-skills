@@ -8019,7 +8019,10 @@ def _gemini_models(client):
     mode = _ROUTE.get("mode")
     if mode == "strong_only":
         usable = set(strong_models_usable(models))
-        return [m for m in models if m in usable] or models
+        out = [m for m in models if m in usable]
+        if not out:                 # never fall back to flash-lite here: the caller asks the fallback provider next
+            raise LLMUnavailable("LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)")
+        return out
     if mode == "lite_only":
         return [m for m in models if _is_lite(m)] or models
     return models
@@ -8052,7 +8055,7 @@ def _llm_routed(prompt, system="You are an expert software engineer.", model=Non
     purpose = _purpose()
     if model or low_value(purpose) or not fallback_ready():
         return _llm_before_route(prompt, system=system, model=model, retries=retries)
-    known = list(globals().get("_GEMINI_CACHE") or [])
+    known = list(dict.fromkeys(globals().get("_GEMINI_CACHE") or []))[:6]      # the models a call really tries
     if not known or strong_models_usable(known):
         _ROUTE["mode"] = "strong_only"
         try:

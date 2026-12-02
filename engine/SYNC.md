@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-02 01:13)
+# Notebook sync report (2026-12-02 01:38)
 
 ## Self-fixes
 
@@ -41,13 +41,12 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 44: 0 line(s) on GitHub vs 326 in the notebook; you edited this cell (will be exported)
+- Cell 44: 2 line(s) on GitHub vs 5 in the notebook; you edited this cell (will be exported)
   ```diff
-  + 
-  + # ===== Cell 44: Fix D - the right model for important work, proposals that pass, projects that close gaps =====
-  + # The 2 Dec recheck found: (1) no new project for 5 runs after fix B, because flash-lite wrote milestone tests as bare
+  -         return [m for m in models if m in usable] or models
+  +         out = [m for m in models if m in usable]
+  +         if not out:                 # never fall back to flash-lite here: the caller asks the fallback provider next
+  +             raise LLMUnavailable("LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)")
+  -     known = list(globals().get("_GEMINI_CACHE") or [])
+  +     known = list(dict.fromkeys(globals().get("_GEMINI_CACHE") or []))[:6]      # the models a call really tries
   ```
-
-## After the export
-
-- IDENTICAL
