@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-01 16:27)
+# Notebook sync report (2026-12-02 00:11)
 
 ## Self-fixes
 
@@ -41,26 +41,19 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 36: 1 line(s) on GitHub vs 4 in the notebook; you edited this cell (will be exported)
+- Cell 18: 9 line(s) on GitHub vs 20 in the notebook; you edited this cell (will be exported)
   ```diff
-  -     if len(last8) >= 8 and sum(1 for r in last8 if not r.get("queue_todo")) >= 6:
-  +     # fix B (1 Dec): Actions minutes are free for a public repo, so "run less often" is only advised when the skills
-  +     # repo is private (or its visibility is not known yet).
-  +     private = _jload(LIMITS_FILE, {}).get("sizes", {}).get("daily", {}).get("skills_private")
+  + def _repeat_policy(agent, tool, repeats):
+  +     """What to do when an agent makes the exact same call again: "stop" the run, or "cache" (answer it from the
+  +     previous result). This cell stops on the first repeat; fix C (Cell 43) refines the rule."""
+  -     success, summary, paused, last_sig, steps = False, "step limit reached", False, None, 0
+  +     success, summary, paused, last_sig, steps, repeats = False, "step limit reached", False, None, 0, 0
+  -         if sig == last_sig:                        # the same call twice in a row = a loop
+  +         if sig == last_sig and _repeat_policy(name, tool, repeats + 1) == "stop":    # the same call again = a loop
   ```
-- Cell 38: 5 line(s) on GitHub vs 152 in the notebook; you edited this cell (will be exported)
+- Cell 43: 0 line(s) on GitHub vs 314 in the notebook; you edited this cell (will be exported)
   ```diff
-  - # Step 2: keep the core loop busy with skill work - up to 3 project proposals a day, a second work pass when a run
-  - #         has time left, and news experiments must build on at least one of the system's own skill tools.
-  + # Step 2: keep the core loop busy with skill work - up to 6 new projects a day (at most 1 a run), a second work pass
-  + #         when a run has time left, and news experiments must build on at least one of the system's own skill tools.
-  + # Fix B (1 Dec): the cap of 3 a day was hit every day by mid-morning and later runs sat idle, while 7 of 15 projects
-  - P5_PROPOSALS_PER_DAY = 3
-  - P5_PROPOSAL_ATTEMPTS_PER_DAY = 5
-  + P5_PROPOSALS_PER_DAY = 6
-  + P5_PROPOSAL_ATTEMPTS_PER_DAY = 10
+  + 
+  + # ===== Cell 43: Fix C - agent needs: keyed, fresh evidence, closed when fixed, softer loop guard =====
+  + # Until 2 Dec the daily self-review turned agent failures into needs that could never close: the same loop was filed
   ```
-
-## After the export
-
-- IDENTICAL

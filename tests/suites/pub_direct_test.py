@@ -6,6 +6,7 @@ sc._llm_unbudgeted = lambda p, **k: (CALLS.append(p[:40]), fakellm.fake(p, **k))
 published = []
 sc.publish_to_projects_repo = lambda slugs, dry_run=None: (published.extend(slugs), {"published": list(slugs), "refused": {}})[1]
 sc.GITHUB._token = lambda: "t"
+sc.GITHUB_DRY_RUN = True          # a finished project may be ready to graduate: never call GitHub with the fake token
 sc.CYCLE_DEADLINE = sc.time.time() + 3600
 slug = next(s for s, e in sc.load_experiments().items() if e["status"] == "passed")
 sc.emit("experiment.ready", {"slug": slug})
