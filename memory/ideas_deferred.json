@@ -22,5 +22,11 @@
     "title": "AlexNot Pure-Symbolic ARC-AGI-1/2 Solver",
     "description": "A pure-symbolic solver concept for grid puzzle reasoning suitable for an offline python script.",
     "source_url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf"
+  },
+  {
+    "ts": "2026-12-02T08:58",
+    "title": "Code-driven AI illustrations",
+    "description": "Using code-driven generation for diagrams and illustrations instead of raw image models, fitting our software diagrams/UML area.",
+    "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
   }
 ]

@@ -405,7 +405,7 @@
   ],
   "routes": {
     "2026-12-02": {
-      "strong": 6,
+      "strong": 8,
       "fallback": 10,
       "lite": 9
     }

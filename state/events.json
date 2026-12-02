@@ -1593,5 +1593,17 @@
     "source": "system",
     "status": "done",
     "ts": "2026-12-02T00:42:05"
+  },
+  {
+    "id": "0aaed09981",
+    "type": "idea.found",
+    "payload": {
+      "title": "Code-driven AI illustrations",
+      "description": "Using code-driven generation for diagrams and illustrations instead of raw image models, fitting our software diagrams/UML area.",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-12-02T08:58:12"
   }
 ]

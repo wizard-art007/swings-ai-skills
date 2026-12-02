@@ -157,7 +157,7 @@
     "helped": 1
   },
   "6b22ac1e7e": {
-    "uses": 4,
+    "uses": 5,
     "helped": 3,
     "promoted": "rule"
   },
@@ -234,11 +234,15 @@
     "helped": 0
   },
   "e172b9efc4": {
-    "uses": 2,
+    "uses": 3,
     "helped": 2
   },
   "cd52595f6e": {
     "uses": 1,
     "helped": 1
+  },
+  "b8bd8e788b": {
+    "uses": 1,
+    "helped": 0
   }
 }

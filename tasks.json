@@ -1685,10 +1685,25 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-deployment-pipeline-workflow-diff-p milestone 1: diff_analysis",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T08:50",
     "project": "07ef7d4d",
     "milestone": 1,
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-02T08:58",
+    "minutes": 7.96,
+    "estimate": 1.0,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-deployment-pipeline-workflow-diff-p milestone 2: bpmn_pipeline_mapping",
+    "status": "todo",
+    "queued": "2026-12-02T08:58",
+    "project": "07ef7d4d",
+    "milestone": 2,
     "objective": "O4"
   }
 ]
