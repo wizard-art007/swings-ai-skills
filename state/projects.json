@@ -1369,11 +1369,12 @@
         "name": "Git Diagram Visualizer",
         "goal": "Convert diff descriptions into Mermaid diagram markup using gitdiagram helper.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.schema_gen import render_git_flow\ndef test_render_git_flow():\n    res = render_git_flow('feature branch changes')\n    assert isinstance(res, str)\n    assert 'graph' in res",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:25"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-02T01:25",
     "objective": "O3",
     "vendored": [
@@ -1394,9 +1395,16 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb']"
+      },
+      {
+        "ts": "2026-12-02T01:25",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb']"
       }
     ],
     "skills_used": [
+      "ahmedkhaleel2004-gitdiagram",
       "drawdb-io-drawdb"
     ]
   }
