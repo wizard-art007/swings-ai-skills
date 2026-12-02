@@ -47,3 +47,7 @@
   + # ===== Cell 44: Fix D - the right model for important work, proposals that pass, projects that close gaps =====
   + # The 2 Dec recheck found: (1) no new project for 5 runs after fix B, because flash-lite wrote milestone tests as bare
   ```
+
+## After the export
+
+- IDENTICAL
