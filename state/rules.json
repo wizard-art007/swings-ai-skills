@@ -4,7 +4,7 @@
       "text": "Validate Mermaid syntax and class definition formats against unit test assertions before running tests.",
       "from": "1c7996a8e8",
       "status": "active",
-      "uses": 17,
+      "uses": 18,
       "ok": 11,
       "created": "2026-11-26T19:57"
     },
@@ -12,7 +12,7 @@
       "text": "Verify existing test assertions for Mermaid syntax formatting before modifying the diagram generator implementation.",
       "from": "99f9e7c168",
       "status": "active",
-      "uses": 17,
+      "uses": 18,
       "ok": 11,
       "created": "2026-11-26T19:57"
     },
@@ -20,7 +20,7 @@
       "text": "Create the `tests/` directory and test files explicitly in the correct workspace path before running pytest to avoid file-not-found errors.",
       "from": "33f81f1631",
       "status": "active",
-      "uses": 1,
+      "uses": 2,
       "ok": 1,
       "created": "2026-11-30T02:00"
     }
