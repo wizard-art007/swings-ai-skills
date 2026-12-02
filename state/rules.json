@@ -39,16 +39,16 @@
       "text": "Export expected diagram functions and format sequence diagram labels as whole strings rather than iterating over individual string characters.",
       "from": "21df842c2a",
       "status": "active",
-      "uses": 23,
-      "ok": 15,
+      "uses": 24,
+      "ok": 16,
       "created": "2026-11-29T07:41"
     },
     {
       "text": "Validate object attributes and data types carefully against expected interfaces before parsing diffs and running test assertions.",
       "from": "6b22ac1e7e",
       "status": "active",
-      "uses": 11,
-      "ok": 8,
+      "uses": 12,
+      "ok": 9,
       "created": "2026-11-30T13:46"
     }
   ]

@@ -1565,10 +1565,14 @@
     "kind": "milestone",
     "skill": "drawdb-io-drawdb",
     "goal": "proj-git-diagram-entity-relationship-tes milestone 2: Git Diagram Visualizer",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T01:25",
     "project": "182facc3",
     "milestone": 2,
-    "objective": "O3"
+    "objective": "O3",
+    "value": 1642.077,
+    "finished": "2026-12-02T01:25",
+    "minutes": 0.02,
+    "estimate": 0.5
   }
 ]
