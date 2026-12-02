@@ -712,3 +712,4 @@
 - 2026-12-02 00:41 — project: proposal attempt 1 rejected (reply was not valid JSON)
 - 2026-12-02 00:41 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-02 00:41 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:41 — builderio-agent-native: 'a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network' PASSED on attempt 1 (scripts/agent_native_sim.py, tests/test_agent_native_sim.py)
