@@ -826,3 +826,8 @@
 - 2026-12-02 08:58 — plan: deferred off-plan idea 'Code-driven AI illustrations' (1 off-plan built today)
 - 2026-12-02 08:58 — agent builder v1: OK — The experiment for 'Code-driven AI illustrations' was deferred because it serves no monthly objective and the off-plan experiment quota was already us
 - 2026-12-02 08:58 — project proj-deployment-pipeline-workflow-diff-p: milestone 1 'diff_analysis' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-02 09:01 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 2: bpmn_pipeline_mapping' PASSED on attempt 2 (src/app/__init__.py, src/app/bpmn_mapper.py, tests/test_extra_m2.py)
+- 2026-12-02 09:01 — project proj-deployment-pipeline-workflow-diff-p: milestone 2 'bpmn_pipeline_mapping' done; skills imported ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent']
+- 2026-12-02 09:05 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 09:07 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 09:07 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
