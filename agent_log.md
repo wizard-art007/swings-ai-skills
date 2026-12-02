@@ -788,3 +788,5 @@
 - 2026-12-02 02:35 — plan: objective O3 met (experiments_using_skills = 20, target 20.0)
 - 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-02 02:35 — project/proj-openheart-drawio-pipeline-visualize: 'proj-openheart-drawio-pipeline-visualize milestone 1: Pipeline Description Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/pipeline_parser.py)
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: milestone 1 'Pipeline Description Parser' done; skills imported []

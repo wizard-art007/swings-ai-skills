@@ -1625,10 +1625,25 @@
     "kind": "milestone",
     "skill": "ahmadhassan-bted-openheart",
     "goal": "proj-openheart-drawio-pipeline-visualize milestone 1: Pipeline Description Parser",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T02:35",
     "project": "5fedbb31",
     "milestone": 1,
+    "objective": "O3",
+    "value": 1279.15,
+    "finished": "2026-12-02T02:35",
+    "minutes": 0.03,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "ahmadhassan-bted-openheart",
+    "goal": "proj-openheart-drawio-pipeline-visualize milestone 2: Multi-Format Pipeline Diagram Generator",
+    "status": "todo",
+    "queued": "2026-12-02T02:35",
+    "project": "5fedbb31",
+    "milestone": 2,
     "objective": "O3"
   }
 ]
