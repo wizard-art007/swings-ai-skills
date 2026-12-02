@@ -1,5 +1,6 @@
 from vendor.deepset_ai_haystack.agent_prompt_router import route_prompt
 from vendor.the_pr_agent_pr_agent.pr_agent_sim import parse_git_diff
+from vendor.yizhiyanhua_ai_fireworks_tech_graph.diagram_helper import to_mermaid
 
 def analyze_pipeline_failure(diff_text: str, error_log: str) -> dict:
     """
@@ -23,3 +24,29 @@ def analyze_pipeline_failure(diff_text: str, error_log: str) -> dict:
         "agent": agent_routing,
         "error_log": error_log
     }
+
+def generate_failure_diagram(spec: dict) -> str:
+    """
+    Generate a workflow diagram visualizing the pipeline failure route and impacted components.
+    Accepts a graph specification with 'nodes' and 'edges' and returns Mermaid markup.
+    """
+    if not isinstance(spec, dict):
+        spec = {}
+    
+    nodes = spec.get('nodes', [])
+    edges = spec.get('edges', [])
+    
+    # Ensure nodes and edges are lists
+    if not isinstance(nodes, list):
+        nodes = []
+    if not isinstance(edges, list):
+        edges = []
+        
+    # Build a clean spec for the diagram helper
+    clean_spec = {
+        'nodes': nodes,
+        'edges': edges
+    }
+    
+    # Generate Mermaid markup
+    return to_mermaid(clean_spec, style="default", direction="TD")

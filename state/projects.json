@@ -1593,8 +1593,9 @@
         "name": "milestone_1_diff_and_route",
         "goal": "Parse deployment pipeline diffs and route failure prompts to remediation agents.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import analyze_pipeline_failure\ndef test_analyze_pipeline_failure():\n    diff = 'diff --git a/deploy.yml b/deploy.yml\\n+ - step: publish-docker'\n    result = analyze_pipeline_failure(diff, 'Publish step failed with timeout')\n    assert 'agent' in result\n    assert result['diff_summary'] is not None",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T05:28"
       },
       {
         "n": 2,
@@ -1632,6 +1633,10 @@
         "to": "active",
         "why": "2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
       }
+    ],
+    "skills_used": [
+      "deepset-ai-haystack",
+      "the-pr-agent-pr-agent"
     ]
   }
 ]
