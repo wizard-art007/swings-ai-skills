@@ -1459,5 +1459,53 @@
     "minutes": 0.62,
     "estimate": 0.5,
     "counted": true
+  },
+  {
+    "kind": "write_tool",
+    "skill": "builderio-agent-native",
+    "goal": "a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": "O2"
+  },
+  {
+    "kind": "improve_doc",
+    "skill": "builderio-agent-native",
+    "goal": "",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": null
+  },
+  {
+    "kind": "write_tool",
+    "skill": "testsprite-testsprite-cli",
+    "goal": "a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": "O1"
+  },
+  {
+    "kind": "improve_doc",
+    "skill": "testsprite-testsprite-cli",
+    "goal": "",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": "O1"
+  },
+  {
+    "kind": "write_tool",
+    "skill": "appium-appium",
+    "goal": "a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": "O1"
+  },
+  {
+    "kind": "improve_doc",
+    "skill": "appium-appium",
+    "goal": "",
+    "status": "todo",
+    "queued": "2026-12-02T00:41",
+    "objective": "O1"
   }
 ]

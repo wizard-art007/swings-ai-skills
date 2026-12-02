@@ -705,3 +705,10 @@
 - 2026-12-02 00:41 — scout: new skill builderio-agent-native (ai_agents, score 78.7)
 - 2026-12-02 00:41 — scout: new skill testsprite-testsprite-cli (qa_testing, score 71.4)
 - 2026-12-02 00:41 — scout: new skill appium-appium (qa_testing, score 68.0)
+- 2026-12-02 00:41 — scout: {'added': ['builderio-agent-native', 'testsprite-testsprite-cli', 'appium-appium'], 'archived': [], 'cutoff': 63.1, 'active': 30}
+- 2026-12-02 00:41 — quality: appium-appium no text tools
+- 2026-12-02 00:41 — quality: builderio-agent-native no text tools
+- 2026-12-02 00:41 — quality: testsprite-testsprite-cli no text tools
+- 2026-12-02 00:41 — project: proposal attempt 1 rejected (reply was not valid JSON)
+- 2026-12-02 00:41 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:41 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
