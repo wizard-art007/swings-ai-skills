@@ -363,13 +363,18 @@
       "ts": "2026-12-02T01:50",
       "kind": "similar",
       "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T02:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
     "2026-12-02": {
       "strong": 5,
-      "fallback": 2,
-      "lite": 3
+      "fallback": 3,
+      "lite": 4
     }
   }
 }

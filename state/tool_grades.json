@@ -515,21 +515,31 @@
     ]
   },
   "cypress-io-cypress": {
-    "ts": "2026-11-30T07:57",
+    "ts": "2026-12-02T02:35",
     "hash": "06ac43825992",
     "language": "TypeScript",
     "tools": {},
-    "status": "no text tools"
+    "grader": 2,
+    "status": "no text tools; own tests 6/6 pass",
+    "own_tests": {
+      "passed": 6,
+      "failed": 0
+    }
   },
   "google-artemis": {
-    "ts": "2026-11-30T07:57",
+    "ts": "2026-12-02T02:35",
     "hash": "29bf1995c85c",
     "language": "Python",
     "tools": {},
-    "status": "no text tools"
+    "grader": 2,
+    "status": "no text tools; own tests 5/5 pass",
+    "own_tests": {
+      "passed": 5,
+      "failed": 0
+    }
   },
   "karatelabs-karate": {
-    "ts": "2026-11-30T07:57",
+    "ts": "2026-12-02T02:35",
     "hash": "656001daa7c9",
     "language": "Java",
     "tools": {
@@ -540,6 +550,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",

@@ -778,3 +778,10 @@
 - 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: active -> finished (all 3 milestones pass; skills used ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase'])
 - 2026-12-02 01:51 — projects: pushed 1 folder(s) to swings-ai-projects: proj-browser-automation-trace-and-flow-v
 - 2026-12-02 01:51 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 02:35 — quality: cypress-io-cypress no text tools; own tests 6/6 pass
+- 2026-12-02 02:35 — quality: google-artemis no text tools; own tests 5/5 pass
+- 2026-12-02 02:35 — quality: karatelabs-karate graded, grade 1.0
+- 2026-12-02 02:35 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 02:35 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: proposed -> active (2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])

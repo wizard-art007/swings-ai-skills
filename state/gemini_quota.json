@@ -252,8 +252,8 @@
     },
     "2026-12-01": {
       "gemini-3.5-flash-lite": {
-        "calls": 66,
-        "ok": 66,
+        "calls": 67,
+        "ok": 67,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,

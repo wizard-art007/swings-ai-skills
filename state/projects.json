@@ -1496,5 +1496,63 @@
       "leonxlnx-taste-skill",
       "seleniumbase-seleniumbase"
     ]
+  },
+  {
+    "id": "5fedbb31",
+    "slug": "proj-openheart-drawio-pipeline-visualize",
+    "title": "OpenHeart DrawIO Pipeline Visualizer",
+    "goal": "Combine OpenHeart diagram description parsing and Next-AI-DrawIO diagram source generation to build a robust deployment pipeline visualizer.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "ahmadhassan-bted-openheart",
+        "module": "openheart_helper"
+      },
+      {
+        "skill": "dayuanjiang-next-ai-draw-io",
+        "module": "next_ai_draw_io_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Pipeline Description Parser",
+        "goal": "Parse text descriptions of deployment and publish pipelines into structured stage representations.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_parser import parse_pipeline\n\ndef test_parse_pipeline():\n    desc = 'Stage 1: Build -> Stage 2: Test -> Stage 3: Publish'\n    res = parse_pipeline(desc)\n    assert 'stages' in res\n    assert len(res['stages']) >= 3\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Multi-Format Pipeline Diagram Generator",
+        "goal": "Generate both OpenHeart Mermaid diagrams and Next-AI-DrawIO diagram markup from parsed pipeline structures.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_generator import generate_pipeline_diagrams\n\ndef test_generate_pipeline_diagrams():\n    pipeline_data = {'stages': ['Build', 'Test', 'Publish']}\n    diagrams = generate_pipeline_diagrams(pipeline_data)\n    assert 'mermaid' in diagrams\n    assert 'drawio_source' in diagrams\n    assert 'Build' in diagrams['mermaid']\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-02T02:35",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "ahmadhassan-bted-openheart",
+        "file": "openheart_helper.py",
+        "sha256": "0a9720806ea22dfb"
+      },
+      {
+        "skill": "dayuanjiang-next-ai-draw-io",
+        "file": "next_ai_draw_io_helper.py",
+        "sha256": "12cbbe5908f8246a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T02:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']"
+      }
+    ]
   }
 ]
