@@ -87,7 +87,12 @@ expect(st["Never mock the network in tool tests"] == "flagged" and st["Always mo
 
 # parked need repeated by the review
 caps = sc._jload(sc.CAPABILITIES_FILE, [])
-miss = next(c for c in caps if c["status"] in ("missing", "weak"))
+miss = next((c for c in caps if c["status"] in ("missing", "weak")), None)
+if miss is None:                                   # every live capability passes (since 2 Dec): use a test one
+    miss = {"id": "lc-test-missing", "area": "qa_testing", "name": "Test-only missing capability", "status": "missing",
+            "check": "def test_x():\n    assert False\n", "history": [False]}
+    caps.append(miss)
+    sc._jsave(sc.CAPABILITIES_FILE, caps)
 needs = sc._jload(sc.NEEDS_FILE, [])
 needs.append({"id": "eeee0002", "need": miss["name"], "capability": miss["id"], "type": "external", "status": "parked", "tries": 3})
 needs = [n for n in needs if not (n.get("capability") == miss["id"] and n.get("status") == "open")]

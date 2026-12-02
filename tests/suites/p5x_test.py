@@ -80,6 +80,14 @@ except Exception as e:
     r6 = str(e)
 expect("malformed" in r6, f"T6 a real error is not hidden by another provider: {r6[:60]}")
 STATE["strong"] = "503 UNAVAILABLE: overloaded"
+sc._jsave(sc.GEMINI_QUOTA_FILE, {"quota": {}, "days": {day: {m: {"calls": 20, "ok": 1, "used_up": True} for m in M if "lite" not in m}}})
+sc._GEMINI_CACHE[:] = M + ["gemini-2.0-flash"]          # a listed model the calls never use (found in run #85)
+STATE["lite"] = None
+out = call("milestone")
+expect(out == '{"ok": true}' and not any(s[0] == "gemini" and "gemini-3.5-flash-lite" in (s[1] or []) for s in SEEN),
+       f"T6b strong models used up: the fallback answers, flash-lite is not used for important work: {SEEN}")
+sc._GEMINI_CACHE[:] = M
+sc._jsave(sc.GEMINI_QUOTA_FILE, {"quota": {}, "days": {day: {}}})
 routes = sc._route_stats()[1]
 expect(routes.get("fallback", 0) >= 2 and routes.get("lite", 0) >= 1, f"T7 routes are counted for the report: {routes}")
 for k in sc.FALLBACK_KEYS:
