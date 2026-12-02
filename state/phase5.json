@@ -334,6 +334,18 @@
       "ts": "2026-12-01T20:25",
       "kind": "similar",
       "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T01:24",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Flaky Test Pattern & Sequence Visualizer' (similarity 0.44, limit 0.3); propose a different problem, not a variation"
     }
-  ]
+  ],
+  "routes": {
+    "2026-12-02": {
+      "strong": 2,
+      "fallback": 0,
+      "lite": 0
+    }
+  }
 }

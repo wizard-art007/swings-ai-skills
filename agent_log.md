@@ -742,3 +742,8 @@
 - 2026-12-02 00:42 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-02 00:42 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-02 00:42 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 01:24 — quality: ahmedkhaleel2004-gitdiagram graded, grade 1.0
+- 2026-12-02 01:24 — quality: browser-use-browser-use no text tools; own tests 3/3 pass
+- 2026-12-02 01:24 — quality: dayuanjiang-next-ai-draw-io graded, grade 1.0
+- 2026-12-02 01:24 — project: proposal attempt 1 rejected (too similar to the recent project 'Flaky Test Pattern & Sequence Visualizer' (similarity 0.44, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 01:25 — project proj-git-diagram-entity-relationship-tes: proposed -> active (2 milestones; tools from ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb'])
