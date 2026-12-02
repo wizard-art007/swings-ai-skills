@@ -849,3 +849,11 @@
 - 2026-12-02 14:35 — llm: Gemini unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu); the fallback provider answers this call
 - 2026-12-02 14:35 — project proj-deployment-contract-flow-guard: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate'])
 - 2026-12-02 14:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:35 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 1: Pipeline Flow Documentation' PASSED on attempt 2 (src/app/__init__.py, src/app/pipeline_doc.py)
+- 2026-12-02 14:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 14:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — agent news_scout v2: OK — Fetched tech news, saved trend notes, and successfully processed news scout scheduled run without exceeding tool limits.
+- 2026-12-02 14:38 — project proj-deployment-pipeline-workflow-diff-p: active -> dropped (milestone 3 failed 5 times: ers, not 'str' | tests/test_m1.py:18: TypeError | FAILED tests/test_m1.py::test_analyze_pipe)
