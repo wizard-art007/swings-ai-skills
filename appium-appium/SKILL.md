@@ -11,10 +11,30 @@ saved: 2026-12-02
 
 # appium/appium
 
-Use this skill when the task involves: android, appium, automation, ios, macos, test-automation, webdriver, windows.
-
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
-
 ## Summary from README
-Cross-platform test automation for native, hybrid, mobile web and desktop apps. [](https://npmjs.org/package/appium) [](https://npmjs.org/package/appium) [](https://app.fossa.io/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fappium%2Fappium?ref=badge_shield) [](https://github.com/vshymanskyy/StandWithUkraine/) [](https://www.unrwa.org/) *** Documentation | Get Started | Ecosystem | Changelog | Contributing Guide | Discussion Forum *** Appium is an open-source automation framework that provides [WebDriver](https://www.w3.org/TR/webdriver/)-based automation possibilities for a wide range of different mobile, desktop and IoT platforms. Appium is modular and extensible, and supports multiple programming languages, which means there is an entire ecosystem of related software: * [__Drivers__](#drivers) add support for automating specific platforms * [__Clients__](#clients) allow writing Appium tests in your programming language of choice * [__Plugins__](#plugins) allow to further extend Appium functionality ## Upgrading From Older Versions The Appium team only provides support for the most recent version of Appium. If you wish to upgrade from an older major Appium version, please refer to the migration guides: * [Appium v3 to v4](https://appium.io/docs/en/latest/guides/migrating-3-to-4/) * [Appium v2 to v3](https://appium.io/docs/en/latest/guides/migrating-2-to-3/) * [Appium v1 to v2](https://appium.io/docs/en/latest/guides/migrating-1-to-2/) ## Installation Appium can be [...]
+Cross-platform test automation for native, hybrid, mobile web and desktop apps. Appium is an open-source automation framework that provides [WebDriver](https://www.w3.org/TR/webdriver/)-based automation possibilities for a wide range of different mobile, desktop and IoT platforms. Appium is modular and extensible, and supports multiple programming languages, featuring an ecosystem of drivers, clients, and plugins.
+
+## When to use
+Use this skill when the task involves:
+- Automating native, hybrid, or mobile web applications on Android and iOS.
+- Desktop application test automation on macOS and Windows.
+- Interacting with applications using the W3C WebDriver protocol via Appium drivers.
+- Executing test automation scripts using existing integration scripts like `appium_simulator.py`.
+
+## How to use
+- Ensure the repository and environment dependencies are available via `ensure_repo(skill)`.
+- Run or adapt the existing automation helper script:
+  ```bash
+  python appium_simulator.py
+  ```
+- Install Appium and necessary drivers via Node.js / npm if setting up a fresh environment:
+  ```bash
+  npm install -g appium
+  appium driver install uiautomator2
+  appium driver install xcuitest
+  ```
+
+## Limitations
+- Requires target platform SDKs and device emulators/simulators (e.g., Android SDK / Xcode) configured in the local environment to execute device-level commands.
+- Official support is restricted to the most recent major versions of Appium and its associated ecosystem drivers.
+- Sandbox constraints apply; device interaction and execution must comply with system security guard rails.
