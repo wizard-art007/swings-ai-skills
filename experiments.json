@@ -1217,6 +1217,10 @@
       "src/vendor/dayuanjiang_next_ai_draw_io/next_ai_draw_io_helper.py",
       "src/vendor/ahmadhassan_bted_openheart/__init__.py",
       "src/vendor/ahmadhassan_bted_openheart/openheart_helper.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-openheart-drawio-pipeline-visualize",
+    "published": "2026-12-02T02:35",
+    "pushed": "2026-12-02T02:35",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-openheart-drawio-pipeline-visualize"
   }
 }
