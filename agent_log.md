@@ -749,3 +749,4 @@
 - 2026-12-02 01:25 — project proj-git-diagram-entity-relationship-tes: proposed -> active (2 milestones; tools from ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb'])
 - 2026-12-02 01:25 — need c6aea0cd: parked -> open (our finished project proj-ci-test-flake-architecture-visualiz covers this (similarity 0.30); one try building from it)
 - 2026-12-02 01:25 — need c6aea0cd: open -> building (no repo on GitHub; tool task on plantuml-plantuml built from our project proj-ci-test-flake-architecture-visualiz (simil)
+- 2026-12-02 01:25 — plantuml-plantuml: 'close need: Missing Flake Hunter [need c6aea0cd]' PASSED on attempt 1 (scripts/flake_hunter.py, tests/test_flake_hunter.py)

@@ -10,12 +10,12 @@
     "promoted": "rule"
   },
   "ca7378b9a9": {
-    "uses": 2,
-    "helped": 1
+    "uses": 3,
+    "helped": 2
   },
   "7c39c3eb1a": {
-    "uses": 2,
-    "helped": 1
+    "uses": 3,
+    "helped": 2
   },
   "bc846e18c0": {
     "uses": 3,
@@ -210,6 +210,10 @@
     "helped": 1
   },
   "664a84a955": {
+    "uses": 1,
+    "helped": 1
+  },
+  "14a0dbda55": {
     "uses": 1,
     "helped": 1
   }
