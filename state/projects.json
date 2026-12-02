@@ -1761,8 +1761,9 @@
         "name": "API Contract Validation",
         "goal": "Validate API response contracts using Karate-style fuzzy matching.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import validate_contract\n\ndef test_validate_contract():\n    actual = {\"status\": \"ok\", \"data\": {\"id\": 123, \"name\": \"test\"}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\", \"name\": \"test\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is True\n    assert result[\"mismatches\"] == []\n\ndef test_validate_contract_mismatch():\n    actual = {\"status\": \"error\", \"data\": {\"id\": 123}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is False\n    assert len(result[\"mismatches\"]) > 0\n",
-        "status": "todo",
-        "tries": 2
+        "status": "done",
+        "tries": 2,
+        "done_at": "2026-12-02T17:18"
       },
       {
         "n": 3,
@@ -1802,7 +1803,8 @@
       }
     ],
     "skills_used": [
-      "agents365-ai-drawio-skill"
+      "agents365-ai-drawio-skill",
+      "karatelabs-karate"
     ]
   }
 ]

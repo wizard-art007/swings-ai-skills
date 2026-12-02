@@ -866,3 +866,6 @@
 - 2026-12-02 14:38 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' FAILED after 3 attempts — nothing changed
 - 2026-12-02 14:38 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-12-02 17:18 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 17:18 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' PASSED on attempt 2 (src/app/contract_guard.py, src/app/__init__.py)
+- 2026-12-02 17:18 — project proj-deployment-contract-flow-guard: milestone 2 'API Contract Validation' done; skills imported ['agents365-ai-drawio-skill', 'karatelabs-karate']
+- 2026-12-02 17:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
