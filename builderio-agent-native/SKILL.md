@@ -17,4 +17,30 @@ Use this skill when the task involves: agent-framework, agent-native, agentic-ai
 - Original README: `README_source.md`
 
 ## Summary from README
-# Agent-Native Agent-Native is an open-source TypeScript framework for building agents that pair autonomous work with a purpose-built UI. Define each capability once as an [action](https://agent-native.com/docs/actions-overview?utm_source=github&utm_medium=referral&utm_content=readme): the agent uses it as a tool, and the UI calls it from code. ## Quick start ```bash npx --yes @agent-native/core@latest create my-agent --standalone --template chat ``` Follow the [getting started guide](https://agent-native.com/docs/getting-started?utm_source=github&utm_medium=referral&utm_content=readme) for a full intro to the framework. ## Why build agents with UIs? Coding agents work with more than a text box. Their environment provides context, tools, files, tests, and previews that make their capabilities and results visible. Knowledge work needs that same kind of environment. A UI shows what an agent can do and gives people familiar ways to inspect, edit, approve, and share its work. ## How Agent-Native works - **[Shared actions](https://agent-native.com/docs/actions-overview?utm_source=github&utm_medium=referral&utm_content=readme).** The agent calls each capability as a tool, and the UI calls it from code. Both paths use the same validation, permissions, and implementation. - **[Shared data](https://agent-native.com/docs/server-database?utm_source=github&utm_medium=referral&utm_content=readme).** Work done by the agent appears in the UI, and work done in the UI is available to [...]
+Agent-Native is an open-source TypeScript framework for building agents that pair autonomous work with a purpose-built UI. Define each capability once as an action: the agent uses it as a tool, and the UI calls it from code.
+
+Key architectural concepts include:
+- **Shared actions**: Define capabilities once so both the agent (as a tool) and the UI (via code calls) share the same validation, permissions, and implementation.
+- **Shared data**: Work done by the agent appears immediately in the UI, and work done in the UI is fully available to the agent.
+- **Generative UI & MCP**: Built-in support for interactive React components and Model Context Protocol integrations.
+
+## When to use
+- Building full-stack agentic applications in TypeScript that require both autonomous execution and rich, interactive user interfaces.
+- Integrating AI agents with Model Context Protocol (MCP) servers or custom tools where state and validation must be shared securely between backend agent runs and frontend UI components.
+- Rapidly scaffolding chat-based or workspace-based agent templates using `@agent-native/core`.
+
+## How to use
+Run existing integration scripts or scaffold a new project using the framework CLI:
+
+```bash
+# Scaffold a new standalone agent app with a chat template
+npx --yes @agent-native/core@latest create my-agent --standalone --template chat
+
+# Run existing simulation and test scripts
+python3 agent_native_sim.py
+```
+
+## Limitations
+- Requires TypeScript / React familiarity and Node.js runtime environments.
+- Designed specifically for TypeScript-based agent workflows; not directly applicable to Python or other backend-only agent runtimes without integration wrappers.
+- Autonomous behaviors and UI components are tightly coupled around the framework's shared action schema.
