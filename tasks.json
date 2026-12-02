@@ -1476,10 +1476,13 @@
     "kind": "improve_doc",
     "skill": "builderio-agent-native",
     "goal": "",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
     "objective": null,
-    "value": 787.708
+    "value": 787.708,
+    "finished": "2026-12-02T00:42",
+    "minutes": 0.03,
+    "estimate": 0.5
   },
   {
     "kind": "write_tool",
@@ -1497,10 +1500,13 @@
     "kind": "improve_doc",
     "skill": "testsprite-testsprite-cli",
     "goal": "",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
     "objective": "O1",
-    "value": 929.036
+    "value": 929.036,
+    "finished": "2026-12-02T00:42",
+    "minutes": 0.03,
+    "estimate": 0.5
   },
   {
     "kind": "write_tool",
@@ -1518,9 +1524,12 @@
     "kind": "improve_doc",
     "skill": "appium-appium",
     "goal": "",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
     "objective": "O1",
-    "value": 884.796
+    "value": 884.796,
+    "finished": "2026-12-02T00:42",
+    "minutes": 0.03,
+    "estimate": 0.5
   }
 ]

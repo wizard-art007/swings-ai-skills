@@ -102,9 +102,9 @@
       "capability check passes"
     ],
     "b5c81ace": [
-      "parked",
+      "closed",
       "Publisher Daily Repository Limit Reached",
-      "not a tool"
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "b3e3c2b0": [
       "closed",
@@ -147,34 +147,34 @@
       "not a tool"
     ],
     "714cbb6e": [
-      "parked",
+      "closed",
       "Publisher Daily Repository Limit Reached",
-      "repeats parked need b5c81ace; no new evidence"
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "2a9b20d4": [
-      "parked",
+      "merged",
       "Flaky Test Pattern Detector Capability Gap",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "2ebc0572": [
-      "open",
+      "closed",
       "Agent Step Limits and Infinite Loops in News Scout and Evolver",
-      ""
+      "resolved: no repeated call in the 8 news_scout runs since 2026-11-30T13:46"
     ],
     "881bdbc1": [
-      "open",
+      "closed",
       "Zero Success Rate and Runs for Architect Agent",
-      ""
+      "by design: architect runs only when asked (agent.needed)"
     ],
     "4fcfce0a": [
-      "open",
+      "closed",
       "Publisher Exceeds Daily Repository Creation Limit",
-      ""
+      "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
     ],
     "cd87d144": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector Capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "ef512635": [
       "open",
@@ -187,29 +187,29 @@
       ""
     ],
     "38460568": [
-      "open",
+      "merged",
       "Publisher agent loops on list_experiments",
-      ""
+      "same problem as need ef512635 (publisher:repeated_call)"
     ],
     "a7aec2d3": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "26f307b0": [
-      "open",
+      "merged",
       "News scout agent loops on fetch_news",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ],
     "f49e51e1": [
-      "parked",
+      "merged",
       "Missing Flaky Test Pattern Detector capability",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "0a9795fe": [
-      "open",
+      "merged",
       "News scout agent repeating identical fetch tool calls",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ],
     "ce7df699": [
       "open",
@@ -217,19 +217,19 @@
       ""
     ],
     "4524e692": [
-      "parked",
+      "merged",
       "Flaky Test Pattern Detector Missing",
-      "repeats parked need c6aea0cd; no new evidence"
+      "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "5bbbfa8f": [
-      "open",
+      "closed",
       "Architect Agent Inactivity",
-      ""
+      "by design: architect runs only when asked (agent.needed)"
     ],
     "ab21e4b0": [
-      "open",
+      "merged",
       "News Scout Infinite Loop Loop/Repetition",
-      ""
+      "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ]
   },
   "heals": {},

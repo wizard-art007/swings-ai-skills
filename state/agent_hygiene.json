@@ -1,0 +1,16 @@
+{
+  "cleanup": {
+    "ts": "2026-12-02T00:42",
+    "merged": 9,
+    "closed": 5,
+    "groups": {
+      "publisher:repo_limit": "3 closed",
+      "news_scout:repeated_call": "4 -> 1 (2ebc0572)",
+      "architect:zero_runs": "2 closed",
+      "publisher:repeated_call": "2 -> 1 (ef512635)",
+      "maintainer:step_limit": "1 -> 1 (c63bee0d)",
+      "publisher:errors": "1 -> 1 (ce7df699)",
+      "flaky-test detector": "6 -> 1 (c6aea0cd)"
+    }
+  }
+}

@@ -718,3 +718,22 @@
 - 2026-12-02 00:42 — agent news_scout v2: OK — Fetched tech news once, saved trend notes regarding data protocols and cloud storage updates, and checked existing experiments.
 - 2026-12-02 00:42 — testsprite-testsprite-cli: SKILL.md improved
 - 2026-12-02 00:42 — appium-appium: SKILL.md improved
+- 2026-12-02 00:42 — builderio-agent-native: SKILL.md improved
+- 2026-12-02 00:42 — agent maintainer: ran the task queue directly (no LLM call needed)
+- 2026-12-02 00:42 — need b5c81ace: parked -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 714cbb6e: parked -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 4fcfce0a: open -> closed (obsolete: experiments no longer get a repository each (F7, 26 Nov))
+- 2026-12-02 00:42 — need 26f307b0: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need 0a9795fe: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need ab21e4b0: open -> merged (same problem as need 2ebc0572 (news_scout:repeated_call))
+- 2026-12-02 00:42 — need 881bdbc1: open -> closed (by design: architect runs only when asked (agent.needed))
+- 2026-12-02 00:42 — need 5bbbfa8f: open -> closed (by design: architect runs only when asked (agent.needed))
+- 2026-12-02 00:42 — need 38460568: open -> merged (same problem as need ef512635 (publisher:repeated_call))
+- 2026-12-02 00:42 — need 2a9b20d4: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need cd87d144: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need a7aec2d3: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need f49e51e1: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — need 4524e692: parked -> merged (same gap as need c6aea0cd (flaky-test detector))
+- 2026-12-02 00:42 — needs cleanup: 9 merged, 5 closed (7 groups)
+- 2026-12-02 00:42 — need 2ebc0572: open -> closed (resolved: no repeated call in the 8 news_scout runs since 2026-11-30T13:46)
+- 2026-12-02 00:42 — projects: proj-agentic-qa-suite-budget-trace-inspe graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agentic-qa-suite-budget-trace-inspe

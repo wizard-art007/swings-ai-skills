@@ -630,8 +630,11 @@
     ],
     "projects_path": "experiments/proj-agentic-qa-suite-budget-trace-inspe",
     "published": "2026-11-29T01:46",
-    "pushed": "2026-11-29T01:46",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-qa-suite-budget-trace-inspe"
+    "pushed": "2026-12-02T00:42",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agentic-qa-suite-budget-trace-inspe",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-agentic-qa-suite-budget-trace-inspe",
+    "repo_created": "2026-12-02T00:42",
+    "graduated": "2026-12-02T00:42"
   },
   "proj-agent-trace-sequence-token-auditor": {
     "title": "Agent Trace Sequence & Token Auditor",
