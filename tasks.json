@@ -1464,9 +1464,13 @@
     "kind": "write_tool",
     "skill": "builderio-agent-native",
     "goal": "a small offline Python helper that captures this project's core technique (for example an agent loop, tool calling, planning, memory or a prompt pattern) and applies it to a toy task; the tests must use a fake LLM function and no network",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
-    "objective": "O2"
+    "objective": "O2",
+    "value": 2048.042,
+    "finished": "2026-12-02T00:41",
+    "minutes": 0.07,
+    "estimate": 0.5
   },
   {
     "kind": "improve_doc",
@@ -1474,15 +1478,20 @@
     "goal": "",
     "status": "todo",
     "queued": "2026-12-02T00:41",
-    "objective": null
+    "objective": null,
+    "value": 787.708
   },
   {
     "kind": "write_tool",
     "skill": "testsprite-testsprite-cli",
     "goal": "a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
-    "objective": "O1"
+    "objective": "O1",
+    "value": 1858.071,
+    "finished": "2026-12-02T00:41",
+    "minutes": 0.13,
+    "estimate": 0.6
   },
   {
     "kind": "improve_doc",
@@ -1490,15 +1499,20 @@
     "goal": "",
     "status": "todo",
     "queued": "2026-12-02T00:41",
-    "objective": "O1"
+    "objective": "O1",
+    "value": 929.036
   },
   {
     "kind": "write_tool",
     "skill": "appium-appium",
     "goal": "a small offline Python helper that applies this project's testing approach (for example test-case generation, fluent assertions, retries and waits, page-object or fixture patterns) to a sample function or spec, with pytest tests",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T00:41",
-    "objective": "O1"
+    "objective": "O1",
+    "value": 1769.591,
+    "finished": "2026-12-02T00:42",
+    "minutes": 0.08,
+    "estimate": 0.5
   },
   {
     "kind": "improve_doc",
@@ -1506,6 +1520,7 @@
     "goal": "",
     "status": "todo",
     "queued": "2026-12-02T00:41",
-    "objective": "O1"
+    "objective": "O1",
+    "value": 884.796
   }
 ]

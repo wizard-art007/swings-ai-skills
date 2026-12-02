@@ -11,10 +11,27 @@ saved: 2026-12-02
 
 # TestSprite/testsprite-cli
 
-Use this skill when the task involves: ai, cli, e2e-testing, playwright, qa, test-automation, testing.
+## When to use
+- Automating end-to-end (E2E) testing and verification workflows directly from the terminal or CI pipelines.
+- Integrating AI-driven test agents into coding agent loops to verify frontend and backend behaviors against live applications.
+- Detecting, investigating, and resolving UI or functional regressions with structured failure reports (failed step, cause, and suggested fix).
+- Working within QA and test automation environments utilizing Playwright and Node.js (Node 20.19+, 22.13+, or 24+).
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## How to use
+The official CLI bridges your coding agent or terminal with the TestSprite verification platform.
 
-## Summary from README
-### The verification layer for the agentic coding era. AI ships code in minutes — verifying it hasn't. `testsprite` opens your live app, uses it like a real user, and shows your coding agent exactly what broke — so it fixes its own work before a bug ever reaches you. Proof, in public: verification beats model size. With this CLI in the loop, the cheapest model in the field shipped the most correct app on an open leaderboard — 89%, at half the cost of the priciest one. See the leaderboard → ⭐ _Help us reach more developers and grow the TestSprite community. Star this repo!_ ▶ Watch the launch video — the three hard limits every coding agent hits, and the loop that breaks them (4 min). --- ## What is it? [TestSprite](https://www.testsprite.com) is the AI testing platform 100,000+ teams use to test their software, frontend and backend — in the cloud, against the live product, not mocks. This repo is its official CLI. It puts that platform in your coding agent's hands: the agent verifies every behavior it ships, and what broke comes back as **one result** — the failed step, its cause and a fix — it can act on, with no dashboard scraping. Humans drive the same surface from a terminal or CI. ## ⭐️ Star the Repository If you find `testsprite` useful, a GitHub Star ⭐️ would be greatly appreciated — it helps other builders (and their agents) find the project, and stars notify you about new releases. ## Quickstart You need Node.js 20.19+ on the 20.x line, 22.13+ on 22.x, or 24 or [...]
+1. **Ensure Repository & Dependencies:**
+   - Clone or access the skill source via `ensure_repo(testsprite-testsprite-cli)`.
+   - Ensure Node.js meets the required version criteria (Node.js 20.19+, 22.13+, or 24).
+
+2. **Run Simulations & Commands:**
+   - Use the existing simulation helper script for validation and test flows:
+     ```bash
+     python3 testsprite_sim.py
+     ```
+   - Execute CLI commands as specified in the package documentation to initialize and run test suites against your live target application.
+
+## Limitations
+- Requires a compatible Node.js runtime environment (Node.js 20.19+, 22.13+, or 24+).
+- Operates against live application targets or cloud verification services, meaning network access and valid authentication/API keys may be required for full remote test execution.
+- Sandboxed execution is strictly required; any generated code or test runs must operate within designated sandbox guard rails.
