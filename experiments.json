@@ -1259,6 +1259,10 @@
       "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/diagram_helper.py",
       "src/vendor/deepset_ai_haystack/__init__.py",
       "src/vendor/deepset_ai_haystack/agent_prompt_router.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-pipeline-failure-impact-route-audit",
+    "published": "2026-12-02T05:28",
+    "pushed": "2026-12-02T05:28",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-failure-impact-route-audit"
   }
 }
