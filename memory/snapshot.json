@@ -212,6 +212,21 @@
       "open",
       "Publisher agent pipeline failures",
       ""
+    ],
+    "4524e692": [
+      "parked",
+      "Flaky Test Pattern Detector Missing",
+      "repeats parked need c6aea0cd; no new evidence"
+    ],
+    "5bbbfa8f": [
+      "open",
+      "Architect Agent Inactivity",
+      ""
+    ],
+    "ab21e4b0": [
+      "open",
+      "News Scout Infinite Loop Loop/Repetition",
+      ""
     ]
   },
   "heals": {},

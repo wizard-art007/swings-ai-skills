@@ -177,7 +177,7 @@
     "status": "no text tools"
   },
   "leonxlnx-taste-skill": {
-    "ts": "2026-11-27T22:12",
+    "ts": "2026-12-01T16:42",
     "hash": "fbaab498cb37",
     "language": "JavaScript",
     "tools": {
@@ -188,9 +188,11 @@
         "grade": 1.0
       }
     },
-    "network_only": [
-      "taste_diagram.render_via_kroki"
+    "grader": 2,
+    "no_matching_inputs": [
+      "taste_diagram.render_via_kroki (mermaid)"
     ],
+    "network_only": [],
     "grade": 1.0,
     "status": "graded",
     "inputs": [
@@ -200,7 +202,7 @@
     ]
   },
   "mermaid-js-mermaid": {
-    "ts": "2026-11-27T22:13",
+    "ts": "2026-12-01T16:42",
     "hash": "5492612f50e9",
     "language": "TypeScript",
     "tools": {
@@ -217,6 +219,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -229,10 +232,11 @@
     ]
   },
   "microsoft-playwright": {
-    "ts": "2026-11-27T22:13",
+    "ts": "2026-12-01T16:42",
     "hash": "34c5805982d2",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "ahmedkhaleel2004-gitdiagram": {
@@ -290,14 +294,15 @@
     ]
   },
   "e2e-inc-e2e": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "ae5c1708b0ba",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "plantuml-plantuml": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "881f71fbef8c",
     "language": "Java",
     "tools": {
@@ -308,6 +313,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [],
     "grade": 1.0,
     "status": "graded",
@@ -318,7 +324,7 @@
     ]
   },
   "plantuml-stdlib-c4-plantuml": {
-    "ts": "2026-11-28T04:16",
+    "ts": "2026-12-01T17:06",
     "hash": "3ba02867d3cf",
     "language": "PlantUML",
     "tools": {
@@ -341,6 +347,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "c4_generator.render_via_kroki",
       "c4_plantuml_generator.render_kroki"
@@ -354,14 +361,15 @@
     ]
   },
   "sebastianbergmann-php-code-coverage": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "ee14778754b3",
     "language": "PHP",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "seleniumbase-seleniumbase": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "87a38468d994",
     "language": "Python",
     "tools": {
@@ -372,6 +380,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "skill_diagram.render_via_kroki"
     ],
@@ -384,14 +393,15 @@
     ]
   },
   "sickn33-agentic-awesome-skills": {
-    "ts": "2026-11-28T07:35",
+    "ts": "2026-12-01T20:23",
     "hash": "4487a4f671b4",
     "language": "Python",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "tt-a1i-archify": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "d3a2c91d5f45",
     "language": "JavaScript",
     "tools": {
@@ -426,6 +436,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "archify_helper.render_kroki"
     ],
@@ -438,14 +449,15 @@
     ]
   },
   "web-infra-dev-midscene": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "6eb0e42dc468",
     "language": "TypeScript",
     "tools": {},
+    "grader": 2,
     "status": "no text tools"
   },
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "ts": "2026-11-28T10:08",
+    "ts": "2026-12-01T22:57",
     "hash": "419c02468050",
     "language": "Python",
     "tools": {
@@ -480,6 +492,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "diagram_helper.render_kroki"
     ],

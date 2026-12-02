@@ -639,3 +639,63 @@
 - 2026-12-01 14:26 — quality: deepset-ai-haystack graded, grade 1.0
 - 2026-12-01 14:26 — quality: drawdb-io-drawdb graded, grade 1.0
 - 2026-12-01 14:26 — quality: juliusbrussee-caveman no text tools
+- 2026-12-01 16:42 — quality: leonxlnx-taste-skill graded, grade 1.0
+- 2026-12-01 16:42 — quality: mermaid-js-mermaid graded, grade 1.0
+- 2026-12-01 16:42 — quality: microsoft-playwright no text tools
+- 2026-12-01 16:43 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: proposed -> active (3 milestones; tools from ['plantuml-plantuml', 'tt-a1i-archify'])
+- 2026-12-01 16:44 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 1: Architecture Diagram & Spec Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/arch_spec.py, tests/test_extra_arch_spec.py)
+- 2026-12-01 16:44 — agent news_scout v2: OK — Fetched tech news, saved notes on AI coding agent trends, and reviewed active experiments.
+- 2026-12-01 16:44 — project proj-architecture-spec-to-code-alignment: milestone 1 'Architecture Diagram & Spec Parser' done; skills imported ['tt-a1i-archify']
+- 2026-12-01 16:45 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 2: Source Code Class Model Extractor' PASSED on attempt 1 (src/app/code_model.py, src/app/__init__.py, tests/test_extra_code_model.py)
+- 2026-12-01 16:45 — project proj-architecture-spec-to-code-alignment: milestone 2 'Source Code Class Model Extractor' done; skills imported ['plantuml-plantuml', 'tt-a1i-archify']
+- 2026-12-01 16:46 — project/proj-architecture-spec-to-code-alignment: 'proj-architecture-spec-to-code-alignment milestone 3: Architecture-to-Code Alignment & Blueprint Generator' PASSED on attempt 1 (src/app/blueprint.py, src/app/__init__.py)
+- 2026-12-01 16:46 — project proj-architecture-spec-to-code-alignment: milestone 3 'Architecture-to-Code Alignment & Blueprint Generator' done; skills imported ['plantuml-plantuml', 'tt-a1i-archify']
+- 2026-12-01 16:46 — project proj-architecture-spec-to-code-alignment: active -> finished (all 3 milestones pass; skills used ['plantuml-plantuml', 'tt-a1i-archify'])
+- 2026-12-01 16:46 — projects: pushed 1 folder(s) to swings-ai-projects: proj-architecture-spec-to-code-alignment
+- 2026-12-01 16:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-01 17:06 — quality: e2e-inc-e2e no text tools
+- 2026-12-01 17:06 — quality: plantuml-plantuml graded, grade 1.0
+- 2026-12-01 17:06 — quality: plantuml-stdlib-c4-plantuml graded, grade 1.0
+- 2026-12-01 17:06 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:07 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:08 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 17:08 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:23 — quality: sebastianbergmann-php-code-coverage no text tools
+- 2026-12-01 20:23 — quality: seleniumbase-seleniumbase graded, grade 1.0
+- 2026-12-01 20:23 — quality: sickn33-agentic-awesome-skills no text tools
+- 2026-12-01 20:23 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:23 — limits: gemini daily quota -> gemini-3.8-flash skipped until midnight Pacific
+- 2026-12-01 20:25 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:25 — project: proposal attempt 2 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-01 20:25 — project: proposal rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-01 20:25 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-12-01 20:25 — guard: blocked need.reopened c6aea0cd: same gap again with no new evidence
+- 2026-12-01 20:25 — self-review: capability score 95% (18/19 strong), 4 gap(s), 3 new need(s)
+- 2026-12-01 20:25 — need 4fcfce0a: internal gap routed to the evolver
+- 2026-12-01 20:25 — need ef512635: internal gap routed to the evolver
+- 2026-12-01 20:25 — need 5bbbfa8f: internal gap routed to the evolver
+- 2026-12-01 20:25 — need c63bee0d: internal gap routed to the evolver
+- 2026-12-01 20:25 — need ab21e4b0: internal gap routed to the evolver
+- 2026-12-01 20:25 — events: tidied 5 duplicate or stuck event(s)
+- 2026-12-01 20:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:30 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-01 20:30 — limits: gemini daily quota -> gemini-3.7-flash skipped until midnight Pacific
+- 2026-12-01 20:30 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-12-01 20:30 — agent evolver v1: OK — All agents have success rates >= 0.6 or have fewer than 3 runs (architect has 0 runs but is a system-triggered creator waiting for 'agent.needed'). No
+- 2026-12-01 20:30 — agent news_scout v2: OK — Fetched tech news and reviewed recent developments, identifying no actionable open-source diagram tools or small offline Python experiment ideas from 
+- 2026-12-01 20:30 — agent evolver v1: OK — All active agents operate normally; architect has 0 runs because no 'agent.needed' events occurred yet, publisher and news_scout have anti-loop prompt
+- 2026-12-01 20:30 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 20:30 — project: proposal attempt 2 rejected (reply was not valid JSON)
+- 2026-12-01 20:30 — project: proposal rejected (reply was not valid JSON)
+- 2026-12-01 22:57 — quality: tt-a1i-archify graded, grade 1.0
+- 2026-12-01 22:57 — quality: web-infra-dev-midscene no text tools
+- 2026-12-01 22:57 — quality: yizhiyanhua-ai-fireworks-tech-graph graded, grade 1.0
+- 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)

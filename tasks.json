@@ -1414,5 +1414,50 @@
     "minutes": 0.04,
     "estimate": 0.5,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "tt-a1i-archify",
+    "goal": "proj-architecture-spec-to-code-alignment milestone 1: Architecture Diagram & Spec Parser",
+    "status": "done",
+    "queued": "2026-12-01T16:44",
+    "project": "1935c73f",
+    "milestone": 1,
+    "objective": "O2",
+    "value": 2217.194,
+    "finished": "2026-12-01T16:44",
+    "minutes": 0.12,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "tt-a1i-archify",
+    "goal": "proj-architecture-spec-to-code-alignment milestone 2: Source Code Class Model Extractor",
+    "status": "done",
+    "queued": "2026-12-01T16:44",
+    "project": "1935c73f",
+    "milestone": 2,
+    "objective": "O2",
+    "value": 2217.194,
+    "finished": "2026-12-01T16:45",
+    "minutes": 0.88,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "tt-a1i-archify",
+    "goal": "proj-architecture-spec-to-code-alignment milestone 3: Architecture-to-Code Alignment & Blueprint Generator",
+    "status": "done",
+    "queued": "2026-12-01T16:45",
+    "project": "1935c73f",
+    "milestone": 3,
+    "objective": "O2",
+    "value": 2217.194,
+    "finished": "2026-12-01T16:46",
+    "minutes": 0.62,
+    "estimate": 0.5,
+    "counted": true
   }
 ]

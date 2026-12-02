@@ -1045,5 +1045,54 @@
     "published": "2026-12-01T05:22",
     "pushed": "2026-12-01T05:22",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-sequence-visuali"
+  },
+  "proj-architecture-spec-to-code-alignment": {
+    "title": "Architecture Spec to Code Alignment Blueprint",
+    "description": "Analyze high-level architecture specifications alongside Python source code to produce multi-engine diagrams and verify implementation alignment.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "plantuml-plantuml",
+      "tt-a1i-archify"
+    ],
+    "milestones": [
+      {
+        "name": "Architecture Diagram & Spec Parser",
+        "done": true
+      },
+      {
+        "name": "Source Code Class Model Extractor",
+        "done": true
+      },
+      {
+        "name": "Architecture-to-Code Alignment & Blueprint Generator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-01T16:44",
+    "finished": "2026-12-01T16:46",
+    "objective": "O2",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_extra_arch_spec.py",
+      "tests/test_extra_code_model.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/arch_spec.py",
+      "src/app/blueprint.py",
+      "src/app/code_model.py",
+      "src/vendor/tt_a1i_archify/__init__.py",
+      "src/vendor/tt_a1i_archify/archify_helper.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ],
+    "projects_path": "experiments/proj-architecture-spec-to-code-alignment",
+    "published": "2026-12-01T16:46",
+    "pushed": "2026-12-01T16:46",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-architecture-spec-to-code-alignment"
   }
 }
