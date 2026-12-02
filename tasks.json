@@ -1783,7 +1783,8 @@
     "value": 2123.51,
     "finished": "2026-12-02T14:37",
     "minutes": 2.33,
-    "estimate": 1.3
+    "estimate": 1.3,
+    "counted": true
   },
   {
     "kind": "milestone",
@@ -1797,6 +1798,47 @@
     "value": 1667.499,
     "finished": "2026-12-02T14:35",
     "minutes": 0.08,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "agents365-ai-drawio-skill",
+    "goal": "proj-deployment-contract-flow-guard milestone 2: API Contract Validation",
+    "status": "failed",
+    "queued": "2026-12-02T14:38",
+    "project": "a715838a",
+    "milestone": 2,
+    "objective": null,
+    "value": 1667.499,
+    "finished": "2026-12-02T14:38",
+    "minutes": 0.11,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "agents365-ai-drawio-skill",
+    "goal": "proj-deployment-contract-flow-guard milestone 2: API Contract Validation",
+    "status": "failed",
+    "queued": "2026-12-02T14:38",
+    "project": "a715838a",
+    "milestone": 2,
+    "objective": null,
+    "value": 1667.499,
+    "finished": "2026-12-02T14:38",
+    "minutes": 0.15,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "agents365-ai-drawio-skill",
+    "goal": "proj-deployment-contract-flow-guard milestone 2: API Contract Validation",
+    "status": "todo",
+    "queued": "2026-12-02T14:38",
+    "project": "a715838a",
+    "milestone": 2,
+    "objective": null
   }
 ]

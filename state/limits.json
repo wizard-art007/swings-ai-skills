@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-02T11:49:47",
-  "run": "20261202-113242-actions",
+  "ts": "2026-12-02T14:38:18",
+  "run": "20261202-143524-actions",
   "gemini": {
     "pacific_day": "2026-12-02",
     "models": {
@@ -35,22 +35,32 @@
         "used_up": true
       },
       "gemini-3.5-flash-lite": {
-        "calls": 13,
-        "ok": 13,
+        "calls": 29,
+        "ok": 28,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 0,
+        "overload": 1,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.5-flash": {
-        "calls": 7,
+        "calls": 8,
         "ok": 3,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
         "overload": 2,
         "other": 2,
+        "skipped": 0,
+        "used_up": true
+      },
+      "gemini-3.1-flash-lite": {
+        "calls": 1,
+        "ok": 0,
+        "quota_429": 0,
+        "minute_429": 0,
+        "overload": 0,
+        "other": 1,
         "skipped": 0,
         "used_up": false
       }
@@ -73,12 +83,12 @@
       },
       "gemini-3.5-flash": {
         "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-        "learned": "2026-12-01",
+        "learned": "2026-12-02",
         "per_day": 20
       }
     },
     "cap_in_use": 300,
-    "calls_today": 73,
+    "calls_today": 93,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -92,7 +102,7 @@
         "limit": 5000,
         "remaining": 4993,
         "min_remaining": 4993,
-        "reset_in_min": 42.9
+        "reset_in_min": 57.1
       },
       "search": {
         "calls": 0,
@@ -104,6 +114,14 @@
       }
     },
     "actions": {
+      "search": {
+        "calls": 1,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 29,
+        "min_remaining": 29,
+        "reset_in_min": 0.7
+      },
       "core": {
         "calls": 2,
         "writes": 0,
@@ -111,20 +129,12 @@
         "remaining": 4999,
         "min_remaining": 4999,
         "reset_in_min": 60.0
-      },
-      "search": {
-        "calls": 0,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 30,
-        "min_remaining": 30,
-        "reset_in_min": 1.0
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 17.1,
+    "minutes": 2.9,
     "budget": 30.0,
     "near_budget": false
   },
@@ -134,7 +144,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.33,
+    "skills_git_mb": 1.55,
     "big_files": [],
     "daily": {
       "checked": "2026-12-02",
@@ -147,9 +157,9 @@
   "queue_todo": 1,
   "slowdowns": [
     {
-      "ts": "2026-12-02T11:47:43",
+      "ts": "2026-12-02T14:35:26",
       "limit": "gemini daily quota",
-      "skipped": "gemini-3.6-flash skipped until midnight Pacific",
+      "skipped": "gemini-3.5-flash skipped until midnight Pacific",
       "quota": 20
     }
   ],

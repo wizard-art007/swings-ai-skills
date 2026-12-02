@@ -1,6 +1,6 @@
 {
   "ci": {
-    "checked": "2026-12-02T11:49",
+    "checked": "2026-12-02T14:38",
     "conclusion": "success",
     "run": 36,
     "sha": "2a795cc",
@@ -380,6 +380,15 @@
       "useful": false,
       "done": 0,
       "kinds": []
+    },
+    {
+      "run": "20261202-143524-actions",
+      "ts": "2026-12-02T14:38",
+      "useful": true,
+      "done": 1,
+      "kinds": [
+        "milestone"
+      ]
     }
   ],
   "novelty": [
@@ -432,8 +441,8 @@
   "routes": {
     "2026-12-02": {
       "strong": 15,
-      "fallback": 19,
-      "lite": 13
+      "fallback": 21,
+      "lite": 17
     }
   }
 }

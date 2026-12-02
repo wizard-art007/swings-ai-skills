@@ -857,3 +857,11 @@
 - 2026-12-02 14:37 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
 - 2026-12-02 14:38 — agent news_scout v2: OK — Fetched tech news, saved trend notes, and successfully processed news scout scheduled run without exceeding tool limits.
 - 2026-12-02 14:38 — project proj-deployment-pipeline-workflow-diff-p: active -> dropped (milestone 3 failed 5 times: ers, not 'str' | tests/test_m1.py:18: TypeError | FAILED tests/test_m1.py::test_analyze_pipe)
+- 2026-12-02 14:38 — project proj-deployment-contract-flow-guard: milestone 1 'Pipeline Flow Documentation' done; skills imported ['agents365-ai-drawio-skill']
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed

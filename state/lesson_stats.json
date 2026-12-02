@@ -170,7 +170,7 @@
     "helped": 2
   },
   "c03f9e11ab": {
-    "uses": 2,
+    "uses": 4,
     "helped": 2
   },
   "dc9e81ee18": {
@@ -266,6 +266,18 @@
     "helped": 0
   },
   "9dce0ccd8a": {
+    "uses": 1,
+    "helped": 0
+  },
+  "124891e976": {
+    "uses": 2,
+    "helped": 0
+  },
+  "fffde3c3b6": {
+    "uses": 1,
+    "helped": 0
+  },
+  "bd1210bda4": {
     "uses": 1,
     "helped": 0
   }
