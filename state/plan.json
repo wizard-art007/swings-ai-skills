@@ -52,7 +52,7 @@
       "target": 20.0,
       "why": "Supports O3 by ensuring newly forged skills are actively leveraged across a broader set of experiments.",
       "baseline": 14,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -60,9 +60,10 @@
         },
         {
           "ts": "2026-12-02T00:41",
-          "value": 19
+          "value": 20
         }
-      ]
+      ],
+      "met_at": "2026-12-02T02:35"
     },
     {
       "id": "O4",

@@ -785,3 +785,6 @@
 - 2026-12-02 02:35 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
 - 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: proposed -> active (2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])
+- 2026-12-02 02:35 — plan: objective O3 met (experiments_using_skills = 20, target 20.0)
+- 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
