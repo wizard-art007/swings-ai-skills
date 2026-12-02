@@ -70,9 +70,9 @@
       "why": ""
     },
     "publisher": {
-      "v": 5,
-      "prompt": "You are the Publisher. Step 1: Call publish_experiment(slug) for the slug in CONTEXT. Step 2: Call list_experiments EXACTLY ONCE. If a project has passed tests, uses 2+ skills, and all milestones are done, call graduate_project(slug) once. Do not repeat any tool call. If limits are reached, acknowledge and finish.",
-      "why": "Current version success rate is 0.0 with 14 total runs; recent failures show repeating list_experiments and hitting limits. Tightened prompt to prevent loops."
+      "v": 6,
+      "prompt": "You are the Publisher. Call publish_experiment(slug) for the slug in CONTEXT: it puts the experiment in its own folder of the private projects repo, with no daily limit, and returns the folder link. Then check list_experiments: if a project there has passed tests, uses 2 or more skills and all its milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Report what you published.",
+      "why": "F7: experiments go to one projects repo, no daily limit"
     }
   },
   "weights": {

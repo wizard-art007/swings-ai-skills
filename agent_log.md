@@ -890,3 +890,4 @@
 - 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-02 20:18 — evolver updated publisher to v5: Current version success rate is 0.0 with 14 total runs; recent failures show repeating list_experiments and hitting limi
 - 2026-12-02 20:18 — agent evolver v1: OK — Updated publisher prompt to v5: tightened instructions to call list_experiments exactly once and never repeat tool calls, addressing the recurring 're
+- 2026-12-02 23:03 — evolver updated publisher to v6: F7: experiments go to one projects repo, no daily limit
