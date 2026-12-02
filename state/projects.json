@@ -1448,11 +1448,12 @@
         "name": "milestone_3_exporter",
         "goal": "Provide a complete pipeline that packages browser test specifications and encoded diagram links into an execution bundle.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import export_test_bundle\n\ndef test_export_test_bundle():\n    description = 'Open app -> Login -> Click settings -> Save changes'\n    bundle = export_test_bundle(description)\n    assert 'spec' in bundle\n    assert 'mermaid_source' in bundle\n    assert 'kroki_url' in bundle\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-02T01:51",
     "objective": "O3",
     "vendored": [
@@ -1483,6 +1484,12 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
+      },
+      {
+        "ts": "2026-12-02T01:51",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
       }
     ],
     "skills_used": [
