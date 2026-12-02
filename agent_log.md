@@ -699,3 +699,9 @@
 - 2026-12-01 22:57 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 22:57 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
 - 2026-12-01 22:57 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:39 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-12-02 00:39 — scout: weights learned {'popularity': 21.1, 'activity': 17.2, 'health': 13.7, 'license': 8.7, 'fit': 19.0, 'usefulness': 13.7, 'language': 6.5}
+- 2026-12-02 00:39 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-12-02 00:41 — scout: new skill builderio-agent-native (ai_agents, score 78.7)
+- 2026-12-02 00:41 — scout: new skill testsprite-testsprite-cli (qa_testing, score 71.4)
+- 2026-12-02 00:41 — scout: new skill appium-appium (qa_testing, score 68.0)
