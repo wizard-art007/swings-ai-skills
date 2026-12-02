@@ -7983,3 +7983,329 @@ def build_health_report(days=7):
 
 HEAL_PROTECTED |= {"need_key", "_evidence", "_sync_needs", "review_agent_needs", "_judge_agent_need", "_repeat_policy",
                    "cleanup_needs_once", "_step_agent_needs", "agent_need_stats", "build_health_report"}
+
+# ===== Cell 44: Fix D - the right model for important work, proposals that pass, projects that close gaps =====
+# The 2 Dec recheck found: (1) no new project for 5 runs after fix B, because flash-lite wrote milestone tests as bare
+# asserts and every proposal was refused; (2) the reason flash-lite wrote them: the strong Gemini models answered 1
+# call in 54 on 1 Dec (overloaded or out of quota) and Groq was only asked once EVERY Gemini model was out, so
+# important work fell to flash-lite; (3) 7 finished flaky-test projects, yet the flaky-test capability stayed
+# "missing" because needs only looked for help on GitHub; (4-8) smaller gaps. This cell fixes them; nothing else changes.
+STRONG_FAILS_BEFORE_SKIP = 3        # a strong model with 3 calls today and no success is skipped until midnight Pacific
+PROJECT_FOR_NEED_MIN = 0.25         # title+goal similarity a finished project needs to be the base of a capability tool
+STALE_ERROR_DAYS = 7
+OWN_TESTS_TIMEOUT = 180
+_ROUTE = {"mode": None}             # None | "strong_only" | "lite_only" (read by _gemini_models)
+THINK_BLOCK = re.compile(r"<think>.*?</think>\s*", re.S | re.I)
+
+# =========================================== D1: routing of important work ===========================================
+def strong_models_usable(models=None):
+    """Strong (non-lite) Gemini models worth asking now: not out of quota and not failing all day."""
+    day = _gemini_state()["days"].get(_pacific_day(), {})
+    models = models or list(dict.fromkeys(globals().get("_GEMINI_CACHE") or []))
+    out = []
+    for m in models:
+        if _is_lite(m):
+            continue
+        rec = day.get(m, {})
+        if rec.get("used_up") or (rec.get("calls", 0) >= STRONG_FAILS_BEFORE_SKIP and not rec.get("ok")):
+            continue
+        out.append(m)
+    return out
+
+if "_gemini_models_before_d" not in globals():
+    _gemini_models_before_d = _gemini_models
+def _gemini_models(client):
+    models = _gemini_models_before_d(client)
+    mode = _ROUTE.get("mode")
+    if mode == "strong_only":
+        usable = set(strong_models_usable(models))
+        return [m for m in models if m in usable] or models
+    if mode == "lite_only":
+        return [m for m in models if _is_lite(m)] or models
+    return models
+
+if "_fallback_llm_before_d" not in globals():
+    _fallback_llm_before_d = _fallback_llm
+def _fallback_llm(prompt, system="You are an expert software engineer."):
+    """Groq's Qwen3 models may think out loud in <think> blocks; only the answer is passed on."""
+    return THINK_BLOCK.sub("", _fallback_llm_before_d(prompt, system) or "").strip()
+
+def _route_stats():
+    st = _jload(P5_STATE, {})
+    day = st.setdefault("routes", {}).setdefault(str(datetime.date.today()), {"strong": 0, "fallback": 0, "lite": 0})
+    st["routes"] = {k: st["routes"][k] for k in sorted(st["routes"])[-14:]}
+    return st, day
+
+def _count_route(which):
+    try:
+        st, day = _route_stats()
+        day[which] = day.get(which, 0) + 1
+        _jsave(P5_STATE, st)
+    except Exception:
+        pass
+
+if "_llm_before_route" not in globals():
+    _llm_before_route = _llm_unbudgeted
+def _llm_routed(prompt, system="You are an expert software engineer.", model=None, retries=3):
+    """High-value work: usable strong Gemini models, then the fallback provider, then flash-lite only.
+    Low-value work, calls that name a model, and setups without a fallback keep the order of Cell 40."""
+    purpose = _purpose()
+    if model or low_value(purpose) or not fallback_ready():
+        return _llm_before_route(prompt, system=system, model=model, retries=retries)
+    known = list(globals().get("_GEMINI_CACHE") or [])
+    if not known or strong_models_usable(known):
+        _ROUTE["mode"] = "strong_only"
+        try:
+            n0 = _fallback_today()[1]["calls"]
+            out = _llm_before_route(prompt, system=system, retries=retries)
+            _count_route("fallback" if _fallback_today()[1]["calls"] > n0 else "strong")
+            return out
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            if not (_is_infra_error(e) or msg.find("fallback LLM") >= 0 or "429" in msg or "RESOURCE_EXHAUSTED" in msg.upper()):
+                raise                                        # a real error is never hidden by another provider
+            log(f"llm: strong Gemini and the fallback could not answer ({msg[:80]}); flash-lite answers this {purpose} call")
+        finally:
+            _ROUTE["mode"] = None
+    else:
+        try:
+            out = _fallback_llm(prompt, system)
+            _count_route("fallback")
+            return out
+        except Exception as e:
+            log(f"llm: no strong Gemini model is usable and the fallback failed ({str(e)[:80]}); flash-lite answers")
+    _ROUTE["mode"] = "lite_only"
+    try:
+        out = _llm_before_route(prompt, system=system, retries=retries)
+        _count_route("lite")
+        return out
+    finally:
+        _ROUTE["mode"] = None
+_llm_unbudgeted = _llm_routed
+
+# =========================================== D2: proposals with bare checks ===========================================
+TEST_HEAD = re.compile(r"\s*(import\s|from\s+\S+\s+import\s|sys\.path\.)")
+
+def as_pytest(code, n=1):
+    """A milestone test written as bare top-level asserts, put inside `def test_milestone_<n>():` (imports stay on
+    top). Returned unchanged when it already has a test function or the wrapped version would not compile."""
+    code = str(code or "")
+    if re.search(r"^\s*def\s+test_", code, re.M) or "assert" not in code:
+        return code
+    head, body = [], []
+    for line in code.splitlines():
+        if not body and (not line.strip() or TEST_HEAD.match(line)):
+            head.append(line)
+        else:
+            body.append(line)
+    if not body:
+        return code
+    out = "\n".join(head).rstrip() + f"\n\n\ndef test_milestone_{n}():\n" + \
+          "\n".join(("    " + l) if l.strip() else "" for l in body) + "\n"
+    try:
+        compile(out, f"test_m{n}.py", "exec")
+    except SyntaxError:
+        return code
+    return out
+
+if "_validate_proposal_before_d" not in globals():
+    _validate_proposal_before_d = _validate_proposal
+def _validate_proposal(prop, inv):
+    wrapped = 0
+    for i, m in enumerate(prop.get("milestones") or [], 1):
+        if isinstance(m, dict) and m.get("test"):
+            new = as_pytest(m["test"], i)
+            if new != m["test"]:
+                m["test"], wrapped = new, wrapped + 1
+    if wrapped:
+        log(f"project: {wrapped} milestone test(s) written as bare asserts were put inside a test function")
+    return _validate_proposal_before_d(prop, inv)
+
+if "_proposal_prompt_before_d" not in globals():
+    _proposal_prompt_before_d = _proposal_prompt
+def _proposal_prompt(inv, avoid, feedback=""):
+    return _proposal_prompt_before_d(inv, avoid, "") + (
+        "\n\nTEST FORMAT (each milestone's \"test\"): a pytest file. Imports at the top, then one or more functions "
+        "named `def test_<something>():` that hold the asserts. Asserts at the top level are not a test.") + feedback
+
+# =========================================== D4: finished projects close capability gaps ===========================================
+def project_for_need(n):
+    """The finished project most like a capability need (title+goal vs the capability and the need), or (None, 0)."""
+    cap = _caps().get(n.get("capability") or "") or {}
+    text = f"{cap.get('name', '')}. {cap.get('description', '')}. {n.get('need', '')}"
+    ps = [p for p in load_projects() if p.get("status") == "finished" and (p.get("skills_used") or p.get("tools"))]
+    if not ps:
+        return None, 0.0
+    sims = _text_similarity(text, [f"{p.get('title', '')}. {p.get('goal', '')}" for p in ps])
+    score, p = max(zip(sims, ps), key=lambda x: x[0])
+    return (p, round(score, 2)) if score >= PROJECT_FOR_NEED_MIN else (None, round(score, 2))
+
+def _start_from_project(n):
+    """Queue the need's tool on a skill the matching project used, with the project's code as reference."""
+    _pinned, module = _target_module(_need_check(n))
+    if not module:
+        return None
+    p, score = project_for_need(n)
+    if not p:
+        return None
+    reg, busy = load_registry(), _busy_skills()
+    skills = [s for s in list(p.get("skills_used") or []) + _tool_skills(p) if s in reg and s not in busy]
+    if not skills:
+        return None
+    skill = skills[0]
+    n.update(skill=skill, module=module, from_project=p["slug"], project_try=True,
+             tries=min(int(n.get("tries", 0)), MAX_NEED_TRIES - 1))
+    add_task("write_tool", skill, f"close need: {n['need'][:120]} [need {n['id']}]", need=n["id"], priority=2.5)
+    _move(n, "building", f"no repo on GitHub; tool task on {skill} built from our project {p['slug']} (similarity {score:.2f})")
+    return True
+
+if "_start_need_before_d" not in globals():
+    _start_need_before_d = start_need
+def start_need(n):
+    if n.get("project_try") and not n.get("from_project") and n.get("status") == "open":
+        if _start_from_project(n):
+            return n
+    out = _start_need_before_d(n)
+    last = (n.get("log") or [{}])[-1].get("why", "")
+    if n.get("status") in ("open", "parked") and "no repo passes" in last and not n.get("from_project"):
+        n["project_try"] = True
+        if _start_from_project(n):
+            return n
+    return out
+
+def reopen_for_projects(needs):
+    """Once per need: a parked capability need whose search found no repo, when one of our finished projects matches."""
+    caps, n_open = _caps(), 0
+    for n in needs:
+        if n.get("status") != "parked" or n.get("project_try") or not n.get("capability"):
+            continue
+        if (caps.get(n["capability"]) or {}).get("status") not in ("missing", "weak"):
+            continue
+        if not any("no repo passes" in str(l.get("why", "")) for l in n.get("log", [])):
+            continue
+        p, score = project_for_need(n)
+        if not p:
+            continue
+        n.update(project_try=True, tries=MAX_NEED_TRIES - 1)
+        _move(n, "open", f"our finished project {p['slug']} covers this (similarity {score:.2f}); one try building from it")
+        n_open += 1
+    return n_open
+
+if "_work_needs_before_d" not in globals():
+    _work_needs_before_d = work_needs
+def work_needs(max_new=MAX_NEEDS_PER_RUN):
+    needs = _jload(NEEDS_FILE, [])
+    if reopen_for_projects(needs):
+        _jsave(NEEDS_FILE, needs)
+    return _work_needs_before_d(max_new=max_new)
+
+if "_skill_context_before_d" not in globals():
+    _skill_context_before_d = _skill_context
+def _skill_context(skill, max_chars=6000):
+    text = _skill_context_before_d(skill, max_chars)
+    n = _NEED_ACCEPT.get(skill.get("skill_name")) if isinstance(skill, dict) else None
+    slug_ = (n or {}).get("from_project")
+    p = next((x for x in load_projects() if x.get("slug") == slug_), None) if slug_ else None
+    if p:
+        text += (f"\n\nREFERENCE: our finished project '{p.get('title')}' already solves a similar problem. Reuse its "
+                 f"logic in scripts/{n.get('module')}.py (standard library only; do not import from the project):\n"
+                 + _app_sources(p, limit=4000))
+    return text
+
+# =========================================== D5: small batch ===========================================
+def _own_tests(skill):
+    """(passed, failed) of the skill's own pytest files, run in the sandbox; None when it has none."""
+    root = Path(skill["path"])
+    if not any((root / "tests").glob("test_*.py")) or not any((root / "scripts").glob("*.py")):
+        return None
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        work = Path(tmp) / "s"
+        for d in ("scripts", "tests"):
+            shutil.copytree(root / d, work / d, ignore=shutil.ignore_patterns("__pycache__", "test_need_*.py"))
+        ok, out = _plain_run_sandboxed(work, [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
+                                       timeout=OWN_TESTS_TIMEOUT, memory_mb=1024)
+    num = lambda w: sum(int(x) for x in re.findall(rf"(\d+) {w}", out or ""))
+    return num("passed"), num("failed") + num("error")
+
+if "_grade_skill_before_d" not in globals():
+    _grade_skill_before_d = grade_skill
+def grade_skill(skill):
+    """Skills with no one-text-input Python tool cannot be graded on real inputs: run their own tests instead."""
+    entry = _grade_skill_before_d(skill)
+    if entry.get("status") == "no text tools":
+        try:
+            r = _own_tests(skill)
+        except Exception as e:
+            r = None
+            syslog("warn", "quality", f"own tests of {skill.get('skill_name')}: {type(e).__name__}: {e}")
+        if r:
+            entry["own_tests"] = {"passed": r[0], "failed": r[1]}
+            entry["status"] = f"no text tools; own tests {r[0]}/{r[0] + r[1]} pass"
+    return entry
+
+if "_route_other_before_d" not in globals():
+    _route_other_before_d = _route_other
+def _route_other(n):
+    """An agent need is routed to the evolver once; after that the agent-needs step (fix C) judges it."""
+    if n.get("routed_at") and _key_of(n):
+        return False
+    return _route_other_before_d(n)
+
+def drop_stale_errors():
+    tasks, n = _jload(TASKS_FILE, []), 0
+    for t in tasks:
+        s = str(t.get("status", ""))
+        when = t.get("finished") or t.get("queued") or ""
+        if s.startswith("error") and _days_ago(when) > STALE_ERROR_DAYS:
+            t["error_was"], t["status"] = s[:300], "dropped: stale error"
+            n += 1
+    if n:
+        _jsave(TASKS_FILE, tasks)
+        log(f"tasks: {n} task(s) that ended in an error over {STALE_ERROR_DAYS} days ago marked dropped")
+    return n
+
+RUN_PIPELINE.insert(next(i for i, s in enumerate(RUN_PIPELINE) if s[0] == "agent_needs") + 1,
+                    ("upkeep", lambda: drop_stale_errors(), _not_colab, "autopilot"))
+
+if "_build_dashboard_before_d" not in globals():
+    _build_dashboard_before_d = build_dashboard
+def build_dashboard():
+    out = _build_dashboard_before_d()
+    try:
+        s = agent_need_stats(7)
+        r = _route_stats()[1]
+        extra = [_variety_line(7),
+                 f"- Agent needs open: {len(s['open'])}; repeated-call stops {s['repeat_stops_7d']} in "
+                 f"{s['agent_runs_7d']} agent runs",
+                 f"- Important LLM work today: {r.get('strong', 0)} strong Gemini, {r.get('fallback', 0)} fallback, "
+                 f"{r.get('lite', 0)} flash-lite"]
+        text = DASHBOARD_FILE.read_text(encoding="utf-8")
+        mark = "## This week\n\n"
+        if mark in text:
+            DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + "\n".join(extra) + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"fix D lines not added: {type(e).__name__}: {e}")
+    return out
+
+if "_health_report_before_d" not in globals():
+    _health_report_before_d = build_health_report
+def build_health_report(days=7):
+    text, verdict = _health_report_before_d(days)
+    rs = _jload(P5_STATE, {}).get("routes", {})
+    tot = {k: sum(d.get(k, 0) for dd, d in rs.items() if _days_ago(dd) <= days) for k in ("strong", "fallback", "lite")}
+    own = [(n, g["own_tests"]) for n, g in load_grades().items() if g.get("own_tests") and n in load_registry()]
+    lines = ["## Fix D", "",
+             f"- Important LLM work this week: {tot['strong']} strong Gemini, {tot['fallback']} fallback, {tot['lite']} flash-lite",
+             f"- Skills checked by their own tests: {len(own)}, {sum(1 for _, o in own if o['failed'])} with failures"
+             + "".join(f"; {n} {o['passed']}/{o['passed'] + o['failed']}" for n, o in own if o["failed"]),
+             f"- Capability needs built from our own projects: "
+             + (", ".join(f"{n['id']} ({n['status']})" for n in _jload(NEEDS_FILE, []) if n.get("from_project")) or "none yet"), ""]
+    head, sep, tail = text.partition("## Decisions waiting for you\n\n")
+    if not sep:
+        return text + "\n" + "\n".join(lines), verdict
+    return head + "\n".join(lines) + "\n" + sep + tail, verdict
+
+HEAL_PROTECTED |= {"_llm_routed", "_gemini_models", "_fallback_llm", "strong_models_usable", "as_pytest", "_validate_proposal",
+                   "_proposal_prompt", "project_for_need", "_start_from_project", "start_need", "reopen_for_projects",
+                   "work_needs", "_skill_context", "grade_skill", "_own_tests", "_route_other", "drop_stale_errors",
+                   "build_dashboard", "build_health_report"}

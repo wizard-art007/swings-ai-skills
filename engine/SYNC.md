@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-02 00:30)
+# Notebook sync report (2026-12-02 01:13)
 
 ## Self-fixes
 
@@ -29,7 +29,7 @@
 
 ## Learned score weights
 
-- popularity 25 -> 21.7, activity 20 -> 17.8, health 15 -> 13.1, license 10 -> 9.0, fit 20 -> 19.1, usefulness 10 -> 12.2, language 8 -> 7.2
+- popularity 25 -> 21.1, activity 20 -> 17.2, health 15 -> 13.7, license 10 -> 8.7, fit 20 -> 19.0, usefulness 10 -> 13.7, language 8 -> 6.5
 
 ## Active rules
 
@@ -41,23 +41,9 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 18: 9 line(s) on GitHub vs 20 in the notebook; you edited this cell (will be exported)
-  ```diff
-  + def _repeat_policy(agent, tool, repeats):
-  +     """What to do when an agent makes the exact same call again: "stop" the run, or "cache" (answer it from the
-  +     previous result). This cell stops on the first repeat; fix C (Cell 43) refines the rule."""
-  -     success, summary, paused, last_sig, steps = False, "step limit reached", False, None, 0
-  +     success, summary, paused, last_sig, steps, repeats = False, "step limit reached", False, None, 0, 0
-  -         if sig == last_sig:                        # the same call twice in a row = a loop
-  +         if sig == last_sig and _repeat_policy(name, tool, repeats + 1) == "stop":    # the same call again = a loop
-  ```
-- Cell 43: 0 line(s) on GitHub vs 314 in the notebook; you edited this cell (will be exported)
+- Cell 44: 0 line(s) on GitHub vs 326 in the notebook; you edited this cell (will be exported)
   ```diff
   + 
-  + # ===== Cell 43: Fix C - agent needs: keyed, fresh evidence, closed when fixed, softer loop guard =====
-  + # Until 2 Dec the daily self-review turned agent failures into needs that could never close: the same loop was filed
+  + # ===== Cell 44: Fix D - the right model for important work, proposals that pass, projects that close gaps =====
+  + # The 2 Dec recheck found: (1) no new project for 5 runs after fix B, because flash-lite wrote milestone tests as bare
   ```
-
-## After the export
-
-- IDENTICAL

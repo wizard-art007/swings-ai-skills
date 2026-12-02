@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -188,6 +188,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   tests:
+    # fix D: the Colab sync pushes tests/ minutes before the engine export; testing that push would run new tests
+    # against the old engine (a false red). The export commit that follows runs every test on the new engine.
+    if: github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'colab changes') || startsWith(github.event.head_commit.message, 'sync:'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -195,7 +198,7 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
       - run: pip install -r engine/requirements.txt
-      - name: Run all tests (8 suites + 6-run simulated regression)
+      - name: Run all test suites + the 6-run simulated regression
         run: python tests/run_tests.py --full --json test-results.json
       - uses: actions/upload-artifact@v7
         if: always()
