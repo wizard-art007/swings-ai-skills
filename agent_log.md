@@ -818,3 +818,6 @@
 - 2026-12-02 05:28 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
 - 2026-12-02 08:49 — quality: testsprite-testsprite-cli no text tools; own tests 5/5 pass
 - 2026-12-02 08:50 — project proj-deployment-pipeline-workflow-diff-p: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent'])
+- 2026-12-02 08:52 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 08:54 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 08:58 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
