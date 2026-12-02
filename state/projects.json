@@ -1566,5 +1566,72 @@
       "ahmadhassan-bted-openheart",
       "dayuanjiang-next-ai-draw-io"
     ]
+  },
+  {
+    "id": "69fce173",
+    "slug": "proj-pipeline-failure-impact-route-audit",
+    "title": "Pipeline Failure Impact & Route Auditor",
+    "goal": "Analyze git diffs of deployment publish pipelines, parse error logs, and route incidents to the appropriate remediation agent workflow with visual diagrams.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "module": "diagram_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "milestone_1_diff_and_route",
+        "goal": "Parse deployment pipeline diffs and route failure prompts to remediation agents.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import analyze_pipeline_failure\ndef test_analyze_pipeline_failure():\n    diff = 'diff --git a/deploy.yml b/deploy.yml\\n+ - step: publish-docker'\n    result = analyze_pipeline_failure(diff, 'Publish step failed with timeout')\n    assert 'agent' in result\n    assert result['diff_summary'] is not None",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "milestone_2_pipeline_diagram",
+        "goal": "Generate workflow diagrams visualizing the pipeline failure route and impacted components.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import generate_failure_diagram\ndef test_generate_failure_diagram():\n    spec = {'nodes': [{'id': 'deploy', 'label': 'Deploy'}], 'edges': []}\n    diag = generate_failure_diagram(spec)\n    assert 'graph' in diag.lower() or 'class' in diag.lower() or 'mermaid' in diag.lower()",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-02T05:27",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "file": "diagram_helper.py",
+        "sha256": "4597fdd881b5581a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T05:27",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      }
+    ]
   }
 ]

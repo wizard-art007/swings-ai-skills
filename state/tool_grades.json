@@ -309,8 +309,8 @@
     "status": "no text tools"
   },
   "plantuml-plantuml": {
-    "ts": "2026-12-01T17:06",
-    "hash": "881f71fbef8c",
+    "ts": "2026-12-02T05:27",
+    "hash": "e87cb74105a5",
     "language": "Java",
     "tools": {
       "class_diagram_generator.parse_source": {
@@ -596,20 +596,28 @@
     }
   },
   "appium-appium": {
-    "ts": "2026-12-02T00:41",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-12-02T05:27",
+    "hash": "e0b67f4981a9",
     "language": "TypeScript",
     "tools": {},
     "grader": 2,
-    "status": "no text tools"
+    "status": "no text tools; own tests 5/5 pass",
+    "own_tests": {
+      "passed": 5,
+      "failed": 0
+    }
   },
   "builderio-agent-native": {
-    "ts": "2026-12-02T00:41",
-    "hash": "e3b0c44298fc",
+    "ts": "2026-12-02T05:27",
+    "hash": "f64d17df4bc4",
     "language": "TypeScript",
     "tools": {},
     "grader": 2,
-    "status": "no text tools"
+    "status": "no text tools; own tests 2/2 pass",
+    "own_tests": {
+      "passed": 2,
+      "failed": 0
+    }
   },
   "testsprite-testsprite-cli": {
     "ts": "2026-12-02T00:41",

@@ -795,3 +795,16 @@
 - 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: active -> finished (all 2 milestones pass; skills used ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])
 - 2026-12-02 02:35 — projects: pushed 1 folder(s) to swings-ai-projects: proj-openheart-drawio-pipeline-visualize
 - 2026-12-02 02:35 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 05:27 — quality: plantuml-plantuml graded, grade 1.0
+- 2026-12-02 05:27 — quality: appium-appium no text tools; own tests 5/5 pass
+- 2026-12-02 05:27 — quality: builderio-agent-native no text tools; own tests 2/2 pass
+- 2026-12-02 05:27 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 05:27 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — project: proposal rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — agent news_scout v2: OK — Checked tech news, saved trend notes, and gathered ideas in line with objectives.
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project proj-pipeline-failure-impact-route-audit: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph'])

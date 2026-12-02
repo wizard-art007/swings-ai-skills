@@ -377,13 +377,28 @@
       "ts": "2026-12-02T02:35",
       "kind": "similar",
       "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.33, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.38, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
     "2026-12-02": {
       "strong": 5,
-      "fallback": 5,
-      "lite": 5
+      "fallback": 6,
+      "lite": 8
     }
   }
 }
