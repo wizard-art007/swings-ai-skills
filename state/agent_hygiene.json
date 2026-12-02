@@ -12,5 +12,12 @@
       "publisher:errors": "1 -> 1 (ce7df699)",
       "flaky-test detector": "6 -> 1 (c6aea0cd)"
     }
-  }
+  },
+  "refiled": [
+    {
+      "ts": "2026-12-02T20:17",
+      "merged": 1,
+      "created": 4
+    }
+  ]
 }

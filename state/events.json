@@ -1605,5 +1605,37 @@
     "source": "agent",
     "status": "done",
     "ts": "2026-12-02T08:58:12"
+  },
+  {
+    "id": "735cdc3bb8",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "High failure rate in milestone tasks",
+          "evidence": [
+            "\"failure_rate_by_kind\": {\"milestone\": \"11/66\"}"
+          ],
+          "action": "Analyze the 11 failed milestones to identify common root causes and adjust planning logic."
+        },
+        {
+          "gap": "Builder agent deferring off-plan work due to quota limits",
+          "evidence": [
+            "\"agent_failures\": [\"builder: The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for of\", \"builder: The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.\"]"
+          ],
+          "action": "Review the daily quota configuration to ensure it does not inadvertently block necessary exploratory work."
+        },
+        {
+          "gap": "Low success rate for maintainer agent",
+          "evidence": [
+            "\"maintainer\": {\"success_rate\": 0.8, \"runs\": 5, \"prompt_version\": 1, \"step_limit\": 8}"
+          ],
+          "action": "Investigate the 20% failure rate of the maintainer agent to improve its reliability."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "new",
+    "ts": "2026-12-02T20:17:47"
   }
 ]

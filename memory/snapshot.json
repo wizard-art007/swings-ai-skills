@@ -230,6 +230,26 @@
       "merged",
       "News Scout Infinite Loop Loop/Repetition",
       "same problem as need 2ebc0572 (news_scout:repeated_call)"
+    ],
+    "fde9e324": [
+      "open",
+      "Flaky Test Pattern Detector capability gap",
+      ""
+    ],
+    "58a2db88": [
+      "open",
+      "High failure rate in milestone tasks",
+      ""
+    ],
+    "9917fac4": [
+      "open",
+      "Builder agent deferring off-plan work due to quota limits",
+      ""
+    ],
+    "644cd0f2": [
+      "open",
+      "Low success rate for maintainer agent",
+      ""
     ]
   },
   "heals": {},

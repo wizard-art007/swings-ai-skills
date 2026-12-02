@@ -874,3 +874,5 @@
 - 2026-12-02 17:18 — project proj-deployment-contract-flow-guard: active -> finished (all 3 milestones pass; skills used ['agents365-ai-drawio-skill', 'karatelabs-karate'])
 - 2026-12-02 17:18 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-contract-flow-guard
 - 2026-12-02 17:18 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 20:17 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 20:17 — need ce7df699: the review found 'Publisher agent untested and potentially blocking deployment' again (publisher:errors); evidence added, no new need
