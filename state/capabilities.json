@@ -361,11 +361,12 @@
       false,
       false,
       false,
-      false
+      false,
+      true
     ],
-    "status": "missing",
+    "status": "strong",
     "created": "2026-11-26",
-    "checked": "2026-12-01T20:25",
+    "checked": "2026-12-02T01:25",
     "weak_skills": []
   }
 ]

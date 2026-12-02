@@ -16,8 +16,8 @@
     "success": 4
   },
   "drawdb-io-drawdb": {
-    "used": 1,
-    "success": 1
+    "used": 2,
+    "success": 2
   },
   "affaan-m-ecc": {
     "used": 8,
@@ -28,8 +28,8 @@
     "success": 14
   },
   "plantuml-plantuml": {
-    "used": 15,
-    "success": 15
+    "used": 16,
+    "success": 16
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,

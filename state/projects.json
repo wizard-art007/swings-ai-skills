@@ -1360,8 +1360,9 @@
         "name": "ERD Schema Generator",
         "goal": "Generate structured ER schema text from a prompt using drawdb tool.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.schema_gen import create_erd\ndef test_create_erd():\n    res = create_erd('users and orders')\n    assert isinstance(res, str)\n    assert len(res) > 0",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:25"
       },
       {
         "n": 2,
@@ -1394,6 +1395,9 @@
         "to": "active",
         "why": "2 milestones; tools from ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb']"
       }
+    ],
+    "skills_used": [
+      "drawdb-io-drawdb"
     ]
   }
 ]

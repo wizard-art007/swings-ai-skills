@@ -632,7 +632,7 @@
     ],
     "action": "Implement the flake hunter capability for test stability.",
     "priority": 2.0,
-    "status": "building",
+    "status": "closed",
     "source": "self_review",
     "ts": "2026-11-26T18:11",
     "log": [
@@ -683,6 +683,18 @@
         "from": "open",
         "to": "building",
         "why": "no repo on GitHub; tool task on plantuml-plantuml built from our project proj-ci-test-flake-architecture-visualiz (similarity 0.30)"
+      },
+      {
+        "ts": "2026-12-02T01:25",
+        "from": "building",
+        "to": "verifying",
+        "why": "tool task done"
+      },
+      {
+        "ts": "2026-12-02T01:25",
+        "from": "verifying",
+        "to": "closed",
+        "why": "capability check passes"
       }
     ],
     "updated": "2026-12-02T01:25",
@@ -697,7 +709,9 @@
     "project_try": true,
     "skill": "plantuml-plantuml",
     "module": "flake_hunter",
-    "from_project": "proj-ci-test-flake-architecture-visualiz"
+    "from_project": "proj-ci-test-flake-architecture-visualiz",
+    "closed": "2026-12-02T01:25",
+    "closed_by": "capability check passes"
   },
   {
     "id": "345d80bd",

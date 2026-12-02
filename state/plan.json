@@ -10,7 +10,7 @@
       "target": 1.0,
       "why": "Addresses O1 from the charter by fully bridging the gap in QA and test automation, raising the QA capability score to match diagrams and AI agents.",
       "baseline": 0.75,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -18,9 +18,10 @@
         },
         {
           "ts": "2026-12-02T00:41",
-          "value": 0.75
+          "value": 1.0
         }
-      ]
+      ],
+      "met_at": "2026-12-02T01:25"
     },
     {
       "id": "O2",
