@@ -1528,11 +1528,12 @@
         "name": "Multi-Format Pipeline Diagram Generator",
         "goal": "Generate both OpenHeart Mermaid diagrams and Next-AI-DrawIO diagram markup from parsed pipeline structures.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_generator import generate_pipeline_diagrams\n\ndef test_generate_pipeline_diagrams():\n    pipeline_data = {'stages': ['Build', 'Test', 'Publish']}\n    diagrams = generate_pipeline_diagrams(pipeline_data)\n    assert 'mermaid' in diagrams\n    assert 'drawio_source' in diagrams\n    assert 'Build' in diagrams['mermaid']\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T02:35"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-02T02:35",
     "objective": "O3",
     "vendored": [
@@ -1553,8 +1554,17 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']"
+      },
+      {
+        "ts": "2026-12-02T02:35",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']"
       }
     ],
-    "skills_used": []
+    "skills_used": [
+      "ahmadhassan-bted-openheart",
+      "dayuanjiang-next-ai-draw-io"
+    ]
   }
 ]
