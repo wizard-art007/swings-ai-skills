@@ -1,12 +1,12 @@
 {
-  "ts": "2026-12-02T00:42:22",
-  "run": "20261202-003951-actions",
+  "ts": "2026-12-02T01:25:12",
+  "run": "20261202-012453-actions",
   "gemini": {
     "pacific_day": "2026-12-01",
     "models": {
       "gemini-3.5-flash-lite": {
-        "calls": 58,
-        "ok": 58,
+        "calls": 63,
+        "ok": 63,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
@@ -78,7 +78,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 16,
+    "calls_today": 21,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -87,12 +87,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 15,
-        "writes": 2,
+        "calls": 11,
+        "writes": 0,
         "limit": 5000,
-        "remaining": 4991,
-        "min_remaining": 4991,
-        "reset_in_min": 57.5
+        "remaining": 4976,
+        "min_remaining": 4976,
+        "reset_in_min": 14.7
       },
       "search": {
         "calls": 0,
@@ -104,27 +104,27 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 16,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 29,
-        "min_remaining": 15,
-        "reset_in_min": 0.7
-      },
       "core": {
-        "calls": 194,
+        "calls": 2,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4807,
-        "min_remaining": 4807,
-        "reset_in_min": 58.3
+        "remaining": 4806,
+        "min_remaining": 4806,
+        "reset_in_min": 15.4
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
-  "writes_last_hour": 2,
+  "writes_last_hour": 0,
   "runtime": {
-    "minutes": 2.5,
+    "minutes": 0.3,
     "budget": 30.0,
     "near_budget": false
   },
@@ -134,7 +134,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.86,
+    "skills_git_mb": 1.62,
     "big_files": [],
     "daily": {
       "checked": "2026-12-02",

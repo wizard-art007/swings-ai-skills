@@ -132,9 +132,9 @@
       "capability check passes"
     ],
     "c6aea0cd": [
-      "parked",
+      "closed",
       "Missing Flake Hunter",
-      "no repo passes the hard rules for ['flaky test detector', 'flaky test analyzer', 'flaky test', 'flaky test']"
+      "capability check passes"
     ],
     "345d80bd": [
       "parked",
@@ -242,7 +242,7 @@
     "milestone:Validate object attributes and data types carefully against expected interfaces ": "active"
   },
   "objectives": {
-    "O1": "active",
+    "O1": "met",
     "O2": "met",
     "O3": "active",
     "O4": "active"

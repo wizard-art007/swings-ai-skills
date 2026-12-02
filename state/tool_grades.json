@@ -240,7 +240,7 @@
     "status": "no text tools"
   },
   "ahmedkhaleel2004-gitdiagram": {
-    "ts": "2026-11-28T13:21",
+    "ts": "2026-12-02T01:24",
     "hash": "cbce220bfca3",
     "language": "TypeScript",
     "tools": {
@@ -251,27 +251,33 @@
         "grade": 1.0
       }
     },
-    "network_only": [
-      "gitdiagram_helper.render_mermaid_kroki"
+    "grader": 2,
+    "no_matching_inputs": [
+      "gitdiagram_helper.render_mermaid_kroki (mermaid)"
     ],
+    "network_only": [],
     "grade": 1.0,
     "status": "graded",
     "inputs": [
       "docs/HISTORY.md",
       "docs/architecture.md",
-      "docs/deployment-failover.md",
-      "experiments/video-models/sheets.py"
+      "docs/deployment-failover.md"
     ]
   },
   "browser-use-browser-use": {
-    "ts": "2026-11-28T13:21",
+    "ts": "2026-12-02T01:24",
     "hash": "fcb0a2d58a21",
     "language": "Python",
     "tools": {},
-    "status": "no text tools"
+    "grader": 2,
+    "status": "no text tools; own tests 3/3 pass",
+    "own_tests": {
+      "passed": 3,
+      "failed": 0
+    }
   },
   "dayuanjiang-next-ai-draw-io": {
-    "ts": "2026-11-28T13:21",
+    "ts": "2026-12-02T01:24",
     "hash": "c37812657f3a",
     "language": "TypeScript",
     "tools": {
@@ -282,6 +288,7 @@
         "grade": 1.0
       }
     },
+    "grader": 2,
     "network_only": [
       "next_ai_draw_io_helper.render_diagram"
     ],

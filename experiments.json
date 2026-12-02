@@ -1097,5 +1097,44 @@
     "published": "2026-12-01T16:46",
     "pushed": "2026-12-01T16:46",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-architecture-spec-to-code-alignment"
+  },
+  "proj-git-diagram-entity-relationship-tes": {
+    "title": "Git Diagram Entity Relationship & Test Scaffold Generator",
+    "description": "Generate ER database schemas and visual diagrams from natural language prompts combined with git diff analysis.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "ahmedkhaleel2004-gitdiagram",
+      "drawdb-io-drawdb"
+    ],
+    "milestones": [
+      {
+        "name": "ERD Schema Generator",
+        "done": true
+      },
+      {
+        "name": "Git Diagram Visualizer",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T01:25",
+    "finished": "2026-12-02T01:25",
+    "objective": "O3",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/schema_gen.py",
+      "src/vendor/drawdb_io_drawdb/__init__.py",
+      "src/vendor/drawdb_io_drawdb/erd_generator.py",
+      "src/vendor/ahmedkhaleel2004_gitdiagram/__init__.py",
+      "src/vendor/ahmedkhaleel2004_gitdiagram/gitdiagram_helper.py"
+    ],
+    "projects_path": "experiments/proj-git-diagram-entity-relationship-tes",
+    "published": "2026-12-02T01:25",
+    "pushed": "2026-12-02T01:25",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-git-diagram-entity-relationship-tes"
   }
 }
