@@ -37,5 +37,13 @@
       "project_plan": 1,
       "agent:evolver": 2
     }
+  },
+  "2026-12-02": {
+    "calls": 2,
+    "ok": 1,
+    "errors": 1,
+    "by_purpose": {
+      "project_plan": 2
+    }
   }
 }

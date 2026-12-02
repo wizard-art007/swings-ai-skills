@@ -760,3 +760,10 @@
 - 2026-12-02 01:25 — project proj-git-diagram-entity-relationship-tes: active -> finished (all 2 milestones pass; skills used ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb'])
 - 2026-12-02 01:25 — projects: pushed 1 folder(s) to swings-ai-projects: proj-git-diagram-entity-relationship-tes
 - 2026-12-02 01:25 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 01:50 — quality: nousresearch-hermes-agent no text tools; own tests 3/3 pass
+- 2026-12-02 01:50 — quality: the-pr-agent-pr-agent no real inputs found
+- 2026-12-02 01:50 — quality: thedotmack-claude-mem no text tools; own tests 7/7 pass
+- 2026-12-02 01:50 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 01:50 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 01:50 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: proposed -> active (3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase'])

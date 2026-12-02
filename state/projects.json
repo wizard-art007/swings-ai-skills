@@ -1407,5 +1407,81 @@
       "ahmedkhaleel2004-gitdiagram",
       "drawdb-io-drawdb"
     ]
+  },
+  {
+    "id": "0f673193",
+    "slug": "proj-browser-automation-trace-and-flow-v",
+    "title": "Browser Automation Trace and Flow Visualizer",
+    "goal": "Combine SeleniumBase test description capabilities with Taste Skill diagram rendering to generate interactive test flows and architecture diagrams from browser automation scenarios.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "module": "skill_diagram"
+      },
+      {
+        "skill": "leonxlnx-taste-skill",
+        "module": "taste_diagram"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "milestone_1_parser",
+        "goal": "Parse browser automation test step descriptions into a structured flow specification.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import parse_browser_steps\n\ndef test_parse_browser_steps():\n    desc = 'Navigate to login page. Enter credentials. Click submit. Verify dashboard loaded.'\n    spec = parse_browser_steps(desc)\n    assert isinstance(spec, dict)\n    assert 'steps' in spec\n    assert len(spec['steps']) == 4\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "milestone_2_generator",
+        "goal": "Convert structured browser steps into both Mermaid and PlantUML diagrams using SeleniumBase and Taste Skill tools.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import generate_browser_diagram\n\ndef test_generate_browser_diagram():\n    spec = {'steps': ['Open login', 'Submit form', 'Check dashboard']}\n    diagram = generate_browser_diagram(spec, format='mermaid')\n    assert isinstance(diagram, str)\n    assert len(diagram) > 0\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "milestone_3_exporter",
+        "goal": "Provide a complete pipeline that packages browser test specifications and encoded diagram links into an execution bundle.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import export_test_bundle\n\ndef test_export_test_bundle():\n    description = 'Open app -> Login -> Click settings -> Save changes'\n    bundle = export_test_bundle(description)\n    assert 'spec' in bundle\n    assert 'mermaid_source' in bundle\n    assert 'kroki_url' in bundle\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-02T01:51",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "leonxlnx-taste-skill",
+        "file": "taste_checker.py",
+        "sha256": "22da29c517570ad0"
+      },
+      {
+        "skill": "leonxlnx-taste-skill",
+        "file": "taste_diagram.py",
+        "sha256": "85a3df2753aea3ca"
+      },
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "file": "offline_calculator.py",
+        "sha256": "9dfe706ecd61e5d0"
+      },
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "file": "skill_diagram.py",
+        "sha256": "534735559138309b"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T01:51",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
+      }
+    ]
   }
 ]

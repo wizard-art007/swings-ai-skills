@@ -349,13 +349,18 @@
       "ts": "2026-12-02T01:24",
       "kind": "similar",
       "why": "too similar to the recent project 'Flaky Test Pattern & Sequence Visualizer' (similarity 0.44, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T01:50",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
     "2026-12-02": {
       "strong": 5,
-      "fallback": 0,
-      "lite": 0
+      "fallback": 1,
+      "lite": 1
     }
   }
 }
