@@ -39,12 +39,12 @@
     }
   },
   "2026-12-02": {
-    "calls": 3,
-    "ok": 1,
+    "calls": 4,
+    "ok": 2,
     "errors": 2,
     "by_purpose": {
       "project_plan": 2,
-      "milestone": 1
+      "milestone": 2
     }
   }
 }

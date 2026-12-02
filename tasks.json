@@ -1580,10 +1580,25 @@
     "kind": "milestone",
     "skill": "seleniumbase-seleniumbase",
     "goal": "proj-browser-automation-trace-and-flow-v milestone 1: milestone_1_parser",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-02T01:51",
     "project": "0f673193",
     "milestone": 1,
+    "objective": "O3",
+    "value": 1977.778,
+    "finished": "2026-12-02T01:51",
+    "minutes": 0.03,
+    "estimate": 0.6,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "seleniumbase-seleniumbase",
+    "goal": "proj-browser-automation-trace-and-flow-v milestone 2: milestone_2_generator",
+    "status": "todo",
+    "queued": "2026-12-02T01:51",
+    "project": "0f673193",
+    "milestone": 2,
     "objective": "O3"
   }
 ]

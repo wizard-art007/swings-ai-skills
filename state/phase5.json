@@ -359,7 +359,7 @@
   "routes": {
     "2026-12-02": {
       "strong": 5,
-      "fallback": 1,
+      "fallback": 2,
       "lite": 2
     }
   }

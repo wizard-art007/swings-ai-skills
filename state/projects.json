@@ -1430,8 +1430,9 @@
         "name": "milestone_1_parser",
         "goal": "Parse browser automation test step descriptions into a structured flow specification.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import parse_browser_steps\n\ndef test_parse_browser_steps():\n    desc = 'Navigate to login page. Enter credentials. Click submit. Verify dashboard loaded.'\n    spec = parse_browser_steps(desc)\n    assert isinstance(spec, dict)\n    assert 'steps' in spec\n    assert len(spec['steps']) == 4\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
       },
       {
         "n": 2,
@@ -1482,6 +1483,7 @@
         "to": "active",
         "why": "3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
       }
-    ]
+    ],
+    "skills_used": []
   }
 ]
