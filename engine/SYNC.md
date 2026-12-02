@@ -50,3 +50,7 @@
   -     known = list(globals().get("_GEMINI_CACHE") or [])
   +     known = list(dict.fromkeys(globals().get("_GEMINI_CACHE") or []))[:6]      # the models a call really tries
   ```
+
+## After the export
+
+- IDENTICAL
