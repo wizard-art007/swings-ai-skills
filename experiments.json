@@ -1177,6 +1177,10 @@
       "src/vendor/seleniumbase_seleniumbase/__init__.py",
       "src/vendor/seleniumbase_seleniumbase/skill_diagram.py",
       "src/vendor/seleniumbase_seleniumbase/offline_calculator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-browser-automation-trace-and-flow-v",
+    "published": "2026-12-02T01:51",
+    "pushed": "2026-12-02T01:51",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-browser-automation-trace-and-flow-v"
   }
 }
