@@ -737,3 +737,8 @@
 - 2026-12-02 00:42 — needs cleanup: 9 merged, 5 closed (7 groups)
 - 2026-12-02 00:42 — need 2ebc0572: open -> closed (resolved: no repeated call in the 8 news_scout runs since 2026-11-30T13:46)
 - 2026-12-02 00:42 — projects: proj-agentic-qa-suite-budget-trace-inspe graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agentic-qa-suite-budget-trace-inspe
+- 2026-12-02 00:42 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agentic-qa-suite-budget-trace-inspe
+- 2026-12-02 00:42 — plan: objective O2 met (projects_graduated = 6, target 6.0)
+- 2026-12-02 00:42 — project: proposal attempt 1 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:42 — project: proposal attempt 2 rejected (milestone 1: the test must be a pytest test that imports the app package)
+- 2026-12-02 00:42 — project: proposal rejected (milestone 1: the test must be a pytest test that imports the app package)

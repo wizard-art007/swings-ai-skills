@@ -30,7 +30,7 @@
       "target": 6.0,
       "why": "Advances O2 by moving completed experimental builds into graduated, real-world status.",
       "baseline": 4,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -38,9 +38,10 @@
         },
         {
           "ts": "2026-12-02T00:41",
-          "value": 5
+          "value": 6
         }
-      ]
+      ],
+      "met_at": "2026-12-02T00:42"
     },
     {
       "id": "O3",
