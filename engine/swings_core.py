@@ -1124,6 +1124,11 @@ def agent_step_limit(name):
 def _checkpoints():
     return _jload(CHECKPOINTS_FILE, {})
 
+def _repeat_policy(agent, tool, repeats):
+    """What to do when an agent makes the exact same call again: "stop" the run, or "cache" (answer it from the
+    previous result). This cell stops on the first repeat; fix C (Cell 43) refines the rule."""
+    return "stop"
+
 def run_agent(name, task, context=None, resume=None):
     agents = load_agents()
     spec = agents[name]
@@ -1134,7 +1139,7 @@ def run_agent(name, task, context=None, resume=None):
     if resume:
         transcript.append(f"SYSTEM: CONTINUE FROM where you stopped (resume {resumes} of {MAX_RESUMES}). "
                           "The calls above were already made; do not repeat them. Finish the task.")
-    success, summary, paused, last_sig, steps = False, "step limit reached", False, None, 0
+    success, summary, paused, last_sig, steps, repeats = False, "step limit reached", False, None, 0, 0
     for step in range(limit + 3):
         steps = sum(t.startswith("CALL") for t in transcript[len((resume or {}).get("transcript", [])):])
         if steps == limit - 1 and not any(t.startswith("SYSTEM: 1 step left") for t in transcript[-2:]):
@@ -1151,17 +1156,23 @@ def run_agent(name, task, context=None, resume=None):
             break
         tool = act.get("tool")
         sig = json.dumps([tool, act.get("args") or {}], sort_keys=True, default=str)
-        if sig == last_sig:                        # the same call twice in a row = a loop
+        if sig == last_sig and _repeat_policy(name, tool, repeats + 1) == "stop":    # the same call again = a loop
             summary = f"stopped: repeated the same call to {tool}"
             log(f"agent {name}: loop detected ({tool}), run stopped early")
             break
-        last_sig = sig
-        try:
-            result = TOOLS.call(tool, act.get("args") or {}, spec.tools)
-            transcript.append(f"CALL {tool}({json.dumps(act.get('args'), default=str)[:300]}) -> "
-                              f"{json.dumps(result, default=str)[:1500]}")
-        except Exception as e:
-            transcript.append(f"CALL {tool} -> ERROR: {e}")
+        if sig == last_sig:                        # a harmless repeat: answered from the previous result
+            repeats += 1
+            transcript.append(f"CALL {tool}({json.dumps(act.get('args'), default=str)[:300]}) -> SYSTEM: you already made "
+                              "this exact call and its result is above; it was not run again. Use that result or give "
+                              "your final answer.")
+        else:
+            last_sig, repeats = sig, 0
+            try:
+                result = TOOLS.call(tool, act.get("args") or {}, spec.tools)
+                transcript.append(f"CALL {tool}({json.dumps(act.get('args'), default=str)[:300]}) -> "
+                                  f"{json.dumps(result, default=str)[:1500]}")
+            except Exception as e:
+                transcript.append(f"CALL {tool} -> ERROR: {e}")
         steps = sum(t.startswith("CALL") for t in transcript[len((resume or {}).get("transcript", [])):])
         if steps >= limit:
             break
@@ -7658,3 +7669,317 @@ def build_health_report(days=7):
 
 HEAL_PROTECTED |= {"_engine_function_for", "run_fire_drill", "fire_drill_step", "_drill_copy", "_drill_env", "build_dashboard", "_decisions",
                    "_log_repo_sync", "_run_extras_with_drill", "build_health_report", "drill_due", "schedule_advice"}
+
+# ===== Cell 43: Fix C - agent needs: keyed, fresh evidence, closed when fixed, softer loop guard =====
+# Until 2 Dec the daily self-review turned agent failures into needs that could never close: the same loop was filed
+# again under new wording (4 needs for one news-scout loop), from failures older than the prompt fix, and on-demand
+# agents with no runs were reported as broken. This cell gives each agent problem a key (agent + symptom), feeds the
+# review only fresh evidence, closes or parks agent needs from the agents' own runs (no LLM), answers a repeated
+# read-only tool call from its previous result instead of killing the run, and cleans up the old needs once.
+AGENT_HYGIENE_FILE = STATE_DIR / "agent_hygiene.json"
+AGENT_NEED_CLOSE_DAYS = 3          # an agent need may close 3 days after it was routed ...
+AGENT_NEED_CLEAN_RUNS = 3          # ... once the agent has had 3 clean runs after the symptom last appeared
+AGENT_NEED_PARK_DAYS = 7           # still appearing after 7 days -> parked, a decision for the owner
+REPEATS_BEFORE_STOP = 2            # a read-only call may be repeated once (answered from cache); the 3rd stops the run
+READ_ONLY_TOOLS = {
+    "fetch_news", "recent_knowledge", "list_experiments", "list_skills", "search_skills", "agent_stats",
+    "recent_failures", "read_agent", "list_tools", "system_issues", "top_repos", "recall_experience", "llm_usage",
+    "queue_report", "capability_status", "open_needs", "need_status", "recall_decisions", "current_plan",
+    "project_status", "limits_status", "sync_status", "project_variety", "output_stats", "tool_grades",
+    "quality_stats", "llm_use_stats", "run_pipeline_steps", "fire_drill_results", "dashboard"}
+OBSOLETE_EVIDENCE = re.compile(r"repositor(?:y|ies)(?: creation)? limit|daily repositor|repos? per (?:day|experiment)|"
+                               r"repository per experiment|create_repo", re.I)
+NEED_SYMPTOMS = [                                   # first match wins
+    ("repo_limit", re.compile(r"repositor(?:y|ies)(?: creation)? limit|daily repositor|repo limit|repos? per day", re.I)),
+    ("repeated_call", re.compile(r"\bloop|repeat|identical|same call|dedup", re.I)),
+    ("step_limit", re.compile(r"step[- ]limit|steps? exhaust", re.I)),
+    ("zero_runs", re.compile(r"zero (?:success|runs?)|\b0 runs|inactiv|no runs|never run", re.I)),
+    ("errors", re.compile(r"fail|error|crash|stall", re.I)),
+]
+
+def _hygiene():
+    return _jload(AGENT_HYGIENE_FILE, {})
+
+def _hygiene_save(h):
+    _jsave(AGENT_HYGIENE_FILE, h)
+
+# =========================================== keys ===========================================
+def _agent_in(text):
+    t = str(text).lower().replace("-", " ").replace("_", " ")
+    hits = [(t.find(a.replace("_", " ")), a) for a in load_agents() if a.replace("_", " ") in t]
+    return min(hits)[1] if hits else None
+
+def need_key(title, evidence=None, action=None):
+    """(agent, symptom) for a need about one of the agents, else None. The agent comes from the title, or from the
+    evidence when the title only says 'agent'."""
+    agent = _agent_in(title)
+    if not agent and re.search(r"\bagents?\b", str(title), re.I):
+        agent = _agent_in(" ".join(map(str, evidence or [])))
+    if not agent:
+        return None
+    text = f"{title} {action or ''}"
+    symptom = next((k for k, rx in NEED_SYMPTOMS if rx.search(text)), "other")
+    return f"{agent}:{symptom}"
+
+def _key_of(n):
+    if "key" not in n:
+        n["key"] = need_key(n.get("need", ""), n.get("evidence"), n.get("action"))
+    return n["key"]
+
+def _on_demand(agent):
+    a = load_agents().get(agent)
+    return bool(a) and not a.every_minutes and bool(a.triggers)
+
+def _not_worth_filing(key):
+    agent, symptom = key.split(":", 1)
+    if symptom == "repo_limit":
+        return "obsolete: experiments no longer get a repository each (F7, 26 Nov)"
+    if symptom == "zero_runs" and _on_demand(agent) and not load_agents()[agent].stats.get("runs"):
+        return f"by design: {agent} runs only when asked ({', '.join(load_agents()[agent].triggers)})"
+    return None
+
+# =========================================== fresh evidence ===========================================
+def _prompt_changed(agent):
+    """When the agent's current prompt took over (the latest history entry), or '' if it never changed."""
+    a = load_agents().get(agent)
+    hist = (a.history if a else None) or []
+    return max((str(h.get("replaced", "")) for h in hist), default="")
+
+if "_evidence_before_c" not in globals():
+    _evidence_before_c = _evidence
+def _evidence(caps, notes):
+    """The self-review's evidence without failures from before an agent's prompt change, without the removed
+    per-experiment repositories, with success rates of the current prompt, and idle on-demand agents marked."""
+    ev = _evidence_before_c(caps, notes)
+    since3 = (datetime.datetime.now() - datetime.timedelta(days=3)).isoformat()
+    ev["agent_failures"] = [f"{r.get('agent')}: {str(r.get('summary'))[:120]}" for r in recent_failures(30)
+                            if r.get("ts", "") >= since3 and r.get("ts", "") >= _prompt_changed(r.get("agent"))
+                            and not OBSOLETE_EVIDENCE.search(str(r.get("summary")))][-8:]
+    stats, idle = agent_stats(), []
+    agents = {}
+    for n, a in stats.items():
+        if not a.get("runs") and not a.get("every_minutes") and a.get("triggers"):
+            idle.append(n)
+            continue
+        bv = load_agents()[n].stats.get("by_version", {}).get(str(a.get("version")), [0, 0])
+        agents[n] = {"success_rate": a.get("current_version_rate") if bv[0] else "no runs on this prompt yet",
+                     "runs": bv[0], "prompt_version": a.get("version"), "step_limit": a.get("step_limit")}
+    ev["agents"] = agents
+    ev["agents_idle_by_design"] = [f"{n} runs only on {', '.join(stats[n].get('triggers') or [])}; none came yet" for n in idle]
+    kinds = {}
+    for e in _load_experiences(300):
+        k = str(e.get("kind", ""))
+        if k.startswith("agent:") and str(e.get("ts", "")) < _prompt_changed(k[6:]):
+            continue
+        c = kinds.setdefault(k, [0, 0]); c[0] += 1; c[1] += e.get("outcome") == "failed"
+    ev["failure_rate_by_kind"] = {k: f"{f}/{n}" for k, (n, f) in kinds.items() if n >= 3}
+    return ev
+
+# =========================================== no duplicate agent needs ===========================================
+if "_sync_needs_before_c" not in globals():
+    _sync_needs_before_c = _sync_needs
+def _sync_needs(gaps, caps):
+    """A gap whose key (agent + symptom) matches an open or parked need adds its evidence there; obsolete and by-design
+    agent gaps are not filed; everything else goes on as before, and new needs get their key."""
+    needs, now, keep, merged = _jload(NEEDS_FILE, []), _now_min(), [], 0
+    for g in gaps:
+        k = need_key(g.get("title", ""), g.get("evidence"), g.get("action")) if not g.get("capability") else None
+        if k:
+            twin = next((n for n in needs if n.get("status") in ("open", "parked") and _key_of(n) == k), None)
+            skip = _not_worth_filing(k)
+            if twin:
+                twin["evidence"] = list(dict.fromkeys([str(x) for x in twin.get("evidence", [])] +
+                                                      [str(x) for x in g.get("evidence", [])]))[-8:]
+                twin["updated"], twin["refiled"] = now, twin.get("refiled", 0) + 1
+                merged += 1
+                log(f"need {twin['id']}: the review found '{str(g.get('title'))[:60]}' again ({k}); evidence added, no new need")
+                continue
+            if skip:
+                log(f"needs: '{str(g.get('title'))[:60]}' not filed ({skip})")
+                continue
+        keep.append(g)
+    if merged:
+        _jsave(NEEDS_FILE, needs)
+    created = _sync_needs_before_c(keep, caps)
+    if created:
+        ids, needs = {c.get("id") for c in created}, _jload(NEEDS_FILE, [])
+        for n in needs:
+            if n.get("id") in ids:
+                _key_of(n)
+        _jsave(NEEDS_FILE, needs)
+    h = _hygiene()
+    h["refiled"] = (h.get("refiled", []) + [{"ts": now, "merged": merged, "created": len(created)}])[-60:]
+    _hygiene_save(h)
+    return created
+
+# =========================================== closing agent needs (no LLM) ===========================================
+def _has_symptom(row, symptom):
+    s = str(row.get("summary", ""))
+    if symptom == "repeated_call":
+        return "repeated the same call" in s
+    if symptom == "step_limit":
+        return bool(row.get("paused")) or "step limit" in s
+    if symptom in ("errors", "other"):                  # a vague symptom is judged by failed runs
+        return not row.get("success") and not row.get("paused")
+    return False
+
+def _judge_agent_need(n, rows):
+    """('closed'|'parked'|None, why) for one open agent need, from that agent's runs since the need was filed.
+    (Not since it was routed: open needs are routed again every few days, which would restart the clock.)"""
+    k = _key_of(n)
+    agent, symptom = k.split(":", 1)
+    skip = _not_worth_filing(k)
+    if skip:
+        return "closed", skip
+    since = str(n.get("ts") or n.get("routed_at") or "")
+    age = _days_ago(since)
+    runs = [r for r in rows if r.get("agent") == agent and str(r.get("ts", "")) > since]
+    if symptom == "zero_runs":
+        return ("closed", f"resolved: {agent} has run {len(runs)} time(s) since") if runs else (None, "")
+    bad = [r for r in runs if _has_symptom(r, symptom)]
+    last_bad = max((str(r.get("ts")) for r in bad), default=since)
+    clean = [r for r in runs if str(r.get("ts")) > last_bad and not r.get("paused") and not _has_symptom(r, symptom)]
+    what = symptom.replace("_", " ")
+    if age >= AGENT_NEED_CLOSE_DAYS and len(clean) >= AGENT_NEED_CLEAN_RUNS:
+        return "closed", f"resolved: no {what} in the {len(clean)} {agent} runs since {last_bad[:16]}"
+    if age >= AGENT_NEED_PARK_DAYS and bad and _days_ago(last_bad) <= AGENT_NEED_CLOSE_DAYS:
+        return "parked", f"still recurring: {len(bad)} {what} in {len(runs)} {agent} runs over {int(age)} days, last {last_bad[:16]}"
+    if age >= AGENT_NEED_PARK_DAYS and not any(_days_ago(r.get("ts", "")) <= AGENT_NEED_PARK_DAYS for r in runs):
+        return "closed", f"nothing to judge: {agent} has not run for {AGENT_NEED_PARK_DAYS} days; filed again if it recurs"
+    return None, ""
+
+def review_agent_needs():
+    """Every run: close agent needs whose problem stopped, park the ones still recurring after 7 days."""
+    needs = _jload(NEEDS_FILE, [])
+    rows = _agent_rows()
+    out = {"closed": 0, "parked": 0}
+    for n in needs:
+        if n.get("status") != "open" or not _key_of(n):
+            continue
+        to, why = _judge_agent_need(n, rows)
+        if not to:
+            continue
+        if to == "closed":
+            n.update(closed=_now(), closed_by=why)
+        else:
+            n["owner_decision"] = True
+            record_decision("need.parked", n["id"], f"agent need parked: {n.get('need', '')[:80]}", why,
+                            evidence={"key": n["key"]})
+        _move(n, to, why)
+        out[to] += 1
+    if out["closed"] or out["parked"]:
+        _jsave(NEEDS_FILE, needs)                         # committed with the rest of the run's work
+    return out
+
+TOOLS.register("agent_needs", lambda: [{k: n.get(k) for k in ("id", "need", "key", "status", "closed_by")}
+                                       for n in _jload(NEEDS_FILE, []) if n.get("key")],
+               "Needs about agents with their key (agent:symptom) and status.")
+
+# =========================================== softer loop guard ===========================================
+def _repeat_policy(agent, tool, repeats):
+    """A repeated read-only call is answered from the previous result once; the next repeat, or a repeated call
+    that changes something, stops the run as before."""
+    if tool in READ_ONLY_TOOLS and repeats < REPEATS_BEFORE_STOP:
+        h = _hygiene()
+        h["cached_repeats"] = (h.get("cached_repeats", []) + [{"ts": _now_min(), "agent": agent, "tool": tool}])[-200:]
+        _hygiene_save(h)
+        log(f"agent {agent}: repeated read-only call to {tool} answered from the previous result")
+        return "cache"
+    return "stop"
+
+# =========================================== one-time cleanup ===========================================
+FLAKY_FAMILY = re.compile(r"\bflak", re.I)
+
+def _merge_into(main, other, why):
+    main["evidence"] = list(dict.fromkeys([str(x) for x in main.get("evidence", [])] +
+                                          [str(x) for x in other.get("evidence", [])]))[-8:]
+    other["merged_into"] = main["id"]
+    _move(other, "merged", why)
+
+def cleanup_needs_once(force=False):
+    """Once: one need per agent problem, obsolete and by-design agent needs closed, the flaky-detector family merged."""
+    h = _hygiene()
+    if h.get("cleanup") and not force:
+        return h["cleanup"]
+    needs = _jload(NEEDS_FILE, [])
+    res = {"ts": _now_min(), "merged": 0, "closed": 0, "groups": {}}
+    groups = {}
+    for n in needs:
+        if n.get("status") in ("open", "parked") and _key_of(n):
+            groups.setdefault(n["key"], []).append(n)
+    for k, ns in groups.items():
+        ns.sort(key=lambda x: str(x.get("ts", "")))
+        skip = _not_worth_filing(k)
+        if skip:
+            for x in ns:
+                x.update(closed=_now(), closed_by=skip)
+                _move(x, "closed", skip)
+                res["closed"] += 1
+            res["groups"][k] = f"{len(ns)} closed"
+            continue
+        main = next((x for x in ns if x.get("status") == "open"), ns[0])
+        for x in ns:
+            if x is not main:
+                _merge_into(main, x, f"same problem as need {main['id']} ({k})")
+                res["merged"] += 1
+        res["groups"][k] = f"{len(ns)} -> 1 ({main['id']})"
+    fam = sorted([n for n in needs if n.get("status") in ("open", "parked") and not n.get("key")
+                  and FLAKY_FAMILY.search(str(n.get("need", "")))], key=lambda x: str(x.get("ts", "")))
+    for x in fam[1:]:
+        _merge_into(fam[0], x, f"same gap as need {fam[0]['id']} (flaky-test detector)")
+        res["merged"] += 1
+    if fam:
+        res["groups"]["flaky-test detector"] = f"{len(fam)} -> 1 ({fam[0]['id']})"
+    _jsave(NEEDS_FILE, needs)
+    h["cleanup"] = res
+    _hygiene_save(h)
+    record_decision("needs.cleanup", "needs.json", f"{res['merged']} merged, {res['closed']} closed",
+                    "fix C: one need per real problem", evidence=res["groups"])
+    log(f"needs cleanup: {res['merged']} merged, {res['closed']} closed ({len(res['groups'])} groups)")
+    return res
+
+def _step_agent_needs():
+    cleanup_needs_once()
+    review_agent_needs()
+
+RUN_PIPELINE.insert(next(i for i, s in enumerate(RUN_PIPELINE) if s[0] == "needs.after") + 1,
+                    ("agent_needs", _step_agent_needs, _not_colab, "needs"))
+
+# =========================================== report ===========================================
+def agent_need_stats(days=7):
+    needs, h = _jload(NEEDS_FILE, []), _hygiene()
+    keyed = [n for n in needs if n.get("key")]
+    def moved(n, to):
+        return any(l.get("to") == to and _days_ago(l.get("ts", "")) <= days for l in n.get("log", []))
+    rows = [r for r in _agent_rows() if _days_ago(r.get("ts", "")) <= days]
+    stops = sum(1 for r in rows if "repeated the same call" in str(r.get("summary", "")))
+    return {"open": sorted(n["key"] for n in keyed if n.get("status") == "open"),
+            "closed_7d": sum(moved(n, "closed") for n in keyed),
+            "merged_7d": sum(moved(n, "merged") for n in needs),
+            "parked_7d": [n for n in keyed if n.get("owner_decision") and moved(n, "parked")],
+            "agent_runs_7d": len(rows), "repeat_stops_7d": stops,
+            "cached_repeats_7d": sum(1 for c in h.get("cached_repeats", []) if _days_ago(c.get("ts", "")) <= days),
+            "refiled_7d": sum(r.get("merged", 0) for r in h.get("refiled", []) if _days_ago(r.get("ts", "")) <= days)}
+
+if "_health_report_before_c" not in globals():
+    _health_report_before_c = build_health_report
+def build_health_report(days=7):
+    text, verdict = _health_report_before_c(days)
+    s = agent_need_stats(days)
+    per20 = round(20 * s["repeat_stops_7d"] / s["agent_runs_7d"], 1) if s["agent_runs_7d"] else 0
+    lines = ["## Agent needs (fix C)", "",
+             f"- Open agent needs: {len(s['open'])}" + (f" ({', '.join(s['open'])})" if s["open"] else ""),
+             f"- This week: {s['closed_7d']} closed, {s['merged_7d']} merged, {len(s['parked_7d'])} parked; "
+             f"{s['refiled_7d']} re-found by the review and added to an existing need",
+             f"- Runs stopped on a repeated call: {s['repeat_stops_7d']} in {s['agent_runs_7d']} agent runs ({per20} per 20); "
+             f"repeats answered from the previous result: {s['cached_repeats_7d']}", ""]
+    decisions = [f"The agent need '{n.get('need', '')[:70]}' ({n['key']}) still recurs after {AGENT_NEED_PARK_DAYS} days: "
+                 f"rewrite that agent's prompt by hand, narrow its tools, or retire it." for n in s["parked_7d"]]
+    head, sep, tail = text.partition("## Decisions waiting for you\n\n")
+    if not sep:
+        return text + "\n" + "\n".join(lines), verdict
+    tail = tail.replace("- None this week.\n", "") if decisions else tail
+    return head + "\n".join(lines) + "\n" + sep + "".join(f"- {d}\n" for d in decisions) + tail, verdict
+
+HEAL_PROTECTED |= {"need_key", "_evidence", "_sync_needs", "review_agent_needs", "_judge_agent_need", "_repeat_policy",
+                   "cleanup_needs_once", "_step_agent_needs", "agent_need_stats", "build_health_report"}
