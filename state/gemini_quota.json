@@ -17,7 +17,7 @@
     },
     "gemini-3.5-flash": {
       "id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
-      "learned": "2026-12-01",
+      "learned": "2026-12-02",
       "per_day": 20
     }
   },
@@ -344,14 +344,14 @@
         "used_up": false
       },
       "gemini-3.5-flash": {
-        "calls": 7,
+        "calls": 8,
         "ok": 3,
-        "quota_429": 0,
+        "quota_429": 1,
         "minute_429": 0,
         "overload": 2,
         "other": 2,
         "skipped": 0,
-        "used_up": false
+        "used_up": true
       }
     }
   }

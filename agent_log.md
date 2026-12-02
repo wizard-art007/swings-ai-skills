@@ -845,3 +845,6 @@
 - 2026-12-02 11:49 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-12-02 11:49 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
 - 2026-12-02 11:49 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 14:35 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-12-02 14:35 — llm: Gemini unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu); the fallback provider answers this call
+- 2026-12-02 14:35 — project proj-deployment-contract-flow-guard: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate'])

@@ -1723,5 +1723,76 @@
       "agents365-ai-drawio-skill",
       "the-pr-agent-pr-agent"
     ]
+  },
+  {
+    "id": "a715838a",
+    "slug": "proj-deployment-contract-flow-guard",
+    "title": "Deployment Contract & Flow Guard",
+    "goal": "Automate the generation of visual deployment flow documentation and API contract validation reports from a single pipeline description.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Pipeline Flow Documentation",
+        "goal": "Generate a BPMN 2.0 XML diagram from a text description of a deployment pipeline.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_doc import generate_pipeline_bpmn\n\ndef test_generate_pipeline_bpmn():\n    description = \"Start -> Build -> Test -> Deploy -> End\"\n    result = generate_pipeline_bpmn(description)\n    assert isinstance(result, str)\n    assert 'bpmn:process' in result\n    assert 'Build' in result\n    assert 'Deploy' in result\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "API Contract Validation",
+        "goal": "Validate API response contracts using Karate-style fuzzy matching.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import validate_contract\n\ndef test_validate_contract():\n    actual = {\"status\": \"ok\", \"data\": {\"id\": 123, \"name\": \"test\"}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\", \"name\": \"test\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is True\n    assert result[\"mismatches\"] == []\n\ndef test_validate_contract_mismatch():\n    actual = {\"status\": \"error\", \"data\": {\"id\": 123}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is False\n    assert len(result[\"mismatches\"]) > 0\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "Integrated Deployment Report",
+        "goal": "Combine pipeline flow documentation and contract validation into a single report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.deployment_report import generate_deployment_report\n\ndef test_generate_deployment_report():\n    pipeline_desc = \"Start -> Build -> Test -> Deploy -> End\"\n    contracts = [\n        {\"name\": \"health_check\", \"actual\": {\"status\": \"ok\"}, \"expected\": {\"status\": \"ok\"}},\n        {\"name\": \"user_api\", \"actual\": {\"id\": 1, \"name\": \"test\"}, \"expected\": {\"id\": \"?\", \"name\": \"test\"}}\n    ]\n    report = generate_deployment_report(pipeline_desc, contracts)\n    assert \"bpmn\" in report\n    assert \"contracts\" in report\n    assert report[\"contracts\"][\"health_check\"][\"valid\"] is True\n    assert report[\"contracts\"][\"user_api\"][\"valid\"] is True\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-02T14:35",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T14:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate']"
+      }
+    ]
   }
 ]
