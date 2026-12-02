@@ -1131,6 +1131,10 @@
       "src/vendor/drawdb_io_drawdb/erd_generator.py",
       "src/vendor/ahmedkhaleel2004_gitdiagram/__init__.py",
       "src/vendor/ahmedkhaleel2004_gitdiagram/gitdiagram_helper.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-git-diagram-entity-relationship-tes",
+    "published": "2026-12-02T01:25",
+    "pushed": "2026-12-02T01:25",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-git-diagram-entity-relationship-tes"
   }
 }
