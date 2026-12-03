@@ -52,22 +52,25 @@
     "kind": "write_tool",
     "skill": "plantuml-stdlib-c4-plantuml",
     "goal": "a helper that turns a short text description into this skill's diagram source (e.g. PlantUML/Mermaid) and can render it via Kroki",
-    "status": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "finished": "2026-11-26T02:17"
+    "status": "dropped: stale error",
+    "finished": "2026-11-26T02:17",
+    "error_was": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-sta"
   },
   {
     "kind": "improve_doc",
     "skill": "plantuml-stdlib-c4-plantuml",
     "goal": "",
-    "status": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "finished": "2026-11-26T02:18"
+    "status": "dropped: stale error",
+    "finished": "2026-11-26T02:18",
+    "error_was": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-sta"
   },
   {
     "kind": "write_tool",
     "skill": "purocean-yn",
     "goal": "a helper that turns a short text description into this skill's diagram source (e.g. PlantUML/Mermaid) and can render it via Kroki",
-    "status": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "finished": "2026-11-26T02:19"
+    "status": "dropped: stale error",
+    "finished": "2026-11-26T02:19",
+    "error_was": "error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-sta"
   },
   {
     "kind": "improve_doc",
@@ -1865,10 +1868,14 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-deployment-pipeline-incident-postmo milestone 1: Parse pipeline diff",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-03T02:49",
     "project": "756a2299",
     "milestone": 1,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T02:49",
+    "minutes": 0.03,
+    "estimate": 1.8
   }
 ]

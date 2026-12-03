@@ -688,8 +688,11 @@
     ],
     "projects_path": "experiments/proj-agent-trace-sequence-token-auditor",
     "published": "2026-11-29T04:26",
-    "pushed": "2026-11-29T04:26",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor"
+    "pushed": "2026-12-03T02:49",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-agent-trace-sequence-token-auditor",
+    "repo_created": "2026-12-03T02:49",
+    "graduated": "2026-12-03T02:49"
   },
   "proj-flaky-test-pattern-sequence-reporte": {
     "title": "Flaky Test Pattern & Sequence Reporter",

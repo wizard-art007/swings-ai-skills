@@ -54,3 +54,5 @@
 - 2026-12-02: Project 'Deployment Contract & Flow Guard' finished: 3 milestones, 2 failed tries, built on agents365-ai-drawio-skill, karatelabs-karate.
 - 2026-12-02: Post-quantum cryptography transition is becoming a major priority based on NSA advisories.
 - 2026-12-02: AI development and freelancer market shifts continue to dominate tech discussions alongside space-based datacenters.
+- 2026-12-03: Post-quantum cryptography implementations like OpenSSH PQC and WireGuard v2 are trending in security discussions.
+- 2026-12-03: Developer tool interest remains high around lightweight architectural integration like Laravel Go and post-quantum cryptographic readiness.
