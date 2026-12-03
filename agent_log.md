@@ -990,3 +990,8 @@
 - 2026-12-03 17:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 17:22 — project: proposal attempt 2 rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 17:22 — project: proposal rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 20:17 — project: proposal attempt 1 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — project: proposal rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

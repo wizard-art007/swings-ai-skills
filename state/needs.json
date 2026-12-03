@@ -1307,12 +1307,14 @@
     ],
     "action": "Design and run an experiment to define detection heuristics for flaky tests to close the O1 gap.",
     "priority": 4.5,
-    "status": "open",
+    "status": "closed",
     "source": "self_review",
     "ts": "2026-12-02T20:17",
     "key": null,
     "routed_to": "builder",
-    "routed_at": "2026-12-02T20:17"
+    "routed_at": "2026-12-02T20:17",
+    "closed": "2026-12-03T20:17",
+    "closed_by": "capability check passes"
   },
   {
     "id": "58a2db88",
@@ -1370,5 +1372,59 @@
     "key": "maintainer:errors",
     "routed_to": "evolver",
     "routed_at": "2026-12-02T20:17"
+  },
+  {
+    "id": "c1db0cb7",
+    "need": "Publisher pipeline unverified / no runs",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+      "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+    ],
+    "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks.",
+    "priority": 6.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-12-03T20:17",
+    "key": "publisher:zero_runs"
+  },
+  {
+    "id": "994c5317",
+    "need": "Flaky Test Pattern Detector capability gap",
+    "domain": "",
+    "type": "external",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "Now: 27 skills; 18 of 19 capabilities strong; gaps: Flaky Test Pattern Detector.",
+      "agent_failures: [\"builder: Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.\"]"
+    ],
+    "action": "Find an open-source project covering flaky test pattern detection and turn it into a skill.",
+    "priority": 4.5,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-12-03T20:17",
+    "key": null
+  },
+  {
+    "id": "e30bbaff",
+    "need": "Experiment and Builder failure rates",
+    "domain": "",
+    "type": "internal",
+    "capability": null,
+    "check": null,
+    "evidence": [
+      "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+      "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+    ],
+    "action": "Analyze builder failure logs to improve experiment execution success rates.",
+    "priority": 2.0,
+    "status": "open",
+    "source": "self_review",
+    "ts": "2026-12-03T20:17",
+    "key": "builder:errors"
   }
 ]

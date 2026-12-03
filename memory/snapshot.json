@@ -232,7 +232,7 @@
       "same problem as need 2ebc0572 (news_scout:repeated_call)"
     ],
     "fde9e324": [
-      "open",
+      "closed",
       "Flaky Test Pattern Detector capability gap",
       ""
     ],
@@ -249,6 +249,21 @@
     "644cd0f2": [
       "open",
       "Low success rate for maintainer agent",
+      ""
+    ],
+    "c1db0cb7": [
+      "open",
+      "Publisher pipeline unverified / no runs",
+      ""
+    ],
+    "994c5317": [
+      "open",
+      "Flaky Test Pattern Detector capability gap",
+      ""
+    ],
+    "e30bbaff": [
+      "open",
+      "Experiment and Builder failure rates",
       ""
     ]
   },

@@ -1738,5 +1738,32 @@
     "source": "needs",
     "status": "done",
     "ts": "2026-12-02T20:17:49"
+  },
+  {
+    "id": "8fa6e4c41d",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
+        {
+          "gap": "Experiment and Builder failure rates",
+          "evidence": [
+            "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+            "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+          ],
+          "action": "Analyze builder failure logs to improve experiment execution success rates."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "new",
+    "ts": "2026-12-03T20:17:41"
   }
 ]

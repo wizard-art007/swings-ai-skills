@@ -576,6 +576,16 @@
       "ts": "2026-12-03T17:22",
       "kind": "similar",
       "why": "too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T20:17",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.36, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T20:17",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
@@ -586,8 +596,8 @@
     },
     "2026-12-03": {
       "strong": 0,
-      "fallback": 16,
-      "lite": 29
+      "fallback": 18,
+      "lite": 30
     }
   }
 }
