@@ -50,11 +50,11 @@
     }
   },
   "2026-12-03": {
-    "calls": 12,
-    "ok": 2,
-    "errors": 10,
+    "calls": 14,
+    "ok": 3,
+    "errors": 11,
     "by_purpose": {
-      "project_plan": 4,
+      "project_plan": 6,
       "milestone": 8
     }
   }

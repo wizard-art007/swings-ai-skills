@@ -132,13 +132,13 @@
     }
   },
   "2026-12-03": {
-    "calls": 19,
+    "calls": 21,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 25.7,
+    "seconds": 29.5,
     "by_purpose": {
-      "project_plan": 4,
+      "project_plan": 6,
       "milestone": 8,
       "agent:news_scout": 5,
       "lesson": 2

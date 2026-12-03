@@ -1854,11 +1854,12 @@
         "name": "Verify via Karate contract",
         "goal": "Validate generated deployment health contracts using pattern matching.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import verify_deployment_contract\ndef test_verify_deployment_contract():\n    actual = '{\"status\": \"failed\", \"code\": 500}'\n    expected = '{\"status\": \"#string\", \"code\": 500}'\n    matched = verify_deployment_contract(actual, expected)\n    assert matched is True\n",
-        "status": "todo",
-        "tries": 1
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-03T05:36"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-03T02:49",
     "objective": "O4",
     "vendored": [
@@ -1879,9 +1880,16 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T05:36",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
+      "karatelabs-karate",
       "the-pr-agent-pr-agent"
     ]
   }

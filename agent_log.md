@@ -922,3 +922,8 @@
 - 2026-12-03 05:36 — tasks: 2 task(s) that ended in an error over 7 days ago marked dropped
 - 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: milestone 3 'Verify via Karate contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
 - 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 05:36 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-pipeline-incident-postmo
+- 2026-12-03 05:36 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.46, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:36 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
