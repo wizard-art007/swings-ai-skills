@@ -502,6 +502,21 @@
       "ts": "2026-12-03T05:36",
       "kind": "similar",
       "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T08:59",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T09:01",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T09:02",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.48, limit 0.3); propose a different problem, not a variatio"
     }
   ],
   "routes": {
@@ -512,8 +527,8 @@
     },
     "2026-12-03": {
       "strong": 0,
-      "fallback": 3,
-      "lite": 11
+      "fallback": 6,
+      "lite": 12
     }
   }
 }

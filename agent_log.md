@@ -927,3 +927,14 @@
 - 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 05:36 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 05:36 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 08:58 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 08:59 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-03 09:01 — project: proposal attempt 2 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — project: proposal rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — agent news_scout v2: OK — Completed news scout cycle: saved trends on agent harnesses and post-quantum cryptography; verified no new diagram/UML repositories or small offline e
+- 2026-12-03 09:02 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 09:02 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.48, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:02 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 09:02 — llm: strong Gemini and the fallback could not answer (RuntimeError: fallback LLM 429 UNAVAILABLE); flash-lite answers this project_plan call
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])

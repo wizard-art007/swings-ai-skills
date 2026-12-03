@@ -57,3 +57,6 @@
 - 2026-12-03: Post-quantum cryptography implementations like OpenSSH PQC and WireGuard v2 are trending in security discussions.
 - 2026-12-03: Developer tool interest remains high around lightweight architectural integration like Laravel Go and post-quantum cryptographic readiness.
 - 2026-12-03: Project 'Deployment Pipeline Incident Postmortem & Fix Generator' finished: 3 milestones, 1 failed tries, built on karatelabs-karate, the-pr-agent-pr-agent.
+- 2026-12-03: Rising trend in AI agent tooling: eBPF for agent harnesses and dedicated languages like finiteloop/truss designed for agent-written software.
+- 2026-12-03: Noted steady interest in post-quantum cryptography and agent harness infrastructure.
+- 2026-12-03: Observed ongoing developer interest in eBPF for agent harnesses and agent-targeted programming languages.
