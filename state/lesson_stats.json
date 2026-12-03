@@ -238,7 +238,7 @@
     "helped": 2
   },
   "cd52595f6e": {
-    "uses": 1,
+    "uses": 2,
     "helped": 1
   },
   "b8bd8e788b": {
@@ -294,6 +294,14 @@
     "helped": 0
   },
   "3308c6f39c": {
+    "uses": 1,
+    "helped": 0
+  },
+  "813054efc5": {
+    "uses": 1,
+    "helped": 0
+  },
+  "86589f9799": {
     "uses": 1,
     "helped": 0
   }

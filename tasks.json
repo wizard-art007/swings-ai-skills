@@ -1945,10 +1945,14 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-release-quality-pipeline-gate-audit milestone 2: Audit Release Pipeline and Match Contract",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-03T09:02",
     "project": "21401b5f",
     "milestone": 2,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T09:02",
+    "minutes": 0.12,
+    "estimate": 1.0
   }
 ]
