@@ -950,3 +950,13 @@
 - 2026-12-03 09:02 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
 - 2026-12-03 11:42 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
 - 2026-12-03 11:42 — project proj-pipeline-failure-triage-visualizer: proposed -> active (3 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent'])
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:43 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed

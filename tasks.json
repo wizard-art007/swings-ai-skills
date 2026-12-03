@@ -1955,5 +1955,60 @@
     "minutes": 0.12,
     "estimate": 1.0,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction",
+    "status": "failed",
+    "queued": "2026-12-03T11:42",
+    "project": "fd052cb0",
+    "milestone": 1,
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T11:42",
+    "minutes": 0.14,
+    "estimate": 1.0,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction",
+    "status": "failed",
+    "queued": "2026-12-03T11:42",
+    "project": "fd052cb0",
+    "milestone": 1,
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T11:42",
+    "minutes": 0.32,
+    "estimate": 1.0,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction",
+    "status": "failed",
+    "queued": "2026-12-03T11:42",
+    "project": "fd052cb0",
+    "milestone": 1,
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T11:43",
+    "minutes": 0.15,
+    "estimate": 1.0,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction",
+    "status": "todo",
+    "queued": "2026-12-03T11:43",
+    "project": "fd052cb0",
+    "milestone": 1,
+    "objective": "O4"
   }
 ]
