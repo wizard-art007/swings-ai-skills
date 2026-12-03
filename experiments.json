@@ -1382,6 +1382,10 @@
       "src/vendor/karatelabs_karate/karate_sim.py",
       "src/vendor/the_pr_agent_pr_agent/__init__.py",
       "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-deployment-pipeline-incident-postmo",
+    "published": "2026-12-03T05:36",
+    "pushed": "2026-12-03T05:36",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-pipeline-incident-postmo"
   }
 }
