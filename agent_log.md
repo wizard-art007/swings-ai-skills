@@ -977,3 +977,8 @@
 - 2026-12-03 14:41 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 2: AI Analysis Cost Estimator' PASSED on attempt 1 (src/app/triage.py)
 - 2026-12-03 14:41 — project proj-pipeline-failure-triage-visualizer: milestone 2 'AI Analysis Cost Estimator' done; skills imported ['juliusbrussee-caveman', 'the-pr-agent-pr-agent']
 - 2026-12-03 14:41 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 17:22 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 17:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal attempt 2 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
