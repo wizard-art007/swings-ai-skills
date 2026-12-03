@@ -1924,11 +1924,12 @@
         "name": "Audit Release Pipeline and Match Contract",
         "goal": "Combine diff analysis and contract rule matching to produce a comprehensive release publish audit report.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import audit_release\n\ndef test_audit_release():\n    diff_text = \"diff --git a/api.json b/api.json\\n+ {\\\"status\\\": \\\"active\\\"}\"\n    feature_text = \"Feature: Release\\nScenario: Check status\\n* match actual == {'status': 'active'}\"\n    report = audit_release(diff_text, feature_text)\n    assert \"passed\" in report or \"status\" in report\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T09:02"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-03T09:02",
     "objective": "O4",
     "vendored": [
@@ -1949,6 +1950,12 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T09:02",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
