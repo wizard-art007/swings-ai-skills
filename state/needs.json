@@ -1389,25 +1389,60 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-03T20:17",
-    "key": "publisher:zero_runs"
+    "key": "publisher:zero_runs",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-03T20:17"
   },
   {
     "id": "994c5317",
     "need": "Flaky Test Pattern Detector capability gap",
-    "domain": "",
+    "domain": "diagrams",
     "type": "external",
-    "capability": null,
-    "check": null,
+    "capability": "diagrams-flaky-test-detect",
+    "check": "from captools import load_tool\n\ndef test_flaky_test_detector(tmp_path):\n    m = load_tool('*', 'flaky_detector')\n    \n    # Create sample test log with intermittent failures and retry antipatterns\n    log_file = tmp_path / \"test_run.log\"\n    log_file.write_text(\n        \"test_auth.py::test_login PASSED\\n\"\n        \"test_payment.py::test_checkout FAILED (Timeout)\\n\"\n        \"test_payment.py::test_checkout PASSED (Retry 1)\\n\"\n        \"test_payment.py::test_checkout PASSED (Retry 2)\\n\"\n    )\n    \n    result = m.detect_patterns(str(log_file))\n    assert isinstance(result, dict)\n    assert \"flaky_tests\" in result\n    assert any(\"test_checkout\" in t for t in result[\"flaky_tests\"])\n",
     "evidence": [
       "Now: 27 skills; 18 of 19 capabilities strong; gaps: Flaky Test Pattern Detector.",
       "agent_failures: [\"builder: Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.\"]"
     ],
     "action": "Find an open-source project covering flaky test pattern detection and turn it into a skill.",
     "priority": 4.5,
-    "status": "open",
+    "status": "building",
     "source": "self_review",
     "ts": "2026-12-03T20:17",
-    "key": null
+    "key": null,
+    "log": [
+      {
+        "ts": "2026-12-03T20:17",
+        "from": "open",
+        "to": "searching",
+        "why": "tool scripts/flaky_detector.py"
+      },
+      {
+        "ts": "2026-12-03T20:18",
+        "from": "searching",
+        "to": "open",
+        "why": "no repo passes the hard rules for ['flaky test detector', 'test flake analyzer', 'flaky', 'flaky test', 'test flake']"
+      },
+      {
+        "ts": "2026-12-03T20:18",
+        "from": "open",
+        "to": "building",
+        "why": "no repo on GitHub; tool task on karatelabs-karate built from our project proj-flaky-test-pattern-sequence-visuali (similarity 0.44)"
+      }
+    ],
+    "updated": "2026-12-03T20:18",
+    "queries": [
+      "flaky test detector",
+      "test flake analyzer",
+      "flaky",
+      "flaky test",
+      "test flake"
+    ],
+    "tries": 1,
+    "project_try": true,
+    "skill": "karatelabs-karate",
+    "module": "flaky_detector",
+    "from_project": "proj-flaky-test-pattern-sequence-visuali"
   },
   {
     "id": "e30bbaff",
@@ -1425,6 +1460,8 @@
     "status": "open",
     "source": "self_review",
     "ts": "2026-12-03T20:17",
-    "key": "builder:errors"
+    "key": "builder:errors",
+    "routed_to": "evolver",
+    "routed_at": "2026-12-03T20:18"
   }
 ]

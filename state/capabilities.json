@@ -406,5 +406,19 @@
     "created": "2026-11-26",
     "checked": "2026-12-03T20:17",
     "weak_skills": []
+  },
+  {
+    "id": "diagrams-flaky-test-detect",
+    "area": "diagrams",
+    "name": "Flaky Test Pattern Detector",
+    "description": "Detects flaky test patterns and retry antipatterns in test execution logs and source code.",
+    "check": "from captools import load_tool\n\ndef test_flaky_test_detector(tmp_path):\n    m = load_tool('*', 'flaky_detector')\n    \n    # Create sample test log with intermittent failures and retry antipatterns\n    log_file = tmp_path / \"test_run.log\"\n    log_file.write_text(\n        \"test_auth.py::test_login PASSED\\n\"\n        \"test_payment.py::test_checkout FAILED (Timeout)\\n\"\n        \"test_payment.py::test_checkout PASSED (Retry 1)\\n\"\n        \"test_payment.py::test_checkout PASSED (Retry 2)\\n\"\n    )\n    \n    result = m.detect_patterns(str(log_file))\n    assert isinstance(result, dict)\n    assert \"flaky_tests\" in result\n    assert any(\"test_checkout\" in t for t in result[\"flaky_tests\"])\n",
+    "history": [
+      false
+    ],
+    "status": "missing",
+    "created": "2026-12-03",
+    "checked": "2026-12-03T20:17",
+    "weak_skills": []
   }
 ]

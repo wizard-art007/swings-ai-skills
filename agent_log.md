@@ -995,3 +995,11 @@
 - 2026-12-03 20:17 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 20:17 — project: proposal rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:17 — self-review: capability score 100% (19/19 strong), 3 gap(s), 3 new need(s)
+- 2026-12-03 20:17 — need c1db0cb7: internal gap routed to the evolver
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:17 — need 994c5317: open -> searching (tool scripts/flaky_detector.py)
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — need 994c5317: searching -> open (no repo passes the hard rules for ['flaky test detector', 'test flake analyzer', 'flaky', 'flaky test', 'test flake'])
+- 2026-12-03 20:18 — need 994c5317: open -> building (no repo on GitHub; tool task on karatelabs-karate built from our project proj-flaky-test-pattern-sequence-visuali (simil)
+- 2026-12-03 20:18 — need e30bbaff: internal gap routed to the evolver
