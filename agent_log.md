@@ -900,3 +900,6 @@
 - 2026-12-03 02:49 — agent news_scout v2: OK — Checked news, saved notes on trends, and listed current experiments; no qualifying diagram/UML repositories found to add as skills.
 - 2026-12-03 02:49 — tasks: 3 task(s) that ended in an error over 7 days ago marked dropped
 - 2026-12-03 02:49 — projects: proj-agent-trace-sequence-token-auditor graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agent-trace-sequence-token-auditor
+- 2026-12-03 02:49 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agent-trace-sequence-token-auditor
+- 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: milestone 1 'Parse pipeline diff' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

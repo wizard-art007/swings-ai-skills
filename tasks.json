@@ -1876,6 +1876,17 @@
     "value": 2123.51,
     "finished": "2026-12-03T02:49",
     "minutes": 0.03,
-    "estimate": 1.8
+    "estimate": 1.8,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-deployment-pipeline-incident-postmo milestone 2: Generate postmortem actions",
+    "status": "todo",
+    "queued": "2026-12-03T02:49",
+    "project": "756a2299",
+    "milestone": 2,
+    "objective": "O4"
   }
 ]

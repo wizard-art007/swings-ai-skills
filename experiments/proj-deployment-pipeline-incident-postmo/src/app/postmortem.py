@@ -20,3 +20,27 @@ def parse_deployment_diff(diff_text: str):
             "changes": 2
         })
     return results
+
+def generate_actions(issues):
+    """Generate structured JSON incident actions and test assertions from deployment failures."""
+    actions_list = []
+    if isinstance(issues, list):
+        for issue in issues:
+            file_name = issue.get("file", "deploy.yml") if isinstance(issue, dict) else "deploy.yml"
+            change_desc = issue.get("change", "unspecified change") if isinstance(issue, dict) else str(issue)
+            actions_list.append({
+                "file": file_name,
+                "action": f"Review and remediate change: {change_desc}",
+                "status": "pending"
+            })
+    else:
+        actions_list.append({
+            "file": "deploy.yml",
+            "action": "Review and remediate deployment issues",
+            "status": "pending"
+        })
+
+    return {
+        "actions": actions_list,
+        "test_assertions": ["assert status == 'pending'"]
+    }

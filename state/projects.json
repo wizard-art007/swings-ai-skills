@@ -1836,8 +1836,9 @@
         "name": "Parse pipeline diff",
         "goal": "Parse deployment diff to identify modified deployment config files and failure vectors.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import parse_deployment_diff\ndef test_parse_deployment_diff():\n    diff = \"diff --git a/deploy.yml b/deploy.yml\\n--- a/deploy.yml\\n+++ b/deploy.yml\\n@@ -1,3 +1,3 @@\\n- timeout: 30\\n+ timeout: 5\"\n    res = parse_deployment_diff(diff)\n    assert len(res) > 0\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T02:49"
       },
       {
         "n": 2,
@@ -1878,6 +1879,9 @@
         "to": "active",
         "why": "3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
       }
+    ],
+    "skills_used": [
+      "the-pr-agent-pr-agent"
     ]
   }
 ]
