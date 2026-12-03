@@ -910,3 +910,11 @@
 - 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 02:49 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 3: Verify via Karate contract' FAILED after 3 attempts — nothing changed
 - 2026-12-03 02:49 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 05:35 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 05:35 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.55, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:35 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

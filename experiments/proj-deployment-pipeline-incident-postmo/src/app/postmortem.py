@@ -1,4 +1,6 @@
+import json
 from vendor.the_pr_agent_pr_agent.pr_agent_sim import parse_git_diff
+from vendor.karatelabs_karate.karate_sim import match_pattern
 
 def parse_deployment_diff(diff_text: str):
     """Parse deployment git diff and identify modified config files and failure vectors."""
@@ -44,3 +46,29 @@ def generate_actions(issues):
         "actions": actions_list,
         "test_assertions": ["assert status == 'pending'"]
     }
+
+def verify_deployment_contract(actual, expected):
+    """Validate generated deployment health contracts using pattern matching.
+    
+    Accepts actual and expected as strings or dictionaries, delegates to match_pattern,
+    and returns a boolean indicating whether the match succeeded.
+    """
+    if isinstance(actual, str):
+        try:
+            actual = json.loads(actual)
+        except Exception:
+            pass
+    if isinstance(expected, str):
+        try:
+            expected = json.loads(expected)
+        except Exception:
+            pass
+            
+    res = match_pattern(actual, expected)
+    if hasattr(res, "passed"):
+        return bool(res.passed)
+    if isinstance(res, bool):
+        return res
+    if isinstance(res, dict):
+        return bool(res.get("passed", False))
+    return bool(res)

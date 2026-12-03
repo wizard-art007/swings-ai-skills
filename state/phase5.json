@@ -473,6 +473,16 @@
       "ts": "2026-12-03T02:49",
       "kind": "similar",
       "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.62, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T05:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.55, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T05:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a var"
     }
   ],
   "routes": {
@@ -483,8 +493,8 @@
     },
     "2026-12-03": {
       "strong": 0,
-      "fallback": 1,
-      "lite": 6
+      "fallback": 2,
+      "lite": 10
     }
   }
 }
