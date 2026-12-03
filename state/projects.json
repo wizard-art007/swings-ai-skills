@@ -1998,8 +1998,9 @@
         "name": "AI Analysis Cost Estimator",
         "goal": "Estimate the token budget required for an AI agent to analyze the failure context.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import estimate_analysis_cost\n\ndef test_estimate_analysis_cost():\n    context = {'files': ['src/pipeline.py'], 'changes': ['raise Exception']}\n    cost = estimate_analysis_cost(context, model='gpt-4')\n    assert cost['tokens'] > 0\n    assert cost['model'] == 'gpt-4'\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T14:41"
       },
       {
         "n": 3,
@@ -2039,6 +2040,7 @@
       }
     ],
     "skills_used": [
+      "juliusbrussee-caveman",
       "the-pr-agent-pr-agent"
     ]
   }
