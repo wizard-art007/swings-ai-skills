@@ -1,6 +1,6 @@
 {
   "ci": {
-    "checked": "2026-12-03T14:41",
+    "checked": "2026-12-03T17:22",
     "conclusion": "success",
     "run": 37,
     "sha": "49c2225",
@@ -455,6 +455,15 @@
       "kinds": [
         "milestone"
       ]
+    },
+    {
+      "run": "20261203-172219-actions",
+      "ts": "2026-12-03T17:22",
+      "useful": true,
+      "done": 1,
+      "kinds": [
+        "milestone"
+      ]
     }
   ],
   "novelty": [
@@ -557,6 +566,16 @@
       "ts": "2026-12-03T17:22",
       "kind": "similar",
       "why": "too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.31, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
@@ -567,8 +586,8 @@
     },
     "2026-12-03": {
       "strong": 0,
-      "fallback": 15,
-      "lite": 28
+      "fallback": 16,
+      "lite": 29
     }
   }
 }

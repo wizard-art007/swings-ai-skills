@@ -985,3 +985,8 @@
 - 2026-12-03 17:22 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 3: Failure Flow Visualization' PASSED on attempt 1 (src/app/triage.py)
 - 2026-12-03 17:22 — project proj-pipeline-failure-triage-visualizer: milestone 3 'Failure Flow Visualization' done; skills imported ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']
 - 2026-12-03 17:22 — project proj-pipeline-failure-triage-visualizer: active -> finished (all 3 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent'])
+- 2026-12-03 17:22 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-failure-triage-visualizer
+- 2026-12-03 17:22 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 17:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal attempt 2 rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)

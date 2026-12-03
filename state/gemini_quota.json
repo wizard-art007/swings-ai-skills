@@ -406,8 +406,8 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 31,
-        "ok": 31,
+        "calls": 32,
+        "ok": 32,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,

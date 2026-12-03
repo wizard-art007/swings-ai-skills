@@ -2058,6 +2058,7 @@
     "value": 2123.51,
     "finished": "2026-12-03T17:22",
     "minutes": 0.16,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
   }
 ]

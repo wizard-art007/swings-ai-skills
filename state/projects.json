@@ -2007,11 +2007,12 @@
         "name": "Failure Flow Visualization",
         "goal": "Generate a Mermaid flowchart visualizing the pipeline steps leading to the failure.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import generate_failure_flow\n\ndef test_generate_failure_flow():\n    context = {'files': ['src/pipeline.py'], 'changes': ['raise Exception']}\n    mermaid = generate_failure_flow(context)\n    assert 'graph TD' in mermaid\n    assert 'deploy' in mermaid\n    assert 'fail' in mermaid\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T17:22"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-03T11:42",
     "objective": "O4",
     "vendored": [
@@ -2037,10 +2038,17 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T17:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
       "juliusbrussee-caveman",
+      "mermaid-js-mermaid",
       "the-pr-agent-pr-agent"
     ]
   }
