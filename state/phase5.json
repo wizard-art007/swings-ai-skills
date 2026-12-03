@@ -533,6 +533,11 @@
       "ts": "2026-12-03T09:02",
       "kind": "similar",
       "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.48, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T14:40",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
@@ -543,8 +548,8 @@
     },
     "2026-12-03": {
       "strong": 0,
-      "fallback": 10,
-      "lite": 21
+      "fallback": 13,
+      "lite": 26
     }
   }
 }

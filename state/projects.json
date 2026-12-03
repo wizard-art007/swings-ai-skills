@@ -1990,7 +1990,7 @@
         "goal": "Parse a git diff to identify changed files and extract failure-relevant context.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import extract_failure_context\n\ndef test_extract_failure_context():\n    diff = \"\"\"diff --git a/src/pipeline.py b/src/pipeline.py\nindex 1234567..89abcde 100644\n--- a/src/pipeline.py\n+++ b/src/pipeline.py\n@@ -1,3 +1,4 @@\n def deploy():\n-    return 'ok'\n+    return 'fail'\n+    raise Exception('boom')\n\"\"\"\n    context = extract_failure_context(diff)\n    assert 'src/pipeline.py' in context['files']\n    assert 'raise Exception' in context['changes']\n",
         "status": "todo",
-        "tries": 3
+        "tries": 4
       },
       {
         "n": 2,

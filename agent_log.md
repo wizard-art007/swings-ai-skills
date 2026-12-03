@@ -960,3 +960,14 @@
 - 2026-12-03 11:43 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 11:43 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
 - 2026-12-03 11:43 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 14:40 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 14:40 — project: proposal attempt 1 rejected (reply was not valid JSON)
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — project: proposal attempt 2 rejected (too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 14:40 — project: proposal rejected (too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 14:40 — agent news_scout v2: OK — Fetched tech news once, saved trend notes on post-quantum crypto and performance, and identified no relevant diagram/UML tools or small offline Python
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:41 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
