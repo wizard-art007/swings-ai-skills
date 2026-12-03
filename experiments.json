@@ -1343,5 +1343,45 @@
       "src/vendor/plantuml_plantuml/sequence_generator.py"
     ],
     "objective": "O4"
+  },
+  "proj-deployment-pipeline-incident-postmo": {
+    "title": "Deployment Pipeline Incident Postmortem & Fix Generator",
+    "description": "Parse deployment pipeline diffs and generate structured postmortem action items with automated Karate contract verification.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Parse pipeline diff",
+        "done": true
+      },
+      {
+        "name": "Generate postmortem actions",
+        "done": true
+      },
+      {
+        "name": "Verify via Karate contract",
+        "done": true
+      }
+    ],
+    "created": "2026-12-03T02:49",
+    "finished": "2026-12-03T05:36",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/postmortem.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py"
+    ]
   }
 }

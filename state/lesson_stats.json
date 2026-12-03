@@ -286,10 +286,14 @@
     "helped": 1
   },
   "cc24cd94d0": {
-    "uses": 2,
+    "uses": 3,
     "helped": 1
   },
   "fb6ef6f8c5": {
+    "uses": 2,
+    "helped": 0
+  },
+  "3308c6f39c": {
     "uses": 1,
     "helped": 0
   }

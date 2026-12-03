@@ -918,3 +918,7 @@
 - 2026-12-03 05:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 3: Verify via Karate contract' PASSED on attempt 3 (src/app/postmortem.py)
+- 2026-12-03 05:36 — tasks: 2 task(s) that ended in an error over 7 days ago marked dropped
+- 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: milestone 3 'Verify via Karate contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent'])
