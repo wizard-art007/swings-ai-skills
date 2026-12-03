@@ -177,9 +177,9 @@
       "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "ef512635": [
-      "open",
+      "closed",
       "Repeated Tool Calls Causing Agent Stalls",
-      ""
+      "resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13"
     ],
     "c63bee0d": [
       "open",
@@ -252,9 +252,9 @@
       ""
     ],
     "c1db0cb7": [
-      "open",
+      "closed",
       "Publisher pipeline unverified / no runs",
-      ""
+      "resolved: publisher has run 1 time(s) since"
     ],
     "994c5317": [
       "closed",

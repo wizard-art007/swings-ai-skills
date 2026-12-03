@@ -1847,7 +1847,7 @@
       "slug": "prelude-9b-open-european-model-analysis"
     },
     "source": "agent",
-    "status": "running",
+    "status": "done",
     "ts": "2026-12-03T20:19:03"
   },
   {
@@ -1894,7 +1894,7 @@
       ]
     },
     "source": "system",
-    "status": "new",
+    "status": "done",
     "ts": "2026-12-03T22:56:50"
   }
 ]

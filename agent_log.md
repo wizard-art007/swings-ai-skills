@@ -1026,3 +1026,11 @@
 - 2026-12-03 20:19 — need 994c5317: verifying -> closed (capability check passes)
 - 2026-12-03 20:19 — projects: pushed 1 folder(s) to swings-ai-projects: prelude-9b-open-european-model-analysis
 - 2026-12-03 22:56 — quality: karatelabs-karate graded, grade 1.0
+- 2026-12-03 22:56 — projects: pushed 1 folder(s) to swings-ai-projects: prelude-9b-open-european-model-analysis
+- 2026-12-03 22:56 — agent publisher: published ['prelude-9b-open-european-model-analysis']; refused {}; graduation limit (1/day) reached; proj-flaky-test-pattern-sequence-reporte graduates next time (direct, no LLM call)
+- 2026-12-03 22:56 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 22:56 — agent evolver: repeated read-only call to agent_stats answered from the previous result
+- 2026-12-03 22:56 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 22:57 — agent evolver v1: OK — All agents with >= 3 runs have success rates >= 0.6 (builder: 0.83, evolver: 0.93, maintainer: 0.80, news_scout: 0.90, publisher: 0.71). No agent upda
+- 2026-12-03 22:57 — need ef512635: open -> closed (resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13)
+- 2026-12-03 22:57 — need c1db0cb7: open -> closed (resolved: publisher has run 1 time(s) since)

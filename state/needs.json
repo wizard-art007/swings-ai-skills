@@ -989,12 +989,23 @@
     ],
     "action": "Implement loop-detection safeguards and prompt guidance to prevent agents from executing identical consecutive tool calls.",
     "priority": 4.0,
-    "status": "open",
+    "status": "closed",
     "source": "self_review",
     "ts": "2026-11-28T19:13",
     "routed_to": "evolver",
     "routed_at": "2026-12-01T20:25",
-    "key": "publisher:repeated_call"
+    "key": "publisher:repeated_call",
+    "closed": "2026-12-03T22:57",
+    "closed_by": "resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13",
+    "log": [
+      {
+        "ts": "2026-12-03T22:57",
+        "from": "open",
+        "to": "closed",
+        "why": "resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13"
+      }
+    ],
+    "updated": "2026-12-03T22:57"
   },
   {
     "id": "c63bee0d",
@@ -1386,12 +1397,23 @@
     ],
     "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks.",
     "priority": 6.0,
-    "status": "open",
+    "status": "closed",
     "source": "self_review",
     "ts": "2026-12-03T20:17",
     "key": "publisher:zero_runs",
     "routed_to": "evolver",
-    "routed_at": "2026-12-03T20:17"
+    "routed_at": "2026-12-03T20:17",
+    "closed": "2026-12-03T22:57",
+    "closed_by": "resolved: publisher has run 1 time(s) since",
+    "log": [
+      {
+        "ts": "2026-12-03T22:57",
+        "from": "open",
+        "to": "closed",
+        "why": "resolved: publisher has run 1 time(s) since"
+      }
+    ],
+    "updated": "2026-12-03T22:57"
   },
   {
     "id": "994c5317",

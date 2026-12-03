@@ -24,5 +24,12 @@
       "merged": 0,
       "created": 3
     }
+  ],
+  "cached_repeats": [
+    {
+      "ts": "2026-12-03T22:56",
+      "agent": "evolver",
+      "tool": "agent_stats"
+    }
   ]
 }

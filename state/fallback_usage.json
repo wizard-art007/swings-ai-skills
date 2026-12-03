@@ -50,16 +50,16 @@
     }
   },
   "2026-12-03": {
-    "calls": 65,
-    "ok": 23,
-    "errors": 42,
+    "calls": 70,
+    "ok": 27,
+    "errors": 43,
     "by_purpose": {
       "project_plan": 19,
       "milestone": 28,
       "self_review": 1,
       "need_scout": 2,
       "write_tool": 4,
-      "agent:evolver": 11
+      "agent:evolver": 16
     }
   }
 }
