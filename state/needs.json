@@ -1406,7 +1406,7 @@
     ],
     "action": "Find an open-source project covering flaky test pattern detection and turn it into a skill.",
     "priority": 4.5,
-    "status": "building",
+    "status": "closed",
     "source": "self_review",
     "ts": "2026-12-03T20:17",
     "key": null,
@@ -1428,9 +1428,21 @@
         "from": "open",
         "to": "building",
         "why": "no repo on GitHub; tool task on karatelabs-karate built from our project proj-flaky-test-pattern-sequence-visuali (similarity 0.44)"
+      },
+      {
+        "ts": "2026-12-03T20:19",
+        "from": "building",
+        "to": "verifying",
+        "why": "tool task done"
+      },
+      {
+        "ts": "2026-12-03T20:19",
+        "from": "verifying",
+        "to": "closed",
+        "why": "capability check passes"
       }
     ],
-    "updated": "2026-12-03T20:18",
+    "updated": "2026-12-03T20:19",
     "queries": [
       "flaky test detector",
       "test flake analyzer",
@@ -1442,7 +1454,9 @@
     "project_try": true,
     "skill": "karatelabs-karate",
     "module": "flaky_detector",
-    "from_project": "proj-flaky-test-pattern-sequence-visuali"
+    "from_project": "proj-flaky-test-pattern-sequence-visuali",
+    "closed": "2026-12-03T20:19",
+    "closed_by": "capability check passes"
   },
   {
     "id": "e30bbaff",

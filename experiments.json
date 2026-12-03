@@ -1503,6 +1503,11 @@
       "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
       "src/vendor/juliusbrussee_caveman/__init__.py",
       "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
-    ]
+    ],
+    "objective": null,
+    "projects_path": "experiments/prelude-9b-open-european-model-analysis",
+    "published": "2026-12-03T20:19",
+    "pushed": "2026-12-03T20:19",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/prelude-9b-open-european-model-analysis"
   }
 }

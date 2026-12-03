@@ -1837,7 +1837,17 @@
       "source_url": "https://openeurollm.eu/blog/prelude-announcement"
     },
     "source": "agent",
-    "status": "running",
+    "status": "done",
     "ts": "2026-12-03T20:18:41"
+  },
+  {
+    "id": "d1878405d5",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "prelude-9b-open-european-model-analysis"
+    },
+    "source": "agent",
+    "status": "new",
+    "ts": "2026-12-03T20:19:03"
   }
 ]
