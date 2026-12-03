@@ -48,5 +48,13 @@
       "self_review": 1,
       "agent:evolver": 7
     }
+  },
+  "2026-12-03": {
+    "calls": 2,
+    "ok": 1,
+    "errors": 1,
+    "by_purpose": {
+      "project_plan": 2
+    }
   }
 }

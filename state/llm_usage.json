@@ -130,5 +130,15 @@
       "experiment": 3,
       "agent:evolver": 7
     }
+  },
+  "2026-12-03": {
+    "calls": 2,
+    "errors": 0,
+    "overloads": 0,
+    "cache_hits": 0,
+    "seconds": 3.8,
+    "by_purpose": {
+      "project_plan": 2
+    }
   }
 }

@@ -891,3 +891,7 @@
 - 2026-12-02 20:18 — evolver updated publisher to v5: Current version success rate is 0.0 with 14 total runs; recent failures show repeating list_experiments and hitting limi
 - 2026-12-02 20:18 — agent evolver v1: OK — Updated publisher prompt to v5: tightened instructions to call list_experiments exactly once and never repeat tool calls, addressing the recurring 're
 - 2026-12-02 23:03 — evolver updated publisher to v6: F7: experiments go to one projects repo, no daily limit
+- 2026-12-03 02:49 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 02:49 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.62, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])
