@@ -1473,5 +1473,36 @@
     "published": "2026-12-03T17:22",
     "pushed": "2026-12-03T17:22",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-failure-triage-visualizer"
+  },
+  "prelude-9b-open-european-model-analysis": {
+    "title": "Prelude 9B Open European Model Analysis",
+    "description": "Offline script to benchmark or analyze inference metrics for Prelude 9B open European model in pure Python (<300 lines).",
+    "source_url": "https://openeurollm.eu/blog/prelude-announcement",
+    "status": "passed",
+    "created": "2026-12-03T20:19",
+    "kind": "experiment",
+    "skills": [
+      "deepset-ai-haystack",
+      "juliusbrussee-caveman",
+      "tt-a1i-archify"
+    ],
+    "tools_offered": [
+      "tt-a1i-archify/archify_helper",
+      "deepset-ai-haystack/agent_prompt_router",
+      "juliusbrussee-caveman/llm_token_budget_estimator"
+    ],
+    "files": [
+      "README.md",
+      "tests/test_prelude_analyzer.py",
+      "src/prelude_analyzer.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/vendor/tt_a1i_archify/__init__.py",
+      "src/vendor/tt_a1i_archify/archify_helper.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
+    ]
   }
 }
