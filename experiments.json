@@ -1426,5 +1426,48 @@
     "published": "2026-12-03T09:02",
     "pushed": "2026-12-03T09:02",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-release-quality-pipeline-gate-audit"
+  },
+  "proj-pipeline-failure-triage-visualizer": {
+    "title": "Pipeline Failure Triage & Visualizer",
+    "description": "Automate the triage of deployment pipeline failures by parsing diffs, estimating token costs for AI analysis, and generating visual flowcharts of the failure path.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Failure Context Extraction",
+        "done": true
+      },
+      {
+        "name": "AI Analysis Cost Estimator",
+        "done": true
+      },
+      {
+        "name": "Failure Flow Visualization",
+        "done": true
+      }
+    ],
+    "created": "2026-12-03T11:42",
+    "finished": "2026-12-03T17:22",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/triage.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/mermaid_js_mermaid/__init__.py",
+      "src/vendor/mermaid_js_mermaid/mermaid_helper.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
+    ]
   }
 }

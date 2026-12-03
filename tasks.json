@@ -2050,10 +2050,14 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-failure-triage-visualizer milestone 3: Failure Flow Visualization",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-03T14:41",
     "project": "fd052cb0",
     "milestone": 3,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T17:22",
+    "minutes": 0.16,
+    "estimate": 0.5
   }
 ]
