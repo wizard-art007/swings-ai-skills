@@ -1845,8 +1845,9 @@
         "name": "Generate postmortem actions",
         "goal": "Generate structured JSON incident actions and test assertions from deployment failures.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import generate_actions\ndef test_generate_actions():\n    issues = [{\"file\": \"deploy.yml\", \"change\": \"timeout reduced\"}]\n    actions = generate_actions(issues)\n    assert \"actions\" in actions\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T02:49"
       },
       {
         "n": 3,
@@ -1854,7 +1855,7 @@
         "goal": "Validate generated deployment health contracts using pattern matching.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import verify_deployment_contract\ndef test_verify_deployment_contract():\n    actual = '{\"status\": \"failed\", \"code\": 500}'\n    expected = '{\"status\": \"#string\", \"code\": 500}'\n    matched = verify_deployment_contract(actual, expected)\n    assert matched is True\n",
         "status": "todo",
-        "tries": 0
+        "tries": 1
       }
     ],
     "status": "active",
