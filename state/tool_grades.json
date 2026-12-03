@@ -539,8 +539,8 @@
     }
   },
   "karatelabs-karate": {
-    "ts": "2026-12-02T02:35",
-    "hash": "656001daa7c9",
+    "ts": "2026-12-03T22:56",
+    "hash": "cf22ccb09033",
     "language": "Java",
     "tools": {
       "karate_sim.parse_karate_feature": {

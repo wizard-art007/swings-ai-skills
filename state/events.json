@@ -1847,7 +1847,54 @@
       "slug": "prelude-9b-open-european-model-analysis"
     },
     "source": "agent",
-    "status": "new",
+    "status": "running",
     "ts": "2026-12-03T20:19:03"
+  },
+  {
+    "id": "f45ca2c0e4",
+    "type": "system.review",
+    "payload": {
+      "recent_failures": [
+        {
+          "agent": "news_scout",
+          "version": 1,
+          "task": "Scheduled run. Your job: Watches tech news and rising projects; turns the best into ideas and lessons.",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 7,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to fetch_news",
+          "ts": "2026-11-30T13:46"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 4,
+          "resumed": false,
+          "summary": "Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.",
+          "ts": "2026-12-02T20:18"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 2,
+          "limit": 4,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to emit_event",
+          "ts": "2026-12-03T20:19"
+        }
+      ]
+    },
+    "source": "system",
+    "status": "new",
+    "ts": "2026-12-03T22:56:50"
   }
 ]
