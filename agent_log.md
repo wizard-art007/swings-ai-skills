@@ -1003,3 +1003,6 @@
 - 2026-12-03 20:18 — need 994c5317: searching -> open (no repo passes the hard rules for ['flaky test detector', 'test flake analyzer', 'flaky', 'flaky test', 'test flake'])
 - 2026-12-03 20:18 — need 994c5317: open -> building (no repo on GitHub; tool task on karatelabs-karate built from our project proj-flaky-test-pattern-sequence-visuali (simil)
 - 2026-12-03 20:18 — need e30bbaff: internal gap routed to the evolver
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
