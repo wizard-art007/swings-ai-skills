@@ -1915,8 +1915,9 @@
         "name": "Parse Release Diff and Contract",
         "goal": "Parse release diffs and Karate feature specifications to extract target changes and validation criteria.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import parse_release_diff\n\ndef test_parse_release_diff():\n    diff_text = \"diff --git a/deploy.json b/deploy.json\\n+ {\\\"version\\\": \\\"1.0.0\\\", \\\"status\\\": \\\"ready\\\"}\"\n    parsed = parse_release_diff(diff_text)\n    assert len(parsed) > 0\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T09:02"
       },
       {
         "n": 2,
@@ -1949,6 +1950,10 @@
         "to": "active",
         "why": "2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
       }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
     ]
   }
 ]

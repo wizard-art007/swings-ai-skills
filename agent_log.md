@@ -939,3 +939,7 @@
 - 2026-12-03 09:02 — llm: strong Gemini and the fallback could not answer (RuntimeError: fallback LLM 429 UNAVAILABLE); flash-lite answers this project_plan call
 - 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])
 - 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 09:02 — project/proj-release-quality-pipeline-gate-audit: 'proj-release-quality-pipeline-gate-audit milestone 1: Parse Release Diff and Contract' PASSED on attempt 1 (src/app/__init__.py, src/app/auditor.py)
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: milestone 1 'Parse Release Diff and Contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

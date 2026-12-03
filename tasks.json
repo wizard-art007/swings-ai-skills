@@ -1930,10 +1930,25 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-release-quality-pipeline-gate-audit milestone 1: Parse Release Diff and Contract",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-03T09:02",
     "project": "21401b5f",
     "milestone": 1,
+    "objective": "O4",
+    "value": 2123.51,
+    "finished": "2026-12-03T09:02",
+    "minutes": 0.03,
+    "estimate": 1.1,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-release-quality-pipeline-gate-audit milestone 2: Audit Release Pipeline and Match Contract",
+    "status": "todo",
+    "queued": "2026-12-03T09:02",
+    "project": "21401b5f",
+    "milestone": 2,
     "objective": "O4"
   }
 ]
