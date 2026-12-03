@@ -895,3 +895,4 @@
 - 2026-12-03 02:49 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.62, limit 0.3); propose a different problem, not a variation)
 - 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

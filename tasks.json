@@ -1860,5 +1860,15 @@
     "minutes": 0.03,
     "estimate": 0.5,
     "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-deployment-pipeline-incident-postmo milestone 1: Parse pipeline diff",
+    "status": "todo",
+    "queued": "2026-12-03T02:49",
+    "project": "756a2299",
+    "milestone": 1,
+    "objective": "O4"
   }
 ]
