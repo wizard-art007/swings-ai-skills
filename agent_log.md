@@ -1006,3 +1006,16 @@
 - 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-03 20:18 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
 - 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — karatelabs-karate: 'close need: Flaky Test Pattern Detector capability gap [need 994c5317]' PASSED on attempt 3 (scripts/flaky_detector.py, tests/test_flaky_detector.py)
+- 2026-12-03 20:18 — events: tidied 2 duplicate or stuck event(s)
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — agent evolver v1: OK — All agents checked; publisher has success rate >= 0.6 (0.71) across all runs and current version rate is 0.0 due to recent stricter checks, but since 
+- 2026-12-03 20:18 — agent news_scout v2: OK — Successfully fetched news, saved a trend note, checked existing experiments, and emitted a valid tech idea event.
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — agent evolver v1: OK — All agents with >=3 runs have success rates >= 0.6. No agent modifications or new agent needs required at this time.

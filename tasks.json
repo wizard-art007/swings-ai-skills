@@ -2065,10 +2065,14 @@
     "kind": "write_tool",
     "skill": "karatelabs-karate",
     "goal": "close need: Flaky Test Pattern Detector capability gap [need 994c5317]",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-03T20:18",
     "need": "994c5317",
     "priority": 2.5,
-    "objective": null
+    "objective": null,
+    "value": 1899.208,
+    "finished": "2026-12-03T20:18",
+    "minutes": 0.14,
+    "estimate": 0.5
   }
 ]

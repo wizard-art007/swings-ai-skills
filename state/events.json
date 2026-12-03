@@ -1763,7 +1763,7 @@
       ]
     },
     "source": "self_review",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-03T20:17:41"
   },
   {
@@ -1782,7 +1782,7 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "merged",
     "ts": "2026-12-03T20:17:42"
   },
   {
@@ -1790,6 +1790,30 @@
     "type": "system.review",
     "payload": {
       "gaps": [
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
+        {
+          "gap": "Experiment and Builder failure rates",
+          "evidence": [
+            "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+            "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+          ],
+          "action": "Analyze builder failure logs to improve experiment execution success rates."
+        },
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
         {
           "gap": "Experiment and Builder failure rates",
           "evidence": [
@@ -1801,7 +1825,19 @@
       ]
     },
     "source": "needs",
-    "status": "new",
+    "status": "done",
     "ts": "2026-12-03T20:18:10"
+  },
+  {
+    "id": "d746175bcd",
+    "type": "idea.found",
+    "payload": {
+      "title": "Prelude 9B Open European Model Analysis",
+      "description": "Offline script to benchmark or analyze inference metrics for Prelude 9B open European model in pure Python (<300 lines).",
+      "source_url": "https://openeurollm.eu/blog/prelude-announcement"
+    },
+    "source": "agent",
+    "status": "running",
+    "ts": "2026-12-03T20:18:41"
   }
 ]
