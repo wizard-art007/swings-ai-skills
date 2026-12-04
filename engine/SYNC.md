@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-04 10:30)
+# Notebook sync report (2026-12-04 11:26)
 
 ## Self-fixes
 
@@ -31,26 +31,17 @@
 
 ## Learned score weights
 
-- popularity 25 -> 21.0, activity 20 -> 17.0, health 15 -> 14.4, license 10 -> 8.0, fit 20 -> 18.3, usefulness 10 -> 15.4, language 8 -> 5.9
+- Defaults in use.
 
 ## Active rules
 
-- (write_tool) Validate Mermaid syntax and class definition formats against unit test assertions before running tests.
-- (write_tool) Verify existing test assertions for Mermaid syntax formatting before modifying the diagram generator implementation.
-- (write_tool) Create the `tests/` directory and test files explicitly in the correct workspace path before running pytest to avoid file-not-found errors.
-- (milestone) Export expected diagram functions and format sequence diagram labels as whole strings rather than iterating over individual string characters.
-- (milestone) Validate object attributes and data types carefully against expected interfaces before parsing diffs and running test assertions.
-- (milestone) Handle empty and edge-case inputs defensively in the initial implementation to prevent boundary assertion failures.
+- None.
 
 ## GitHub engine vs this notebook
 
-- Cell 46: 0 line(s) on GitHub vs 188 in the notebook; you edited this cell (will be exported)
+- Cell 47: 0 line(s) on GitHub vs 495 in the notebook; you edited this cell (will be exported)
   ```diff
   + 
-  + # ===== Cell 46: Phase 6 F2 - run data lives in the private logs repo, so main holds only code =====
-  + # Until now every run committed its state, memory, task queue and logs to main in the public repo, next to the code.
+  + # ===== Cell 47: Phase 6 F3 - code reaches main only through a pull request the owner merges =====
+  + # Phase 6 opens the network (F4) and moves the safety line to the merge: the system may run anything, but it never
   ```
-
-## After the export
-
-- IDENTICAL

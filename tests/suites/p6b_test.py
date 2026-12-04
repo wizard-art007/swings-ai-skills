@@ -17,6 +17,10 @@ D = sc.SKILLS_DIR
 expect(set(sc.DATA_PATHS) >= {"state", "memory", "tasks.json", "experiments.json", "agent_log.md"}
        and not {"registry.json", "archive.json", "agents", "engine", "experiments"} & set(sc.DATA_PATHS),
        "T1 data paths: state, memory, queue, logs; registry, archive, agents, engine and project code stay code")
+gi0 = D / ".gitignore"                                          # since 4 Dec the live repo has migrated: rebuild the
+if gi0.exists() and sc.DATA_MARK in gi0.read_text():           # pre-migration state (data tracked) so the migration is
+    keep = gi0.read_text().split(sc.DATA_MARK)[0].rstrip("\n")   # tested the same way before and after it
+    gi0.write_text(keep + "\n")
 sc.init_skill_versioning()                                     # a git repo, as on the runner
 tracked0 = sc.git(["ls-files", "--", "state"], D).stdout.split()
 expect(len(tracked0) > 10, f"T1 before F2 main tracks the state files: {len(tracked0)}")

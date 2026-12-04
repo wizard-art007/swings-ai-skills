@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -124,7 +124,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: write
+  contents: read         # Phase 6 F3: this workflow can no longer write to main; the bot pushes topic branches
   actions: read          # the engine reads the latest test result (Phase 5)
 concurrency:
   group: swings-ai
@@ -134,8 +134,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Bot token (GitHub App; it cannot approve or merge its own pull requests)
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SWINGS_APP_CLIENT_ID }}          # repository variable (not secret)
+          private-key: ${{ secrets.SWINGS_APP_PRIVATE_KEY }}   # repository secret; you add it, nobody else sees it
+          owner: ${{ github.repository_owner }}
+          repositories: swings-ai-skills,swings-ai-logs,swings-ai-projects
       - uses: actions/checkout@v7
-        with: { ref: "${{ github.ref_name }}" }   # latest main, not the commit the run was queued at
+        with:
+          ref: "${{ github.ref_name }}"       # latest main, not the commit the run was queued at
+          fetch-depth: 0                       # full history: the run merges its open topic branches
+          persist-credentials: false           # no token left in .git/config (Phase 6 F4 opens the sandbox network)
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
       - uses: actions/setup-node@v7
@@ -158,26 +169,21 @@ jobs:
           SWINGS_REPO_CACHE: ${{ github.workspace }}/.skill_repos
           FORCE_REFRESH: ${{ inputs.force_refresh }}
           SWINGS_FALLBACK_TEST: ${{ inputs.test_fallback }}
-          SWINGS_GH_TOKEN: ${{ secrets.SWINGS_GH_TOKEN }}          # PAT that can create repos (GitHub plugin)
+          SWINGS_BOT_TOKEN: ${{ steps.bot.outputs.token }}        # Phase 6 F3: the App's token (branches + pull requests)
+          SWINGS_OWNER: ${{ github.repository_owner }}
           SWINGS_FALLBACK_BASE_URL: ${{ secrets.SWINGS_FALLBACK_BASE_URL }}   # optional second LLM (OpenAI-compatible); off until all 3 are set
           SWINGS_FALLBACK_API_KEY: ${{ secrets.SWINGS_FALLBACK_API_KEY }}
           SWINGS_FALLBACK_MODEL: ${{ secrets.SWINGS_FALLBACK_MODEL }}
           SWINGS_GITHUB_DRY_RUN: ${{ vars.SWINGS_GITHUB_DRY_RUN || 'true' }}   # repo variable; set to false to publish
-      - name: Push the agent's work
-        if: always()        # save whatever was done, even if the run step failed or timed out
-        run: |
-          git config user.name "Swings AI"
-          git config user.email "swings-ai@users.noreply.github.com"
-          git add -A
-          git commit -m "autopilot: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
-          git pull --rebase -X ours origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+      # Phase 6 F3: no push step. Run data goes to the private logs repo and code to pull requests, both from the run.
 '''
 
 TESTS_WORKFLOW = '''name: Swings AI tests
 on:
   push:
     paths: ["engine/swings_core.py", "engine/run_autopilot.py", "engine/notebook_cell15.py", "tests/**", ".github/workflows/tests.yml"]
+  pull_request:                   # Phase 6 F3: the required check on every pull request to main (no path filter, or it never reports)
+    branches: [main]
   schedule:
     - cron: "41 4 * * *"          # daily: also covers self-fixes the autopilot commits (its pushes trigger no workflow)
   workflow_dispatch:
@@ -190,7 +196,9 @@ jobs:
   tests:
     # fix D: the Colab sync pushes tests/ minutes before the engine export; testing that push would run new tests
     # against the old engine (a false red). The export commit that follows runs every test on the new engine.
-    if: github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'colab changes') || startsWith(github.event.head_commit.message, 'sync:'))
+    # Phase 6 F3: an export that reaches GitHub in the same push as a "sync:" merge is still tested (4 Dec: the F2
+    # export was skipped that way), so any push holding an "export engine" commit runs.
+    if: github.event_name != 'push' || contains(join(github.event.commits.*.message, ' | '), 'export engine') || !(startsWith(github.event.head_commit.message, 'colab changes') || startsWith(github.event.head_commit.message, 'sync:'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -248,7 +256,59 @@ def sync_skills():
         git(["commit", "-q", "-m", "sync: merge autopilot work (auto-resolved)"], SKILLS_DIR)
     r2 = git(_auth_args() + ["push", "origin", "HEAD:main"], SKILLS_DIR)
     print("merge:", (r1.stdout + r1.stderr).strip()[-300:] or "ok")
+    if r2.returncode != 0 and _protected_main(r2.stdout + r2.stderr):
+        print("push : main only takes pull requests (Phase 6 F3):", _export_pull_request())
+        return
     print("push :", (r2.stdout + r2.stderr).strip()[-300:] or "ok")
+
+# ---- Phase 6 F3: main only takes pull requests; Colab's changes go to swings/engine/export-<time> ----
+PROTECTED_PUSH = re.compile(r"protected branch|GH013|Changes must be made through a pull request|repository rule violations", re.I)
+EXPORT_PREFIX = "swings/engine/export-"
+
+def _protected_main(push_output):
+    return bool(PROTECTED_PUSH.search(push_output or ""))
+
+def _repo_full():
+    url = git(["remote", "get-url", "origin"], SKILLS_DIR).stdout.strip()
+    m = re.search(r"github\.com[:/]([^/]+/[^/.]+)", url)
+    return m.group(1) if m else ""
+
+def _gh(method, path, payload=None):
+    token = GITHUB_TOKEN or os.environ.get("GITHUB_TOKEN")
+    r = requests.request(method, f"https://api.github.com{path}", json=payload, timeout=30,
+                         headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}"})
+    try:
+        return r.status_code, r.json()
+    except ValueError:
+        return r.status_code, r.text
+
+def _export_pull_request():
+    """Push what Colab has (the export) to its own branch and open a pull request for you to merge; an export pull
+    request that is still open is updated instead of opening another."""
+    rec = json.loads(EXPORT_RECORD.read_text()) if EXPORT_RECORD.exists() else {}
+    old = rec.get("pull_request") or {}
+    if old.get("number"):
+        code, data = _gh("GET", f"/repos/{_repo_full()}/pulls/{old['number']}")
+        if code == 200 and data.get("state") == "open":
+            r = git(_auth_args() + ["push", "origin", f"HEAD:refs/heads/{old['branch']}"], SKILLS_DIR)
+            if r.returncode == 0:
+                return f"pull request #{old['number']} updated: {old.get('url')}"
+    branch = EXPORT_PREFIX + datetime.datetime.now().strftime("%Y%m%d-%H%M")
+    r = git(_auth_args() + ["push", "origin", f"HEAD:refs/heads/{branch}"], SKILLS_DIR)
+    if r.returncode != 0:
+        return f"branch push failed: {(r.stdout + r.stderr).strip()[-200:]}"
+    tests = rec.get("tests", {})
+    body = ("Engine export from the Colab notebook (Swings_AI.ipynb).\n\n"
+            f"- Test gate before export: {'passed' if tests.get('ok') else 'NOT passed'} ({tests.get('note', 'no note')})\n"
+            f"- Engine fingerprint: {rec.get('engine_sha', '?')}\n\n"
+            "Merge it to put the new engine live; then run verify_identical() in Cell 15.")
+    code, pr = _gh("POST", f"/repos/{_repo_full()}/pulls",
+                   {"title": f"[engine] Colab export {branch[len(EXPORT_PREFIX):]}", "head": branch, "base": "main", "body": body})
+    if code not in (200, 201):
+        return f"branch {branch} pushed; pull request not opened ({code}: {str(pr)[:150]})"
+    rec["pull_request"] = {"number": pr["number"], "branch": branch, "url": pr.get("html_url")}
+    EXPORT_RECORD.write_text(json.dumps(rec, indent=2))
+    return f"pull request #{pr['number']} opened: {pr.get('html_url')}; merge it, then run verify_identical()"
 
 # ---- F10: notebook sync ------------------------------------------------------------------------------------
 # Before an export: a sync report (self-fixes, evolved prompts, weights, rules) and a drift guard that compares the
@@ -465,6 +525,12 @@ def verify_identical(remote_text=None):
     hunks = drift_check(remote_text, built, {}, {}) if remote_text != built else []
     ok = remote_text == built
     rec = json.loads(EXPORT_RECORD.read_text()) if EXPORT_RECORD.exists() else {}
+    pr = rec.get("pull_request") or {}
+    if not ok and pr.get("number") and remote_text is not None:          # Phase 6 F3: not merged yet
+        code, data = _gh("GET", f"/repos/{_repo_full()}/pulls/{pr['number']}") if _repo_full() else (0, {})
+        if code == 200 and data.get("state") == "open":
+            print(f"Waiting for you to merge pull request #{pr['number']} ({pr.get('url')}); run verify_identical() after merging.")
+            return None
     rec["identical"] = ok
     rec["checks"] = (rec.get("checks", []) + [{"ts": datetime.datetime.now().isoformat(timespec="minutes"),
                                                "identical": ok, "cells": sorted({h["cell"] for h in hunks})}])[-60:]
