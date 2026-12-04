@@ -1601,6 +1601,10 @@
       "src/vendor/mermaid_js_mermaid/mermaid_helper.py",
       "src/vendor/juliusbrussee_caveman/__init__.py",
       "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-release-pipeline-stage-token-budget",
+    "published": "2026-12-04T04:38",
+    "pushed": "2026-12-04T04:38",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-release-pipeline-stage-token-budget"
   }
 }
