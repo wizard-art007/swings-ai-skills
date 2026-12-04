@@ -8312,3 +8312,328 @@ HEAL_PROTECTED |= {"_llm_routed", "_gemini_models", "_fallback_llm", "strong_mod
                    "_proposal_prompt", "project_for_need", "_start_from_project", "start_need", "reopen_for_projects",
                    "work_needs", "_skill_context", "grade_skill", "_own_tests", "_route_other", "drop_stale_errors",
                    "build_dashboard", "build_health_report"}
+
+# ===== Cell 45: Phase 6 F1 - clear the blockers: Groq retry, idle skills retired, projects steered off repeated themes =====
+# The 4 Dec status check found: (1) Groq answered 27 of 70 calls on 3 Dec; the rest were 429s (mostly its per-minute
+# token limit), and each 429 sent an important call straight to flash-lite; (2) 30 of 30 skill slots were full, so
+# scouting could add nothing; (3) 9 of the last 10 projects were about deployment pipelines and diffs, even with the
+# novelty gate on. This cell fixes those three; nothing else changes.
+GROQ_RETRY_MAX_WAIT = 20            # seconds: a 429 asking for a longer wait is not retried
+GROQ_RETRY_DEFAULT_WAIT = 3         # seconds, when the 429 names no wait
+GROQ_RETRY_MIN_LEFT = 180           # no waiting when the run has less than 3 minutes left
+GROQ_RETRY_RUN_BUDGET = 120         # seconds of waiting per run, so many 429s cannot eat the run's time
+RETIRE_IDLE_DAYS = 7                # a skill is idle when it is older than this and no project touched it in this time
+RETIRE_PER_DAY = 2
+RETIRE_PER_WEEK = 4
+RETIRE_MIN_ACTIVE = 27              # retiring never goes below this, so 3 slots are always free for scouting
+RETIRE_COOLDOWN_DAYS = 30           # a retired skill is not scouted back for 30 days
+THEME_RECENT = 10                   # theme words are counted over the last 10 projects
+THEME_MIN_PROJECTS = 4              # a word in the title or goal of 4 of them is overused
+THEME_MAX_OVERUSED = 1              # a proposal may use at most 1 overused word in its title and goal
+THEME_GENERIC = {"diagram", "visual", "generation", "generate", "generator", "automate", "automated", "change", "tool",
+                 "create", "based", "using", "test", "testing", "agent", "code", "data", "report", "project", "system",
+                 "build", "small", "simple", "python", "library", "module", "output", "input", "text", "file"}
+RETRY_AFTER_TEXT = re.compile(r"try again in\s+(?:(\d+)m)?\s*([\d.]+)s", re.I)
+
+# =========================================== F1.1: wait once for Groq instead of dropping to flash-lite ===========================================
+class FallbackRateLimited(RuntimeError):
+    """A 429 from the fallback provider; the text keeps 'fallback LLM 429 UNAVAILABLE' so every check treats it as an outage."""
+    def __init__(self, msg, wait=None, kind="minute"):
+        super().__init__(msg)
+        self.wait, self.kind = wait, kind
+
+def _groq_sleep(seconds):
+    time.sleep(seconds)
+
+def _retry_wait(resp):
+    """Seconds the provider asks us to wait: the retry-after header, else 'try again in 1m2.5s' in the message."""
+    try:
+        h = getattr(resp, "headers", None) or {}
+        v = h.get("retry-after") or h.get("Retry-After")
+        if v is not None:
+            return float(v)
+    except (TypeError, ValueError):
+        pass
+    m = RETRY_AFTER_TEXT.search(str(getattr(resp, "text", "") or ""))
+    return (int(m.group(1) or 0) * 60 + float(m.group(2))) if m else None
+
+def _rate_kind(resp):
+    t = str(getattr(resp, "text", "") or "").lower()
+    return "daily" if ("per day" in t or "(rpd)" in t or "(tpd)" in t) else "minute"
+
+def _fallback_once(prompt, system="You are an expert software engineer."):
+    """One call to the fallback provider (Cell 40's call, plus the wait a 429 asks for and its kind)."""
+    s = _fallback_settings()
+    u, day = _fallback_today()
+    purpose = _purpose()
+    day["calls"] += 1; day["by_purpose"][purpose] = day["by_purpose"].get(purpose, 0) + 1
+    _fb_run()["calls"] += 1
+    try:
+        r = requests.post(s["SWINGS_FALLBACK_BASE_URL"].rstrip("/") + "/chat/completions",
+                          headers={"Authorization": f"Bearer {s['SWINGS_FALLBACK_API_KEY']}", "Content-Type": "application/json"},
+                          json={"model": s["SWINGS_FALLBACK_MODEL"], "temperature": 0.2,
+                                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]},
+                          timeout=FALLBACK_TIMEOUT)
+        if r.status_code == 429:
+            kind = _rate_kind(r)
+            day[f"rate_{kind}"] = day.get(f"rate_{kind}", 0) + 1
+            if kind == "daily":
+                day["used_up"] = True
+            raise FallbackRateLimited(f"fallback LLM 429 UNAVAILABLE ({kind} limit)", _retry_wait(r), kind)
+        if r.status_code >= 500:
+            raise RuntimeError(f"fallback LLM {r.status_code} UNAVAILABLE")          # an outage, not a task failure
+        if not r.ok:
+            raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}: {_redact(r.text)[:200]}")
+        text = r.json()["choices"][0]["message"]["content"] or ""
+        day["ok"] += 1; _fb_run()["ok"] += 1
+        return text
+    except Exception:
+        day["errors"] += 1; _fb_run()["errors"] += 1
+        raise
+    finally:
+        _jsave(FALLBACK_USAGE_FILE, {k: u[k] for k in sorted(u)[-30:]})
+
+def _note_retry(field):
+    u, day = _fallback_today()
+    day[field] = day.get(field, 0) + 1
+    _jsave(FALLBACK_USAGE_FILE, {k: u[k] for k in sorted(u)[-30:]})
+
+def _fallback_retrying(prompt, system="You are an expert software engineer."):
+    """A per-minute 429 is waited out once (up to GROQ_RETRY_MAX_WAIT seconds, GROQ_RETRY_RUN_BUDGET a run); a second
+    429, a daily limit, a long wait or a run about to end still goes to the next model as before."""
+    try:
+        return _fallback_once(prompt, system)
+    except FallbackRateLimited as e:
+        wait = GROQ_RETRY_DEFAULT_WAIT if e.wait is None else max(0.0, e.wait)
+        if (e.kind == "daily" or wait > GROQ_RETRY_MAX_WAIT or time_left() < GROQ_RETRY_MIN_LEFT + wait
+                or _fallback_today()[1]["calls"] >= FALLBACK_MAX_PER_DAY
+                or _fb_run().get("waited", 0) + wait > GROQ_RETRY_RUN_BUDGET):
+            _note_retry("retry_skipped")
+            raise
+        _note_retry("retries")
+        _fb_run()["waited"] = _fb_run().get("waited", 0) + wait + 0.5
+        _groq_sleep(wait + 0.5)
+        out = _fallback_once(prompt, system)
+        _note_retry("retry_ok")
+        return out
+
+_fallback_llm_before_d = _fallback_retrying      # fix D's think-block filter now calls the retrying version
+
+if "_fallback_ready_before_f1" not in globals():
+    _fallback_ready_before_f1 = fallback_ready
+def fallback_ready():
+    """A daily limit from the provider ends the fallback for the day, even below our own cap."""
+    return _fallback_ready_before_f1() and not _fallback_today()[1].get("used_up")
+
+def groq_retry_stats(days=7):
+    u = _jload(FALLBACK_USAGE_FILE, {})
+    tot = collections.Counter()
+    for d, rec in u.items():
+        if _days_ago(d) <= days:
+            for k in ("calls", "ok", "errors", "rate_minute", "rate_daily", "retries", "retry_ok", "retry_skipped"):
+                tot[k] += rec.get(k, 0)
+    return dict(tot)
+
+# =========================================== F1.2: retire idle skills so scouting has room ===========================================
+def _skill_saved(name):
+    try:
+        m = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})", Path(SKILLS_DIR, name, "SKILL.md").read_text(errors="ignore"), re.M)
+        return datetime.date.fromisoformat(m.group(1)) if m else None
+    except (OSError, ValueError):
+        return None
+
+def _protected_skills():
+    """Skills that must stay: used or planned by a recent or open project, named by a need or a capability check."""
+    keep = set()
+    for p in load_projects():
+        if _days_ago(p.get("created", "")) <= RETIRE_IDLE_DAYS:
+            keep |= set(p.get("skills_used") or []) | set(_tool_skills(p))
+        if p.get("status") in ("active", "proposed"):
+            keep |= set(_tool_skills(p))
+    keep |= {n.get("skill") for n in _jload(NEEDS_FILE, []) if n.get("status") in ("open", "parked", "building", "verifying")}
+    keep |= _busy_skills()
+    for c in _jload(CAPABILITIES_FILE, []):
+        keep |= set(_skills_in(str(c.get("check") or "")))
+    return keep
+
+def idle_skills():
+    """Idle skills, lowest score first: older than RETIRE_IDLE_DAYS, not protected, and scored below the median."""
+    reg = _jload(REGISTRY_FILE, {})
+    if not reg:
+        return []
+    scores = sorted(float(s.get("score") or 0) for s in reg.values())
+    median = scores[len(scores) // 2] if len(scores) % 2 else (scores[len(scores) // 2 - 1] + scores[len(scores) // 2]) / 2
+    keep, today = _protected_skills(), datetime.date.today()
+    out = []
+    for name, s in reg.items():
+        saved = _skill_saved(name)
+        if name in keep or saved is None or (today - saved).days <= RETIRE_IDLE_DAYS:
+            continue
+        if float(s.get("score") or 0) >= median:
+            continue
+        out.append(name)
+    return sorted(out, key=lambda n: float(reg[n].get("score") or 0))
+
+def retire_idle_skills():
+    """When every slot is full, archive up to RETIRE_PER_DAY idle skills (RETIRE_PER_WEEK a week, never below
+    RETIRE_MIN_ACTIVE). The skill folder stays; scouting may bring a skill back after RETIRE_COOLDOWN_DAYS."""
+    reg = _jload(REGISTRY_FILE, {})
+    if len(reg) < MAX_ACTIVE_SKILLS:
+        return f"{len(reg)}/{MAX_ACTIVE_SKILLS} skills: room for scouting, nothing retired"
+    st = _jload(P5_STATE, {})
+    done = st.get("retired", [])
+    today = sum(1 for r in done if r.get("ts", "")[:10] == datetime.date.today().isoformat())
+    week = sum(1 for r in done if _days_ago(r.get("ts", "")) <= 7)
+    n = min(RETIRE_PER_DAY - today, RETIRE_PER_WEEK - week, len(reg) - RETIRE_MIN_ACTIVE)
+    victims = idle_skills()[:max(0, n)]
+    if not victims:
+        return "skills full; none idle" if n > 0 else "skills full; retirement limit reached"
+    arch = _jload(ARCHIVE_FILE, {})
+    scores = [float(s.get("score") or 0) for s in reg.values()]
+    for v in victims:
+        sc_ = float(reg[v].get("score") or 0)
+        arch[v] = {**reg.pop(v), "archived": datetime.date.today().isoformat(),
+                   "reason": f"idle: no project used it in {RETIRE_IDLE_DAYS} days (score {sc_} below the median)"}
+        done.append({"ts": _now_min(), "skill": v, "full_name": arch[v].get("full_name"), "score": sc_})
+        log(f"skills: retired idle skill {v} (score {sc_}); its slot is free for scouting")
+    _jsave(REGISTRY_FILE, reg); _jsave(ARCHIVE_FILE, arch)
+    st["retired"] = done[-100:]
+    _jsave(P5_STATE, st)
+    return f"retired {len(victims)}: {', '.join(victims)}"
+
+def recently_retired(days=RETIRE_COOLDOWN_DAYS):
+    return {r.get("full_name") for r in _jload(P5_STATE, {}).get("retired", []) if _days_ago(r.get("ts", "")) <= days}
+
+if "_search_domain_before_f1" not in globals():
+    _search_domain_before_f1 = search_domain
+def search_domain(domain, per_query=15):
+    """Scouting skips skills retired as idle in the last RETIRE_COOLDOWN_DAYS days, so slots do not churn."""
+    found = _search_domain_before_f1(domain, per_query)
+    gone = recently_retired()
+    return {k: v for k, v in found.items() if k not in gone} if gone else found
+
+RUN_PIPELINE.insert(next(i for i, s in enumerate(RUN_PIPELINE) if s[0] == "upkeep") + 1,
+                    ("retire", lambda: retire_idle_skills(), _not_colab, "autopilot"))
+
+# =========================================== F1.3: steer projects off repeated themes ===========================================
+def _theme_words(text):
+    try:
+        from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS as stop
+    except ImportError:
+        stop = {"the", "and", "for", "with", "from", "into", "that", "this", "your", "their"}
+    out = set()
+    for w in re.findall(r"[a-z][a-z0-9]+", str(text).lower()):
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        if len(w) >= 4 and w not in stop and w not in THEME_GENERIC:
+            out.add(w)
+    return out
+
+def overused_themes(n=THEME_RECENT):
+    """Words in the title or goal of at least THEME_MIN_PROJECTS of the last n projects, most used first."""
+    c = collections.Counter()
+    for p in load_projects()[-n:]:
+        c.update(_theme_words(f"{p.get('title', '')} {p.get('goal', '')}"))
+    return [w for w, k in c.most_common() if k >= THEME_MIN_PROJECTS]
+
+def _area_counts(n=THEME_RECENT):
+    c = collections.Counter({a: 0 for a in MISSION_AREAS})
+    c.update(p.get("area") for p in load_projects()[-n:] if p.get("area") in MISSION_AREAS)
+    return c
+
+def theme_problem(prop):
+    """Why a proposal repeats recent themes, or None: the area of the last 2 projects, or 2+ overused words."""
+    last = [p.get("area") for p in load_projects()[-2:]]
+    area = prop.get("area")
+    if area and len(last) == 2 and last[0] == last[1] == area:
+        others = ", ".join(a for a, _ in sorted(_area_counts().items(), key=lambda x: x[1]) if a != area)
+        return f"area: the last 2 projects were both in {area}; propose one in another area ({others})"
+    hit = sorted(_theme_words(f"{prop.get('title', '')} {prop.get('goal', '')}") & set(overused_themes()))
+    if len(hit) > THEME_MAX_OVERUSED:
+        return (f"overused themes: {', '.join(hit)} appear in {THEME_MIN_PROJECTS}+ of the last {THEME_RECENT} projects; "
+                "choose a problem outside these themes")
+    return None
+
+def _note_theme(why):
+    st = _jload(P5_STATE, {})
+    kind = "area" if why.startswith("area") else "theme"
+    st["novelty"] = (st.get("novelty", []) + [{"ts": _now_min(), "kind": kind, "why": why[:160]}])[-100:]
+    _jsave(P5_STATE, st)
+
+if "_validate_proposal_before_f1" not in globals():
+    _validate_proposal_before_f1 = _validate_proposal
+def _validate_proposal(prop, inv):
+    """Fix B's and fix D's checks, then the theme check (skipped with propose_project(force=True))."""
+    why = _validate_proposal_before_f1(prop, inv)
+    if why or _PROPOSE.get("force"):
+        return why
+    why = theme_problem(prop)
+    if why:
+        _note_theme(why)
+    return why
+
+if "_proposal_prompt_before_f1" not in globals():
+    _proposal_prompt_before_f1 = _proposal_prompt
+def _proposal_prompt(inv, avoid, feedback=""):
+    text = _proposal_prompt_before_f1(inv, avoid, feedback)
+    themes = overused_themes()
+    areas = sorted(_area_counts().items(), key=lambda x: x[1])
+    extra = ["", f"AREAS OF THE LAST {THEME_RECENT} PROJECTS: " + ", ".join(f"{a} {k}" for a, k in areas)
+             + f". Prefer {areas[0][0]}; never a third project in a row in the same area."]
+    if themes:
+        extra += [f"OVERUSED THEMES - choose something else: {', '.join(themes)}. "
+                  f"Use at most {THEME_MAX_OVERUSED} of these words in your title and goal."]
+    return text + "\n" + "\n".join(extra)
+
+def theme_variety(days=7):
+    ps = [p for p in load_projects() if _days_ago(p.get("created", "")) <= days]
+    nov = [n for n in _jload(P5_STATE, {}).get("novelty", []) if _days_ago(n.get("ts", "")) <= days]
+    return {"areas": dict(collections.Counter(p.get("area") for p in ps)), "overused": overused_themes(),
+            "refused_theme": sum(n.get("kind") == "theme" for n in nov), "refused_area": sum(n.get("kind") == "area" for n in nov)}
+
+# =========================================== F1: dashboard and weekly report ===========================================
+if "_build_dashboard_before_f1" not in globals():
+    _build_dashboard_before_f1 = build_dashboard
+def build_dashboard():
+    out = _build_dashboard_before_f1()
+    try:
+        g, t = groq_retry_stats(1), theme_variety(1)
+        reg = _jload(REGISTRY_FILE, {})
+        extra = [f"- Groq today: {g.get('ok', 0)}/{g.get('calls', 0)} answered; 429s {g.get('rate_minute', 0)} per-minute, "
+                 f"{g.get('rate_daily', 0)} daily; waited and retried {g.get('retries', 0)}, {g.get('retry_ok', 0)} then answered",
+                 f"- Skills: {len(reg)}/{MAX_ACTIVE_SKILLS} active; retired this week: "
+                 + (", ".join(r["skill"] for r in _jload(P5_STATE, {}).get("retired", []) if _days_ago(r.get("ts", "")) <= 7) or "none"),
+                 f"- Project areas today: " + (", ".join(f"{a} {k}" for a, k in t["areas"].items()) or "none")
+                 + f"; overused themes: {', '.join(t['overused']) or 'none'}"]
+        text = DASHBOARD_FILE.read_text(encoding="utf-8")
+        mark = "## This week\n\n"
+        if mark in text:
+            DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + "\n".join(extra) + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"F1 lines not added: {type(e).__name__}: {e}")
+    return out
+
+if "_health_report_before_f1" not in globals():
+    _health_report_before_f1 = build_health_report
+def build_health_report(days=7):
+    text, verdict = _health_report_before_f1(days)
+    g, t = groq_retry_stats(days), theme_variety(days)
+    retired = [r for r in _jload(P5_STATE, {}).get("retired", []) if _days_ago(r.get("ts", "")) <= days]
+    lines = ["## Phase 6 F1", "",
+             f"- Groq this week: {g.get('ok', 0)}/{g.get('calls', 0)} answered; 429s {g.get('rate_minute', 0)} per-minute and "
+             f"{g.get('rate_daily', 0)} daily; {g.get('retries', 0)} waited out, {g.get('retry_ok', 0)} answered after the wait, "
+             f"{g.get('retry_skipped', 0)} not retried",
+             f"- Skills retired as idle: {len(retired)}" + (f" ({', '.join(r['skill'] for r in retired)})" if retired else ""),
+             f"- Project areas: " + (", ".join(f"{a} {k}" for a, k in t["areas"].items()) or "none")
+             + f"; proposals refused for themes {t['refused_theme']}, for area {t['refused_area']}",
+             f"- Overused themes now: {', '.join(t['overused']) or 'none'}", ""]
+    head, sep, tail = text.partition("## Decisions waiting for you\n\n")
+    if not sep:
+        return text + "\n" + "\n".join(lines), verdict
+    return head + "\n".join(lines) + "\n" + sep + tail, verdict
+
+TOOLS.register("theme_variety", theme_variety, "Project areas this week, overused theme words, proposals refused for themes.")
+READ_ONLY_TOOLS |= {"theme_variety"}
+HEAL_PROTECTED |= {"_fallback_once", "_fallback_retrying", "fallback_ready", "idle_skills", "retire_idle_skills",
+                   "search_domain", "theme_problem", "_validate_proposal", "_proposal_prompt", "build_dashboard",
+                   "build_health_report"}
