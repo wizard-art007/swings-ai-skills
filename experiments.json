@@ -741,8 +741,11 @@
     ],
     "projects_path": "experiments/proj-flaky-test-pattern-sequence-reporte",
     "published": "2026-11-29T07:41",
-    "pushed": "2026-11-29T07:41",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-sequence-reporte"
+    "pushed": "2026-12-04T02:42",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-sequence-reporte",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-flaky-test-pattern-sequence-reporte",
+    "repo_created": "2026-12-04T02:42",
+    "graduated": "2026-12-04T02:42"
   },
   "self-hosted-software-development-factory": {
     "title": "Self-hosted software development factory",
