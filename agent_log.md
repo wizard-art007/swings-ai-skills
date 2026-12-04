@@ -1090,3 +1090,6 @@
 - 2026-12-04 07:46 — agent news_scout v2: OK — Fetched tech news and evaluated items; no relevant software diagrams, UML, QA, or test automation tools suitable for offline Python experiments were f
 - 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: milestone 1 'M1: Diff to Architecture Spec' done; skills imported ['plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
 - 2026-12-04 07:46 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 07:46 — project/proj-pipeline-diff-to-c4-architecture-se: 'proj-pipeline-diff-to-c4-architecture-se milestone 2: M2: C4 Diagram Generation' PASSED on attempt 2 (src/app/c4_builder.py, src/app/__init__.py)
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: milestone 2 'M2: C4 Diagram Generation' done; skills imported ['plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 07:46 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

@@ -2270,8 +2270,9 @@
         "name": "M2: C4 Diagram Generation",
         "goal": "Generate a C4-PlantUML diagram source from the extracted architecture description.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.c4_builder import generate_c4_diagram\n\ndef test_generate_c4_diagram():\n    desc = \"System: API Service. Components: User API, Auth Service. Dependencies: User API -> Auth Service.\"\n    puml = generate_c4_diagram(desc)\n    assert \"@startuml\" in puml\n    assert \"User API\" in puml\n    assert \"Auth Service\" in puml\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T07:46"
       },
       {
         "n": 3,
