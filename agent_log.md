@@ -1041,3 +1041,6 @@
 - 2026-12-04 02:41 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
 - 2026-12-04 02:41 — project: proposal attempt 1 rejected (too similar to the recent project 'Flaky Test Architecture Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
 - 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: proposed -> active (4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
