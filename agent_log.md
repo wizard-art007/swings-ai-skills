@@ -1034,3 +1034,6 @@
 - 2026-12-03 22:57 — agent evolver v1: OK — All agents with >= 3 runs have success rates >= 0.6 (builder: 0.83, evolver: 0.93, maintainer: 0.80, news_scout: 0.90, publisher: 0.71). No agent upda
 - 2026-12-03 22:57 — need ef512635: open -> closed (resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13)
 - 2026-12-03 22:57 — need c1db0cb7: open -> closed (resolved: publisher has run 1 time(s) since)
+- 2026-12-04 02:40 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-12-04 02:40 — scout: weights learned {'popularity': 21.0, 'activity': 17.0, 'health': 14.4, 'license': 8.0, 'fit': 18.3, 'usefulness': 15.4, 'language': 5.9}
+- 2026-12-04 02:40 — scout: searching GitHub across diagrams, ai_agents, qa_testing
