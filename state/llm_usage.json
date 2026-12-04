@@ -151,13 +151,13 @@
     }
   },
   "2026-12-04": {
-    "calls": 46,
+    "calls": 49,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 1019.1,
+    "seconds": 1294.9,
     "by_purpose": {
-      "project_plan": 8,
+      "project_plan": 11,
       "milestone": 25,
       "lesson": 7,
       "agent:news_scout": 6

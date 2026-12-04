@@ -1115,3 +1115,8 @@
 - 2026-12-04 10:34 — project proj-agent-task-router-data-schema-synth: active -> finished (all 3 milestones pass; skills used ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate'])
 - 2026-12-04 10:35 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agent-task-router-data-schema-synth
 - 2026-12-04 10:35 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-04 10:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:37 — project: proposal attempt 1 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.48, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 10:38 — project: proposal attempt 2 rejected (too similar to the recent project 'Architecture Spec to Code Alignment Blueprint' (similarity 0.44, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 10:38 — project: proposal rejected (too similar to the recent project 'Architecture Spec to Code Alignment Blueprint' (similarity 0.44, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 10:40 — project proj-ai-workflow-architecture-bpmn-bluep: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'yizhiyanhua-ai-fireworks-tech-graph'])

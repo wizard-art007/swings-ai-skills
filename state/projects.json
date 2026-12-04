@@ -2441,5 +2441,95 @@
       "drawdb-io-drawdb",
       "karatelabs-karate"
     ]
+  },
+  {
+    "id": "0a948a87",
+    "slug": "proj-ai-workflow-architecture-bpmn-bluep",
+    "title": "AI Workflow Architecture & BPMN Blueprint Studio",
+    "goal": "Synthesize structured AI agent workflows into synchronized BPMN process models, architecture flowcharts, and sequence interaction specs.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "module": "diagram_helper"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Workflow Specification and Pattern Normalizer",
+        "goal": "Parse structured workflow input and build canonical AI agent pattern specifications.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.workflow_parser import parse_workflow, WorkflowSpec\n\ndef test_parse_workflow_and_build_pattern():\n    data = {\n        \"name\": \"CustomerSupportAgent\",\n        \"pattern\": \"router\",\n        \"steps\": [\n            \"User submits inquiry\",\n            \"Classifier routes inquiry\",\n            \"Specialist generates response\",\n            \"User receives answer\"\n        ],\n        \"actors\": [\"User\", \"Classifier\", \"Specialist\"],\n        \"interactions\": [\n            (\"User\", \"Classifier\", \"Submit inquiry\"),\n            (\"Classifier\", \"Specialist\", \"Route ticket\"),\n            (\"Specialist\", \"User\", \"Deliver answer\")\n        ]\n    }\n    spec = parse_workflow(data)\n    assert isinstance(spec, WorkflowSpec)\n    assert spec.name == \"CustomerSupportAgent\"\n    assert len(spec.steps) == 4\n    assert spec.pattern == \"router\"\n    assert spec.pattern_spec is not None\n    assert \"nodes\" in spec.pattern_spec or \"edges\" in spec.pattern_spec",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Multi-View Diagram Visualizers",
+        "goal": "Generate BPMN XML, sequence diagram source, and Mermaid architecture diagrams from workflow specs.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.workflow_parser import parse_workflow\nfrom app.visualizer import generate_bpmn_view, generate_sequence_view, generate_architecture_mermaid\n\ndef test_generate_visual_representations():\n    data = {\n        \"name\": \"CustomerSupportAgent\",\n        \"pattern\": \"router\",\n        \"steps\": [\n            \"User submits inquiry\",\n            \"Classifier routes inquiry\",\n            \"Specialist generates response\",\n            \"User receives answer\"\n        ],\n        \"actors\": [\"User\", \"Classifier\", \"Specialist\"],\n        \"interactions\": [\n            (\"User\", \"Classifier\", \"Submit inquiry\"),\n            (\"Classifier\", \"Specialist\", \"Route ticket\"),\n            (\"Specialist\", \"User\", \"Deliver answer\")\n        ]\n    }\n    spec = parse_workflow(data)\n    bpmn_xml = generate_bpmn_view(spec)\n    assert \"<bpmn\" in bpmn_xml.lower() or \"definitions\" in bpmn_xml.lower()\n\n    seq_puml = generate_sequence_view(spec)\n    assert \"@startuml\" in seq_puml\n    assert \"Classifier\" in seq_puml\n    assert \"@enduml\" in seq_puml\n\n    mermaid_flow = generate_architecture_mermaid(spec)\n    assert \"graph\" in mermaid_flow.lower() or \"flowchart\" in mermaid_flow.lower()",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "Blueprint Bundle Exporter and Kroki Linker",
+        "goal": "Export unified workflow documentation bundles with assets and Kroki preview links.",
+        "test": "import sys\nimport json\nfrom pathlib import Path\nsys.path.insert(0, 'src')\nfrom app.studio import compile_blueprint\n\ndef test_compile_blueprint_bundle(tmp_path):\n    workflow_data = {\n        \"name\": \"DataIngestAgent\",\n        \"pattern\": \"chain\",\n        \"steps\": [\n            \"Fetch raw documents\",\n            \"Chunk and embed data\",\n            \"Upsert embeddings to vector store\"\n        ],\n        \"actors\": [\"Crawler\", \"Embedder\", \"VectorDB\"],\n        \"interactions\": [\n            (\"Crawler\", \"Embedder\", \"Send text batches\"),\n            (\"Embedder\", \"VectorDB\", \"Store vectors\")\n        ]\n    }\n    output_dir = tmp_path / \"bundle\"\n    manifest = compile_blueprint(workflow_data, output_dir)\n\n    assert output_dir.exists()\n    assert (output_dir / \"process.bpmn\").is_file()\n    assert (output_dir / \"interactions.puml\").is_file()\n    assert (output_dir / \"architecture.mmd\").is_file()\n    assert (output_dir / \"manifest.json\").is_file()\n\n    assert manifest[\"name\"] == \"DataIngestAgent\"\n    assert \"kroki_urls\" in manifest\n    assert \"mermaid\" in manifest[\"kroki_urls\"]\n    assert \"https://kroki.io/\" in manifest[\"kroki_urls\"][\"mermaid\"]",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-04T10:40",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "flake_hunter.py",
+        "sha256": "630c9f0c8e094492"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "file": "diagram_helper.py",
+        "sha256": "4597fdd881b5581a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T10:40",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      }
+    ]
   }
 ]

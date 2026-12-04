@@ -428,12 +428,12 @@
     },
     "2026-12-04": {
       "gemini-3.8-flash": {
-        "calls": 8,
-        "ok": 1,
+        "calls": 11,
+        "ok": 2,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 5,
-        "other": 2,
+        "overload": 6,
+        "other": 3,
         "skipped": 0,
         "used_up": false
       },
@@ -448,8 +448,8 @@
         "used_up": false
       },
       "gemini-3.6-flash": {
-        "calls": 3,
-        "ok": 3,
+        "calls": 4,
+        "ok": 4,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 0,
