@@ -2279,8 +2279,9 @@
         "name": "M3: Sequence Diagram Generation",
         "goal": "Generate a PlantUML sequence diagram from the interaction details in the diff.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_builder import generate_sequence_diagram\n\ndef test_generate_sequence_diagram():\n    interactions = [\n        {\"from\": \"Client\", \"to\": \"API\", \"message\": \"GET /user\"},\n        {\"from\": \"API\", \"to\": \"DB\", \"message\": \"SELECT *\"}\n    ]\n    puml = generate_sequence_diagram(interactions, title=\"User Fetch\")\n    assert \"@startuml\" in puml\n    assert \"Client\" in puml\n    assert \"API\" in puml\n    assert \"DB\" in puml\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T07:46"
       },
       {
         "n": 4,
@@ -2335,6 +2336,7 @@
       }
     ],
     "skills_used": [
+      "plantuml-plantuml",
       "plantuml-stdlib-c4-plantuml",
       "the-pr-agent-pr-agent"
     ]

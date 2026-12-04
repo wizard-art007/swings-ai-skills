@@ -2214,10 +2214,25 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-diff-to-c4-architecture-se milestone 3: M3: Sequence Diagram Generation",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T07:46",
     "project": "de595494",
     "milestone": 3,
+    "objective": "O4",
+    "value": 1557.4,
+    "finished": "2026-12-04T07:46",
+    "minutes": 0.1,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-diff-to-c4-architecture-se milestone 4: M4: Documentation Kit Assembly",
+    "status": "todo",
+    "queued": "2026-12-04T07:46",
+    "project": "de595494",
+    "milestone": 4,
     "objective": "O4"
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-04T04:38:49",
-  "run": "20261204-043745-actions",
+  "ts": "2026-12-04T07:46:44",
+  "run": "20261204-074520-actions",
   "gemini": {
     "pacific_day": "2026-12-03",
     "models": {
@@ -45,18 +45,18 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 80,
-        "ok": 78,
+        "calls": 86,
+        "ok": 82,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 2,
+        "overload": 4,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.1-flash-lite": {
-        "calls": 2,
-        "ok": 1,
+        "calls": 4,
+        "ok": 3,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 1,
@@ -88,7 +88,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 27,
+    "calls_today": 36,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 14,
+        "calls": 8,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4987,
-        "min_remaining": 4987,
-        "reset_in_min": 58.9
+        "remaining": 4993,
+        "min_remaining": 4993,
+        "reset_in_min": 58.6
       },
       "search": {
         "calls": 0,
@@ -114,27 +114,27 @@
       }
     },
     "actions": {
+      "search": {
+        "calls": 1,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 29,
+        "min_remaining": 29,
+        "reset_in_min": 0.7
+      },
       "core": {
         "calls": 2,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4998,
-        "min_remaining": 4998,
-        "reset_in_min": 58.6
-      },
-      "search": {
-        "calls": 0,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 30,
-        "min_remaining": 30,
-        "reset_in_min": 1.0
+        "remaining": 4999,
+        "min_remaining": 4999,
+        "reset_in_min": 60.0
       }
     }
   },
   "writes_last_hour": 0,
   "runtime": {
-    "minutes": 1.1,
+    "minutes": 1.4,
     "budget": 30.0,
     "near_budget": false
   },
@@ -144,7 +144,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.9,
+    "skills_git_mb": 1.81,
     "big_files": [],
     "daily": {
       "checked": "2026-12-04",
@@ -154,7 +154,7 @@
       "logs_mb": 0.5
     }
   },
-  "queue_todo": 0,
+  "queue_todo": 1,
   "slowdowns": [],
   "hits": [],
   "meter_errors": 0
