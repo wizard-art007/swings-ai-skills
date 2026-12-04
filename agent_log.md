@@ -1050,3 +1050,6 @@
 - 2026-12-04 02:42 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-sequence-reporte
 - 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 1 'Diff-to-Process Mapper' done; skills imported ['the-pr-agent-pr-agent']
 - 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 2: BPMN Generation' PASSED on attempt 3 (src/app/pipeline_mapper.py)
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 2 'BPMN Generation' done; skills imported ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent']
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

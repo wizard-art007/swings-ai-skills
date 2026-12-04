@@ -1,5 +1,6 @@
 from vendor.the_pr_agent_pr_agent.pr_agent_sim import parse_git_diff
 from vendor.agents365_ai_drawio_skill.bpmn_generator import generate_bpmn
+from vendor.plantuml_plantuml.sequence_generator import make_sequence
 
 
 def map_diff_to_process(diff_text: str) -> str:
@@ -40,3 +41,22 @@ def generate_bpmn_xml(process_desc: str) -> str:
     xml = xml.replace('</process>', '</bpmn:process>')
 
     return xml
+
+
+def generate_sequence_trace(steps: list) -> str:
+    """
+    Generate a PlantUML sequence diagram representing the execution flow of the deployment steps.
+    Uses make_sequence from vendor.plantuml_plantuml.sequence_generator.
+    """
+    if not steps:
+        steps = ["Start", "End"]
+
+    actors = ["Pipeline", "System"]
+    messages = []
+    
+    # Create messages representing the sequence of deployment steps
+    for step in steps:
+        messages.append(("Pipeline", "System", str(step)))
+
+    puml = make_sequence(actors=actors, messages=messages, title="Deployment Sequence Trace", autonumber=False)
+    return puml
