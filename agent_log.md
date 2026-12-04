@@ -1098,3 +1098,5 @@
 - 2026-12-04 07:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-12-04 10:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.34, limit 0.3); propose a different problem, not a variation)
 - 2026-12-04 10:24 — project proj-agent-task-router-data-schema-synth: proposed -> active (3 milestones; tools from ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate'])
+- 2026-12-04 10:26 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

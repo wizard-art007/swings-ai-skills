@@ -2234,5 +2234,15 @@
     "project": "de595494",
     "milestone": 4,
     "objective": "O4"
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agent-task-router-data-schema-synth milestone 1: Task Prompt Routing",
+    "status": "todo",
+    "queued": "2026-12-04T10:24",
+    "project": "02780e2b",
+    "milestone": 1,
+    "objective": null
   }
 ]
