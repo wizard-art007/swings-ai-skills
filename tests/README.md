@@ -1,6 +1,6 @@
 # Swings AI tests
 
-`python tests/run_tests.py` runs the 16 suites (about 40 s); `--full` adds the 6-run simulated regression (about 3 min).
+`python tests/run_tests.py` runs the 17 suites (about 40 s); `--full` adds the 6-run simulated regression (about 3 min).
 Each suite runs on a throwaway copy of this repo with no tokens and a scripted stand-in for Gemini, so tests never
 touch GitHub, Gemini or the live state.
 
@@ -18,6 +18,10 @@ touch GitHub, Gemini or the live state.
 | p5r_test | Phase 5 run pipeline: same calls in the same order as the old wrapper stack; failing steps are isolated |
 | p5d_test | Phase 5 fire drill (fix, keep, revert on a throwaway copy) and the owner dashboard |
 | p5_test | Phase 5: experiments built on skill tools, the end-of-run work pass, useful runs, the CI result in the report |
+| p5n_test | Fix B: projects a day and a run, the 80% LLM pause, the novelty gate, schedule advice only for a private repo |
+| p5c_test | Fix C: agent needs keyed and judged on fresh evidence, the softer repeated-call guard, the one-time cleanup |
+| p5x_test | Fix D: routing of important LLM work, bare asserts wrapped, projects closing capability needs, the small batch |
+| p6a_test | Phase 6 F1: a Groq 429 waited out once, idle skills retired when full, proposals steered off repeated themes |
 
 CI: `.github/workflows/tests.yml` (written by notebook Cell 15) runs `--full` on every engine or test change, daily,
 and on demand. Cell 15 runs the quick suites on the candidate engine before every export.

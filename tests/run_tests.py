@@ -1,6 +1,6 @@
 """Swings AI test runner.
 
-    python tests/run_tests.py            # quick: the 16 suites (~40 s)
+    python tests/run_tests.py            # quick: the 17 suites (~40 s)
     python tests/run_tests.py --full     # suites + the 6-run simulated regression (~3 min)
     python tests/run_tests.py --engine /tmp/candidate.py   # test an engine before it is exported
 
@@ -11,7 +11,7 @@ import os, sys, json, shutil, subprocess, tempfile, time, datetime, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-SUITES = ["lc_test", "f6_test", "f6_tamper", "f7_test", "pub_direct_test", "f8_test", "f9_test", "f10_test", "p5_test", "p5q_test", "p5b_test", "p5r_test", "p5d_test", "p5n_test", "p5c_test", "p5x_test"]
+SUITES = ["lc_test", "f6_test", "f6_tamper", "f7_test", "pub_direct_test", "f8_test", "f9_test", "f10_test", "p5_test", "p5q_test", "p5b_test", "p5r_test", "p5d_test", "p5n_test", "p5c_test", "p5x_test", "p6a_test"]
 SKIP_DIRS = {".git", ".skill_repos", ".private_logs", ".projects_repo", "__pycache__", ".pytest_cache", "node_modules"}
 SECRETS = ("GITHUB_TOKEN", "SWINGS_GH_TOKEN", "GEMINI_API_KEY", "GOOGLE_API_KEY", "SWINGS_FALLBACK_API_KEY")
 
@@ -45,10 +45,21 @@ def _base_copy():
     return _BASE["dir"]
 
 
+FIXTURE = os.path.join(HERE, "support", "fixture_data.tar.gz")   # run data frozen on 4 Dec 2026 (Phase 6 F2)
+
+
 def fresh_copy(engine, tmp):
-    """A throwaway copy of the repo: the candidate engine in place, scouting off, nothing secret."""
+    """A throwaway copy of the repo: the candidate engine in place, scouting off, nothing secret. Since Phase 6 F2 the
+    run data lives in the private logs repo, not in this repo; a copy without it gets the frozen test data instead."""
     work = os.path.join(tmp, "work")
     shutil.copytree(_base_copy(), work)
+    if not os.path.exists(os.path.join(work, "state", "projects.json")) and os.path.exists(FIXTURE):
+        import tarfile
+        with tarfile.open(FIXTURE) as t:
+            try:
+                t.extractall(work, filter="data")
+            except TypeError:                                      # Python before 3.12
+                t.extractall(work)
     if engine:
         shutil.copy(engine, os.path.join(work, "engine", "swings_core.py"))
     state = os.path.join(work, "autopilot_state.json")
@@ -123,6 +134,10 @@ def run_regression(engine):
                 ag = os.path.join(work, "agents", "news_scout.json")
                 if os.path.exists(ag):                             # make the news scout due, so an agent meets the outage
                     a_ = json.load(open(ag)); a_["last_run"] = "2026-11-20T00:00"; json.dump(a_, open(ag, "w"), indent=2)
+                rt = os.path.join(work, "state", "agent_runtime.json")  # since F2 the run counters live here
+                if os.path.exists(rt):
+                    r_ = json.load(open(rt)); r_.setdefault("news_scout", {})["last_run"] = "2026-11-20T00:00"
+                    json.dump(r_, open(rt, "w"), indent=2)
                 notes = env["VERIFY_MODE_FILE"] + ".notes"
                 if os.path.exists(notes):
                     os.remove(notes)

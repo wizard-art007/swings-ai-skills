@@ -70,6 +70,7 @@ expect(ok["skill_name"] == victim, "T3 re-added once its score rose past the arc
 # weights see-saw
 w0 = {k: v for k, v in sc._jload(sc.WEIGHTS_FILE, {}).items() if not k.startswith("_")} or dict(sc.DEFAULT_WEIGHTS)
 sc._jsave(sc.WEIGHTS_FILE, {**w0, "_history": []})
+gs = sc._jload(sc.GUARD_STATE_FILE, {}); gs["weights"] = {}; sc._jsave(sc.GUARD_STATE_FILE, gs)   # live weight changes must not decide this test
 sc.tune_score_weights("fit", 3, "more fit")
 f1 = sc.score_weights()["fit"]
 sc.tune_score_weights("fit", -3, "less fit")
