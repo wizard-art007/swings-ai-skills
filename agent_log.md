@@ -1069,3 +1069,6 @@
 - 2026-12-04 04:38 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 4: Documentation Kit Builder' FAILED after 3 attempts — nothing changed
 - 2026-12-04 04:38 — project proj-release-pipeline-stage-token-budget: milestone 1 'Estimate stage token budget' done; skills imported ['juliusbrussee-caveman']
 - 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — project/proj-release-pipeline-stage-token-budget: 'proj-release-pipeline-stage-token-budget milestone 2: Generate pipeline flow diagram' PASSED on attempt 1 (src/app/pipeline_budget.py)
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers

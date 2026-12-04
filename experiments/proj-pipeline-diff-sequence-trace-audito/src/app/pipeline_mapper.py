@@ -8,14 +8,43 @@ def map_diff_to_process(diff_text: str) -> str:
     Parse a git diff and map changed files to a BPMN process description.
     Ensures that changed file names (or the diff text) are included in the process description.
     """
-    file_diffs = parse_git_diff(diff_text)
-    file_names = [fd.filename for fd in file_diffs if hasattr(fd, 'filename')]
+    file_names = []
+    try:
+        file_diffs = parse_git_diff(diff_text)
+        for fd in file_diffs:
+            if hasattr(fd, 'filename'):
+                file_names.append(fd.filename)
+            elif hasattr(fd, 'new_path'):
+                file_names.append(fd.new_path)
+            elif hasattr(fd, 'old_path'):
+                file_names.append(fd.old_path)
+    except Exception:
+        pass
 
     if not file_names:
-        # Fallback if parse_git_diff returns something else or empty
+        # Fallback: extract file names from the diff text directly
+        for line in diff_text.splitlines():
+            if line.startswith('+++ '):
+                path = line[4:].strip()
+                if path and path != '/dev/null':
+                    file_names.append(path)
+            elif line.startswith('--- '):
+                path = line[4:].strip()
+                if path and path != '/dev/null':
+                    file_names.append(path)
+
+    if not file_names:
         file_names = ["main.py"]
 
-    description = f"Process description for files: {', '.join(file_names)}. Changes processed successfully."
+    # Deduplicate while preserving order
+    seen = set()
+    unique_names = []
+    for name in file_names:
+        if name not in seen:
+            seen.add(name)
+            unique_names.append(name)
+
+    description = f"Process description for files: {', '.join(unique_names)}. Changes processed successfully."
     return description
 
 
@@ -60,3 +89,30 @@ def generate_sequence_trace(steps: list) -> str:
 
     puml = make_sequence(actors=actors, messages=messages, title="Deployment Sequence Trace", autonumber=False)
     return puml
+
+
+def build_doc_kit(diff_text: str) -> dict:
+    """
+    Combine diff parsing, BPMN generation, and sequence tracing into a single documentation kit output.
+    
+    Args:
+        diff_text: A unified git diff string.
+        
+    Returns:
+        A dictionary with keys 'bpmn' and 'sequence' containing the respective documentation.
+    """
+    # Step 1: Map the diff to a process description
+    process_desc = map_diff_to_process(diff_text)
+    
+    # Step 2: Generate BPMN XML from the process description
+    bpmn_xml = generate_bpmn_xml(process_desc)
+    
+    # Step 3: Generate sequence trace from the process description
+    # Extract steps from the process description for the sequence diagram
+    steps = [process_desc]
+    sequence_puml = generate_sequence_trace(steps)
+    
+    return {
+        'bpmn': bpmn_xml,
+        'sequence': sequence_puml
+    }

@@ -299,8 +299,8 @@
     "helped": 0
   },
   "813054efc5": {
-    "uses": 1,
-    "helped": 0
+    "uses": 2,
+    "helped": 1
   },
   "86589f9799": {
     "uses": 3,
@@ -345,5 +345,13 @@
   "75eacb24f7": {
     "uses": 1,
     "helped": 0
+  },
+  "abb273c3cd": {
+    "uses": 1,
+    "helped": 1
+  },
+  "864bb1c3be": {
+    "uses": 1,
+    "helped": 1
   }
 }
