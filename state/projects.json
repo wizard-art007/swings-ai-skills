@@ -2383,8 +2383,9 @@
         "name": "Agent Schema Generation",
         "goal": "Synthesize ERD database structures based on domain requirements extracted during agent routing.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.schema import build_schema_for_task\n\ndef test_build_schema_for_task():\n    res = build_schema_for_task('User and order management')\n    assert 'erd' in res\n    assert 'tables' in res\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:33"
       },
       {
         "n": 3,
@@ -2429,7 +2430,8 @@
       }
     ],
     "skills_used": [
-      "deepset-ai-haystack"
+      "deepset-ai-haystack",
+      "drawdb-io-drawdb"
     ]
   }
 ]

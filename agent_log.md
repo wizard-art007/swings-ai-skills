@@ -1108,3 +1108,5 @@
 - 2026-12-04 10:30 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-diff-to-c4-architecture-se
 - 2026-12-04 10:30 — project proj-agent-task-router-data-schema-synth: milestone 1 'Task Prompt Routing' done; skills imported ['deepset-ai-haystack']
 - 2026-12-04 10:32 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:33 — project/proj-agent-task-router-data-schema-synth: 'proj-agent-task-router-data-schema-synth milestone 2: Agent Schema Generation' PASSED on attempt 2 (src/app/schema.py, tests/test_extra_schema.py)
+- 2026-12-04 10:33 — project proj-agent-task-router-data-schema-synth: milestone 2 'Agent Schema Generation' done; skills imported ['deepset-ai-haystack', 'drawdb-io-drawdb']
