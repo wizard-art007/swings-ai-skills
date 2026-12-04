@@ -1712,6 +1712,10 @@
       "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
       "src/vendor/drawdb_io_drawdb/__init__.py",
       "src/vendor/drawdb_io_drawdb/erd_generator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-agent-task-router-data-schema-synth",
+    "published": "2026-12-04T10:35",
+    "pushed": "2026-12-04T10:35",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-task-router-data-schema-synth"
   }
 }
