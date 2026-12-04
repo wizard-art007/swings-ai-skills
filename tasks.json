@@ -2087,6 +2087,17 @@
     "value": 1557.4,
     "finished": "2026-12-04T02:42",
     "minutes": 0.14,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-diff-sequence-trace-audito milestone 2: BPMN Generation",
+    "status": "todo",
+    "queued": "2026-12-04T02:42",
+    "project": "76110343",
+    "milestone": 2,
+    "objective": null
   }
 ]

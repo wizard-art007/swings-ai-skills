@@ -623,8 +623,8 @@
     },
     "2026-12-04": {
       "strong": 0,
-      "fallback": 2,
-      "lite": 3
+      "fallback": 4,
+      "lite": 4
     }
   }
 }
