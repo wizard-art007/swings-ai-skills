@@ -132,9 +132,10 @@ if c15.exists():
     t = c15.read_text()
     expect(all(f"secrets.{k}" in t for k in sc.FALLBACK_KEYS), "T8 the autopilot workflow passes the three fallback secrets")
     import re as _re
-    MIN = {"checkout": 7, "setup-python": 7, "setup-node": 7, "setup-java": 6, "cache": 6, "upload-artifact": 7}
+    MIN = {"checkout": 7, "setup-python": 7, "setup-node": 7, "setup-java": 6, "cache": 6, "upload-artifact": 7,
+           "create-github-app-token": 3}
     used = _re.findall(r"uses: actions/([\w-]+)@v(\d+)", t)
-    expect(len(used) == 8 and all(int(v) >= MIN.get(a, 0) for a, v in used),
+    expect(len(used) == (9 if "create-github-app-token" in t else 8) and all(int(v) >= MIN.get(a, 0) for a, v in used),
            f"T12 both workflows use the Node 24 action versions (fix A, 1 Dec): {used}")
 
 # ---- the Run workflow switch: one tiny call, a plain answer ----
