@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -211,6 +211,23 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: test-results, path: test-results.json, retention-days: 14 }
+  supervisor:
+    # Phase 6 F3b: security, licence, provenance, copy, API and test checks on every pull request (a required check)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
+      - run: pip install -r engine/requirements.txt
+      - name: Supervisor report
+        env:
+          SWINGS_SKILLS_DIR: ${{ github.workspace }}
+          SWINGS_TESTING: "1"
+          SUPERVISOR_BASE: origin/${{ github.base_ref }}
+        run: python -c "import sys; sys.path.insert(0, 'engine'); import swings_core as s; sys.exit(s.supervise_cli())"
 '''
 
 def export_engine():
