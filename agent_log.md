@@ -1100,3 +1100,5 @@
 - 2026-12-04 10:24 — project proj-agent-task-router-data-schema-synth: proposed -> active (3 milestones; tools from ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate'])
 - 2026-12-04 10:26 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-12-04 10:28 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:28 — project/proj-agent-task-router-data-schema-synth: 'proj-agent-task-router-data-schema-synth milestone 1: Task Prompt Routing' PASSED on attempt 2 (src/app/__init__.py, src/app/router.py)
+- 2026-12-04 10:30 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
