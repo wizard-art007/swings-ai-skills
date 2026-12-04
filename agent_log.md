@@ -1122,3 +1122,5 @@
 - 2026-12-04 10:40 — project proj-ai-workflow-architecture-bpmn-bluep: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'yizhiyanhua-ai-fireworks-tech-graph'])
 - 2026-12-04 10:42 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
 - 2026-12-04 10:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:45 — project/proj-ai-workflow-architecture-bpmn-bluep: 'proj-ai-workflow-architecture-bpmn-bluep milestone 1: Workflow Specification and Pattern Normalizer' PASSED on attempt 3 (src/app/__init__.py, src/app/workflow_parser.py)
+- 2026-12-04 10:45 — project proj-ai-workflow-architecture-bpmn-bluep: milestone 1 'Workflow Specification and Pattern Normalizer' done; skills imported ['yizhiyanhua-ai-fireworks-tech-graph']

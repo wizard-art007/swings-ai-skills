@@ -2289,10 +2289,25 @@
     "kind": "milestone",
     "skill": "yizhiyanhua-ai-fireworks-tech-graph",
     "goal": "proj-ai-workflow-architecture-bpmn-bluep milestone 1: Workflow Specification and Pattern Normalizer",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T10:40",
     "project": "0a948a87",
     "milestone": 1,
+    "objective": null,
+    "value": 1529.375,
+    "finished": "2026-12-04T10:45",
+    "minutes": 5.26,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+    "goal": "proj-ai-workflow-architecture-bpmn-bluep milestone 2: Multi-View Diagram Visualizers",
+    "status": "todo",
+    "queued": "2026-12-04T10:45",
+    "project": "0a948a87",
+    "milestone": 2,
     "objective": null
   }
 ]

@@ -2468,8 +2468,9 @@
         "name": "Workflow Specification and Pattern Normalizer",
         "goal": "Parse structured workflow input and build canonical AI agent pattern specifications.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.workflow_parser import parse_workflow, WorkflowSpec\n\ndef test_parse_workflow_and_build_pattern():\n    data = {\n        \"name\": \"CustomerSupportAgent\",\n        \"pattern\": \"router\",\n        \"steps\": [\n            \"User submits inquiry\",\n            \"Classifier routes inquiry\",\n            \"Specialist generates response\",\n            \"User receives answer\"\n        ],\n        \"actors\": [\"User\", \"Classifier\", \"Specialist\"],\n        \"interactions\": [\n            (\"User\", \"Classifier\", \"Submit inquiry\"),\n            (\"Classifier\", \"Specialist\", \"Route ticket\"),\n            (\"Specialist\", \"User\", \"Deliver answer\")\n        ]\n    }\n    spec = parse_workflow(data)\n    assert isinstance(spec, WorkflowSpec)\n    assert spec.name == \"CustomerSupportAgent\"\n    assert len(spec.steps) == 4\n    assert spec.pattern == \"router\"\n    assert spec.pattern_spec is not None\n    assert \"nodes\" in spec.pattern_spec or \"edges\" in spec.pattern_spec",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:45"
       },
       {
         "n": 2,
@@ -2530,6 +2531,9 @@
         "to": "active",
         "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'yizhiyanhua-ai-fireworks-tech-graph']"
       }
+    ],
+    "skills_used": [
+      "yizhiyanhua-ai-fireworks-tech-graph"
     ]
   }
 ]
