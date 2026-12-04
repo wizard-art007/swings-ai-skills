@@ -19,6 +19,14 @@
         {
           "ts": "2026-12-02T00:41",
           "value": 1.0
+        },
+        {
+          "ts": "2026-12-03T02:49",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-04T02:42",
+          "value": 1.0
         }
       ],
       "met_at": "2026-12-02T01:25"
@@ -40,6 +48,14 @@
         {
           "ts": "2026-12-02T00:41",
           "value": 6
+        },
+        {
+          "ts": "2026-12-03T02:49",
+          "value": 7
+        },
+        {
+          "ts": "2026-12-04T02:42",
+          "value": 8
         }
       ],
       "met_at": "2026-12-02T00:42"
@@ -52,7 +68,7 @@
       "target": 20.0,
       "why": "Supports O3 by ensuring newly forged skills are actively leveraged across a broader set of experiments.",
       "baseline": 14,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -60,9 +76,18 @@
         },
         {
           "ts": "2026-12-02T00:41",
-          "value": 18
+          "value": 23
+        },
+        {
+          "ts": "2026-12-03T02:49",
+          "value": 27
+        },
+        {
+          "ts": "2026-12-04T02:42",
+          "value": 29
         }
-      ]
+      ],
+      "met_at": "2026-12-02T02:35"
     },
     {
       "id": "O4",
@@ -72,7 +97,7 @@
       "target": 0.0,
       "why": "Fulfills O4 by resolving the publisher loops, repo creation limits, and deployment pipeline errors currently tracked in open needs.",
       "baseline": 4,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -81,8 +106,17 @@
         {
           "ts": "2026-12-02T00:41",
           "value": 4
+        },
+        {
+          "ts": "2026-12-03T02:49",
+          "value": 1
+        },
+        {
+          "ts": "2026-12-04T02:42",
+          "value": 0
         }
-      ]
+      ],
+      "met_at": "2026-12-04T07:45"
     }
   ]
 }

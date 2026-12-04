@@ -760,3 +760,339 @@
 - 2026-12-02 01:25 — project proj-git-diagram-entity-relationship-tes: active -> finished (all 2 milestones pass; skills used ['ahmedkhaleel2004-gitdiagram', 'drawdb-io-drawdb'])
 - 2026-12-02 01:25 — projects: pushed 1 folder(s) to swings-ai-projects: proj-git-diagram-entity-relationship-tes
 - 2026-12-02 01:25 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 01:50 — quality: nousresearch-hermes-agent no text tools; own tests 3/3 pass
+- 2026-12-02 01:50 — quality: the-pr-agent-pr-agent no real inputs found
+- 2026-12-02 01:50 — quality: thedotmack-claude-mem no text tools; own tests 7/7 pass
+- 2026-12-02 01:50 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 01:50 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 01:50 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: proposed -> active (3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase'])
+- 2026-12-02 01:51 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 01:51 — project/proj-browser-automation-trace-and-flow-v: 'proj-browser-automation-trace-and-flow-v milestone 1: milestone_1_parser' PASSED on attempt 1 (src/app/__init__.py, src/app/browser_flow.py)
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: milestone 1 'milestone_1_parser' done; skills imported []
+- 2026-12-02 01:51 — project/proj-browser-automation-trace-and-flow-v: 'proj-browser-automation-trace-and-flow-v milestone 2: milestone_2_generator' PASSED on attempt 1 (src/app/browser_flow.py)
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: milestone 2 'milestone_2_generator' done; skills imported ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']
+- 2026-12-02 01:51 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 01:51 — project/proj-browser-automation-trace-and-flow-v: 'proj-browser-automation-trace-and-flow-v milestone 3: milestone_3_exporter' PASSED on attempt 1 (src/app/browser_flow.py)
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: milestone 3 'milestone_3_exporter' done; skills imported ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']
+- 2026-12-02 01:51 — project proj-browser-automation-trace-and-flow-v: active -> finished (all 3 milestones pass; skills used ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase'])
+- 2026-12-02 01:51 — projects: pushed 1 folder(s) to swings-ai-projects: proj-browser-automation-trace-and-flow-v
+- 2026-12-02 01:51 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 02:35 — quality: cypress-io-cypress no text tools; own tests 6/6 pass
+- 2026-12-02 02:35 — quality: google-artemis no text tools; own tests 5/5 pass
+- 2026-12-02 02:35 — quality: karatelabs-karate graded, grade 1.0
+- 2026-12-02 02:35 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 02:35 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: proposed -> active (2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])
+- 2026-12-02 02:35 — plan: objective O3 met (experiments_using_skills = 20, target 20.0)
+- 2026-12-02 02:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-02 02:35 — project/proj-openheart-drawio-pipeline-visualize: 'proj-openheart-drawio-pipeline-visualize milestone 1: Pipeline Description Parser' PASSED on attempt 1 (src/app/__init__.py, src/app/pipeline_parser.py)
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: milestone 1 'Pipeline Description Parser' done; skills imported []
+- 2026-12-02 02:35 — project/proj-openheart-drawio-pipeline-visualize: 'proj-openheart-drawio-pipeline-visualize milestone 2: Multi-Format Pipeline Diagram Generator' PASSED on attempt 2 (src/app/pipeline_generator.py)
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: milestone 2 'Multi-Format Pipeline Diagram Generator' done; skills imported ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']
+- 2026-12-02 02:35 — project proj-openheart-drawio-pipeline-visualize: active -> finished (all 2 milestones pass; skills used ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io'])
+- 2026-12-02 02:35 — projects: pushed 1 folder(s) to swings-ai-projects: proj-openheart-drawio-pipeline-visualize
+- 2026-12-02 02:35 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 05:27 — quality: plantuml-plantuml graded, grade 1.0
+- 2026-12-02 05:27 — quality: appium-appium no text tools; own tests 5/5 pass
+- 2026-12-02 05:27 — quality: builderio-agent-native no text tools; own tests 2/2 pass
+- 2026-12-02 05:27 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 05:27 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — project: proposal rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — agent news_scout v2: OK — Checked tech news, saved trend notes, and gathered ideas in line with objectives.
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:27 — project proj-pipeline-failure-impact-route-audit: proposed -> active (2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-02 05:27 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 05:28 — project/proj-pipeline-failure-impact-route-audit: 'proj-pipeline-failure-impact-route-audit milestone 1: milestone_1_diff_and_route' PASSED on attempt 1 (src/app/auditor.py)
+- 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: milestone 1 'milestone_1_diff_and_route' done; skills imported ['deepset-ai-haystack', 'the-pr-agent-pr-agent']
+- 2026-12-02 05:28 — project/proj-pipeline-failure-impact-route-audit: 'proj-pipeline-failure-impact-route-audit milestone 2: milestone_2_pipeline_diagram' PASSED on attempt 1 (src/app/auditor.py)
+- 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: milestone 2 'milestone_2_pipeline_diagram' done; skills imported ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']
+- 2026-12-02 05:28 — project proj-pipeline-failure-impact-route-audit: active -> finished (all 2 milestones pass; skills used ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph)
+- 2026-12-02 05:28 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-failure-impact-route-audit
+- 2026-12-02 05:28 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-12-02 08:49 — quality: testsprite-testsprite-cli no text tools; own tests 5/5 pass
+- 2026-12-02 08:50 — project proj-deployment-pipeline-workflow-diff-p: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent'])
+- 2026-12-02 08:52 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 08:54 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 08:58 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 08:58 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 1: diff_analysis' PASSED on attempt 3 (src/app/__init__.py, src/app/diff_analyzer.py)
+- 2026-12-02 08:58 — agent news_scout v2: OK — Fetched news, saved trend notes, and emitted 1 idea for code-driven diagrams.
+- 2026-12-02 08:58 — plan: deferred off-plan idea 'Code-driven AI illustrations' (1 off-plan built today)
+- 2026-12-02 08:58 — agent builder v1: OK — The experiment for 'Code-driven AI illustrations' was deferred because it serves no monthly objective and the off-plan experiment quota was already us
+- 2026-12-02 08:58 — project proj-deployment-pipeline-workflow-diff-p: milestone 1 'diff_analysis' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-02 09:01 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 2: bpmn_pipeline_mapping' PASSED on attempt 2 (src/app/__init__.py, src/app/bpmn_mapper.py, tests/test_extra_m2.py)
+- 2026-12-02 09:01 — project proj-deployment-pipeline-workflow-diff-p: milestone 2 'bpmn_pipeline_mapping' done; skills imported ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent']
+- 2026-12-02 09:05 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 09:07 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 09:07 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 11:34 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:34 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.35, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:35 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:35 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-02 11:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:40 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:41 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-02 11:44 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:46 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:47 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-02 11:47 — limits: gemini daily quota -> gemini-3.6-flash skipped until midnight Pacific
+- 2026-12-02 11:49 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 11:49 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 11:49 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 14:35 — limits: gemini daily quota -> gemini-3.5-flash skipped until midnight Pacific
+- 2026-12-02 14:35 — llm: Gemini unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu); the fallback provider answers this call
+- 2026-12-02 14:35 — project proj-deployment-contract-flow-guard: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate'])
+- 2026-12-02 14:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:35 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 1: Pipeline Flow Documentation' PASSED on attempt 2 (src/app/__init__.py, src/app/pipeline_doc.py)
+- 2026-12-02 14:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-02 14:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:37 — project/proj-deployment-pipeline-workflow-diff-p: 'proj-deployment-pipeline-workflow-diff-p milestone 3: deployment_audit_report' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — agent news_scout v2: OK — Fetched tech news, saved trend notes, and successfully processed news scout scheduled run without exceeding tool limits.
+- 2026-12-02 14:38 — project proj-deployment-pipeline-workflow-diff-p: active -> dropped (milestone 3 failed 5 times: ers, not 'str' | tests/test_m1.py:18: TypeError | FAILED tests/test_m1.py::test_analyze_pipe)
+- 2026-12-02 14:38 — project proj-deployment-contract-flow-guard: milestone 1 'Pipeline Flow Documentation' done; skills imported ['agents365-ai-drawio-skill']
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 14:38 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' FAILED after 3 attempts — nothing changed
+- 2026-12-02 14:38 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 17:18 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 17:18 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 2: API Contract Validation' PASSED on attempt 2 (src/app/contract_guard.py, src/app/__init__.py)
+- 2026-12-02 17:18 — project proj-deployment-contract-flow-guard: milestone 2 'API Contract Validation' done; skills imported ['agents365-ai-drawio-skill', 'karatelabs-karate']
+- 2026-12-02 17:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 17:18 — project/proj-deployment-contract-flow-guard: 'proj-deployment-contract-flow-guard milestone 3: Integrated Deployment Report' PASSED on attempt 1 (src/app/deployment_report.py, src/app/__init__.py)
+- 2026-12-02 17:18 — project proj-deployment-contract-flow-guard: milestone 3 'Integrated Deployment Report' done; skills imported ['agents365-ai-drawio-skill', 'karatelabs-karate']
+- 2026-12-02 17:18 — project proj-deployment-contract-flow-guard: active -> finished (all 3 milestones pass; skills used ['agents365-ai-drawio-skill', 'karatelabs-karate'])
+- 2026-12-02 17:18 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-contract-flow-guard
+- 2026-12-02 17:18 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-02 20:17 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-02 20:17 — need ce7df699: the review found 'Publisher agent untested and potentially blocking deployment' again (publisher:errors); evidence added, no new need
+- 2026-12-02 20:17 — self-review: capability score 100% (19/19 strong), 5 gap(s), 4 new need(s)
+- 2026-12-02 20:17 — need fde9e324: knowledge gap routed to the builder
+- 2026-12-02 20:17 — need 58a2db88: internal gap routed to the evolver
+- 2026-12-02 20:17 — need 9917fac4: internal gap routed to the evolver
+- 2026-12-02 20:17 — need 644cd0f2: internal gap routed to the evolver
+- 2026-12-02 20:17 — events: tidied 3 duplicate or stuck event(s)
+- 2026-12-02 20:17 — agent news_scout v2: OK — Fetched tech news, saved notes on post-quantum crypto and AI trends, and reviewed current items within constraints.
+- 2026-12-02 20:18 — exp/flaky-test-pattern-detector-capability-g: 'experiment flaky-test-pattern-detector-capability-g' FAILED after 3 attempts — nothing changed
+- 2026-12-02 20:18 — agent builder v1: FAIL — Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-02 20:18 — evolver updated publisher to v5: Current version success rate is 0.0 with 14 total runs; recent failures show repeating list_experiments and hitting limi
+- 2026-12-02 20:18 — agent evolver v1: OK — Updated publisher prompt to v5: tightened instructions to call list_experiments exactly once and never repeat tool calls, addressing the recurring 're
+- 2026-12-02 23:03 — evolver updated publisher to v6: F7: experiments go to one projects repo, no daily limit
+- 2026-12-03 02:49 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 02:49 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.62, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: proposed -> active (3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 1: Parse pipeline diff' PASSED on attempt 1 (src/app/__init__.py, src/app/postmortem.py)
+- 2026-12-03 02:49 — agent news_scout v2: OK — Checked news, saved notes on trends, and listed current experiments; no qualifying diagram/UML repositories found to add as skills.
+- 2026-12-03 02:49 — tasks: 3 task(s) that ended in an error over 7 days ago marked dropped
+- 2026-12-03 02:49 — projects: proj-agent-trace-sequence-token-auditor graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-agent-trace-sequence-token-auditor
+- 2026-12-03 02:49 — projects: pushed 1 folder(s) to swings-ai-projects: proj-agent-trace-sequence-token-auditor
+- 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: milestone 1 'Parse pipeline diff' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 2: Generate postmortem actions' PASSED on attempt 1 (src/app/postmortem.py)
+- 2026-12-03 02:49 — project proj-deployment-pipeline-incident-postmo: milestone 2 'Generate postmortem actions' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 02:49 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 3: Verify via Karate contract' FAILED after 3 attempts — nothing changed
+- 2026-12-03 02:49 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 05:35 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 05:35 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.55, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:35 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:35 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — project/proj-deployment-pipeline-incident-postmo: 'proj-deployment-pipeline-incident-postmo milestone 3: Verify via Karate contract' PASSED on attempt 3 (src/app/postmortem.py)
+- 2026-12-03 05:36 — tasks: 2 task(s) that ended in an error over 7 days ago marked dropped
+- 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: milestone 3 'Verify via Karate contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-12-03 05:36 — project proj-deployment-pipeline-incident-postmo: active -> finished (all 3 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 05:36 — projects: pushed 1 folder(s) to swings-ai-projects: proj-deployment-pipeline-incident-postmo
+- 2026-12-03 05:36 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.46, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:36 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 05:36 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 05:36 — project: proposal rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 08:58 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 08:59 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-03 09:01 — project: proposal attempt 2 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — project: proposal rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:01 — agent news_scout v2: OK — Completed news scout cycle: saved trends on agent harnesses and post-quantum cryptography; verified no new diagram/UML repositories or small offline e
+- 2026-12-03 09:02 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 09:02 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.48, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 09:02 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 09:02 — llm: strong Gemini and the fallback could not answer (RuntimeError: fallback LLM 429 UNAVAILABLE); flash-lite answers this project_plan call
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: proposed -> active (2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 09:02 — project/proj-release-quality-pipeline-gate-audit: 'proj-release-quality-pipeline-gate-audit milestone 1: Parse Release Diff and Contract' PASSED on attempt 1 (src/app/__init__.py, src/app/auditor.py)
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: milestone 1 'Parse Release Diff and Contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 09:02 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 09:02 — project/proj-release-quality-pipeline-gate-audit: 'proj-release-quality-pipeline-gate-audit milestone 2: Audit Release Pipeline and Match Contract' PASSED on attempt 2 (src/app/auditor.py)
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: milestone 2 'Audit Release Pipeline and Match Contract' done; skills imported ['karatelabs-karate', 'the-pr-agent-pr-agent']
+- 2026-12-03 09:02 — project proj-release-quality-pipeline-gate-audit: active -> finished (all 2 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent'])
+- 2026-12-03 09:02 — projects: pushed 1 folder(s) to swings-ai-projects: proj-release-quality-pipeline-gate-audit
+- 2026-12-03 09:02 — phase5: 2 extra work round(s) at the end of the run; 1 project(s) proposed
+- 2026-12-03 11:42 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 11:42 — project proj-pipeline-failure-triage-visualizer: proposed -> active (3 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent'])
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:42 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 11:43 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 11:43 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 14:40 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 14:40 — project: proposal attempt 1 rejected (reply was not valid JSON)
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — project: proposal attempt 2 rejected (too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 14:40 — project: proposal rejected (too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:40 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' FAILED after 3 attempts — nothing changed
+- 2026-12-03 14:40 — agent news_scout v2: OK — Fetched tech news once, saved trend notes on post-quantum crypto and performance, and identified no relevant diagram/UML tools or small offline Python
+- 2026-12-03 14:40 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:41 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:41 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 1: Failure Context Extraction' PASSED on attempt 3 (src/app/triage.py)
+- 2026-12-03 14:41 — project proj-pipeline-failure-triage-visualizer: milestone 1 'Failure Context Extraction' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-03 14:41 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 14:41 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 2: AI Analysis Cost Estimator' PASSED on attempt 1 (src/app/triage.py)
+- 2026-12-03 14:41 — project proj-pipeline-failure-triage-visualizer: milestone 2 'AI Analysis Cost Estimator' done; skills imported ['juliusbrussee-caveman', 'the-pr-agent-pr-agent']
+- 2026-12-03 14:41 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-03 17:22 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 17:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal attempt 2 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 17:22 — project/proj-pipeline-failure-triage-visualizer: 'proj-pipeline-failure-triage-visualizer milestone 3: Failure Flow Visualization' PASSED on attempt 1 (src/app/triage.py)
+- 2026-12-03 17:22 — project proj-pipeline-failure-triage-visualizer: milestone 3 'Failure Flow Visualization' done; skills imported ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']
+- 2026-12-03 17:22 — project proj-pipeline-failure-triage-visualizer: active -> finished (all 3 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent'])
+- 2026-12-03 17:22 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-failure-triage-visualizer
+- 2026-12-03 17:22 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 17:22 — project: proposal attempt 1 rejected (too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.31, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal attempt 2 rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 17:22 — project: proposal rejected (too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 20:17 — project: proposal attempt 1 rejected (too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.36, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — project: proposal attempt 2 rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — project: proposal rejected (too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation)
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:17 — self-review: capability score 100% (19/19 strong), 3 gap(s), 3 new need(s)
+- 2026-12-03 20:17 — need c1db0cb7: internal gap routed to the evolver
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:17 — need 994c5317: open -> searching (tool scripts/flaky_detector.py)
+- 2026-12-03 20:17 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — need 994c5317: searching -> open (no repo passes the hard rules for ['flaky test detector', 'test flake analyzer', 'flaky', 'flaky test', 'test flake'])
+- 2026-12-03 20:18 — need 994c5317: open -> building (no repo on GitHub; tool task on karatelabs-karate built from our project proj-flaky-test-pattern-sequence-visuali (simil)
+- 2026-12-03 20:18 — need e30bbaff: internal gap routed to the evolver
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: Gemini unavailable (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently exp); the fallback provider answers this call
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — karatelabs-karate: 'close need: Flaky Test Pattern Detector capability gap [need 994c5317]' PASSED on attempt 3 (scripts/flaky_detector.py, tests/test_flaky_detector.py)
+- 2026-12-03 20:18 — events: tidied 2 duplicate or stuck event(s)
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — agent evolver v1: OK — All agents checked; publisher has success rate >= 0.6 (0.71) across all runs and current version rate is 0.0 due to recent stricter checks, but since 
+- 2026-12-03 20:18 — agent news_scout v2: OK — Successfully fetched news, saved a trend note, checked existing experiments, and emitted a valid tech idea event.
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 20:18 — agent evolver v1: OK — All agents with >=3 runs have success rates >= 0.6. No agent modifications or new agent needs required at this time.
+- 2026-12-03 20:19 — exp/prelude-9b-open-european-model-analysis: 'experiment prelude-9b-open-european-model-analysis' PASSED on attempt 2 (README.md, src/prelude_analyzer.py, tests/test_prelude_analyzer.py)
+- 2026-12-03 20:19 — agent builder: loop detected (emit_event), run stopped early
+- 2026-12-03 20:19 — agent builder v1: FAIL — stopped: repeated the same call to emit_event
+- 2026-12-03 20:19 — need 994c5317: building -> verifying (tool task done)
+- 2026-12-03 20:19 — need 994c5317: verifying -> closed (capability check passes)
+- 2026-12-03 20:19 — projects: pushed 1 folder(s) to swings-ai-projects: prelude-9b-open-european-model-analysis
+- 2026-12-03 22:56 — quality: karatelabs-karate graded, grade 1.0
+- 2026-12-03 22:56 — projects: pushed 1 folder(s) to swings-ai-projects: prelude-9b-open-european-model-analysis
+- 2026-12-03 22:56 — agent publisher: published ['prelude-9b-open-european-model-analysis']; refused {}; graduation limit (1/day) reached; proj-flaky-test-pattern-sequence-reporte graduates next time (direct, no LLM call)
+- 2026-12-03 22:56 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-03 22:56 — agent evolver: repeated read-only call to agent_stats answered from the previous result
+- 2026-12-03 22:56 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-03 22:57 — agent evolver v1: OK — All agents with >= 3 runs have success rates >= 0.6 (builder: 0.83, evolver: 0.93, maintainer: 0.80, news_scout: 0.90, publisher: 0.71). No agent upda
+- 2026-12-03 22:57 — need ef512635: open -> closed (resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13)
+- 2026-12-03 22:57 — need c1db0cb7: open -> closed (resolved: publisher has run 1 time(s) since)
+- 2026-12-04 02:40 — refresh: scouting GitHub (mission domains, learned scoring)
+- 2026-12-04 02:40 — scout: weights learned {'popularity': 21.0, 'activity': 17.0, 'health': 14.4, 'license': 8.0, 'fit': 18.3, 'usefulness': 15.4, 'language': 5.9}
+- 2026-12-04 02:40 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-12-04 02:41 — scout: {'added': [], 'archived': [], 'cutoff': 67.5, 'active': 30}
+- 2026-12-04 02:41 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 02:41 — project: proposal attempt 1 rejected (too similar to the recent project 'Flaky Test Architecture Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: proposed -> active (4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 1: Diff-to-Process Mapper' PASSED on attempt 3 (src/app/pipeline_mapper.py)
+- 2026-12-04 02:42 — agent news_scout v2: OK — Fetched news, saved trend notes, and reviewed ongoing experiments.
+- 2026-12-04 02:42 — projects: proj-flaky-test-pattern-sequence-reporte graduated to its own repo https://github.com/wizard-art007/swings-exp-proj-flaky-test-pattern-sequence-reporte
+- 2026-12-04 02:42 — projects: pushed 1 folder(s) to swings-ai-projects: proj-flaky-test-pattern-sequence-reporte
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 1 'Diff-to-Process Mapper' done; skills imported ['the-pr-agent-pr-agent']
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 2: BPMN Generation' PASSED on attempt 3 (src/app/pipeline_mapper.py)
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 2 'BPMN Generation' done; skills imported ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent']
+- 2026-12-04 02:42 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 02:42 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 3: Sequence Trace Generator' PASSED on attempt 1 (src/app/pipeline_mapper.py)
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 3 'Sequence Trace Generator' done; skills imported ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 02:42 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-04 02:42 — experience: rule promoted for milestone: Handle empty and edge-case inputs defensively in the initial implementation to p
+- 2026-12-04 04:37 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 04:37 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 04:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:37 — project proj-release-pipeline-stage-token-budget: proposed -> active (2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid'])
+- 2026-12-04 04:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — project/proj-release-pipeline-stage-token-budget: 'proj-release-pipeline-stage-token-budget milestone 1: Estimate stage token budget' PASSED on attempt 1 (src/app/pipeline_budget.py)
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 4: Documentation Kit Builder' FAILED after 3 attempts — nothing changed
+- 2026-12-04 04:38 — project proj-release-pipeline-stage-token-budget: milestone 1 'Estimate stage token budget' done; skills imported ['juliusbrussee-caveman']
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — project/proj-release-pipeline-stage-token-budget: 'proj-release-pipeline-stage-token-budget milestone 2: Generate pipeline flow diagram' PASSED on attempt 1 (src/app/pipeline_budget.py)
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:38 — project/proj-pipeline-diff-sequence-trace-audito: 'proj-pipeline-diff-sequence-trace-audito milestone 4: Documentation Kit Builder' PASSED on attempt 3 (src/app/pipeline_mapper.py)
+- 2026-12-04 04:38 — project proj-pipeline-diff-sequence-trace-audito: milestone 4 'Documentation Kit Builder' done; skills imported ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 04:38 — project proj-pipeline-diff-sequence-trace-audito: active -> finished (all 4 milestones pass; skills used ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 04:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-diff-sequence-trace-audito
+- 2026-12-04 04:38 — project proj-release-pipeline-stage-token-budget: milestone 2 'Generate pipeline flow diagram' done; skills imported ['juliusbrussee-caveman', 'mermaid-js-mermaid']
+- 2026-12-04 04:38 — project proj-release-pipeline-stage-token-budget: active -> finished (all 2 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid'])
+- 2026-12-04 04:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-release-pipeline-stage-token-budget
+- 2026-12-04 04:38 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-04 07:45 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 07:45 — project: proposal attempt 1 rejected (the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills)
+- 2026-12-04 07:45 — project proj-pipeline-diff-to-c4-architecture-se: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 07:45 — plan: objective O4 met (publish_failures_7d = 0, target 0.0)
+- 2026-12-04 07:45 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)
+- 2026-12-04 07:46 — project/proj-pipeline-diff-to-c4-architecture-se: 'proj-pipeline-diff-to-c4-architecture-se milestone 1: M1: Diff to Architecture Spec' PASSED on attempt 1 (src/app/diff_to_spec.py, src/app/__init__.py)
+- 2026-12-04 07:46 — agent news_scout v2: OK — Fetched tech news and evaluated items; no relevant software diagrams, UML, QA, or test automation tools suitable for offline Python experiments were f
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: milestone 1 'M1: Diff to Architecture Spec' done; skills imported ['plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 07:46 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 07:46 — project/proj-pipeline-diff-to-c4-architecture-se: 'proj-pipeline-diff-to-c4-architecture-se milestone 2: M2: C4 Diagram Generation' PASSED on attempt 2 (src/app/c4_builder.py, src/app/__init__.py)
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: milestone 2 'M2: C4 Diagram Generation' done; skills imported ['plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 07:46 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 07:46 — project/proj-pipeline-diff-to-c4-architecture-se: 'proj-pipeline-diff-to-c4-architecture-se milestone 3: M3: Sequence Diagram Generation' PASSED on attempt 1 (src/app/sequence_builder.py, src/app/__init__.py, tests/test_extra_sequence_builder.py)
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: milestone 3 'M3: Sequence Diagram Generation' done; skills imported ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
+- 2026-12-04 07:46 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed

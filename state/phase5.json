@@ -1,11 +1,11 @@
 {
   "ci": {
-    "checked": "2026-12-02T01:25",
-    "conclusion": "success",
-    "run": 33,
-    "sha": "425587e",
-    "when": "2026-12-02T01:20:52Z",
-    "url": "https://github.com/wizard-art007/swings-ai-skills/actions/runs/46785943393"
+    "checked": "2026-12-04T07:46",
+    "conclusion": "failure",
+    "run": 38,
+    "sha": "c6f8fcf",
+    "when": "2026-12-04T05:44:48Z",
+    "url": "https://github.com/wizard-art007/swings-ai-skills/actions/runs/47275630242"
   },
   "runs": [
     {
@@ -337,6 +337,177 @@
         "milestone",
         "write_tool"
       ]
+    },
+    {
+      "run": "20261202-015054-actions",
+      "ts": "2026-12-02T01:51",
+      "useful": true,
+      "done": 3,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-023503-actions",
+      "ts": "2026-12-02T02:35",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-052744-actions",
+      "ts": "2026-12-02T05:28",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-084917-actions",
+      "ts": "2026-12-02T09:07",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-113242-actions",
+      "ts": "2026-12-02T11:49",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261202-143524-actions",
+      "ts": "2026-12-02T14:38",
+      "useful": true,
+      "done": 1,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-171830-actions",
+      "ts": "2026-12-02T17:18",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261202-201742-actions",
+      "ts": "2026-12-02T20:18",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261202-230321-actions",
+      "ts": "2026-12-02T23:03",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261203-024905-actions",
+      "ts": "2026-12-03T02:49",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261203-053551-actions",
+      "ts": "2026-12-03T05:36",
+      "useful": true,
+      "done": 1,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261203-085740-actions",
+      "ts": "2026-12-03T09:02",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261203-114224-actions",
+      "ts": "2026-12-03T11:43",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261203-143958-actions",
+      "ts": "2026-12-03T14:41",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261203-172219-actions",
+      "ts": "2026-12-03T17:22",
+      "useful": true,
+      "done": 1,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261203-201731-actions",
+      "ts": "2026-12-03T20:19",
+      "useful": true,
+      "done": 2,
+      "kinds": [
+        "experiment",
+        "write_tool"
+      ]
+    },
+    {
+      "run": "20261203-225646-actions",
+      "ts": "2026-12-03T22:57",
+      "useful": false,
+      "done": 0,
+      "kinds": []
+    },
+    {
+      "run": "20261204-024019-actions",
+      "ts": "2026-12-04T02:42",
+      "useful": true,
+      "done": 3,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261204-043745-actions",
+      "ts": "2026-12-04T04:38",
+      "useful": true,
+      "done": 3,
+      "kinds": [
+        "milestone"
+      ]
+    },
+    {
+      "run": "20261204-074520-actions",
+      "ts": "2026-12-04T07:46",
+      "useful": true,
+      "done": 3,
+      "kinds": [
+        "milestone"
+      ]
     }
   ],
   "novelty": [
@@ -349,13 +520,148 @@
       "ts": "2026-12-02T01:24",
       "kind": "similar",
       "why": "too similar to the recent project 'Flaky Test Pattern & Sequence Visualizer' (similarity 0.44, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T01:50",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.46, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T02:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.42, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.33, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.31, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T05:27",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.38, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T11:34",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Diff & API Contract Impact Analyzer' (similarity 0.35, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-02T11:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T02:49",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.62, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T05:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.55, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T05:35",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Incident Postmortem & Fix Generator' (similarity 0.32, limit 0.3); propose a different problem, not a var"
+    },
+    {
+      "ts": "2026-12-03T05:36",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.46, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T05:36",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.33, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T08:59",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T09:01",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.45, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T09:02",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.48, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T14:40",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Pipeline Failure Impact & Route Auditor' (similarity 0.43, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.47, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.37, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Pipeline Workflow Diff & Process Mapper' (similarity 0.31, limit 0.3); propose a different problem, not a variatio"
+    },
+    {
+      "ts": "2026-12-03T17:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Flaky Test Pattern & Coverage Delta Guard' (similarity 0.36, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T20:17",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.36, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-03T20:17",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Deployment Contract & Flow Guard' (similarity 0.42, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-04T02:41",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Flaky Test Architecture Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-04T04:37",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-04T07:45",
+      "kind": "same skills",
+      "why": "the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills"
     }
   ],
   "routes": {
     "2026-12-02": {
-      "strong": 5,
-      "fallback": 0,
-      "lite": 0
+      "strong": 15,
+      "fallback": 28,
+      "lite": 21
+    },
+    "2026-12-03": {
+      "strong": 0,
+      "fallback": 26,
+      "lite": 43
+    },
+    "2026-12-04": {
+      "strong": 0,
+      "fallback": 9,
+      "lite": 16
     }
   }
 }

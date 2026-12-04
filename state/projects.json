@@ -1407,5 +1407,938 @@
       "ahmedkhaleel2004-gitdiagram",
       "drawdb-io-drawdb"
     ]
+  },
+  {
+    "id": "0f673193",
+    "slug": "proj-browser-automation-trace-and-flow-v",
+    "title": "Browser Automation Trace and Flow Visualizer",
+    "goal": "Combine SeleniumBase test description capabilities with Taste Skill diagram rendering to generate interactive test flows and architecture diagrams from browser automation scenarios.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "module": "skill_diagram"
+      },
+      {
+        "skill": "leonxlnx-taste-skill",
+        "module": "taste_diagram"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "milestone_1_parser",
+        "goal": "Parse browser automation test step descriptions into a structured flow specification.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import parse_browser_steps\n\ndef test_parse_browser_steps():\n    desc = 'Navigate to login page. Enter credentials. Click submit. Verify dashboard loaded.'\n    spec = parse_browser_steps(desc)\n    assert isinstance(spec, dict)\n    assert 'steps' in spec\n    assert len(spec['steps']) == 4\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
+      },
+      {
+        "n": 2,
+        "name": "milestone_2_generator",
+        "goal": "Convert structured browser steps into both Mermaid and PlantUML diagrams using SeleniumBase and Taste Skill tools.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import generate_browser_diagram\n\ndef test_generate_browser_diagram():\n    spec = {'steps': ['Open login', 'Submit form', 'Check dashboard']}\n    diagram = generate_browser_diagram(spec, format='mermaid')\n    assert isinstance(diagram, str)\n    assert len(diagram) > 0\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
+      },
+      {
+        "n": 3,
+        "name": "milestone_3_exporter",
+        "goal": "Provide a complete pipeline that packages browser test specifications and encoded diagram links into an execution bundle.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.browser_flow import export_test_bundle\n\ndef test_export_test_bundle():\n    description = 'Open app -> Login -> Click settings -> Save changes'\n    bundle = export_test_bundle(description)\n    assert 'spec' in bundle\n    assert 'mermaid_source' in bundle\n    assert 'kroki_url' in bundle\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T01:51"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-02T01:51",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "leonxlnx-taste-skill",
+        "file": "taste_checker.py",
+        "sha256": "22da29c517570ad0"
+      },
+      {
+        "skill": "leonxlnx-taste-skill",
+        "file": "taste_diagram.py",
+        "sha256": "85a3df2753aea3ca"
+      },
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "file": "offline_calculator.py",
+        "sha256": "9dfe706ecd61e5d0"
+      },
+      {
+        "skill": "seleniumbase-seleniumbase",
+        "file": "skill_diagram.py",
+        "sha256": "534735559138309b"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T01:51",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
+      },
+      {
+        "ts": "2026-12-02T01:51",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['leonxlnx-taste-skill', 'seleniumbase-seleniumbase']"
+      }
+    ],
+    "skills_used": [
+      "leonxlnx-taste-skill",
+      "seleniumbase-seleniumbase"
+    ]
+  },
+  {
+    "id": "5fedbb31",
+    "slug": "proj-openheart-drawio-pipeline-visualize",
+    "title": "OpenHeart DrawIO Pipeline Visualizer",
+    "goal": "Combine OpenHeart diagram description parsing and Next-AI-DrawIO diagram source generation to build a robust deployment pipeline visualizer.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "ahmadhassan-bted-openheart",
+        "module": "openheart_helper"
+      },
+      {
+        "skill": "dayuanjiang-next-ai-draw-io",
+        "module": "next_ai_draw_io_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Pipeline Description Parser",
+        "goal": "Parse text descriptions of deployment and publish pipelines into structured stage representations.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_parser import parse_pipeline\n\ndef test_parse_pipeline():\n    desc = 'Stage 1: Build -> Stage 2: Test -> Stage 3: Publish'\n    res = parse_pipeline(desc)\n    assert 'stages' in res\n    assert len(res['stages']) >= 3\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T02:35"
+      },
+      {
+        "n": 2,
+        "name": "Multi-Format Pipeline Diagram Generator",
+        "goal": "Generate both OpenHeart Mermaid diagrams and Next-AI-DrawIO diagram markup from parsed pipeline structures.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_generator import generate_pipeline_diagrams\n\ndef test_generate_pipeline_diagrams():\n    pipeline_data = {'stages': ['Build', 'Test', 'Publish']}\n    diagrams = generate_pipeline_diagrams(pipeline_data)\n    assert 'mermaid' in diagrams\n    assert 'drawio_source' in diagrams\n    assert 'Build' in diagrams['mermaid']\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T02:35"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-02T02:35",
+    "objective": "O3",
+    "vendored": [
+      {
+        "skill": "ahmadhassan-bted-openheart",
+        "file": "openheart_helper.py",
+        "sha256": "0a9720806ea22dfb"
+      },
+      {
+        "skill": "dayuanjiang-next-ai-draw-io",
+        "file": "next_ai_draw_io_helper.py",
+        "sha256": "12cbbe5908f8246a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T02:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']"
+      },
+      {
+        "ts": "2026-12-02T02:35",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['ahmadhassan-bted-openheart', 'dayuanjiang-next-ai-draw-io']"
+      }
+    ],
+    "skills_used": [
+      "ahmadhassan-bted-openheart",
+      "dayuanjiang-next-ai-draw-io"
+    ]
+  },
+  {
+    "id": "69fce173",
+    "slug": "proj-pipeline-failure-impact-route-audit",
+    "title": "Pipeline Failure Impact & Route Auditor",
+    "goal": "Analyze git diffs of deployment publish pipelines, parse error logs, and route incidents to the appropriate remediation agent workflow with visual diagrams.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "module": "diagram_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "milestone_1_diff_and_route",
+        "goal": "Parse deployment pipeline diffs and route failure prompts to remediation agents.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import analyze_pipeline_failure\ndef test_analyze_pipeline_failure():\n    diff = 'diff --git a/deploy.yml b/deploy.yml\\n+ - step: publish-docker'\n    result = analyze_pipeline_failure(diff, 'Publish step failed with timeout')\n    assert 'agent' in result\n    assert result['diff_summary'] is not None",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T05:28"
+      },
+      {
+        "n": 2,
+        "name": "milestone_2_pipeline_diagram",
+        "goal": "Generate workflow diagrams visualizing the pipeline failure route and impacted components.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import generate_failure_diagram\ndef test_generate_failure_diagram():\n    spec = {'nodes': [{'id': 'deploy', 'label': 'Deploy'}], 'edges': []}\n    diag = generate_failure_diagram(spec)\n    assert 'graph' in diag.lower() or 'class' in diag.lower() or 'mermaid' in diag.lower()",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T05:28"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-02T05:27",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      },
+      {
+        "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+        "file": "diagram_helper.py",
+        "sha256": "4597fdd881b5581a"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T05:27",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      },
+      {
+        "ts": "2026-12-02T05:28",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['deepset-ai-haystack', 'the-pr-agent-pr-agent', 'yizhiyanhua-ai-fireworks-tech-graph']"
+      }
+    ],
+    "skills_used": [
+      "deepset-ai-haystack",
+      "the-pr-agent-pr-agent",
+      "yizhiyanhua-ai-fireworks-tech-graph"
+    ]
+  },
+  {
+    "id": "07ef7d4d",
+    "slug": "proj-deployment-pipeline-workflow-diff-p",
+    "title": "Deployment Pipeline Workflow Diff & Process Mapper",
+    "goal": "Analyze pipeline configuration PR diffs to detect step changes and automatically generate BPMN 2.0 process workflow models for release deployment audits.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "diff_analysis",
+        "goal": "Parse deployment pipeline PR diffs and summarize modified, added, and removed steps.",
+        "test": "import sys\nimport pytest\n\nsys.path.insert(0, 'src')\n\ndef test_analyze_pipeline_diff():\n    from app.diff_analyzer import summarize_pipeline_diff\n\n    diff_data = \"\"\"--- a/deploy.sh\n+++ b/deploy.sh\n@@ -1,4 +1,5 @@\n # Step 1: Build docker image\n+# Step 2: Run vulnerability scan\n # Step 3: Deploy to staging\n # Step 4: Run smoke tests\n\"\"\"\n    result = summarize_pipeline_diff(diff_data)\n    assert result[\"file_count\"] == 1\n    assert \"vulnerability scan\" in result[\"added_steps\"][0].lower()\n    assert result[\"total_additions\"] == 1",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T08:58"
+      },
+      {
+        "n": 2,
+        "name": "bpmn_pipeline_mapping",
+        "goal": "Synthesize pipeline step sequences into BPMN 2.0 XML workflow diagrams.",
+        "test": "import sys\nimport pytest\n\nsys.path.insert(0, 'src')\n\ndef test_generate_pipeline_bpmn():\n    from app.bpmn_mapper import build_pipeline_bpmn\n\n    steps = [\"Build docker image\", \"Run vulnerability scan\", \"Deploy to staging\", \"Run smoke tests\"]\n    bpmn_xml = build_pipeline_bpmn(steps)\n    assert \"<\" in bpmn_xml\n    assert \"Build docker image\" in bpmn_xml or \"Step 1\" in bpmn_xml\n    assert \"process\" in bpmn_xml.lower()",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T09:01"
+      },
+      {
+        "n": 3,
+        "name": "deployment_audit_report",
+        "goal": "Combine pipeline diff parsing and BPMN model generation to create a complete deployment risk audit report.",
+        "test": "import sys\nimport pytest\n\nsys.path.insert(0, 'src')\n\ndef test_audit_deployment_pipeline():\n    from app.pipeline_auditor import audit_pipeline_pr\n\n    diff_data = \"\"\"--- a/pipeline.yml\n+++ b/pipeline.yml\n@@ -1,3 +1,5 @@\n - step: lint\n - step: unit_tests\n+- step: security_audit\n+- step: publish_package\n\"\"\"\n    report = audit_pipeline_pr(diff_data, base_steps=[\"lint\", \"unit_tests\"])\n    assert \"bpmn_xml\" in report\n    assert report[\"added_step_count\"] == 2\n    assert report[\"risk_level\"] in [\"LOW\", \"MEDIUM\", \"HIGH\"]\n    assert report[\"bpmn_xml\"].startswith(\"<\")",
+        "status": "todo",
+        "tries": 5
+      }
+    ],
+    "status": "dropped",
+    "created": "2026-12-02T08:50",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T08:50",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-02T14:38",
+        "from": "active",
+        "to": "dropped",
+        "why": "milestone 3 failed 5 times: ers, not 'str' | tests/test_m1.py:18: TypeError | FAILED tests/test_m1.py::test_analyze_pipeline_diff - TypeError: string indic... | 1 failed, 6 passed in 0.10s"
+      }
+    ],
+    "skills_used": [
+      "agents365-ai-drawio-skill",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "a715838a",
+    "slug": "proj-deployment-contract-flow-guard",
+    "title": "Deployment Contract & Flow Guard",
+    "goal": "Automate the generation of visual deployment flow documentation and API contract validation reports from a single pipeline description.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Pipeline Flow Documentation",
+        "goal": "Generate a BPMN 2.0 XML diagram from a text description of a deployment pipeline.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_doc import generate_pipeline_bpmn\n\ndef test_generate_pipeline_bpmn():\n    description = \"Start -> Build -> Test -> Deploy -> End\"\n    result = generate_pipeline_bpmn(description)\n    assert isinstance(result, str)\n    assert 'bpmn:process' in result\n    assert 'Build' in result\n    assert 'Deploy' in result\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T14:38"
+      },
+      {
+        "n": 2,
+        "name": "API Contract Validation",
+        "goal": "Validate API response contracts using Karate-style fuzzy matching.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.contract_guard import validate_contract\n\ndef test_validate_contract():\n    actual = {\"status\": \"ok\", \"data\": {\"id\": 123, \"name\": \"test\"}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\", \"name\": \"test\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is True\n    assert result[\"mismatches\"] == []\n\ndef test_validate_contract_mismatch():\n    actual = {\"status\": \"error\", \"data\": {\"id\": 123}}\n    expected = {\"status\": \"ok\", \"data\": {\"id\": \"?\"}}\n    result = validate_contract(actual, expected)\n    assert result[\"valid\"] is False\n    assert len(result[\"mismatches\"]) > 0\n",
+        "status": "done",
+        "tries": 2,
+        "done_at": "2026-12-02T17:18"
+      },
+      {
+        "n": 3,
+        "name": "Integrated Deployment Report",
+        "goal": "Combine pipeline flow documentation and contract validation into a single report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.deployment_report import generate_deployment_report\n\ndef test_generate_deployment_report():\n    pipeline_desc = \"Start -> Build -> Test -> Deploy -> End\"\n    contracts = [\n        {\"name\": \"health_check\", \"actual\": {\"status\": \"ok\"}, \"expected\": {\"status\": \"ok\"}},\n        {\"name\": \"user_api\", \"actual\": {\"id\": 1, \"name\": \"test\"}, \"expected\": {\"id\": \"?\", \"name\": \"test\"}}\n    ]\n    report = generate_deployment_report(pipeline_desc, contracts)\n    assert \"bpmn\" in report\n    assert \"contracts\" in report\n    assert report[\"contracts\"][\"health_check\"][\"valid\"] is True\n    assert report[\"contracts\"][\"user_api\"][\"valid\"] is True\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-02T17:18"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-02T14:35",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-02T14:35",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['agents365-ai-drawio-skill', 'karatelabs-karate']"
+      },
+      {
+        "ts": "2026-12-02T17:18",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['agents365-ai-drawio-skill', 'karatelabs-karate']"
+      }
+    ],
+    "skills_used": [
+      "agents365-ai-drawio-skill",
+      "karatelabs-karate"
+    ]
+  },
+  {
+    "id": "756a2299",
+    "slug": "proj-deployment-pipeline-incident-postmo",
+    "title": "Deployment Pipeline Incident Postmortem & Fix Generator",
+    "goal": "Parse deployment pipeline diffs and generate structured postmortem action items with automated Karate contract verification.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Parse pipeline diff",
+        "goal": "Parse deployment diff to identify modified deployment config files and failure vectors.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import parse_deployment_diff\ndef test_parse_deployment_diff():\n    diff = \"diff --git a/deploy.yml b/deploy.yml\\n--- a/deploy.yml\\n+++ b/deploy.yml\\n@@ -1,3 +1,3 @@\\n- timeout: 30\\n+ timeout: 5\"\n    res = parse_deployment_diff(diff)\n    assert len(res) > 0\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T02:49"
+      },
+      {
+        "n": 2,
+        "name": "Generate postmortem actions",
+        "goal": "Generate structured JSON incident actions and test assertions from deployment failures.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import generate_actions\ndef test_generate_actions():\n    issues = [{\"file\": \"deploy.yml\", \"change\": \"timeout reduced\"}]\n    actions = generate_actions(issues)\n    assert \"actions\" in actions\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T02:49"
+      },
+      {
+        "n": 3,
+        "name": "Verify via Karate contract",
+        "goal": "Validate generated deployment health contracts using pattern matching.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.postmortem import verify_deployment_contract\ndef test_verify_deployment_contract():\n    actual = '{\"status\": \"failed\", \"code\": 500}'\n    expected = '{\"status\": \"#string\", \"code\": 500}'\n    matched = verify_deployment_contract(actual, expected)\n    assert matched is True\n",
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-03T05:36"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-03T02:49",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-03T02:49",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T05:36",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "21401b5f",
+    "slug": "proj-release-quality-pipeline-gate-audit",
+    "title": "Release Quality & Pipeline Gate Auditor",
+    "goal": "Audit deployment pipeline diffs and validate release payloads against Karate contracts to prevent publish failures.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Parse Release Diff and Contract",
+        "goal": "Parse release diffs and Karate feature specifications to extract target changes and validation criteria.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import parse_release_diff\n\ndef test_parse_release_diff():\n    diff_text = \"diff --git a/deploy.json b/deploy.json\\n+ {\\\"version\\\": \\\"1.0.0\\\", \\\"status\\\": \\\"ready\\\"}\"\n    parsed = parse_release_diff(diff_text)\n    assert len(parsed) > 0\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T09:02"
+      },
+      {
+        "n": 2,
+        "name": "Audit Release Pipeline and Match Contract",
+        "goal": "Combine diff analysis and contract rule matching to produce a comprehensive release publish audit report.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.auditor import audit_release\n\ndef test_audit_release():\n    diff_text = \"diff --git a/api.json b/api.json\\n+ {\\\"status\\\": \\\"active\\\"}\"\n    feature_text = \"Feature: Release\\nScenario: Check status\\n* match actual == {'status': 'active'}\"\n    report = audit_release(diff_text, feature_text)\n    assert \"passed\" in report or \"status\" in report\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T09:02"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-03T09:02",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-03T09:02",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T09:02",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['karatelabs-karate', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "fd052cb0",
+    "slug": "proj-pipeline-failure-triage-visualizer",
+    "title": "Pipeline Failure Triage & Visualizer",
+    "goal": "Automate the triage of deployment pipeline failures by parsing diffs, estimating token costs for AI analysis, and generating visual flowcharts of the failure path.",
+    "area": "qa_testing",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "module": "mermaid_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Failure Context Extraction",
+        "goal": "Parse a git diff to identify changed files and extract failure-relevant context.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import extract_failure_context\n\ndef test_extract_failure_context():\n    diff = \"\"\"diff --git a/src/pipeline.py b/src/pipeline.py\nindex 1234567..89abcde 100644\n--- a/src/pipeline.py\n+++ b/src/pipeline.py\n@@ -1,3 +1,4 @@\n def deploy():\n-    return 'ok'\n+    return 'fail'\n+    raise Exception('boom')\n\"\"\"\n    context = extract_failure_context(diff)\n    assert 'src/pipeline.py' in context['files']\n    assert 'raise Exception' in context['changes']\n",
+        "status": "done",
+        "tries": 4,
+        "done_at": "2026-12-03T14:41"
+      },
+      {
+        "n": 2,
+        "name": "AI Analysis Cost Estimator",
+        "goal": "Estimate the token budget required for an AI agent to analyze the failure context.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import estimate_analysis_cost\n\ndef test_estimate_analysis_cost():\n    context = {'files': ['src/pipeline.py'], 'changes': ['raise Exception']}\n    cost = estimate_analysis_cost(context, model='gpt-4')\n    assert cost['tokens'] > 0\n    assert cost['model'] == 'gpt-4'\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T14:41"
+      },
+      {
+        "n": 3,
+        "name": "Failure Flow Visualization",
+        "goal": "Generate a Mermaid flowchart visualizing the pipeline steps leading to the failure.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.triage import generate_failure_flow\n\ndef test_generate_failure_flow():\n    context = {'files': ['src/pipeline.py'], 'changes': ['raise Exception']}\n    mermaid = generate_failure_flow(context)\n    assert 'graph TD' in mermaid\n    assert 'deploy' in mermaid\n    assert 'fail' in mermaid\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-03T17:22"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-03T11:42",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "file": "mermaid_helper.py",
+        "sha256": "be60475e21f1142d"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-03T11:42",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-03T17:22",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "76110343",
+    "slug": "proj-pipeline-diff-sequence-trace-audito",
+    "title": "Pipeline Diff & Sequence Trace Auditor",
+    "goal": "Automate the generation of deployment impact documentation by mapping code changes to process flows and visualizing the resulting execution sequences.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Diff-to-Process Mapper",
+        "goal": "Parse a git diff and map changed files to a BPMN process description.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import map_diff_to_process\n\ndef test_map_diff_to_process():\n    diff = \"--- a/main.py\\n+++ b/main.py\\n@@ -1,3 +1,4 @@\\n def main():\\n+    print('hello')\\n     pass\"\n    result = map_diff_to_process(diff)\n    assert 'main.py' in result\n    assert 'process' in result.lower()\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T02:42"
+      },
+      {
+        "n": 2,
+        "name": "BPMN Generation",
+        "goal": "Generate valid BPMN 2.0 XML from the mapped process description.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import generate_bpmn_xml\n\ndef test_generate_bpmn_xml():\n    process_desc = \"Start -> Validate -> Deploy -> End\"\n    xml = generate_bpmn_xml(process_desc)\n    assert xml.startswith('<?xml')\n    assert 'bpmn:process' in xml\n    assert 'Validate' in xml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T02:42"
+      },
+      {
+        "n": 3,
+        "name": "Sequence Trace Generator",
+        "goal": "Generate a PlantUML sequence diagram representing the execution flow of the deployment steps.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import generate_sequence_trace\n\ndef test_generate_sequence_trace():\n    steps = [\"Validate\", \"Deploy\", \"Notify\"]\n    puml = generate_sequence_trace(steps)\n    assert puml.startswith('@startuml')\n    assert 'participant' in puml\n    assert 'Validate' in puml\n    assert 'Deploy' in puml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T02:42"
+      },
+      {
+        "n": 4,
+        "name": "Documentation Kit Builder",
+        "goal": "Combine diff parsing, BPMN generation, and sequence tracing into a single documentation kit output.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import build_doc_kit\n\ndef test_build_doc_kit():\n    diff = \"--- a/app.py\\n+++ b/app.py\\n@@ -1,2 +1,3 @@\\n+import os\"\n    kit = build_doc_kit(diff)\n    assert 'bpmn' in kit\n    assert 'sequence' in kit\n    assert 'app.py' in kit['bpmn']\n",
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-04T04:38"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-04T02:42",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "flake_hunter.py",
+        "sha256": "630c9f0c8e094492"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T02:42",
+        "from": "proposed",
+        "to": "active",
+        "why": "4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-04T04:38",
+        "from": "active",
+        "to": "finished",
+        "why": "all 4 milestones pass; skills used ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "agents365-ai-drawio-skill",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "bfe791f8",
+    "slug": "proj-release-pipeline-stage-token-budget",
+    "title": "Release Pipeline Stage Token Budget & Flow Guard",
+    "goal": "Estimate token budgets for release pipeline stage instructions while auditing deployment gate configurations and generating Mermaid visualization flows.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "module": "mermaid_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Estimate stage token budget",
+        "goal": "Calculate token counts for release stage prompt messages.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_budget import estimate_stage_tokens\n\ndef test_estimate_stage_tokens():\n    messages = [{'role': 'system', 'content': 'Deploy step verification'}, {'role': 'user', 'content': 'Check gate status'}]\n    tokens = estimate_stage_tokens(messages, 'gpt-4')\n    assert isinstance(tokens, int)\n    assert tokens > 0\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T04:38"
+      },
+      {
+        "n": 2,
+        "name": "Generate pipeline flow diagram",
+        "goal": "Convert stage descriptions into Mermaid diagrams for deployment flows.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_budget import generate_pipeline_flow\n\ndef test_generate_pipeline_flow():\n    mermaid_code = generate_pipeline_flow('Build stage -> Test stage -> Deploy stage')\n    assert isinstance(mermaid_code, str)\n    assert 'graph' in mermaid_code.lower() or 'sequenceDiagram' in mermaid_code or 'flowchart' in mermaid_code.lower()\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T04:38"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-04T04:37",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "file": "mermaid_helper.py",
+        "sha256": "be60475e21f1142d"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T04:37",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid']"
+      },
+      {
+        "ts": "2026-12-04T04:38",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid']"
+      }
+    ],
+    "skills_used": [
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid"
+    ]
+  },
+  {
+    "id": "de595494",
+    "slug": "proj-pipeline-diff-to-c4-architecture-se",
+    "title": "Pipeline Diff to C4 Architecture & Sequence Doc Kit",
+    "goal": "Automate the generation of C4 architecture and sequence diagrams from git diffs to document deployment pipeline changes.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "plantuml-stdlib-c4-plantuml",
+        "module": "c4_generator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "M1: Diff to Architecture Spec",
+        "goal": "Parse a git diff and extract a structured description of the changed components for C4 generation.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.diff_to_spec import extract_architecture_description\n\ndef test_extract_architecture_description():\n    diff = \"\"\"diff --git a/src/api.py b/src/api.py\nindex 1234567..89abcde 100644\n--- a/src/api.py\n+++ b/src/api.py\n@@ -1,3 +1,4 @@\n+import requests\n def get_user():\n     pass\n\"\"\"\n    desc = extract_architecture_description(diff)\n    assert \"api\" in desc.lower()\n    assert \"requests\" in desc.lower()\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T07:46"
+      },
+      {
+        "n": 2,
+        "name": "M2: C4 Diagram Generation",
+        "goal": "Generate a C4-PlantUML diagram source from the extracted architecture description.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.c4_builder import generate_c4_diagram\n\ndef test_generate_c4_diagram():\n    desc = \"System: API Service. Components: User API, Auth Service. Dependencies: User API -> Auth Service.\"\n    puml = generate_c4_diagram(desc)\n    assert \"@startuml\" in puml\n    assert \"User API\" in puml\n    assert \"Auth Service\" in puml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T07:46"
+      },
+      {
+        "n": 3,
+        "name": "M3: Sequence Diagram Generation",
+        "goal": "Generate a PlantUML sequence diagram from the interaction details in the diff.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.sequence_builder import generate_sequence_diagram\n\ndef test_generate_sequence_diagram():\n    interactions = [\n        {\"from\": \"Client\", \"to\": \"API\", \"message\": \"GET /user\"},\n        {\"from\": \"API\", \"to\": \"DB\", \"message\": \"SELECT *\"}\n    ]\n    puml = generate_sequence_diagram(interactions, title=\"User Fetch\")\n    assert \"@startuml\" in puml\n    assert \"Client\" in puml\n    assert \"API\" in puml\n    assert \"DB\" in puml\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T07:46"
+      },
+      {
+        "n": 4,
+        "name": "M4: Documentation Kit Assembly",
+        "goal": "Combine diff parsing, C4 generation, and sequence generation into a single documentation kit output.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.doc_kit import build_doc_kit\n\ndef test_build_doc_kit():\n    diff = \"\"\"diff --git a/src/api.py b/src/api.py\nindex 1234567..89abcde 100644\n--- a/src/api.py\n+++ b/src/api.py\n@@ -1,3 +1,4 @@\n+import requests\n def get_user():\n     pass\n\"\"\"\n    kit = build_doc_kit(diff)\n    assert \"c4_diagram\" in kit\n    assert \"sequence_diagram\" in kit\n    assert \"@startuml\" in kit[\"c4_diagram\"]\n    assert \"@startuml\" in kit[\"sequence_diagram\"]\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-04T07:45",
+    "objective": "O4",
+    "vendored": [
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "flake_hunter.py",
+        "sha256": "630c9f0c8e094492"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "plantuml-stdlib-c4-plantuml",
+        "file": "c4_generator.py",
+        "sha256": "f980d90801b26253"
+      },
+      {
+        "skill": "plantuml-stdlib-c4-plantuml",
+        "file": "c4_plantuml_generator.py",
+        "sha256": "86e56c8a10c024da"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T07:45",
+        "from": "proposed",
+        "to": "active",
+        "why": "4 milestones; tools from ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ],
+    "skills_used": [
+      "plantuml-plantuml",
+      "plantuml-stdlib-c4-plantuml",
+      "the-pr-agent-pr-agent"
+    ]
   }
 ]

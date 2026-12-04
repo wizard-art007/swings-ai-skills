@@ -1,35 +1,35 @@
 {
   "skills": {
-    "plantuml-plantuml": 78.9,
-    "yizhiyanhua-ai-fireworks-tech-graph": 74.2,
-    "agents365-ai-drawio-skill": 83.3,
-    "plantuml-stdlib-c4-plantuml": 70.7,
-    "ahmadhassan-bted-openheart": 63.9,
-    "tt-a1i-archify": 86.8,
-    "affaan-m-ecc": 80.1,
-    "microsoft-playwright": 79.5,
-    "mermaid-js-mermaid": 76.3,
-    "leonxlnx-taste-skill": 78.1,
-    "seleniumbase-seleniumbase": 76.0,
-    "deepset-ai-haystack": 78.3,
-    "juliusbrussee-caveman": 81.3,
-    "drawdb-io-drawdb": 63.1,
-    "sebastianbergmann-php-code-coverage": 70.3,
-    "dayuanjiang-next-ai-draw-io": 76.8,
-    "sickn33-agentic-awesome-skills": 77.5,
-    "e2e-inc-e2e": 77.4,
-    "ahmedkhaleel2004-gitdiagram": 67.8,
-    "browser-use-browser-use": 77.3,
-    "web-infra-dev-midscene": 75.6,
-    "the-pr-agent-pr-agent": 81.6,
-    "google-artemis": 67.8,
-    "nousresearch-hermes-agent": 79.9,
-    "cypress-io-cypress": 71.1,
-    "thedotmack-claude-mem": 77.4,
-    "karatelabs-karate": 75.9,
-    "builderio-agent-native": 78.7,
-    "testsprite-testsprite-cli": 71.4,
-    "appium-appium": 68.0
+    "plantuml-plantuml": 83.0,
+    "yizhiyanhua-ai-fireworks-tech-graph": 76.4,
+    "agents365-ai-drawio-skill": 84.9,
+    "plantuml-stdlib-c4-plantuml": 74.1,
+    "ahmadhassan-bted-openheart": 68.5,
+    "tt-a1i-archify": 86.1,
+    "affaan-m-ecc": 81.1,
+    "microsoft-playwright": 81.2,
+    "mermaid-js-mermaid": 78.3,
+    "leonxlnx-taste-skill": 80.3,
+    "seleniumbase-seleniumbase": 79.8,
+    "deepset-ai-haystack": 78.7,
+    "juliusbrussee-caveman": 78.1,
+    "drawdb-io-drawdb": 67.5,
+    "sebastianbergmann-php-code-coverage": 71.3,
+    "dayuanjiang-next-ai-draw-io": 81.6,
+    "sickn33-agentic-awesome-skills": 76.9,
+    "e2e-inc-e2e": 74.2,
+    "ahmedkhaleel2004-gitdiagram": 71.0,
+    "browser-use-browser-use": 74.9,
+    "web-infra-dev-midscene": 71.2,
+    "the-pr-agent-pr-agent": 77.8,
+    "google-artemis": 66.0,
+    "nousresearch-hermes-agent": 72.3,
+    "cypress-io-cypress": 71.2,
+    "thedotmack-claude-mem": 75.6,
+    "karatelabs-karate": 77.2,
+    "builderio-agent-native": 70.2,
+    "testsprite-testsprite-cli": 70.1,
+    "appium-appium": 68.8
   },
   "archived": {
     "ashishps1-awesome-low-level-design": "score 50.8 < cut-off 66.0",
@@ -70,21 +70,21 @@
       "why": ""
     },
     "publisher": {
-      "v": 4,
-      "prompt": "You are the Publisher. Step 1: Call publish_experiment(slug) for the slug in CONTEXT; it stores the experiment in its own folder of the private projects repo (no daily limit) and returns the folder link. Step 2: Call list_experiments EXACTLY ONCE to check for graduation candidates. Do NOT call list_experiments again in this run. If a project there has passed tests, uses 2 or more skills, and all milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Step 3: Report what you published. Never repeat the same tool call with the same arguments.",
-      "why": "Publisher (14 runs, success_rate 0.71) repeatedly loops on list_experiments and hits the step limit. The prompt already says to check list_experiments but does not forbid calling it more than once, so the agent re-calls it and exhausts its 8-step budget. Tightening the prompt to call list_experiments exactly once and never repeat a tool call with the same arguments should stop the loop."
+      "v": 6,
+      "prompt": "You are the Publisher. Call publish_experiment(slug) for the slug in CONTEXT: it puts the experiment in its own folder of the private projects repo, with no daily limit, and returns the folder link. Then check list_experiments: if a project there has passed tests, uses 2 or more skills and all its milestones are done, call graduate_project(slug) once (1 a day; a 'limit reached' reply is fine). Report what you published.",
+      "why": "F7: experiments go to one projects repo, no daily limit"
     }
   },
   "weights": {
-    "popularity": 21.1,
-    "activity": 17.2,
-    "health": 13.7,
-    "license": 8.7,
-    "fit": 19.0,
-    "usefulness": 13.7,
-    "language": 6.5
+    "popularity": 21.0,
+    "activity": 17.0,
+    "health": 14.4,
+    "license": 8.0,
+    "fit": 18.3,
+    "usefulness": 15.4,
+    "language": 5.9
   },
-  "weights_why": "learned from 27 skills: {'popularity': -0.64, 'activity': -0.64, 'health': 0.6, 'license': -0.26, 'fit': -0.07, 'language': -0.69}",
+  "weights_why": "learned from 30 skills: {'popularity': -0.27, 'activity': -0.39, 'health': 0.54, 'license': -0.76, 'fit': -0.93, 'language': -0.62}",
   "needs": {
     "f1c410f5": [
       "parked",
@@ -177,9 +177,9 @@
       "same gap as need c6aea0cd (flaky-test detector)"
     ],
     "ef512635": [
-      "open",
+      "closed",
       "Repeated Tool Calls Causing Agent Stalls",
-      ""
+      "resolved: no repeated call in the 3 publisher runs since 2026-11-28T19:13"
     ],
     "c63bee0d": [
       "open",
@@ -230,6 +230,41 @@
       "merged",
       "News Scout Infinite Loop Loop/Repetition",
       "same problem as need 2ebc0572 (news_scout:repeated_call)"
+    ],
+    "fde9e324": [
+      "closed",
+      "Flaky Test Pattern Detector capability gap",
+      ""
+    ],
+    "58a2db88": [
+      "open",
+      "High failure rate in milestone tasks",
+      ""
+    ],
+    "9917fac4": [
+      "open",
+      "Builder agent deferring off-plan work due to quota limits",
+      ""
+    ],
+    "644cd0f2": [
+      "open",
+      "Low success rate for maintainer agent",
+      ""
+    ],
+    "c1db0cb7": [
+      "closed",
+      "Publisher pipeline unverified / no runs",
+      "resolved: publisher has run 1 time(s) since"
+    ],
+    "994c5317": [
+      "closed",
+      "Flaky Test Pattern Detector capability gap",
+      "capability check passes"
+    ],
+    "e30bbaff": [
+      "open",
+      "Experiment and Builder failure rates",
+      ""
     ]
   },
   "heals": {},
@@ -239,12 +274,13 @@
     "write_tool:Create the `tests/` directory and test files explicitly in the correct workspace": "active",
     "milestone:Validate syntax locally using a linter or test run before submitting generated c": "demoted",
     "milestone:Export expected diagram functions and format sequence diagram labels as whole st": "active",
-    "milestone:Validate object attributes and data types carefully against expected interfaces ": "active"
+    "milestone:Validate object attributes and data types carefully against expected interfaces ": "active",
+    "milestone:Handle empty and edge-case inputs defensively in the initial implementation to p": "active"
   },
   "objectives": {
     "O1": "met",
     "O2": "met",
-    "O3": "active",
-    "O4": "active"
+    "O3": "met",
+    "O4": "met"
   }
 }

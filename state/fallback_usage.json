@@ -37,5 +37,38 @@
       "project_plan": 1,
       "agent:evolver": 2
     }
+  },
+  "2026-12-02": {
+    "calls": 50,
+    "ok": 29,
+    "errors": 21,
+    "by_purpose": {
+      "project_plan": 10,
+      "milestone": 32,
+      "self_review": 1,
+      "agent:evolver": 7
+    }
+  },
+  "2026-12-03": {
+    "calls": 70,
+    "ok": 27,
+    "errors": 43,
+    "by_purpose": {
+      "project_plan": 19,
+      "milestone": 28,
+      "self_review": 1,
+      "need_scout": 2,
+      "write_tool": 4,
+      "agent:evolver": 16
+    }
+  },
+  "2026-12-04": {
+    "calls": 25,
+    "ok": 9,
+    "errors": 16,
+    "by_purpose": {
+      "project_plan": 6,
+      "milestone": 19
+    }
   }
 }

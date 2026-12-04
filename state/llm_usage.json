@@ -113,18 +113,54 @@
     }
   },
   "2026-12-02": {
-    "calls": 21,
+    "calls": 116,
     "errors": 0,
     "overloads": 0,
     "cache_hits": 0,
-    "seconds": 36.2,
+    "seconds": 2336.7,
+    "by_purpose": {
+      "project_plan": 18,
+      "write_tool": 5,
+      "lesson": 15,
+      "agent:news_scout": 18,
+      "improve_doc": 3,
+      "milestone": 41,
+      "agent:builder": 5,
+      "self_review": 1,
+      "experiment": 3,
+      "agent:evolver": 7
+    }
+  },
+  "2026-12-03": {
+    "calls": 103,
+    "errors": 0,
+    "overloads": 0,
+    "cache_hits": 0,
+    "seconds": 558.8,
+    "by_purpose": {
+      "project_plan": 19,
+      "milestone": 28,
+      "agent:news_scout": 18,
+      "lesson": 11,
+      "self_review": 1,
+      "need_scout": 2,
+      "write_tool": 3,
+      "agent:evolver": 16,
+      "agent:builder": 3,
+      "experiment": 2
+    }
+  },
+  "2026-12-04": {
+    "calls": 36,
+    "errors": 0,
+    "overloads": 0,
+    "cache_hits": 0,
+    "seconds": 165.8,
     "by_purpose": {
       "project_plan": 6,
-      "write_tool": 5,
-      "lesson": 1,
-      "agent:news_scout": 4,
-      "improve_doc": 3,
-      "milestone": 2
+      "milestone": 19,
+      "lesson": 5,
+      "agent:news_scout": 6
     }
   }
 }

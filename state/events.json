@@ -1593,5 +1593,308 @@
     "source": "system",
     "status": "done",
     "ts": "2026-12-02T00:42:05"
+  },
+  {
+    "id": "0aaed09981",
+    "type": "idea.found",
+    "payload": {
+      "title": "Code-driven AI illustrations",
+      "description": "Using code-driven generation for diagrams and illustrations instead of raw image models, fitting our software diagrams/UML area.",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-12-02T08:58:12"
+  },
+  {
+    "id": "735cdc3bb8",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "High failure rate in milestone tasks",
+          "evidence": [
+            "\"failure_rate_by_kind\": {\"milestone\": \"11/66\"}"
+          ],
+          "action": "Analyze the 11 failed milestones to identify common root causes and adjust planning logic."
+        },
+        {
+          "gap": "Builder agent deferring off-plan work due to quota limits",
+          "evidence": [
+            "\"agent_failures\": [\"builder: The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for of\", \"builder: The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.\"]"
+          ],
+          "action": "Review the daily quota configuration to ensure it does not inadvertently block necessary exploratory work."
+        },
+        {
+          "gap": "Low success rate for maintainer agent",
+          "evidence": [
+            "\"maintainer\": {\"success_rate\": 0.8, \"runs\": 5, \"prompt_version\": 1, \"step_limit\": 8}"
+          ],
+          "action": "Investigate the 20% failure rate of the maintainer agent to improve its reliability."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "merged",
+    "ts": "2026-12-02T20:17:47"
+  },
+  {
+    "id": "d2d9a2d0da",
+    "type": "idea.found",
+    "payload": {
+      "title": "Flaky Test Pattern Detector capability gap",
+      "description": "Learn by a small experiment: Flaky Test Pattern Detector capability gap. Design and run an experiment to define detection heuristics for flaky tests to close the O1 gap.",
+      "source_url": ""
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-12-02T20:17:49"
+  },
+  {
+    "id": "b86ab9079c",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "High failure rate in milestone tasks",
+          "evidence": [
+            "\"failure_rate_by_kind\": {\"milestone\": \"11/66\"}"
+          ],
+          "action": "Analyze the 11 failed milestones to identify common root causes and adjust planning logic."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-12-02T20:17:49"
+  },
+  {
+    "id": "739313ae9d",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Builder agent deferring off-plan work due to quota limits",
+          "evidence": [
+            "\"agent_failures\": [\"builder: The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for of\", \"builder: The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.\"]"
+          ],
+          "action": "Review the daily quota configuration to ensure it does not inadvertently block necessary exploratory work."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-12-02T20:17:49"
+  },
+  {
+    "id": "273593ed19",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "High failure rate in milestone tasks",
+          "evidence": [
+            "\"failure_rate_by_kind\": {\"milestone\": \"11/66\"}"
+          ],
+          "action": "Analyze the 11 failed milestones to identify common root causes and adjust planning logic."
+        },
+        {
+          "gap": "Builder agent deferring off-plan work due to quota limits",
+          "evidence": [
+            "\"agent_failures\": [\"builder: The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for of\", \"builder: The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.\"]"
+          ],
+          "action": "Review the daily quota configuration to ensure it does not inadvertently block necessary exploratory work."
+        },
+        {
+          "gap": "Low success rate for maintainer agent",
+          "evidence": [
+            "\"maintainer\": {\"success_rate\": 0.8, \"runs\": 5, \"prompt_version\": 1, \"step_limit\": 8}"
+          ],
+          "action": "Investigate the 20% failure rate of the maintainer agent to improve its reliability."
+        },
+        {
+          "gap": "High failure rate in milestone tasks",
+          "evidence": [
+            "\"failure_rate_by_kind\": {\"milestone\": \"11/66\"}"
+          ],
+          "action": "Analyze the 11 failed milestones to identify common root causes and adjust planning logic."
+        },
+        {
+          "gap": "Builder agent deferring off-plan work due to quota limits",
+          "evidence": [
+            "\"agent_failures\": [\"builder: The experiment was deferred because it does not align with current monthly objectives (O1-O4) and the daily quota for of\", \"builder: The experiment was deferred because off-plan ideas are limited to 1 a day and it does not serve this month's objectives.\"]"
+          ],
+          "action": "Review the daily quota configuration to ensure it does not inadvertently block necessary exploratory work."
+        },
+        {
+          "gap": "Low success rate for maintainer agent",
+          "evidence": [
+            "\"maintainer\": {\"success_rate\": 0.8, \"runs\": 5, \"prompt_version\": 1, \"step_limit\": 8}"
+          ],
+          "action": "Investigate the 20% failure rate of the maintainer agent to improve its reliability."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-12-02T20:17:49"
+  },
+  {
+    "id": "8fa6e4c41d",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
+        {
+          "gap": "Experiment and Builder failure rates",
+          "evidence": [
+            "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+            "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+          ],
+          "action": "Analyze builder failure logs to improve experiment execution success rates."
+        }
+      ]
+    },
+    "source": "self_review",
+    "status": "merged",
+    "ts": "2026-12-03T20:17:41"
+  },
+  {
+    "id": "3306516620",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "merged",
+    "ts": "2026-12-03T20:17:42"
+  },
+  {
+    "id": "7b08639ab4",
+    "type": "system.review",
+    "payload": {
+      "gaps": [
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
+        {
+          "gap": "Experiment and Builder failure rates",
+          "evidence": [
+            "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+            "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+          ],
+          "action": "Analyze builder failure logs to improve experiment execution success rates."
+        },
+        {
+          "gap": "Publisher pipeline unverified / no runs",
+          "evidence": [
+            "agents: {..., \"publisher\": {\"success_rate\": \"no runs on this prompt yet\", \"runs\": 0, \"prompt_version\": 6, \"step_limit\": 8}}",
+            "This month's objectives: O4 Eliminate deployment and publish pipeline failures."
+          ],
+          "action": "Trigger a test run for the publisher agent to verify prompt version 6 and clear pipeline failure risks."
+        },
+        {
+          "gap": "Experiment and Builder failure rates",
+          "evidence": [
+            "failure_rate_by_kind: {\"experiment\": \"2/12\", \"agent:builder\": \"3/16\", ...}",
+            "agents: {\"builder\": {\"success_rate\": 0.87, \"runs\": 23, ...}}"
+          ],
+          "action": "Analyze builder failure logs to improve experiment execution success rates."
+        }
+      ]
+    },
+    "source": "needs",
+    "status": "done",
+    "ts": "2026-12-03T20:18:10"
+  },
+  {
+    "id": "d746175bcd",
+    "type": "idea.found",
+    "payload": {
+      "title": "Prelude 9B Open European Model Analysis",
+      "description": "Offline script to benchmark or analyze inference metrics for Prelude 9B open European model in pure Python (<300 lines).",
+      "source_url": "https://openeurollm.eu/blog/prelude-announcement"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-12-03T20:18:41"
+  },
+  {
+    "id": "d1878405d5",
+    "type": "experiment.ready",
+    "payload": {
+      "slug": "prelude-9b-open-european-model-analysis"
+    },
+    "source": "agent",
+    "status": "done",
+    "ts": "2026-12-03T20:19:03"
+  },
+  {
+    "id": "f45ca2c0e4",
+    "type": "system.review",
+    "payload": {
+      "recent_failures": [
+        {
+          "agent": "news_scout",
+          "version": 1,
+          "task": "Scheduled run. Your job: Watches tech news and rising projects; turns the best into ideas and lessons.",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 7,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to fetch_news",
+          "ts": "2026-11-30T13:46"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 1,
+          "limit": 4,
+          "resumed": false,
+          "summary": "Attempted to build experiment for Flaky Test Pattern Detector capability gap, but the build failed.",
+          "ts": "2026-12-02T20:18"
+        },
+        {
+          "agent": "builder",
+          "version": 1,
+          "task": "Handle event 'idea.found'",
+          "success": false,
+          "paused": false,
+          "steps": 2,
+          "limit": 4,
+          "resumed": false,
+          "summary": "stopped: repeated the same call to emit_event",
+          "ts": "2026-12-03T20:19"
+        }
+      ]
+    },
+    "source": "system",
+    "status": "done",
+    "ts": "2026-12-03T22:56:50"
   }
 ]

@@ -12,5 +12,24 @@
       "publisher:errors": "1 -> 1 (ce7df699)",
       "flaky-test detector": "6 -> 1 (c6aea0cd)"
     }
-  }
+  },
+  "refiled": [
+    {
+      "ts": "2026-12-02T20:17",
+      "merged": 1,
+      "created": 4
+    },
+    {
+      "ts": "2026-12-03T20:17",
+      "merged": 0,
+      "created": 3
+    }
+  ],
+  "cached_repeats": [
+    {
+      "ts": "2026-12-03T22:56",
+      "agent": "evolver",
+      "tool": "agent_stats"
+    }
+  ]
 }

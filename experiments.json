@@ -688,8 +688,11 @@
     ],
     "projects_path": "experiments/proj-agent-trace-sequence-token-auditor",
     "published": "2026-11-29T04:26",
-    "pushed": "2026-11-29T04:26",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor"
+    "pushed": "2026-12-03T02:49",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-trace-sequence-token-auditor",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-agent-trace-sequence-token-auditor",
+    "repo_created": "2026-12-03T02:49",
+    "graduated": "2026-12-03T02:49"
   },
   "proj-flaky-test-pattern-sequence-reporte": {
     "title": "Flaky Test Pattern & Sequence Reporter",
@@ -738,8 +741,11 @@
     ],
     "projects_path": "experiments/proj-flaky-test-pattern-sequence-reporte",
     "published": "2026-11-29T07:41",
-    "pushed": "2026-11-29T07:41",
-    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-sequence-reporte"
+    "pushed": "2026-12-04T02:42",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-flaky-test-pattern-sequence-reporte",
+    "repo_url": "https://github.com/wizard-art007/swings-exp-proj-flaky-test-pattern-sequence-reporte",
+    "repo_created": "2026-12-04T02:42",
+    "graduated": "2026-12-04T02:42"
   },
   "self-hosted-software-development-factory": {
     "title": "Self-hosted software development factory",
@@ -1136,5 +1142,469 @@
     "published": "2026-12-02T01:25",
     "pushed": "2026-12-02T01:25",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-git-diagram-entity-relationship-tes"
+  },
+  "proj-browser-automation-trace-and-flow-v": {
+    "title": "Browser Automation Trace and Flow Visualizer",
+    "description": "Combine SeleniumBase test description capabilities with Taste Skill diagram rendering to generate interactive test flows and architecture diagrams from browser automation scenarios.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "leonxlnx-taste-skill",
+      "seleniumbase-seleniumbase"
+    ],
+    "milestones": [
+      {
+        "name": "milestone_1_parser",
+        "done": true
+      },
+      {
+        "name": "milestone_2_generator",
+        "done": true
+      },
+      {
+        "name": "milestone_3_exporter",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T01:51",
+    "finished": "2026-12-02T01:51",
+    "objective": "O3",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/browser_flow.py",
+      "src/app/__init__.py",
+      "src/vendor/leonxlnx_taste_skill/__init__.py",
+      "src/vendor/leonxlnx_taste_skill/taste_checker.py",
+      "src/vendor/leonxlnx_taste_skill/taste_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/__init__.py",
+      "src/vendor/seleniumbase_seleniumbase/skill_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/offline_calculator.py"
+    ],
+    "projects_path": "experiments/proj-browser-automation-trace-and-flow-v",
+    "published": "2026-12-02T01:51",
+    "pushed": "2026-12-02T01:51",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-browser-automation-trace-and-flow-v"
+  },
+  "proj-openheart-drawio-pipeline-visualize": {
+    "title": "OpenHeart DrawIO Pipeline Visualizer",
+    "description": "Combine OpenHeart diagram description parsing and Next-AI-DrawIO diagram source generation to build a robust deployment pipeline visualizer.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "ahmadhassan-bted-openheart",
+      "dayuanjiang-next-ai-draw-io"
+    ],
+    "milestones": [
+      {
+        "name": "Pipeline Description Parser",
+        "done": true
+      },
+      {
+        "name": "Multi-Format Pipeline Diagram Generator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T02:35",
+    "finished": "2026-12-02T02:35",
+    "objective": "O3",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/pipeline_generator.py",
+      "src/app/__init__.py",
+      "src/app/pipeline_parser.py",
+      "src/vendor/dayuanjiang_next_ai_draw_io/__init__.py",
+      "src/vendor/dayuanjiang_next_ai_draw_io/next_ai_draw_io_helper.py",
+      "src/vendor/ahmadhassan_bted_openheart/__init__.py",
+      "src/vendor/ahmadhassan_bted_openheart/openheart_helper.py"
+    ],
+    "projects_path": "experiments/proj-openheart-drawio-pipeline-visualize",
+    "published": "2026-12-02T02:35",
+    "pushed": "2026-12-02T02:35",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-openheart-drawio-pipeline-visualize"
+  },
+  "proj-pipeline-failure-impact-route-audit": {
+    "title": "Pipeline Failure Impact & Route Auditor",
+    "description": "Analyze git diffs of deployment publish pipelines, parse error logs, and route incidents to the appropriate remediation agent workflow with visual diagrams.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "deepset-ai-haystack",
+      "the-pr-agent-pr-agent",
+      "yizhiyanhua-ai-fireworks-tech-graph"
+    ],
+    "milestones": [
+      {
+        "name": "milestone_1_diff_and_route",
+        "done": true
+      },
+      {
+        "name": "milestone_2_pipeline_diagram",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T05:27",
+    "finished": "2026-12-02T05:28",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/auditor.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/__init__.py",
+      "src/vendor/yizhiyanhua_ai_fireworks_tech_graph/diagram_helper.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py"
+    ],
+    "projects_path": "experiments/proj-pipeline-failure-impact-route-audit",
+    "published": "2026-12-02T05:28",
+    "pushed": "2026-12-02T05:28",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-failure-impact-route-audit"
+  },
+  "proj-deployment-contract-flow-guard": {
+    "title": "Deployment Contract & Flow Guard",
+    "description": "Automate the generation of visual deployment flow documentation and API contract validation reports from a single pipeline description.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "agents365-ai-drawio-skill",
+      "karatelabs-karate"
+    ],
+    "milestones": [
+      {
+        "name": "Pipeline Flow Documentation",
+        "done": true
+      },
+      {
+        "name": "API Contract Validation",
+        "done": true
+      },
+      {
+        "name": "Integrated Deployment Report",
+        "done": true
+      }
+    ],
+    "created": "2026-12-02T14:35",
+    "finished": "2026-12-02T17:18",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/deployment_report.py",
+      "src/app/contract_guard.py",
+      "src/app/pipeline_doc.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/agents365_ai_drawio_skill/__init__.py",
+      "src/vendor/agents365_ai_drawio_skill/bpmn_generator.py",
+      "src/vendor/agents365_ai_drawio_skill/diagram_helper.py"
+    ],
+    "projects_path": "experiments/proj-deployment-contract-flow-guard",
+    "published": "2026-12-02T17:18",
+    "pushed": "2026-12-02T17:18",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-contract-flow-guard"
+  },
+  "flaky-test-pattern-detector-capability-g": {
+    "title": "Flaky Test Pattern Detector capability gap",
+    "description": "Design and run an experiment to define detection heuristics for flaky tests to close the O1 gap.",
+    "source_url": "",
+    "status": "failed",
+    "created": "2026-12-02T20:18",
+    "kind": "experiment",
+    "skills": [],
+    "tools_offered": [
+      "plantuml-plantuml/flake_hunter",
+      "karatelabs-karate/karate_sim",
+      "seleniumbase-seleniumbase/skill_diagram"
+    ],
+    "files": [
+      "README.md",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/seleniumbase_seleniumbase/__init__.py",
+      "src/vendor/seleniumbase_seleniumbase/skill_diagram.py",
+      "src/vendor/seleniumbase_seleniumbase/offline_calculator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/flake_hunter.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ],
+    "objective": "O4"
+  },
+  "proj-deployment-pipeline-incident-postmo": {
+    "title": "Deployment Pipeline Incident Postmortem & Fix Generator",
+    "description": "Parse deployment pipeline diffs and generate structured postmortem action items with automated Karate contract verification.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Parse pipeline diff",
+        "done": true
+      },
+      {
+        "name": "Generate postmortem actions",
+        "done": true
+      },
+      {
+        "name": "Verify via Karate contract",
+        "done": true
+      }
+    ],
+    "created": "2026-12-03T02:49",
+    "finished": "2026-12-03T05:36",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/postmortem.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py"
+    ],
+    "projects_path": "experiments/proj-deployment-pipeline-incident-postmo",
+    "published": "2026-12-03T05:36",
+    "pushed": "2026-12-03T05:36",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-deployment-pipeline-incident-postmo"
+  },
+  "proj-release-quality-pipeline-gate-audit": {
+    "title": "Release Quality & Pipeline Gate Auditor",
+    "description": "Audit deployment pipeline diffs and validate release payloads against Karate contracts to prevent publish failures.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "karatelabs-karate",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Parse Release Diff and Contract",
+        "done": true
+      },
+      {
+        "name": "Audit Release Pipeline and Match Contract",
+        "done": true
+      }
+    ],
+    "created": "2026-12-03T09:02",
+    "finished": "2026-12-03T09:02",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/auditor.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py"
+    ],
+    "projects_path": "experiments/proj-release-quality-pipeline-gate-audit",
+    "published": "2026-12-03T09:02",
+    "pushed": "2026-12-03T09:02",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-release-quality-pipeline-gate-audit"
+  },
+  "proj-pipeline-failure-triage-visualizer": {
+    "title": "Pipeline Failure Triage & Visualizer",
+    "description": "Automate the triage of deployment pipeline failures by parsing diffs, estimating token costs for AI analysis, and generating visual flowcharts of the failure path.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Failure Context Extraction",
+        "done": true
+      },
+      {
+        "name": "AI Analysis Cost Estimator",
+        "done": true
+      },
+      {
+        "name": "Failure Flow Visualization",
+        "done": true
+      }
+    ],
+    "created": "2026-12-03T11:42",
+    "finished": "2026-12-03T17:22",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/triage.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/mermaid_js_mermaid/__init__.py",
+      "src/vendor/mermaid_js_mermaid/mermaid_helper.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
+    ],
+    "projects_path": "experiments/proj-pipeline-failure-triage-visualizer",
+    "published": "2026-12-03T17:22",
+    "pushed": "2026-12-03T17:22",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-failure-triage-visualizer"
+  },
+  "prelude-9b-open-european-model-analysis": {
+    "title": "Prelude 9B Open European Model Analysis",
+    "description": "Offline script to benchmark or analyze inference metrics for Prelude 9B open European model in pure Python (<300 lines).",
+    "source_url": "https://openeurollm.eu/blog/prelude-announcement",
+    "status": "passed",
+    "created": "2026-12-03T20:19",
+    "kind": "experiment",
+    "skills": [
+      "deepset-ai-haystack",
+      "juliusbrussee-caveman",
+      "tt-a1i-archify"
+    ],
+    "tools_offered": [
+      "tt-a1i-archify/archify_helper",
+      "deepset-ai-haystack/agent_prompt_router",
+      "juliusbrussee-caveman/llm_token_budget_estimator"
+    ],
+    "files": [
+      "README.md",
+      "tests/test_prelude_analyzer.py",
+      "src/prelude_analyzer.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/vendor/tt_a1i_archify/__init__.py",
+      "src/vendor/tt_a1i_archify/archify_helper.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
+    ],
+    "objective": null,
+    "projects_path": "experiments/prelude-9b-open-european-model-analysis",
+    "published": "2026-12-03T20:19",
+    "pushed": "2026-12-03T22:56",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/prelude-9b-open-european-model-analysis"
+  },
+  "proj-pipeline-diff-sequence-trace-audito": {
+    "title": "Pipeline Diff & Sequence Trace Auditor",
+    "description": "Automate the generation of deployment impact documentation by mapping code changes to process flows and visualizing the resulting execution sequences.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "agents365-ai-drawio-skill",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Diff-to-Process Mapper",
+        "done": true
+      },
+      {
+        "name": "BPMN Generation",
+        "done": true
+      },
+      {
+        "name": "Sequence Trace Generator",
+        "done": true
+      },
+      {
+        "name": "Documentation Kit Builder",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T02:42",
+    "finished": "2026-12-04T04:38",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_m4.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/pipeline_mapper.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/agents365_ai_drawio_skill/__init__.py",
+      "src/vendor/agents365_ai_drawio_skill/bpmn_generator.py",
+      "src/vendor/agents365_ai_drawio_skill/diagram_helper.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/flake_hunter.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ],
+    "projects_path": "experiments/proj-pipeline-diff-sequence-trace-audito",
+    "published": "2026-12-04T04:38",
+    "pushed": "2026-12-04T04:38",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-diff-sequence-trace-audito"
+  },
+  "proj-release-pipeline-stage-token-budget": {
+    "title": "Release Pipeline Stage Token Budget & Flow Guard",
+    "description": "Estimate token budgets for release pipeline stage instructions while auditing deployment gate configurations and generating Mermaid visualization flows.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid"
+    ],
+    "milestones": [
+      {
+        "name": "Estimate stage token budget",
+        "done": true
+      },
+      {
+        "name": "Generate pipeline flow diagram",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T04:37",
+    "finished": "2026-12-04T04:38",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/pipeline_budget.py",
+      "src/vendor/mermaid_js_mermaid/__init__.py",
+      "src/vendor/mermaid_js_mermaid/mermaid_helper.py",
+      "src/vendor/juliusbrussee_caveman/__init__.py",
+      "src/vendor/juliusbrussee_caveman/llm_token_budget_estimator.py"
+    ],
+    "projects_path": "experiments/proj-release-pipeline-stage-token-budget",
+    "published": "2026-12-04T04:38",
+    "pushed": "2026-12-04T04:38",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-release-pipeline-stage-token-budget"
   }
 }

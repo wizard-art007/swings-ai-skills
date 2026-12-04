@@ -1,19 +1,19 @@
 {
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "used": 9,
-    "success": 5
+    "used": 10,
+    "success": 6
   },
   "deepset-ai-haystack": {
-    "used": 7,
-    "success": 7
+    "used": 10,
+    "success": 10
   },
   "juliusbrussee-caveman": {
-    "used": 7,
-    "success": 7
+    "used": 12,
+    "success": 12
   },
   "agents365-ai-drawio-skill": {
-    "used": 4,
-    "success": 4
+    "used": 11,
+    "success": 11
   },
   "drawdb-io-drawdb": {
     "used": 3,
@@ -28,30 +28,46 @@
     "success": 14
   },
   "plantuml-plantuml": {
-    "used": 16,
-    "success": 16
+    "used": 19,
+    "success": 19
   },
   "plantuml-stdlib-c4-plantuml": {
-    "used": 2,
-    "success": 2
-  },
-  "mermaid-js-mermaid": {
-    "used": 3,
-    "success": 3
-  },
-  "tt-a1i-archify": {
-    "used": 4,
-    "success": 4
-  },
-  "karatelabs-karate": {
-    "used": 8,
-    "success": 8
-  },
-  "the-pr-agent-pr-agent": {
     "used": 5,
     "success": 5
   },
+  "mermaid-js-mermaid": {
+    "used": 5,
+    "success": 5
+  },
+  "tt-a1i-archify": {
+    "used": 5,
+    "success": 5
+  },
+  "karatelabs-karate": {
+    "used": 14,
+    "success": 14
+  },
+  "the-pr-agent-pr-agent": {
+    "used": 24,
+    "success": 24
+  },
   "ahmedkhaleel2004-gitdiagram": {
+    "used": 1,
+    "success": 1
+  },
+  "leonxlnx-taste-skill": {
+    "used": 2,
+    "success": 2
+  },
+  "seleniumbase-seleniumbase": {
+    "used": 2,
+    "success": 2
+  },
+  "ahmadhassan-bted-openheart": {
+    "used": 1,
+    "success": 1
+  },
+  "dayuanjiang-next-ai-draw-io": {
     "used": 1,
     "success": 1
   }
