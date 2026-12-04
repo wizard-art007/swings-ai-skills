@@ -631,6 +631,11 @@
       "ts": "2026-12-04T04:37",
       "kind": "similar",
       "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-04T07:45",
+      "kind": "same skills",
+      "why": "the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills"
     }
   ],
   "routes": {
@@ -646,7 +651,7 @@
     },
     "2026-12-04": {
       "strong": 0,
-      "fallback": 6,
+      "fallback": 8,
       "lite": 13
     }
   }

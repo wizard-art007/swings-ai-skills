@@ -1080,3 +1080,6 @@
 - 2026-12-04 04:38 — project proj-release-pipeline-stage-token-budget: active -> finished (all 2 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid'])
 - 2026-12-04 04:38 — projects: pushed 1 folder(s) to swings-ai-projects: proj-release-pipeline-stage-token-budget
 - 2026-12-04 04:38 — phase5: 1 extra work round(s) at the end of the run; 0 project(s) proposed
+- 2026-12-04 07:45 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 07:45 — project: proposal attempt 1 rejected (the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills)
+- 2026-12-04 07:45 — project proj-pipeline-diff-to-c4-architecture-se: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent'])
