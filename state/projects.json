@@ -2392,11 +2392,12 @@
         "name": "Agent Execution Contract Evaluator",
         "goal": "Evaluate full agent task workflows by routing prompts, deriving relational schemas, and verifying output JSON payloads against Karate contract patterns.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.evaluator import evaluate_agent_workflow\n\ndef test_evaluate_agent_workflow():\n    prompt = 'Create user profile and log activity'\n    sample_output = {'user_id': 'u123', 'status': 'active'}\n    pattern = {'user_id': '#string', 'status': '#string'}\n    res = evaluate_agent_workflow(prompt, sample_output, pattern)\n    assert res['passed'] is True\n    assert 'routed_agent' in res\n    assert 'erd_schema' in res\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:34"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-04T10:24",
     "objective": null,
     "vendored": [
@@ -2427,11 +2428,18 @@
         "from": "proposed",
         "to": "active",
         "why": "3 milestones; tools from ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate']"
+      },
+      {
+        "ts": "2026-12-04T10:34",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate']"
       }
     ],
     "skills_used": [
       "deepset-ai-haystack",
-      "drawdb-io-drawdb"
+      "drawdb-io-drawdb",
+      "karatelabs-karate"
     ]
   }
 ]
