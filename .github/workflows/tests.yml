@@ -1,6 +1,7 @@
 name: Swings AI tests
 on:
-  push:
+  push:                           # main only: a PR branch's push started a duplicate run that the PR's run cancelled
+    branches: [main]
     paths: ["engine/swings_core.py", "engine/run_autopilot.py", "engine/notebook_cell15.py", "tests/**", ".github/workflows/tests.yml"]
   pull_request:                   # Phase 6 F3: the required check on every pull request to main (no path filter, or it never reports)
     branches: [main]

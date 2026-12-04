@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-04 18:47)
+# Notebook sync report (2026-12-04 20:31)
 
 ## Self-fixes
 
@@ -39,18 +39,8 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 47: 2 line(s) on GitHub vs 4 in the notebook; you edited this cell (will be exported)
-  ```diff
-  +         if r not in ("pushed", "unchanged", "conflict"):        # e.g. quarantined by the supervisor (F3b): nothing was pushed
-  +             continue
-  -             log(f"prs: {pr_sync_start()}")
-  +             pr_sync_start()                                    # it logs its own summary line
-  -             log(f"prs: {pr_sync_end()}")
-  +             pr_sync_end()                                      # it logs its own summary line
-  ```
-- Cell 48: 0 line(s) on GitHub vs 592 in the notebook; you edited this cell (will be exported)
-  ```diff
-  + 
-  + # ===== Cell 48: Phase 6 F3b - security, licence and supervision gate =====
-  + # Everything the system takes from GitHub is checked for safety and licence terms, and every pull request gets a
-  ```
+- **IDENTICAL**: GitHub runs exactly what this notebook builds.
+
+## After the export
+
+- IDENTICAL
