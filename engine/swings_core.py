@@ -8637,3 +8637,191 @@ READ_ONLY_TOOLS |= {"theme_variety"}
 HEAL_PROTECTED |= {"_fallback_once", "_fallback_retrying", "fallback_ready", "idle_skills", "retire_idle_skills",
                    "search_domain", "theme_problem", "_validate_proposal", "_proposal_prompt", "build_dashboard",
                    "build_health_report"}
+
+# ===== Cell 46: Phase 6 F2 - run data lives in the private logs repo, so main holds only code =====
+# Until now every run committed its state, memory, task queue and logs to main in the public repo, next to the code.
+# Phase 6 puts a merge gate on main (F3): only reviewed code may land there. So the run data moves to the private logs
+# repo, which each run already clones into .private_logs and pushes at its end. The engine keeps every path it had:
+# a run copies the data in from .private_logs/data after the clone and back out before the push, and .gitignore keeps
+# it off main. The agents' run counters (stats, last_run) move out of agents/*.json into state/agent_runtime.json, so an
+# agent file changes only when its definition does. Nothing else changes.
+DATA_PATHS = ("state", "memory", "news", "agent_log.md", "tasks.json", "autopilot_state.json", "experiments.json",
+              "knowledge.md", "SCOUTING.md", "wings_history.md")
+DATA_HOME = PRIVATE_LOG_DIR / "data"
+AGENT_RUNTIME_FILE = STATE_DIR / "agent_runtime.json"
+AGENT_RUNTIME_FIELDS = ("stats", "last_run")
+DATA_MARK = "# run data lives in the private logs repo (Phase 6 F2)"
+_DATA = {"sync": None, "mode": None, "migrated": None}
+
+class DataUnavailable(RuntimeError):
+    """The private logs repo could not be reached after the data moved there: the run must not start from empty state."""
+
+def _replace(src, dst):
+    """dst becomes an exact copy of src (a file or a whole folder); src missing leaves dst alone."""
+    src, dst = Path(src), Path(dst)
+    if not src.exists():
+        return False
+    if dst.is_dir() and not dst.is_symlink():
+        shutil.rmtree(dst)
+    elif dst.exists():
+        dst.unlink()
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if src.is_dir():
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    else:
+        shutil.copy2(src, dst)
+    return True
+
+def _has_local_data():
+    return (STATE_DIR / "projects.json").exists() or (STATE_DIR / "llm_usage.json").exists()
+
+def data_out():
+    """Mirror every data path of the working folder into .private_logs/data (deletions included)."""
+    DATA_HOME.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for p in DATA_PATHS:
+        if (SKILLS_DIR / p).exists():
+            n += _replace(SKILLS_DIR / p, DATA_HOME / p)
+        elif (DATA_HOME / p).is_dir():
+            shutil.rmtree(DATA_HOME / p)
+        elif (DATA_HOME / p).exists():
+            (DATA_HOME / p).unlink()
+    return n
+
+def data_in():
+    """Copy the data from .private_logs/data into the working folder; the first time, move it there instead."""
+    if DATA_HOME.exists() and any(DATA_HOME.iterdir()):
+        n = sum(_replace(DATA_HOME / p, SKILLS_DIR / p) for p in DATA_PATHS)
+        _DATA["mode"] = "logs"
+        ensure_data_ignored()
+        return f"{n} data path(s) loaded from the private logs repo"
+    if IN_COLAB or not _has_local_data():
+        _DATA["mode"] = "local"
+        return "no data in the private logs repo yet; nothing moved"
+    n = data_out()                                  # first run: move the data, push it, then take it off main
+    pushed = _log_repo_sync(push=True)
+    if pushed != "pushed":
+        _DATA["mode"] = "local"
+        syslog("warn", "data", f"data not moved: the private logs push said {pushed!r}; main keeps the data this run")
+        return f"migration postponed: {pushed}"
+    _DATA.update(mode="logs", migrated=_now_min())
+    ensure_data_ignored()
+    log(f"data: {n} data path(s) moved to the private logs repo; main keeps only code from now on")
+    return f"migrated {n} data path(s)"
+
+def ensure_data_ignored():
+    """.gitignore lists every data path and git stops tracking them (the files stay on disk)."""
+    gi = SKILLS_DIR / ".gitignore"
+    have = gi.read_text().splitlines() if gi.exists() else []
+    want = [DATA_MARK] + [f"/{p}" + ("/" if p in ("state", "memory", "news") else "") for p in DATA_PATHS]
+    if not all(w in have for w in want):
+        gi.write_text("\n".join(dict.fromkeys(have + want)) + "\n")
+    if (SKILLS_DIR / ".git").exists():
+        tracked = git(["ls-files", "--", *DATA_PATHS], SKILLS_DIR).stdout.split()
+        if tracked:
+            git(["rm", "-r", "-q", "--cached", "--ignore-unmatch", "--", *DATA_PATHS], SKILLS_DIR)
+            return len(tracked)
+    return 0
+
+def pull_data():
+    """Colab: load the latest run data from the private logs repo. A read copy: Colab never pushes data back."""
+    st = _log_repo_sync(push=False)
+    return data_in() if st == "ready" else f"private logs not reachable: {st}"
+
+def data_status():
+    tracked = git(["ls-files", "--", *DATA_PATHS], SKILLS_DIR).stdout.split() if (SKILLS_DIR / ".git").exists() else []
+    return {"mode": _DATA.get("mode"), "sync": _DATA.get("sync"), "migrated": _DATA.get("migrated"),
+            "in_logs_repo": sorted(p for p in DATA_PATHS if (DATA_HOME / p).exists()), "still_on_main": len(tracked)}
+
+if "_log_sync_before_f2" not in globals():
+    _log_sync_before_f2 = _log_repo_sync
+def _log_repo_sync(push=False):
+    """Data goes out with every push of the private logs; the clone's result is kept for the start of the run."""
+    if push and _DATA.get("mode") == "logs":
+        try:
+            data_out()
+        except Exception as e:
+            syslog("error", "data", f"data not copied to the private logs: {type(e).__name__}: {e}")
+    try:
+        r = _log_sync_before_f2(push)
+    except Exception as e:
+        if not push:
+            _DATA["sync"] = f"error: {type(e).__name__}: {e}"[:200]
+        raise
+    if not push:
+        _DATA["sync"] = r
+    return r
+
+if "_start_run_log_before_f2" not in globals():
+    _start_run_log_before_f2 = start_run_log
+def start_run_log(source="actions"):
+    """After the private logs are cloned, the run data comes in from them; no reachable logs repo and no data here
+    means the run stops before doing any work (an empty state would undo weeks of learning)."""
+    _DATA.update(sync=None, mode=None)
+    rid = _start_run_log_before_f2(source)
+    st = str(_DATA.get("sync") or "")
+    if st == "ready":
+        try:
+            log(f"data: {data_in()}")
+        except Exception as e:
+            syslog_exception("data", e)
+            if not _has_local_data():
+                raise DataUnavailable(f"run data could not be loaded: {type(e).__name__}: {e}")
+    elif st.startswith("no token"):
+        _DATA["mode"] = "local"                     # tests and local use: the data in this folder is the data
+    elif not _has_local_data():
+        raise DataUnavailable(f"the private logs repo is unavailable ({st or 'no answer'}) and this folder has no run "
+                              "data; the run stops before doing work")
+    else:
+        _DATA["mode"] = "local"
+        syslog("warn", "data", f"private logs unavailable ({st}); this run uses the data in its folder")
+    return rid
+
+# ---- agents: definitions stay in agents/*.json, run counters go to state/agent_runtime.json ----
+if "_save_agent_before_f2" not in globals():
+    _save_agent_before_f2 = save_agent
+def save_agent(spec):
+    d = asdict(spec)
+    rt = _jload(AGENT_RUNTIME_FILE, {})
+    rt[spec.name] = {k: d.pop(k) for k in AGENT_RUNTIME_FIELDS}
+    _jsave(AGENT_RUNTIME_FILE, rt)
+    path = AGENTS_DIR / f"{spec.name}.json"
+    try:
+        same = json.loads(path.read_text()) == d
+    except (OSError, ValueError):
+        same = False
+    if not same:
+        _jsave(path, d)
+
+if "_load_agents_before_f2" not in globals():
+    _load_agents_before_f2 = load_agents
+def load_agents():
+    out = _load_agents_before_f2()
+    rt = _jload(AGENT_RUNTIME_FILE, {})
+    for name, a in out.items():
+        for k in AGENT_RUNTIME_FIELDS:
+            if k in rt.get(name, {}):
+                setattr(a, k, rt[name][k])
+    return out
+
+# ---- report ----
+if "_build_dashboard_before_f2" not in globals():
+    _build_dashboard_before_f2 = build_dashboard
+def build_dashboard():
+    out = _build_dashboard_before_f2()
+    try:
+        s = data_status()
+        line = (f"- Run data: {'in the private logs repo' if s['mode'] == 'logs' else 'in the working folder'}"
+                + (f"; {s['still_on_main']} data file(s) still tracked on main" if s["still_on_main"] else ""))
+        text = DASHBOARD_FILE.read_text(encoding="utf-8")
+        mark = "## This week\n\n"
+        if mark in text:
+            DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + line + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"F2 line not added: {type(e).__name__}: {e}")
+    return out
+
+TOOLS.register("data_status", data_status, "Where the run data lives (private logs repo or this folder) and if main still tracks any.")
+READ_ONLY_TOOLS |= {"data_status"}
+HEAL_PROTECTED |= {"data_in", "data_out", "pull_data", "ensure_data_ignored", "_log_repo_sync", "start_run_log", "save_agent",
+                   "load_agents", "_replace"}

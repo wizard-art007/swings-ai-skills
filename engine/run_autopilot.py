@@ -47,5 +47,5 @@ except Exception as e:
     syslog_exception("run", e)
     raise
 finally:
+    commit_skills("autopilot run")      # first: its ledger lines are run data and must be in the private logs push (F2)
     finish_run_log(status)
-    commit_skills("autopilot run")

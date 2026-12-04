@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -103,8 +103,8 @@ except Exception as e:
     syslog_exception("run", e)
     raise
 finally:
+    commit_skills("autopilot run")      # first: its ledger lines are run data and must be in the private logs push (F2)
     finish_run_log(status)
-    commit_skills("autopilot run")
 '''
 
 REQUIREMENTS = "requests\nscikit-learn\nschedule\npytest\ngoogle-genai\n"

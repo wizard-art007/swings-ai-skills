@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-04 10:12)
+# Notebook sync report (2026-12-04 10:30)
 
 ## Self-fixes
 
@@ -44,13 +44,9 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 45: 0 line(s) on GitHub vs 325 in the notebook; you edited this cell (will be exported)
+- Cell 46: 0 line(s) on GitHub vs 188 in the notebook; you edited this cell (will be exported)
   ```diff
   + 
-  + # ===== Cell 45: Phase 6 F1 - clear the blockers: Groq retry, idle skills retired, projects steered off repeated themes =====
-  + # The 4 Dec status check found: (1) Groq answered 27 of 70 calls on 3 Dec; the rest were 429s (mostly its per-minute
+  + # ===== Cell 46: Phase 6 F2 - run data lives in the private logs repo, so main holds only code =====
+  + # Until now every run committed its state, memory, task queue and logs to main in the public repo, next to the code.
   ```
-
-## After the export
-
-- IDENTICAL
