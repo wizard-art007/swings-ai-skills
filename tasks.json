@@ -2109,10 +2109,25 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-diff-sequence-trace-audito milestone 3: Sequence Trace Generator",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T02:42",
     "project": "76110343",
     "milestone": 3,
+    "objective": null,
+    "value": 1557.4,
+    "finished": "2026-12-04T02:42",
+    "minutes": 0.07,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-diff-sequence-trace-audito milestone 4: Documentation Kit Builder",
+    "status": "todo",
+    "queued": "2026-12-04T02:42",
+    "project": "76110343",
+    "milestone": 4,
     "objective": null
   }
 ]

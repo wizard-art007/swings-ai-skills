@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-03T22:57:01",
-  "run": "20261203-225646-actions",
+  "ts": "2026-12-04T02:42:49",
+  "run": "20261204-024019-actions",
   "gemini": {
     "pacific_day": "2026-12-03",
     "models": {
@@ -45,18 +45,18 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 59,
-        "ok": 58,
+        "calls": 70,
+        "ok": 68,
         "quota_429": 0,
         "minute_429": 0,
-        "overload": 1,
+        "overload": 2,
         "other": 0,
         "skipped": 0,
         "used_up": false
       },
       "gemini-3.1-flash-lite": {
-        "calls": 1,
-        "ok": 0,
+        "calls": 2,
+        "ok": 1,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 1,
@@ -88,7 +88,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 103,
+    "calls_today": 15,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 11,
-        "writes": 0,
+        "calls": 15,
+        "writes": 2,
         "limit": 5000,
-        "remaining": 4990,
-        "min_remaining": 4990,
-        "reset_in_min": 59.8
+        "remaining": 4991,
+        "min_remaining": 4991,
+        "reset_in_min": 57.5
       },
       "search": {
         "calls": 0,
@@ -114,27 +114,27 @@
       }
     },
     "actions": {
-      "core": {
-        "calls": 2,
-        "writes": 0,
-        "limit": 5000,
-        "remaining": 4998,
-        "min_remaining": 4998,
-        "reset_in_min": 59.2
-      },
       "search": {
-        "calls": 0,
+        "calls": 16,
         "writes": 0,
         "limit": 30,
-        "remaining": 30,
-        "min_remaining": 30,
-        "reset_in_min": 1.0
+        "remaining": 29,
+        "min_remaining": 15,
+        "reset_in_min": 0.5
+      },
+      "core": {
+        "calls": 188,
+        "writes": 0,
+        "limit": 5000,
+        "remaining": 4813,
+        "min_remaining": 4813,
+        "reset_in_min": 58.3
       }
     }
   },
-  "writes_last_hour": 0,
+  "writes_last_hour": 2,
   "runtime": {
-    "minutes": 0.3,
+    "minutes": 2.5,
     "budget": 30.0,
     "near_budget": false
   },
@@ -144,17 +144,17 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 1.45,
+    "skills_git_mb": 2.03,
     "big_files": [],
     "daily": {
-      "checked": "2026-12-03",
-      "skills_mb": 4.4,
+      "checked": "2026-12-04",
+      "skills_mb": 5.4,
       "skills_private": false,
       "projects_mb": 0.2,
-      "logs_mb": 0.4
+      "logs_mb": 0.5
     }
   },
-  "queue_todo": 0,
+  "queue_todo": 1,
   "slowdowns": [],
   "hits": [],
   "meter_errors": 0

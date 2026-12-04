@@ -12,8 +12,8 @@
     "success": 10
   },
   "agents365-ai-drawio-skill": {
-    "used": 9,
-    "success": 9
+    "used": 10,
+    "success": 10
   },
   "drawdb-io-drawdb": {
     "used": 3,
@@ -28,8 +28,8 @@
     "success": 14
   },
   "plantuml-plantuml": {
-    "used": 16,
-    "success": 16
+    "used": 17,
+    "success": 17
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 2,
@@ -48,8 +48,8 @@
     "success": 14
   },
   "the-pr-agent-pr-agent": {
-    "used": 19,
-    "success": 19
+    "used": 20,
+    "success": 20
   },
   "ahmedkhaleel2004-gitdiagram": {
     "used": 1,

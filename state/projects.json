@@ -2096,8 +2096,9 @@
         "name": "Sequence Trace Generator",
         "goal": "Generate a PlantUML sequence diagram representing the execution flow of the deployment steps.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import generate_sequence_trace\n\ndef test_generate_sequence_trace():\n    steps = [\"Validate\", \"Deploy\", \"Notify\"]\n    puml = generate_sequence_trace(steps)\n    assert puml.startswith('@startuml')\n    assert 'participant' in puml\n    assert 'Validate' in puml\n    assert 'Deploy' in puml\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T02:42"
       },
       {
         "n": 4,
@@ -2153,6 +2154,7 @@
     ],
     "skills_used": [
       "agents365-ai-drawio-skill",
+      "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
   }

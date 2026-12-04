@@ -100,8 +100,9 @@
     "helped": 0
   },
   "e0b90c87f4": {
-    "uses": 2,
-    "helped": 2
+    "uses": 3,
+    "helped": 3,
+    "promoted": "rule"
   },
   "9aeb184421": {
     "uses": 1,
@@ -326,11 +327,15 @@
     "helped": 0
   },
   "94448409a2": {
-    "uses": 1,
-    "helped": 0
+    "uses": 2,
+    "helped": 1
   },
   "9de99f40b2": {
     "uses": 1,
     "helped": 0
+  },
+  "a4c39e9f5d": {
+    "uses": 1,
+    "helped": 1
   }
 }
