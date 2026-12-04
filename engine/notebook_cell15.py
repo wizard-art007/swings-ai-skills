@@ -180,7 +180,8 @@ jobs:
 
 TESTS_WORKFLOW = '''name: Swings AI tests
 on:
-  push:
+  push:                           # main only: a PR branch's push started a duplicate run that the PR's run cancelled
+    branches: [main]
     paths: ["engine/swings_core.py", "engine/run_autopilot.py", "engine/notebook_cell15.py", "tests/**", ".github/workflows/tests.yml"]
   pull_request:                   # Phase 6 F3: the required check on every pull request to main (no path filter, or it never reports)
     branches: [main]
@@ -299,6 +300,14 @@ def _gh(method, path, payload=None):
     except ValueError:
         return r.status_code, r.text
 
+def _export_pr_body(rec):
+    tests = rec.get("tests", {})
+    return ("Engine export from the Colab notebook (Swings_AI.ipynb).\n\n"
+            f"- Test gate before export: {'passed' if tests.get('ok') else 'NOT passed'} ({tests.get('note', 'no note')})\n"
+            f"- Engine fingerprint: {rec.get('engine_sha', '?')}\n\n"
+            "This pull request carries your own export, so GitHub will not take your approval on it: once the checks "
+            "pass, merge it with the admin bypass (pull requests only). Then run verify_identical() in Cell 15.")
+
 def _export_pull_request():
     """Push what Colab has (the export) to its own branch and open a pull request for you to merge; an export pull
     request that is still open is updated instead of opening another."""
@@ -309,18 +318,17 @@ def _export_pull_request():
         if code == 200 and data.get("state") == "open":
             r = git(_auth_args() + ["push", "origin", f"HEAD:refs/heads/{old['branch']}"], SKILLS_DIR)
             if r.returncode == 0:
-                return f"pull request #{old['number']} updated: {old.get('url')}"
+                # 5 Dec: the description was written only when the PR opened, so PR #1 kept the first sync's test note
+                c2, _ = _gh("PATCH", f"/repos/{_repo_full()}/pulls/{old['number']}", {"body": _export_pr_body(rec)})
+                note = "" if c2 == 200 else f" (description not refreshed: {c2})"
+                return f"pull request #{old['number']} updated: {old.get('url')}{note}"
     branch = EXPORT_PREFIX + datetime.datetime.now().strftime("%Y%m%d-%H%M")
     r = git(_auth_args() + ["push", "origin", f"HEAD:refs/heads/{branch}"], SKILLS_DIR)
     if r.returncode != 0:
         return f"branch push failed: {(r.stdout + r.stderr).strip()[-200:]}"
-    tests = rec.get("tests", {})
-    body = ("Engine export from the Colab notebook (Swings_AI.ipynb).\n\n"
-            f"- Test gate before export: {'passed' if tests.get('ok') else 'NOT passed'} ({tests.get('note', 'no note')})\n"
-            f"- Engine fingerprint: {rec.get('engine_sha', '?')}\n\n"
-            "Merge it to put the new engine live; then run verify_identical() in Cell 15.")
     code, pr = _gh("POST", f"/repos/{_repo_full()}/pulls",
-                   {"title": f"[engine] Colab export {branch[len(EXPORT_PREFIX):]}", "head": branch, "base": "main", "body": body})
+                   {"title": f"[engine] Colab export {branch[len(EXPORT_PREFIX):]}", "head": branch, "base": "main",
+                    "body": _export_pr_body(rec)})
     if code not in (200, 201):
         return f"branch {branch} pushed; pull request not opened ({code}: {str(pr)[:150]})"
     rec["pull_request"] = {"number": pr["number"], "branch": branch, "url": pr.get("html_url")}
