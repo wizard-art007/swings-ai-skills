@@ -1665,5 +1665,53 @@
     "published": "2026-12-04T10:30",
     "pushed": "2026-12-04T10:30",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-diff-to-c4-architecture-se"
+  },
+  "proj-agent-task-router-data-schema-synth": {
+    "title": "Agent Task Router & Data Schema Synthesizer",
+    "description": "Route incoming AI prompts to specialized agent handlers, synthesize database ERD schemas for domain entities, and validate agent payload contracts.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "deepset-ai-haystack",
+      "drawdb-io-drawdb",
+      "karatelabs-karate"
+    ],
+    "milestones": [
+      {
+        "name": "Task Prompt Routing",
+        "done": true
+      },
+      {
+        "name": "Agent Schema Generation",
+        "done": true
+      },
+      {
+        "name": "Agent Execution Contract Evaluator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T10:24",
+    "finished": "2026-12-04T10:34",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_extra_schema.py",
+      "tests/test_m1.py",
+      "tests/test_extra_evaluator.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/schema.py",
+      "src/app/router.py",
+      "src/app/evaluator.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/flaky_detector.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
+      "src/vendor/drawdb_io_drawdb/__init__.py",
+      "src/vendor/drawdb_io_drawdb/erd_generator.py"
+    ]
   }
 }

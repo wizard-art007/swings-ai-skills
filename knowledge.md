@@ -68,3 +68,4 @@
 - 2026-12-04: Project 'Pipeline Diff & Sequence Trace Auditor' finished: 4 milestones, 1 failed tries, built on agents365-ai-drawio-skill, plantuml-plantuml, the-pr-agent-pr-agent.
 - 2026-12-04: Project 'Release Pipeline Stage Token Budget & Flow Guard' finished: 2 milestones, 0 failed tries, built on juliusbrussee-caveman, mermaid-js-mermaid.
 - 2026-12-04: Project 'Pipeline Diff to C4 Architecture & Sequence Doc Kit' finished: 4 milestones, 0 failed tries, built on plantuml-plantuml, plantuml-stdlib-c4-plantuml, the-pr-agent-pr-agent.
+- 2026-12-04: Project 'Agent Task Router & Data Schema Synthesizer' finished: 3 milestones, 0 failed tries, built on deepset-ai-haystack, drawdb-io-drawdb, karatelabs-karate.
