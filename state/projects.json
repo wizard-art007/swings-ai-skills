@@ -2051,5 +2051,103 @@
       "mermaid-js-mermaid",
       "the-pr-agent-pr-agent"
     ]
+  },
+  {
+    "id": "76110343",
+    "slug": "proj-pipeline-diff-sequence-trace-audito",
+    "title": "Pipeline Diff & Sequence Trace Auditor",
+    "goal": "Automate the generation of deployment impact documentation by mapping code changes to process flows and visualizing the resulting execution sequences.",
+    "area": "diagrams",
+    "tools": [
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "module": "pr_agent_sim"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "module": "bpmn_generator"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "module": "sequence_generator"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Diff-to-Process Mapper",
+        "goal": "Parse a git diff and map changed files to a BPMN process description.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import map_diff_to_process\n\ndef test_map_diff_to_process():\n    diff = \"--- a/main.py\\n+++ b/main.py\\n@@ -1,3 +1,4 @@\\n def main():\\n+    print('hello')\\n     pass\"\n    result = map_diff_to_process(diff)\n    assert 'main.py' in result\n    assert 'process' in result.lower()\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "BPMN Generation",
+        "goal": "Generate valid BPMN 2.0 XML from the mapped process description.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import generate_bpmn_xml\n\ndef test_generate_bpmn_xml():\n    process_desc = \"Start -> Validate -> Deploy -> End\"\n    xml = generate_bpmn_xml(process_desc)\n    assert xml.startswith('<?xml')\n    assert 'bpmn:process' in xml\n    assert 'Validate' in xml\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 3,
+        "name": "Sequence Trace Generator",
+        "goal": "Generate a PlantUML sequence diagram representing the execution flow of the deployment steps.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import generate_sequence_trace\n\ndef test_generate_sequence_trace():\n    steps = [\"Validate\", \"Deploy\", \"Notify\"]\n    puml = generate_sequence_trace(steps)\n    assert puml.startswith('@startuml')\n    assert 'participant' in puml\n    assert 'Validate' in puml\n    assert 'Deploy' in puml\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 4,
+        "name": "Documentation Kit Builder",
+        "goal": "Combine diff parsing, BPMN generation, and sequence tracing into a single documentation kit output.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import build_doc_kit\n\ndef test_build_doc_kit():\n    diff = \"--- a/app.py\\n+++ b/app.py\\n@@ -1,2 +1,3 @@\\n+import os\"\n    kit = build_doc_kit(diff)\n    assert 'bpmn' in kit\n    assert 'sequence' in kit\n    assert 'app.py' in kit['bpmn']\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-04T02:42",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "bpmn_generator.py",
+        "sha256": "54a58aeb42e2bdd1"
+      },
+      {
+        "skill": "agents365-ai-drawio-skill",
+        "file": "diagram_helper.py",
+        "sha256": "29c4ff502e9c4e7f"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "class_diagram_generator.py",
+        "sha256": "9245c24bccd220a4"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "flake_hunter.py",
+        "sha256": "630c9f0c8e094492"
+      },
+      {
+        "skill": "plantuml-plantuml",
+        "file": "sequence_generator.py",
+        "sha256": "0021aa8a195b04a7"
+      },
+      {
+        "skill": "the-pr-agent-pr-agent",
+        "file": "pr_agent_sim.py",
+        "sha256": "1946977e04b08d21"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T02:42",
+        "from": "proposed",
+        "to": "active",
+        "why": "4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      }
+    ]
   }
 ]

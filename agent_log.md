@@ -1037,3 +1037,7 @@
 - 2026-12-04 02:40 — refresh: scouting GitHub (mission domains, learned scoring)
 - 2026-12-04 02:40 — scout: weights learned {'popularity': 21.0, 'activity': 17.0, 'health': 14.4, 'license': 8.0, 'fit': 18.3, 'usefulness': 15.4, 'language': 5.9}
 - 2026-12-04 02:40 — scout: searching GitHub across diagrams, ai_agents, qa_testing
+- 2026-12-04 02:41 — scout: {'added': [], 'archived': [], 'cutoff': 67.5, 'active': 30}
+- 2026-12-04 02:41 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 02:41 — project: proposal attempt 1 rejected (too similar to the recent project 'Flaky Test Architecture Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: proposed -> active (4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent'])
