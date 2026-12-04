@@ -50,3 +50,7 @@
   + # ===== Cell 45: Phase 6 F1 - clear the blockers: Groq retry, idle skills retired, projects steered off repeated themes =====
   + # The 4 Dec status check found: (1) Groq answered 27 of 70 calls on 3 Dec; the rest were 429s (mostly its per-minute
   ```
+
+## After the export
+
+- IDENTICAL
