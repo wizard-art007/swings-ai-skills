@@ -1120,3 +1120,5 @@
 - 2026-12-04 10:38 — project: proposal attempt 2 rejected (too similar to the recent project 'Architecture Spec to Code Alignment Blueprint' (similarity 0.44, limit 0.3); propose a different problem, not a variation)
 - 2026-12-04 10:38 — project: proposal rejected (too similar to the recent project 'Architecture Spec to Code Alignment Blueprint' (similarity 0.44, limit 0.3); propose a different problem, not a variation)
 - 2026-12-04 10:40 — project proj-ai-workflow-architecture-bpmn-bluep: proposed -> active (3 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'yizhiyanhua-ai-fireworks-tech-graph'])
+- 2026-12-04 10:42 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call
+- 2026-12-04 10:44 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

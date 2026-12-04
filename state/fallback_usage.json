@@ -63,12 +63,12 @@
     }
   },
   "2026-12-04": {
-    "calls": 30,
-    "ok": 14,
+    "calls": 32,
+    "ok": 16,
     "errors": 16,
     "by_purpose": {
       "project_plan": 7,
-      "milestone": 23
+      "milestone": 25
     }
   }
 }
