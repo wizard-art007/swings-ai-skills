@@ -148,4 +148,38 @@ text, verdict = sc.build_health_report()
 expect("## Notebook sync" in text and "IDENTICAL" in text and "Self-fix #3 in `_week_key()` has been kept for" in text
        and "Cell 36" in text and "engine/drift/" in text, "T7 the weekly report has a sync section and the fold decision")
 expect(text.index("## Notebook sync") < text.index("## Decisions waiting for you"), "T7 sections in order")
+
+# ---- 8 (Phase 6 F3b fix, 5 Dec): the export pull request (only when the Cell 15 under test has it) ----
+if "_export_pr_body" in ns:
+    calls = []
+    def fake_gh(method, path, payload=None):
+        calls.append((method, path, payload))
+        if method == "POST":
+            return 201, {"number": 7, "html_url": "https://example.invalid/pr/7"}
+        if method == "GET":
+            return 200, {"state": "open"}
+        return 200, {}
+    saved = {k: ns.get(k) for k in ("_gh", "_repo_full")}
+    ns["_gh"], ns["_repo_full"] = fake_gh, (lambda: "o/r")
+    try:
+        rec = json.loads(sc.EXPORT_RECORD.read_text()); rec.pop("pull_request", None)
+        rec["tests"] = {"ok": True, "note": "RESULT ALL PASS: 1 tests in 1 suites"}
+        sc.EXPORT_RECORD.write_text(json.dumps(rec))
+        r1 = ns["_export_pull_request"]()
+        post = [c for c in calls if c[0] == "POST"]
+        expect(r1.startswith("pull request #7 opened") and post and "1 tests in 1 suites" in post[0][2]["body"]
+               and "admin bypass" in post[0][2]["body"], f"T8 the first export opens a pull request with the gate note: {r1}")
+        rec = json.loads(sc.EXPORT_RECORD.read_text()); rec["tests"] = {"ok": True, "note": "RESULT ALL PASS: 2 tests in 2 suites"}
+        sc.EXPORT_RECORD.write_text(json.dumps(rec)); calls.clear()
+        r2 = ns["_export_pull_request"]()
+        patch = [c for c in calls if c[0] == "PATCH"]
+        expect(r2.startswith("pull request #7 updated") and patch and "2 tests in 2 suites" in patch[0][2]["body"]
+               and not [c for c in calls if c[0] == "POST"], f"T8 a later export updates the same PR and refreshes its description: {r2}")
+    finally:
+        ns.update(saved)
+tw = sc.TESTS_WORKFLOW if hasattr(sc, "TESTS_WORKFLOW") else ""
+if "_export_pr_body" in ns:
+    push = tw.split("pull_request:")[0]
+    expect("branches: [main]" in push, "T8 the tests workflow's push trigger is main only (no duplicate run on PR branches)")
+
 print("RESULT", "ALL PASS" if not FAILS else f"{len(FAILS)} FAILED")
