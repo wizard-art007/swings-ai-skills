@@ -1562,6 +1562,10 @@
       "src/vendor/plantuml_plantuml/flake_hunter.py",
       "src/vendor/plantuml_plantuml/class_diagram_generator.py",
       "src/vendor/plantuml_plantuml/sequence_generator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-pipeline-diff-sequence-trace-audito",
+    "published": "2026-12-04T04:38",
+    "pushed": "2026-12-04T04:38",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-diff-sequence-trace-audito"
   }
 }
