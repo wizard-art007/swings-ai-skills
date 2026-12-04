@@ -100,13 +100,13 @@
     "helped": 0
   },
   "e0b90c87f4": {
-    "uses": 3,
-    "helped": 3,
+    "uses": 4,
+    "helped": 4,
     "promoted": "rule"
   },
   "9aeb184421": {
-    "uses": 1,
-    "helped": 1
+    "uses": 2,
+    "helped": 2
   },
   "2f642b9826": {
     "uses": 8,
@@ -327,7 +327,7 @@
     "helped": 0
   },
   "94448409a2": {
-    "uses": 2,
+    "uses": 3,
     "helped": 1
   },
   "9de99f40b2": {
@@ -335,7 +335,15 @@
     "helped": 0
   },
   "a4c39e9f5d": {
+    "uses": 2,
+    "helped": 1
+  },
+  "daf28f246f": {
     "uses": 1,
     "helped": 1
+  },
+  "75eacb24f7": {
+    "uses": 1,
+    "helped": 0
   }
 }
