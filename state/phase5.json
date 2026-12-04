@@ -645,6 +645,11 @@
       "ts": "2026-12-04T07:45",
       "kind": "same skills",
       "why": "the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills"
+    },
+    {
+      "ts": "2026-12-04T10:22",
+      "kind": "similar",
+      "why": "too similar to the recent project 'Agent Trace Sequence & Token Auditor' (similarity 0.34, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
@@ -659,7 +664,7 @@
       "lite": 43
     },
     "2026-12-04": {
-      "strong": 0,
+      "strong": 2,
       "fallback": 9,
       "lite": 16
     }
