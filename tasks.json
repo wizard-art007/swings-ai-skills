@@ -2184,10 +2184,25 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-diff-to-c4-architecture-se milestone 1: M1: Diff to Architecture Spec",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T07:45",
     "project": "de595494",
     "milestone": 1,
+    "objective": "O4",
+    "value": 1557.4,
+    "finished": "2026-12-04T07:46",
+    "minutes": 0.62,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "the-pr-agent-pr-agent",
+    "goal": "proj-pipeline-diff-to-c4-architecture-se milestone 2: M2: C4 Diagram Generation",
+    "status": "todo",
+    "queued": "2026-12-04T07:46",
+    "project": "de595494",
+    "milestone": 2,
     "objective": "O4"
   }
 ]

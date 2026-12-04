@@ -43,8 +43,8 @@
     "helped": 1
   },
   "0466b62e28": {
-    "uses": 5,
-    "helped": 3
+    "uses": 6,
+    "helped": 4
   },
   "539a6209c6": {
     "uses": 7,
@@ -199,8 +199,8 @@
     "helped": 1
   },
   "2f6d30c7ca": {
-    "uses": 2,
-    "helped": 2
+    "uses": 3,
+    "helped": 3
   },
   "e7ac96be6d": {
     "uses": 1,
@@ -357,5 +357,9 @@
   "db68117bd2": {
     "uses": 1,
     "helped": 0
+  },
+  "174b4f943c": {
+    "uses": 1,
+    "helped": 1
   }
 }

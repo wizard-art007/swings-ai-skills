@@ -32,8 +32,8 @@
     "success": 18
   },
   "plantuml-stdlib-c4-plantuml": {
-    "used": 2,
-    "success": 2
+    "used": 3,
+    "success": 3
   },
   "mermaid-js-mermaid": {
     "used": 5,
@@ -48,8 +48,8 @@
     "success": 14
   },
   "the-pr-agent-pr-agent": {
-    "used": 21,
-    "success": 21
+    "used": 22,
+    "success": 22
   },
   "ahmedkhaleel2004-gitdiagram": {
     "used": 1,
