@@ -1083,3 +1083,6 @@
 - 2026-12-04 07:45 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
 - 2026-12-04 07:45 — project: proposal attempt 1 rejected (the skill set ['karatelabs-karate', 'the-pr-agent-pr-agent'] was already used by 2 projects in the last 14 days; combine different skills)
 - 2026-12-04 07:45 — project proj-pipeline-diff-to-c4-architecture-se: proposed -> active (4 milestones; tools from ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 07:45 — plan: objective O4 met (publish_failures_7d = 0, target 0.0)
+- 2026-12-04 07:45 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 07:46 — project proj-pipeline-diff-to-c4-architecture-se: dropped the LLM's write to tests/test_m1.py (only src/app and extra tests may change)

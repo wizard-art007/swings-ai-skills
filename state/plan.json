@@ -84,7 +84,7 @@
         },
         {
           "ts": "2026-12-04T02:42",
-          "value": 27
+          "value": 29
         }
       ],
       "met_at": "2026-12-02T02:35"
@@ -97,7 +97,7 @@
       "target": 0.0,
       "why": "Fulfills O4 by resolving the publisher loops, repo creation limits, and deployment pipeline errors currently tracked in open needs.",
       "baseline": 4,
-      "status": "active",
+      "status": "met",
       "progress": [
         {
           "ts": "2026-12-01T02:14",
@@ -113,9 +113,10 @@
         },
         {
           "ts": "2026-12-04T02:42",
-          "value": 1
+          "value": 0
         }
-      ]
+      ],
+      "met_at": "2026-12-04T07:45"
     }
   ]
 }
