@@ -2477,8 +2477,9 @@
         "name": "Multi-View Diagram Visualizers",
         "goal": "Generate BPMN XML, sequence diagram source, and Mermaid architecture diagrams from workflow specs.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.workflow_parser import parse_workflow\nfrom app.visualizer import generate_bpmn_view, generate_sequence_view, generate_architecture_mermaid\n\ndef test_generate_visual_representations():\n    data = {\n        \"name\": \"CustomerSupportAgent\",\n        \"pattern\": \"router\",\n        \"steps\": [\n            \"User submits inquiry\",\n            \"Classifier routes inquiry\",\n            \"Specialist generates response\",\n            \"User receives answer\"\n        ],\n        \"actors\": [\"User\", \"Classifier\", \"Specialist\"],\n        \"interactions\": [\n            (\"User\", \"Classifier\", \"Submit inquiry\"),\n            (\"Classifier\", \"Specialist\", \"Route ticket\"),\n            (\"Specialist\", \"User\", \"Deliver answer\")\n        ]\n    }\n    spec = parse_workflow(data)\n    bpmn_xml = generate_bpmn_view(spec)\n    assert \"<bpmn\" in bpmn_xml.lower() or \"definitions\" in bpmn_xml.lower()\n\n    seq_puml = generate_sequence_view(spec)\n    assert \"@startuml\" in seq_puml\n    assert \"Classifier\" in seq_puml\n    assert \"@enduml\" in seq_puml\n\n    mermaid_flow = generate_architecture_mermaid(spec)\n    assert \"graph\" in mermaid_flow.lower() or \"flowchart\" in mermaid_flow.lower()",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:46"
       },
       {
         "n": 3,
@@ -2533,6 +2534,8 @@
       }
     ],
     "skills_used": [
+      "agents365-ai-drawio-skill",
+      "plantuml-plantuml",
       "yizhiyanhua-ai-fireworks-tech-graph"
     ]
   }

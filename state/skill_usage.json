@@ -1,7 +1,7 @@
 {
   "yizhiyanhua-ai-fireworks-tech-graph": {
-    "used": 11,
-    "success": 7
+    "used": 12,
+    "success": 8
   },
   "deepset-ai-haystack": {
     "used": 13,
@@ -12,8 +12,8 @@
     "success": 12
   },
   "agents365-ai-drawio-skill": {
-    "used": 11,
-    "success": 11
+    "used": 12,
+    "success": 12
   },
   "drawdb-io-drawdb": {
     "used": 5,
@@ -28,8 +28,8 @@
     "success": 14
   },
   "plantuml-plantuml": {
-    "used": 20,
-    "success": 20
+    "used": 21,
+    "success": 21
   },
   "plantuml-stdlib-c4-plantuml": {
     "used": 6,

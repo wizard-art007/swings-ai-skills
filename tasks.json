@@ -2304,10 +2304,25 @@
     "kind": "milestone",
     "skill": "yizhiyanhua-ai-fireworks-tech-graph",
     "goal": "proj-ai-workflow-architecture-bpmn-bluep milestone 2: Multi-View Diagram Visualizers",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T10:45",
     "project": "0a948a87",
     "milestone": 2,
+    "objective": null,
+    "value": 1529.375,
+    "finished": "2026-12-04T10:46",
+    "minutes": 1.1,
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+    "goal": "proj-ai-workflow-architecture-bpmn-bluep milestone 3: Blueprint Bundle Exporter and Kroki Linker",
+    "status": "todo",
+    "queued": "2026-12-04T10:46",
+    "project": "0a948a87",
+    "milestone": 3,
     "objective": null
   }
 ]
