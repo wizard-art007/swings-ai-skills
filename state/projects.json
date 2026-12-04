@@ -2105,11 +2105,12 @@
         "name": "Documentation Kit Builder",
         "goal": "Combine diff parsing, BPMN generation, and sequence tracing into a single documentation kit output.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_mapper import build_doc_kit\n\ndef test_build_doc_kit():\n    diff = \"--- a/app.py\\n+++ b/app.py\\n@@ -1,2 +1,3 @@\\n+import os\"\n    kit = build_doc_kit(diff)\n    assert 'bpmn' in kit\n    assert 'sequence' in kit\n    assert 'app.py' in kit['bpmn']\n",
-        "status": "todo",
-        "tries": 1
+        "status": "done",
+        "tries": 1,
+        "done_at": "2026-12-04T04:38"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-04T02:42",
     "objective": null,
     "vendored": [
@@ -2150,6 +2151,12 @@
         "from": "proposed",
         "to": "active",
         "why": "4 milestones; tools from ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-04T04:38",
+        "from": "active",
+        "to": "finished",
+        "why": "all 4 milestones pass; skills used ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
@@ -2189,11 +2196,12 @@
         "name": "Generate pipeline flow diagram",
         "goal": "Convert stage descriptions into Mermaid diagrams for deployment flows.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_budget import generate_pipeline_flow\n\ndef test_generate_pipeline_flow():\n    mermaid_code = generate_pipeline_flow('Build stage -> Test stage -> Deploy stage')\n    assert isinstance(mermaid_code, str)\n    assert 'graph' in mermaid_code.lower() or 'sequenceDiagram' in mermaid_code or 'flowchart' in mermaid_code.lower()\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T04:38"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-04T04:37",
     "objective": null,
     "vendored": [
@@ -2214,10 +2222,17 @@
         "from": "proposed",
         "to": "active",
         "why": "2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid']"
+      },
+      {
+        "ts": "2026-12-04T04:38",
+        "from": "active",
+        "to": "finished",
+        "why": "all 2 milestones pass; skills used ['juliusbrussee-caveman', 'mermaid-js-mermaid']"
       }
     ],
     "skills_used": [
-      "juliusbrussee-caveman"
+      "juliusbrussee-caveman",
+      "mermaid-js-mermaid"
     ]
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-04T02:42:49",
-  "run": "20261204-024019-actions",
+  "ts": "2026-12-04T04:38:49",
+  "run": "20261204-043745-actions",
   "gemini": {
     "pacific_day": "2026-12-03",
     "models": {
@@ -45,8 +45,8 @@
         "used_up": false
       },
       "gemini-3.5-flash-lite": {
-        "calls": 70,
-        "ok": 68,
+        "calls": 80,
+        "ok": 78,
         "quota_429": 0,
         "minute_429": 0,
         "overload": 2,
@@ -88,7 +88,7 @@
       }
     },
     "cap_in_use": 300,
-    "calls_today": 15,
+    "calls_today": 27,
     "quota_known_for_all": false,
     "learned_total": null,
     "overloads_today": 0,
@@ -97,12 +97,12 @@
   "github": {
     "personal": {
       "core": {
-        "calls": 15,
-        "writes": 2,
+        "calls": 14,
+        "writes": 0,
         "limit": 5000,
-        "remaining": 4991,
-        "min_remaining": 4991,
-        "reset_in_min": 57.5
+        "remaining": 4987,
+        "min_remaining": 4987,
+        "reset_in_min": 58.9
       },
       "search": {
         "calls": 0,
@@ -114,27 +114,27 @@
       }
     },
     "actions": {
-      "search": {
-        "calls": 16,
-        "writes": 0,
-        "limit": 30,
-        "remaining": 29,
-        "min_remaining": 15,
-        "reset_in_min": 0.5
-      },
       "core": {
-        "calls": 188,
+        "calls": 2,
         "writes": 0,
         "limit": 5000,
-        "remaining": 4813,
-        "min_remaining": 4813,
-        "reset_in_min": 58.3
+        "remaining": 4998,
+        "min_remaining": 4998,
+        "reset_in_min": 58.6
+      },
+      "search": {
+        "calls": 0,
+        "writes": 0,
+        "limit": 30,
+        "remaining": 30,
+        "min_remaining": 30,
+        "reset_in_min": 1.0
       }
     }
   },
-  "writes_last_hour": 2,
+  "writes_last_hour": 0,
   "runtime": {
-    "minutes": 2.5,
+    "minutes": 1.1,
     "budget": 30.0,
     "near_budget": false
   },
@@ -144,7 +144,7 @@
     "graduated_today": 1
   },
   "sizes": {
-    "skills_git_mb": 2.03,
+    "skills_git_mb": 1.9,
     "big_files": [],
     "daily": {
       "checked": "2026-12-04",
@@ -154,7 +154,7 @@
       "logs_mb": 0.5
     }
   },
-  "queue_todo": 1,
+  "queue_todo": 0,
   "slowdowns": [],
   "hits": [],
   "meter_errors": 0
