@@ -2,6 +2,8 @@ name: Swings AI tests
 on:
   push:
     paths: ["engine/swings_core.py", "engine/run_autopilot.py", "engine/notebook_cell15.py", "tests/**", ".github/workflows/tests.yml"]
+  pull_request:                   # Phase 6 F3: the required check on every pull request to main (no path filter, or it never reports)
+    branches: [main]
   schedule:
     - cron: "41 4 * * *"          # daily: also covers self-fixes the autopilot commits (its pushes trigger no workflow)
   workflow_dispatch:
@@ -14,7 +16,9 @@ jobs:
   tests:
     # fix D: the Colab sync pushes tests/ minutes before the engine export; testing that push would run new tests
     # against the old engine (a false red). The export commit that follows runs every test on the new engine.
-    if: github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'colab changes') || startsWith(github.event.head_commit.message, 'sync:'))
+    # Phase 6 F3: an export that reaches GitHub in the same push as a "sync:" merge is still tested (4 Dec: the F2
+    # export was skipped that way), so any push holding an "export engine" commit runs.
+    if: github.event_name != 'push' || contains(join(github.event.commits.*.message, ' | '), 'export engine') || !(startsWith(github.event.head_commit.message, 'colab changes') || startsWith(github.event.head_commit.message, 'sync:'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

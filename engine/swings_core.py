@@ -8825,3 +8825,498 @@ TOOLS.register("data_status", data_status, "Where the run data lives (private lo
 READ_ONLY_TOOLS |= {"data_status"}
 HEAL_PROTECTED |= {"data_in", "data_out", "pull_data", "ensure_data_ignored", "_log_repo_sync", "start_run_log", "save_agent",
                    "load_agents", "_replace"}
+
+# ===== Cell 47: Phase 6 F3 - code reaches main only through a pull request the owner merges =====
+# Phase 6 opens the network (F4) and moves the safety line to the merge: the system may run anything, but it never
+# writes to main. Every code change of a run goes to a topic branch (swings/<kind>/<name>) and a pull request; the
+# owner reviews and merges. GitHub enforces it with a ruleset on main (PR + the owner's approval + the tests check),
+# and the bot identity (a GitHub App) has no admin rights. This cell is the engine side; it is active only when the
+# workflow gives it the App's token (SWINGS_BOT_TOKEN). Without that token nothing changes.
+BOT_TOKEN_ENV = "SWINGS_BOT_TOKEN"
+PR_PREFIX = "swings/"
+PR_MAX_OPEN = 5                         # open swings pull requests; while 5 are open no new code work starts
+PR_STATE_FILE = STATE_DIR / "pr_state.json"
+PR_LABEL = "swings-bot"
+CODE_TASK_KINDS = ("write_tool", "fix_tool", "improve_doc")
+ENGINE_TOPIC_DIRS = ("engine", ".github", "tests")
+_PR = {"run": None, "base": None, "open": [], "merged_in": [], "skipped": [], "paused": False, "repo": None}
+
+class MergeRefused(RuntimeError):
+    """The engine never merges a pull request; only the owner does."""
+
+# ---------------------------------------------------------------- identity and API
+def pr_flow_on():
+    return bool(os.environ.get(BOT_TOKEN_ENV)) and not IN_COLAB and (SKILLS_DIR / ".git").exists()
+
+if "_gh_token_before_f3" not in globals():
+    _gh_token_before_f3 = GitHubPlugin._token
+def _gh_token_f3(self):
+    """The App's token first: with it the system acts as the bot, never as the owner."""
+    return os.environ.get(BOT_TOKEN_ENV) or _gh_token_before_f3(self)
+GitHubPlugin._token = _gh_token_f3
+
+if "_gh_whoami_before_f3" not in globals():
+    _gh_whoami_before_f3 = GitHubPlugin.whoami
+def _gh_whoami_f3(self):
+    """An App token cannot ask GitHub 'who am I'; the owner comes from the workflow instead."""
+    if os.environ.get(BOT_TOKEN_ENV):
+        owner = os.environ.get("SWINGS_OWNER") or os.environ.get("GITHUB_REPOSITORY_OWNER")
+        if owner:
+            return owner
+    return _gh_whoami_before_f3(self)
+GitHubPlugin.whoami = _gh_whoami_f3
+
+def skills_repo():
+    """'owner/name' of the skills repo: from the workflow, else from the git remote."""
+    if _PR.get("repo"):
+        return _PR["repo"]
+    full = os.environ.get("GITHUB_REPOSITORY", "")
+    if not full:
+        url = git(["remote", "get-url", "origin"], SKILLS_DIR).stdout.strip()
+        m = re.search(r"github\.com[:/]([^/]+/[^/.]+)", url)
+        full = m.group(1) if m else ""
+    _PR["repo"] = full
+    return full
+
+def _gh_api(method, path, payload=None):
+    """One GitHub API call as the bot; returns (status, json or text). Merge endpoints are refused outright."""
+    if re.search(r"/pulls/\d+/merge\b|/merges\b", path):
+        raise MergeRefused(f"the engine never merges ({method} {path}); only the owner does")
+    url = path if path.startswith("http") else f"{GITHUB.api}{path}"
+    r = requests.request(method, url, headers=GITHUB._h(), json=payload, timeout=30)
+    try:
+        return r.status_code, r.json()
+    except ValueError:
+        return r.status_code, r.text
+
+def _bot_git(args, cwd=None):
+    return git(_gh_auth() + list(args), cwd or SKILLS_DIR)
+
+def _pr_state():
+    st = _jload(PR_STATE_FILE, {})
+    st.setdefault("topics", {}); st.setdefault("seen", []); st.setdefault("events", [])
+    return st
+
+def _pr_event(st, kind, topic, note=""):
+    st["events"] = (st["events"] + [{"ts": _now_min(), "kind": kind, "topic": topic, "note": note[:300]}])[-200:]
+
+# ---------------------------------------------------------------- topics
+def _is_data(path):
+    return any(path == p or path.startswith(p + "/") for p in globals().get("DATA_PATHS", ()))
+
+def topic_of(path, day=None):
+    """Which pull request a changed path belongs to."""
+    p = path.split("/")
+    day = day or datetime.date.today().isoformat()
+    if p[0] in ENGINE_TOPIC_DIRS or path == ".gitignore":
+        return f"engine/{day}"
+    if p[0] == "experiments" and len(p) > 1:
+        return f"project/{p[1]}"
+    if p[0] == "agents" and len(p) > 1:
+        return f"agent/{Path(p[1]).stem}"
+    if path in ("registry.json", "archive.json"):
+        return "skill/registry"
+    if path == "CHARTER.md":
+        return "charter"
+    if len(p) > 1 and ((SKILLS_DIR / p[0] / "SKILL.md").exists() or p[0] in _jload(REGISTRY_FILE, {})
+                       or p[0] in _jload(ARCHIVE_FILE, {})):
+        return f"skill/{p[0]}"
+    return "misc"
+
+def _title_flags(files):
+    flags = [f for f, pre in (("[engine]", "engine/"), ("[workflow]", ".github/"), ("[tests]", "tests/")) if any(x.startswith(pre) for x in files)]
+    return (" " + " ".join(flags)) if flags else ""
+
+def _changes_since(base):
+    """[(status, path)] of code paths changed between base and HEAD (data paths never count)."""
+    out = []
+    for line in git(["diff", "--name-status", "--no-renames", base, "HEAD"], SKILLS_DIR).stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and not _is_data(parts[1]):
+            out.append((parts[0][0], parts[1]))
+    return out
+
+# ---------------------------------------------------------------- pull requests
+def open_swing_prs():
+    code, data = _gh_api("GET", f"/repos/{skills_repo()}/pulls?state=open&per_page=100")
+    if code != 200 or not isinstance(data, list):
+        raise RuntimeError(f"could not list pull requests: {code}")
+    return [p for p in data if str(p.get("head", {}).get("ref", "")).startswith(PR_PREFIX)]
+
+def _owner_login():
+    return skills_repo().split("/")[0]
+
+def _pr_body(topic, files, notes):
+    lines = [f"Opened by Swings AI for topic `{topic}`. **The engine never merges; review and merge it yourself.**", "",
+             "## What changed", ""]
+    lines += [f"- {n}" for n in notes[:15]] or ["- (no commit messages)"]
+    lines += ["", f"## Files ({len(files)})", ""] + [f"- `{f}`" for f in files[:60]]
+    if len(files) > 60:
+        lines.append(f"- ... and {len(files) - 60} more")
+    hosts = sorted(globals().get("_NET_HOSTS", {}).get(topic, []))
+    lines += ["", "## Checks", "", "- The `tests` workflow runs on this pull request and must pass before it can merge.",
+              f"- New outbound hosts used: {', '.join(hosts) if hosts else 'none recorded'}"]
+    return "\n".join(lines)
+
+def _notes_for(base, files):
+    msgs = git(["log", "--format=%s", f"{base}..HEAD", "--", *files], SKILLS_DIR).stdout.splitlines()
+    return list(dict.fromkeys(m for m in msgs if m and not m.startswith(("baseline", "Merge "))))
+
+def _push_topic(topic, files, base):
+    """Build the topic branch in a throw-away worktree: its tip (or main) + main + this run's version of its files."""
+    branch = PR_PREFIX + topic
+    remote = f"origin/{branch}"
+    exists = git(["rev-parse", "--verify", "-q", remote], SKILLS_DIR).returncode == 0
+    wt = Path(tempfile.mkdtemp(prefix="swings-pr-"))
+    try:
+        r = git(["worktree", "add", "-q", "--detach", str(wt), remote if exists else base], SKILLS_DIR)
+        if r.returncode != 0:
+            raise RuntimeError(f"worktree for {branch}: {r.stderr[-200:]}")
+        ident = ["-c", "user.name=Swings AI", "-c", "user.email=swings-ai@users.noreply.github.com"]
+        if exists and git(ident + ["merge", "-q", "--no-edit", base], wt).returncode != 0:
+            git(["merge", "--abort"], wt)
+            return "conflict"
+        for f in files:
+            src, dst = SKILLS_DIR / f, wt / f
+            if src.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+            elif dst.exists():
+                dst.unlink()
+        git(["add", "-A", "--", *files], wt)
+        if git(["diff", "--cached", "--quiet"], wt).returncode == 0:
+            return "unchanged"
+        git(ident + ["commit", "-q", "-m", f"swings: {topic} (run {_RUN.get('id')})"], wt)
+        r = _bot_git(["push", "-q", "origin", f"HEAD:refs/heads/{branch}"], wt)
+        if r.returncode != 0:
+            raise RuntimeError(f"push {branch}: {_redact(r.stderr)[-200:]}")
+        return "pushed"
+    finally:
+        git(["worktree", "remove", "--force", str(wt)], SKILLS_DIR)
+        shutil.rmtree(wt, ignore_errors=True)
+
+def _open_pr(topic, files, notes):
+    title = f"[swings] {topic}{_title_flags(files)}"[:120]
+    code, data = _gh_api("POST", f"/repos/{skills_repo()}/pulls",
+                         {"title": title, "head": PR_PREFIX + topic, "base": "main", "body": _pr_body(topic, files, notes),
+                          "maintainer_can_modify": True})
+    if code not in (200, 201):
+        raise RuntimeError(f"open pull request for {topic}: {code} {str(data)[:200]}")
+    _gh_api("POST", f"/repos/{skills_repo()}/issues/{data['number']}/labels", {"labels": [PR_LABEL]})
+    return data["number"]
+
+def _close_pr(number, why):
+    _gh_api("POST", f"/repos/{skills_repo()}/issues/{number}/comments", {"body": f"Swings AI: {why}"})
+    _gh_api("PATCH", f"/repos/{skills_repo()}/pulls/{number}", {"state": "closed"})
+
+def _delete_branch(topic):
+    _gh_api("DELETE", f"/repos/{skills_repo()}/git/refs/heads/{PR_PREFIX}{topic}")
+
+# ---------------------------------------------------------------- run start: outcomes, feedback, open work
+def _record_outcomes(st):
+    """Merged -> done; closed without merge -> rejected, with the owner's last word as a lesson."""
+    for topic, t in st["topics"].items():
+        if t.get("status") != "open" or not t.get("number"):
+            continue
+        code, pr = _gh_api("GET", f"/repos/{skills_repo()}/pulls/{t['number']}")
+        if code != 200 or pr.get("state") != "closed":
+            continue
+        if pr.get("merged_at"):
+            t.update(status="merged", closed=_now_min())
+            _pr_event(st, "merged", topic)
+            log(f"pull request #{t['number']} ({topic}) was merged by the owner")
+        else:
+            why = t.get("last_owner_comment") or "closed without a comment"
+            t.update(status="rejected", closed=_now_min(), reason=why[:300])
+            _pr_event(st, "rejected", topic, why)
+            _delete_branch(topic)
+            try:
+                _save_experience({"kind": "pr_rejected", "goal": f"pull request for {topic}", "outcome": "failed",
+                                  "lesson": f"The owner closed the pull request for {topic} without merging: {why[:200]}",
+                                  "run": _RUN.get("id"), "ts": _now_min()})
+            except Exception as e:
+                syslog("warn", "prs", f"lesson not saved: {type(e).__name__}: {e}")
+            if topic.startswith("project/"):
+                ps = load_projects()
+                for p in ps:
+                    if p.get("slug") == topic.split("/", 1)[1] and p.get("status") in ("active", "proposed"):
+                        p["status"] = "dropped"; p["dropped_reason"] = "the owner closed its pull request"
+                _jsave(PROJECTS_FILE, ps)
+            log(f"pull request #{t['number']} ({topic}) was closed without merging: {why[:120]}")
+
+def _read_owner_feedback(st):
+    """New comments and reviews by the owner on open swings pull requests become needs on that topic.
+    Comments by anyone else are never instructions."""
+    owner, n_new = _owner_login().lower(), 0
+    for topic, t in st["topics"].items():
+        if t.get("status") != "open" or not t.get("number"):
+            continue
+        items = []
+        for path in (f"/repos/{skills_repo()}/issues/{t['number']}/comments", f"/repos/{skills_repo()}/pulls/{t['number']}/reviews"):
+            code, data = _gh_api("GET", path)
+            items += data if code == 200 and isinstance(data, list) else []
+        for c in items:
+            cid = f"{t['number']}:{c.get('id')}"
+            body = (c.get("body") or "").strip()
+            if cid in st["seen"]:
+                continue
+            st["seen"] = (st["seen"] + [cid])[-2000:]
+            if str((c.get("user") or {}).get("login", "")).lower() != owner:
+                continue                                       # not the owner: ignored
+            if not body and c.get("state") != "CHANGES_REQUESTED":
+                continue
+            t["last_owner_comment"] = body[:500] or c.get("state", "")
+            needs = _jload(NEEDS_FILE, [])
+            needs.append({"id": uuid.uuid4().hex[:8], "need": f"Owner's review on PR #{t['number']} ({topic}): {body[:240]}",
+                          "domain": "", "type": "review", "status": "open", "ts": _now_min(), "from_pr": t["number"],
+                          "topic": topic, "skill": topic.split("/", 1)[1] if topic.startswith("skill/") else None,
+                          "evidence": [body[:300]]})
+            _jsave(NEEDS_FILE, needs)
+            _pr_event(st, "feedback", topic, body)
+            n_new += 1
+    return n_new
+
+def pr_sync_start():
+    """Run start: record what the owner did, read their feedback, and build on the run's own open work."""
+    _PR.update(run=_RUN.get("id"), base=None, open=[], merged_in=[], skipped=[], paused=False)
+    if not pr_flow_on():
+        return "pull-request flow off (no bot token)"
+    _bot_git(["fetch", "-q", "--prune", "origin", "main", f"+refs/heads/{PR_PREFIX}*:refs/remotes/origin/{PR_PREFIX}*"])
+    base = git(["rev-parse", "origin/main"], SKILLS_DIR).stdout.strip()
+    _PR["base"] = base
+    st = _pr_state()
+    _record_outcomes(st)
+    fb = _read_owner_feedback(st)
+    prs = open_swing_prs()
+    _PR["open"] = [{"number": p["number"], "topic": p["head"]["ref"][len(PR_PREFIX):]} for p in prs]
+    for p in _PR["open"]:
+        st["topics"].setdefault(p["topic"], {}).update(status="open", number=p["number"])
+    branches = [b.strip()[len("origin/" + PR_PREFIX):] for b in
+                git(["branch", "-r", "--list", f"origin/{PR_PREFIX}*"], SKILLS_DIR).stdout.splitlines() if b.strip()]
+    ident = ["-c", "user.name=Swings AI", "-c", "user.email=swings-ai@users.noreply.github.com"]
+    for topic in sorted(branches):
+        if topic.startswith("engine/"):
+            _PR["skipped"].append(topic)              # unreviewed engine changes never run
+            continue
+        r = git(ident + ["merge", "-q", "--no-edit", "-m", f"build on open work: {topic}", f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR)
+        if r.returncode == 0:
+            _PR["merged_in"].append(topic)
+            continue
+        git(["merge", "--abort"], SKILLS_DIR)
+        num = st["topics"].get(topic, {}).get("number")
+        if num:
+            _close_pr(num, "this branch no longer merges cleanly with main; the work will be redone from main")
+        _delete_branch(topic)
+        st["topics"].setdefault(topic, {}).update(status="conflict", closed=_now_min())
+        _pr_event(st, "conflict", topic)
+    _PR["paused"] = len(_PR["open"]) >= PR_MAX_OPEN
+    _jsave(PR_STATE_FILE, st)
+    msg = (f"{len(_PR['open'])} open pull request(s); built on {len(_PR['merged_in'])} open branch(es); "
+           f"{fb} new owner comment(s)" + ("; new code work paused (queue full)" if _PR["paused"] else ""))
+    log(f"prs: {msg}")
+    return msg
+
+# ---------------------------------------------------------------- run end: branches and pull requests
+def pr_sync_end():
+    """Run end: every code change since the run's base goes to its topic branch; pull requests are opened while
+    fewer than PR_MAX_OPEN are open (the rest wait as branches). Nothing is pushed to main."""
+    if not pr_flow_on() or not _PR.get("base") or _PR.get("run") != _RUN.get("id"):
+        return "pull-request flow off"
+    commit_skills("autopilot: last changes of the run")
+    changes = _changes_since(_PR["base"])
+    by_topic = {}
+    for _status, path in changes:
+        by_topic.setdefault(topic_of(path), []).append(path)
+    st = _pr_state()
+    open_now = {p["head"]["ref"][len(PR_PREFIX):]: p["number"] for p in open_swing_prs()}
+    pushed, opened, waiting = [], [], []
+    for topic, files in sorted(by_topic.items()):
+        try:
+            r = _push_topic(topic, sorted(files), _PR["base"])
+        except Exception as e:
+            syslog("error", "prs", f"{topic}: {type(e).__name__}: {e}")
+            continue
+        if r == "conflict":
+            if topic in open_now:
+                _close_pr(open_now.pop(topic), "this branch no longer merges cleanly with main; the work will be redone from main")
+            _delete_branch(topic)
+            st["topics"].setdefault(topic, {}).update(status="conflict", closed=_now_min())
+            continue
+        t = st["topics"].setdefault(topic, {})
+        t.update(updated=_now_min(), files=len(files))
+        if r == "pushed":
+            pushed.append(topic)
+        if topic in open_now:
+            if r == "pushed":
+                _gh_api("POST", f"/repos/{skills_repo()}/issues/{open_now[topic]}/comments",
+                        {"body": f"Swings AI run {_RUN.get('id')} updated this pull request: " + "; ".join(_notes_for(_PR['base'], files)[:5])})
+            t.update(status="open", number=open_now[topic])
+        elif len(open_now) < PR_MAX_OPEN:
+            num = _open_pr(topic, sorted(files), _notes_for(_PR["base"], files))
+            open_now[topic] = num
+            t.update(status="open", number=num, opened=_now_min())
+            _pr_event(st, "opened", topic)
+            opened.append(f"#{num} {topic}")
+        else:
+            t.update(status="waiting")
+            waiting.append(topic)
+    # branches pushed earlier that wait for a free slot
+    for topic, t in sorted(st["topics"].items()):
+        if t.get("status") == "waiting" and topic not in open_now and topic not in waiting and len(open_now) < PR_MAX_OPEN:
+            files = sorted(git(["diff", "--name-only", _PR["base"], f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR).stdout.split())
+            num = _open_pr(topic, files, [f"work kept on {PR_PREFIX}{topic} while the queue was full"])
+            open_now[topic] = num
+            t.update(status="open", number=num, opened=_now_min())
+            opened.append(f"#{num} {topic}")
+    _jsave(PR_STATE_FILE, st)
+    msg = f"{len(pushed)} branch(es) updated; opened {', '.join(opened) or 'none'}; waiting for a slot: {', '.join(waiting) or 'none'}"
+    log(f"prs: {msg}")
+    return msg
+
+# ---------------------------------------------------------------- pause while the queue is full
+def code_work_paused():
+    return bool(_PR.get("paused")) and _PR.get("run") == _RUN.get("id")
+
+if "_propose_project_before_f3" not in globals():
+    _propose_project_before_f3 = propose_project
+def propose_project(force=False):
+    if code_work_paused() and not force:
+        return f"proposal limit: {PR_MAX_OPEN} pull requests are waiting for review"
+    return _propose_project_before_f3(force)
+
+if "_add_task_before_f3" not in globals():
+    _add_task_before_f3 = add_task
+def add_task(kind, skill_name, goal="", **kw):
+    """While the review queue is full, no new skill-code task starts unless its skill already has a branch."""
+    if code_work_paused() and kind in CODE_TASK_KINDS and f"skill/{skill_name}" not in _PR.get("merged_in", []):
+        log(f"prs: {kind} for {skill_name} not queued; {PR_MAX_OPEN} pull requests are waiting for review")
+        return None
+    return _add_task_before_f3(kind, skill_name, goal, **kw)
+
+# ---------------------------------------------------------------- the projects repo: a branch and a PR a day
+if "_projects_push_before_f3" not in globals():
+    _projects_push_before_f3 = _projects_push
+def _projects_push(message):
+    """With the bot token, publishing goes to swings/publish/<day> and its pull request, not to main."""
+    if not pr_flow_on():
+        return _projects_push_before_f3(message)
+    owner = GITHUB.whoami()
+    repo = f"{owner}/{PROJECTS_REPO_NAME}"
+    branch = f"{PR_PREFIX}publish/{datetime.date.today().isoformat()}"
+    ident = ["-c", "user.name=Swings AI", "-c", "user.email=swings-ai@users.noreply.github.com"]
+    git(["add", "-A"], PROJECTS_DIR)
+    git(["stash", "-q"], PROJECTS_DIR)
+    _bot_git(["fetch", "-q", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}"], PROJECTS_DIR)
+    has = git(["rev-parse", "--verify", "-q", f"origin/{branch}"], PROJECTS_DIR).returncode == 0
+    git(["checkout", "-q", "-B", "swings-publish", f"origin/{branch}" if has else "HEAD"], PROJECTS_DIR)
+    if has:
+        git(ident + ["merge", "-q", "--no-edit", "origin/main"], PROJECTS_DIR)
+    git(["checkout", "-q", "stash@{0}", "--", "."], PROJECTS_DIR)
+    git(["stash", "drop", "-q"], PROJECTS_DIR)
+    git(["add", "-A"], PROJECTS_DIR)
+    if git(["diff", "--cached", "--quiet"], PROJECTS_DIR).returncode == 0:
+        return "nothing to push"
+    git(ident + ["commit", "-q", "-m", message], PROJECTS_DIR)
+    r = _bot_git(["push", "-q", "origin", f"HEAD:refs/heads/{branch}"], PROJECTS_DIR)
+    if r.returncode != 0:
+        raise RuntimeError(f"projects push failed: {_redact(r.stderr)[-200:]}")
+    code, prs = _gh_api("GET", f"/repos/{repo}/pulls?state=open&head={owner}:{branch}")
+    if code == 200 and not prs:
+        _gh_api("POST", f"/repos/{repo}/pulls", {"title": f"[swings] publish {datetime.date.today().isoformat()}",
+                                                 "head": branch, "base": "main",
+                                                 "body": "Projects Swings AI finished today. Review and merge to publish them."})
+    return "pushed to a pull request"
+
+# ---------------------------------------------------------------- the guard: main must keep its ruleset
+def merge_gate_status():
+    """What GitHub enforces on main: a pull request, an approval and the tests check (read from the rules API)."""
+    if not pr_flow_on():
+        return {"ok": None, "why": "pull-request flow off"}
+    code, rules = _gh_api("GET", f"/repos/{skills_repo()}/rules/branches/main")
+    if code != 200 or not isinstance(rules, list):
+        return {"ok": False, "why": f"rules not readable ({code})"}
+    kinds = {r.get("type") for r in rules}
+    pr = next((r for r in rules if r.get("type") == "pull_request"), {})
+    approvals = (pr.get("parameters") or {}).get("required_approving_review_count", 0)
+    checks = [c.get("context") for r in rules if r.get("type") == "required_status_checks"
+              for c in (r.get("parameters") or {}).get("required_status_checks", [])]
+    ok = "pull_request" in kinds and approvals >= 1 and "tests" in checks and "non_fast_forward" in kinds
+    return {"ok": ok, "approvals": approvals, "checks": checks, "rules": sorted(k for k in kinds if k),
+            "why": "" if ok else "main must require a pull request, 1 approval, the tests check and no force push"}
+
+def _pr_invariants():
+    s = merge_gate_status()
+    if s["ok"] is False:
+        syslog("error", "prs", f"merge gate missing on main: {s['why']} ({s.get('rules')})")
+    return s
+
+if "_start_run_log_before_f3" not in globals():
+    _start_run_log_before_f3 = start_run_log
+def start_run_log(source="actions"):
+    rid = _start_run_log_before_f3(source)
+    if pr_flow_on():
+        try:
+            _PR["gate"] = _pr_invariants()
+            log(f"prs: {pr_sync_start()}")
+        except Exception as e:
+            syslog_exception("prs", e)
+    return rid
+
+if "_finish_run_log_before_f3" not in globals():
+    _finish_run_log_before_f3 = finish_run_log
+def finish_run_log(status="ok"):
+    if pr_flow_on():
+        try:
+            log(f"prs: {pr_sync_end()}")
+        except Exception as e:
+            syslog_exception("prs", e)
+    return _finish_run_log_before_f3(status)
+
+def pr_status():
+    st = _pr_state()
+    by = collections.Counter(t.get("status") for t in st["topics"].values())
+    return {"flow": "on" if pr_flow_on() else "off", "open": [f"#{p['number']} {p['topic']}" for p in _PR.get("open", [])],
+            "paused": code_work_paused(), "by_status": dict(by), "gate": _PR.get("gate"),
+            "recent": st["events"][-10:]}
+
+# ---------------------------------------------------------------- report
+if "_build_dashboard_before_f3" not in globals():
+    _build_dashboard_before_f3 = build_dashboard
+def build_dashboard():
+    out = _build_dashboard_before_f3()
+    try:
+        s = pr_status()
+        if s["flow"] == "on":
+            gate = s.get("gate") or {}
+            line = (f"- Pull requests: {len(s['open'])} open ({', '.join(s['open']) or 'none'})"
+                    + ("; new code work paused" if s["paused"] else "")
+                    + f"; merge gate on main: {'ok' if gate.get('ok') else 'MISSING - ' + str(gate.get('why'))}")
+            text = DASHBOARD_FILE.read_text(encoding="utf-8")
+            mark = "## This week\n\n"
+            if mark in text:
+                DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + line + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"F3 line not added: {type(e).__name__}: {e}")
+    return out
+
+if "_health_report_before_f3" not in globals():
+    _health_report_before_f3 = build_health_report
+def build_health_report(days=7):
+    text, verdict = _health_report_before_f3(days)
+    st = _pr_state()
+    ev = [e for e in st["events"] if _days_ago(e.get("ts", "")) <= days]
+    c = collections.Counter(e["kind"] for e in ev)
+    lines = ["## Phase 6 F3 (pull requests)", "",
+             f"- This week: {c.get('opened', 0)} opened, {c.get('merged', 0)} merged by you, {c.get('rejected', 0)} closed "
+             f"without merging, {c.get('conflict', 0)} redone after a conflict, {c.get('feedback', 0)} review comments read",
+             f"- Open now: " + (", ".join(f"#{t['number']} {k}" for k, t in st["topics"].items() if t.get("status") == "open") or "none"), ""]
+    head, sep, tail = text.partition("## Decisions waiting for you\n\n")
+    if not sep:
+        return text + "\n" + "\n".join(lines), verdict
+    return head + "\n".join(lines) + "\n" + sep + tail, verdict
+
+TOOLS.register("pr_status", pr_status, "Open pull requests, whether new code work is paused, and the merge gate on main.")
+READ_ONLY_TOOLS |= {"pr_status"}
+HEAL_PROTECTED |= {"pr_flow_on", "_gh_api", "_bot_git", "topic_of", "_push_topic", "_open_pr", "pr_sync_start",
+                   "pr_sync_end", "propose_project", "add_task", "_projects_push", "merge_gate_status", "start_run_log",
+                   "finish_run_log", "_gh_token_f3", "_gh_whoami_f3", "build_dashboard", "build_health_report"}

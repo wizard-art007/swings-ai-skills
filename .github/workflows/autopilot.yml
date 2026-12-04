@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: write
+  contents: read         # Phase 6 F3: this workflow can no longer write to main; the bot pushes topic branches
   actions: read          # the engine reads the latest test result (Phase 5)
 concurrency:
   group: swings-ai
@@ -23,8 +23,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Bot token (GitHub App; it cannot approve or merge its own pull requests)
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SWINGS_APP_CLIENT_ID }}          # repository variable (not secret)
+          private-key: ${{ secrets.SWINGS_APP_PRIVATE_KEY }}   # repository secret; you add it, nobody else sees it
+          owner: ${{ github.repository_owner }}
+          repositories: swings-ai-skills,swings-ai-logs,swings-ai-projects
       - uses: actions/checkout@v7
-        with: { ref: "${{ github.ref_name }}" }   # latest main, not the commit the run was queued at
+        with:
+          ref: "${{ github.ref_name }}"       # latest main, not the commit the run was queued at
+          fetch-depth: 0                       # full history: the run merges its open topic branches
+          persist-credentials: false           # no token left in .git/config (Phase 6 F4 opens the sandbox network)
       - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip, cache-dependency-path: engine/requirements.txt }
       - uses: actions/setup-node@v7
@@ -47,17 +58,10 @@ jobs:
           SWINGS_REPO_CACHE: ${{ github.workspace }}/.skill_repos
           FORCE_REFRESH: ${{ inputs.force_refresh }}
           SWINGS_FALLBACK_TEST: ${{ inputs.test_fallback }}
-          SWINGS_GH_TOKEN: ${{ secrets.SWINGS_GH_TOKEN }}          # PAT that can create repos (GitHub plugin)
+          SWINGS_BOT_TOKEN: ${{ steps.bot.outputs.token }}        # Phase 6 F3: the App's token (branches + pull requests)
+          SWINGS_OWNER: ${{ github.repository_owner }}
           SWINGS_FALLBACK_BASE_URL: ${{ secrets.SWINGS_FALLBACK_BASE_URL }}   # optional second LLM (OpenAI-compatible); off until all 3 are set
           SWINGS_FALLBACK_API_KEY: ${{ secrets.SWINGS_FALLBACK_API_KEY }}
           SWINGS_FALLBACK_MODEL: ${{ secrets.SWINGS_FALLBACK_MODEL }}
           SWINGS_GITHUB_DRY_RUN: ${{ vars.SWINGS_GITHUB_DRY_RUN || 'true' }}   # repo variable; set to false to publish
-      - name: Push the agent's work
-        if: always()        # save whatever was done, even if the run step failed or timed out
-        run: |
-          git config user.name "Swings AI"
-          git config user.email "swings-ai@users.noreply.github.com"
-          git add -A
-          git commit -m "autopilot: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
-          git pull --rebase -X ours origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+      # Phase 6 F3: no push step. Run data goes to the private logs repo and code to pull requests, both from the run.
