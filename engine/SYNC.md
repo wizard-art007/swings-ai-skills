@@ -45,3 +45,7 @@
   + # ===== Cell 47: Phase 6 F3 - code reaches main only through a pull request the owner merges =====
   + # Phase 6 opens the network (F4) and moves the safety line to the merge: the system may run anything, but it never
   ```
+
+## After the export
+
+- IDENTICAL
