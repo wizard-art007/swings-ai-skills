@@ -2229,20 +2229,28 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-diff-to-c4-architecture-se milestone 4: M4: Documentation Kit Assembly",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T07:46",
     "project": "de595494",
     "milestone": 4,
-    "objective": "O4"
+    "objective": "O4",
+    "value": 1557.4,
+    "finished": "2026-12-04T10:30",
+    "minutes": 2.06,
+    "estimate": 0.5
   },
   {
     "kind": "milestone",
     "skill": "deepset-ai-haystack",
     "goal": "proj-agent-task-router-data-schema-synth milestone 1: Task Prompt Routing",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T10:24",
     "project": "02780e2b",
     "milestone": 1,
-    "objective": null
+    "objective": null,
+    "value": 1575.417,
+    "finished": "2026-12-04T10:28",
+    "minutes": 4.02,
+    "estimate": 0.5
   }
 ]
