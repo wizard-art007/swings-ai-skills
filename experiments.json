@@ -1512,5 +1512,56 @@
     "published": "2026-12-03T20:19",
     "pushed": "2026-12-03T22:56",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/prelude-9b-open-european-model-analysis"
+  },
+  "proj-pipeline-diff-sequence-trace-audito": {
+    "title": "Pipeline Diff & Sequence Trace Auditor",
+    "description": "Automate the generation of deployment impact documentation by mapping code changes to process flows and visualizing the resulting execution sequences.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "agents365-ai-drawio-skill",
+      "plantuml-plantuml",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "Diff-to-Process Mapper",
+        "done": true
+      },
+      {
+        "name": "BPMN Generation",
+        "done": true
+      },
+      {
+        "name": "Sequence Trace Generator",
+        "done": true
+      },
+      {
+        "name": "Documentation Kit Builder",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T02:42",
+    "finished": "2026-12-04T04:38",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_m4.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/pipeline_mapper.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/agents365_ai_drawio_skill/__init__.py",
+      "src/vendor/agents365_ai_drawio_skill/bpmn_generator.py",
+      "src/vendor/agents365_ai_drawio_skill/diagram_helper.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/flake_hunter.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ]
   }
 }

@@ -2154,20 +2154,28 @@
     "kind": "milestone",
     "skill": "the-pr-agent-pr-agent",
     "goal": "proj-pipeline-diff-sequence-trace-audito milestone 4: Documentation Kit Builder",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T04:38",
     "project": "76110343",
     "milestone": 4,
-    "objective": null
+    "objective": null,
+    "value": 1557.4,
+    "finished": "2026-12-04T04:38",
+    "minutes": 0.24,
+    "estimate": 0.5
   },
   {
     "kind": "milestone",
     "skill": "juliusbrussee-caveman",
     "goal": "proj-release-pipeline-stage-token-budget milestone 2: Generate pipeline flow diagram",
-    "status": "todo",
+    "status": "done",
     "queued": "2026-12-04T04:38",
     "project": "bfe791f8",
     "milestone": 2,
-    "objective": null
+    "objective": null,
+    "value": 1563.406,
+    "finished": "2026-12-04T04:38",
+    "minutes": 0.05,
+    "estimate": 0.5
   }
 ]
