@@ -617,6 +617,11 @@
       "ts": "2026-12-04T02:41",
       "kind": "similar",
       "why": "too similar to the recent project 'Flaky Test Architecture Mapper' (similarity 0.38, limit 0.3); propose a different problem, not a variation"
+    },
+    {
+      "ts": "2026-12-04T04:37",
+      "kind": "similar",
+      "why": "too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation"
     }
   ],
   "routes": {
@@ -632,8 +637,8 @@
     },
     "2026-12-04": {
       "strong": 0,
-      "fallback": 4,
-      "lite": 5
+      "fallback": 5,
+      "lite": 6
     }
   }
 }

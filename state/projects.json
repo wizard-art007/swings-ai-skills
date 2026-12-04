@@ -2157,5 +2157,63 @@
       "plantuml-plantuml",
       "the-pr-agent-pr-agent"
     ]
+  },
+  {
+    "id": "bfe791f8",
+    "slug": "proj-release-pipeline-stage-token-budget",
+    "title": "Release Pipeline Stage Token Budget & Flow Guard",
+    "goal": "Estimate token budgets for release pipeline stage instructions while auditing deployment gate configurations and generating Mermaid visualization flows.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "juliusbrussee-caveman",
+        "module": "llm_token_budget_estimator"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "module": "mermaid_helper"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Estimate stage token budget",
+        "goal": "Calculate token counts for release stage prompt messages.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_budget import estimate_stage_tokens\n\ndef test_estimate_stage_tokens():\n    messages = [{'role': 'system', 'content': 'Deploy step verification'}, {'role': 'user', 'content': 'Check gate status'}]\n    tokens = estimate_stage_tokens(messages, 'gpt-4')\n    assert isinstance(tokens, int)\n    assert tokens > 0\n",
+        "status": "todo",
+        "tries": 0
+      },
+      {
+        "n": 2,
+        "name": "Generate pipeline flow diagram",
+        "goal": "Convert stage descriptions into Mermaid diagrams for deployment flows.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.pipeline_budget import generate_pipeline_flow\n\ndef test_generate_pipeline_flow():\n    mermaid_code = generate_pipeline_flow('Build stage -> Test stage -> Deploy stage')\n    assert isinstance(mermaid_code, str)\n    assert 'graph' in mermaid_code.lower() or 'sequenceDiagram' in mermaid_code or 'flowchart' in mermaid_code.lower()\n",
+        "status": "todo",
+        "tries": 0
+      }
+    ],
+    "status": "active",
+    "created": "2026-12-04T04:37",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "juliusbrussee-caveman",
+        "file": "llm_token_budget_estimator.py",
+        "sha256": "3af09232471d9182"
+      },
+      {
+        "skill": "mermaid-js-mermaid",
+        "file": "mermaid_helper.py",
+        "sha256": "be60475e21f1142d"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T04:37",
+        "from": "proposed",
+        "to": "active",
+        "why": "2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid']"
+      }
+    ]
   }
 ]

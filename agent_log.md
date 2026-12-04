@@ -1057,3 +1057,7 @@
 - 2026-12-04 02:42 — project proj-pipeline-diff-sequence-trace-audito: milestone 3 'Sequence Trace Generator' done; skills imported ['agents365-ai-drawio-skill', 'plantuml-plantuml', 'the-pr-agent-pr-agent']
 - 2026-12-04 02:42 — phase5: 2 extra work round(s) at the end of the run; 0 project(s) proposed
 - 2026-12-04 02:42 — experience: rule promoted for milestone: Handle empty and edge-case inputs defensively in the initial implementation to p
+- 2026-12-04 04:37 — llm: Gemini unavailable (LLM unavailable: no strong Gemini model is usable today (429 RESOURCE_EXHAUSTED)); the fallback provider answers this call
+- 2026-12-04 04:37 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
+- 2026-12-04 04:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
+- 2026-12-04 04:37 — project proj-release-pipeline-stage-token-budget: proposed -> active (2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid'])
