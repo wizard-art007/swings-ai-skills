@@ -1606,5 +1606,116 @@
     "published": "2026-12-04T04:38",
     "pushed": "2026-12-04T04:38",
     "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-release-pipeline-stage-token-budget"
+  },
+  "proj-pipeline-diff-to-c4-architecture-se": {
+    "title": "Pipeline Diff to C4 Architecture & Sequence Doc Kit",
+    "description": "Automate the generation of C4 architecture and sequence diagrams from git diffs to document deployment pipeline changes.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "plantuml-plantuml",
+      "plantuml-stdlib-c4-plantuml",
+      "the-pr-agent-pr-agent"
+    ],
+    "milestones": [
+      {
+        "name": "M1: Diff to Architecture Spec",
+        "done": true
+      },
+      {
+        "name": "M2: C4 Diagram Generation",
+        "done": true
+      },
+      {
+        "name": "M3: Sequence Diagram Generation",
+        "done": true
+      },
+      {
+        "name": "M4: Documentation Kit Assembly",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T07:45",
+    "finished": "2026-12-04T10:30",
+    "objective": "O4",
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_m1.py",
+      "tests/test_m4.py",
+      "tests/test_extra_sequence_builder.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/doc_kit.py",
+      "src/app/sequence_builder.py",
+      "src/app/c4_builder.py",
+      "src/app/diff_to_spec.py",
+      "src/vendor/the_pr_agent_pr_agent/__init__.py",
+      "src/vendor/the_pr_agent_pr_agent/pr_agent_sim.py",
+      "src/vendor/plantuml_stdlib_c4_plantuml/__init__.py",
+      "src/vendor/plantuml_stdlib_c4_plantuml/c4_plantuml_generator.py",
+      "src/vendor/plantuml_stdlib_c4_plantuml/c4_generator.py",
+      "src/vendor/plantuml_plantuml/__init__.py",
+      "src/vendor/plantuml_plantuml/flake_hunter.py",
+      "src/vendor/plantuml_plantuml/class_diagram_generator.py",
+      "src/vendor/plantuml_plantuml/sequence_generator.py"
+    ],
+    "projects_path": "experiments/proj-pipeline-diff-to-c4-architecture-se",
+    "published": "2026-12-04T10:30",
+    "pushed": "2026-12-04T10:30",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-diff-to-c4-architecture-se"
+  },
+  "proj-agent-task-router-data-schema-synth": {
+    "title": "Agent Task Router & Data Schema Synthesizer",
+    "description": "Route incoming AI prompts to specialized agent handlers, synthesize database ERD schemas for domain entities, and validate agent payload contracts.",
+    "status": "passed",
+    "kind": "project",
+    "skills": [
+      "deepset-ai-haystack",
+      "drawdb-io-drawdb",
+      "karatelabs-karate"
+    ],
+    "milestones": [
+      {
+        "name": "Task Prompt Routing",
+        "done": true
+      },
+      {
+        "name": "Agent Schema Generation",
+        "done": true
+      },
+      {
+        "name": "Agent Execution Contract Evaluator",
+        "done": true
+      }
+    ],
+    "created": "2026-12-04T10:24",
+    "finished": "2026-12-04T10:34",
+    "objective": null,
+    "files": [
+      "README.md",
+      "tests/test_m3.py",
+      "tests/test_m2.py",
+      "tests/test_extra_schema.py",
+      "tests/test_m1.py",
+      "tests/test_extra_evaluator.py",
+      "src/vendor/__init__.py",
+      "src/app/__init__.py",
+      "src/app/schema.py",
+      "src/app/router.py",
+      "src/app/evaluator.py",
+      "src/vendor/karatelabs_karate/__init__.py",
+      "src/vendor/karatelabs_karate/flaky_detector.py",
+      "src/vendor/karatelabs_karate/karate_sim.py",
+      "src/vendor/deepset_ai_haystack/__init__.py",
+      "src/vendor/deepset_ai_haystack/agent_prompt_router.py",
+      "src/vendor/drawdb_io_drawdb/__init__.py",
+      "src/vendor/drawdb_io_drawdb/erd_generator.py"
+    ],
+    "projects_path": "experiments/proj-agent-task-router-data-schema-synth",
+    "published": "2026-12-04T10:35",
+    "pushed": "2026-12-04T10:35",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-agent-task-router-data-schema-synth"
   }
 }

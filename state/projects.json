@@ -2288,11 +2288,12 @@
         "name": "M4: Documentation Kit Assembly",
         "goal": "Combine diff parsing, C4 generation, and sequence generation into a single documentation kit output.",
         "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.doc_kit import build_doc_kit\n\ndef test_build_doc_kit():\n    diff = \"\"\"diff --git a/src/api.py b/src/api.py\nindex 1234567..89abcde 100644\n--- a/src/api.py\n+++ b/src/api.py\n@@ -1,3 +1,4 @@\n+import requests\n def get_user():\n     pass\n\"\"\"\n    kit = build_doc_kit(diff)\n    assert \"c4_diagram\" in kit\n    assert \"sequence_diagram\" in kit\n    assert \"@startuml\" in kit[\"c4_diagram\"]\n    assert \"@startuml\" in kit[\"sequence_diagram\"]\n",
-        "status": "todo",
-        "tries": 0
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:30"
       }
     ],
-    "status": "active",
+    "status": "finished",
     "created": "2026-12-04T07:45",
     "objective": "O4",
     "vendored": [
@@ -2333,12 +2334,112 @@
         "from": "proposed",
         "to": "active",
         "why": "4 milestones; tools from ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']"
+      },
+      {
+        "ts": "2026-12-04T10:30",
+        "from": "active",
+        "to": "finished",
+        "why": "all 4 milestones pass; skills used ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']"
       }
     ],
     "skills_used": [
       "plantuml-plantuml",
       "plantuml-stdlib-c4-plantuml",
       "the-pr-agent-pr-agent"
+    ]
+  },
+  {
+    "id": "02780e2b",
+    "slug": "proj-agent-task-router-data-schema-synth",
+    "title": "Agent Task Router & Data Schema Synthesizer",
+    "goal": "Route incoming AI prompts to specialized agent handlers, synthesize database ERD schemas for domain entities, and validate agent payload contracts.",
+    "area": "ai_agents",
+    "tools": [
+      {
+        "skill": "deepset-ai-haystack",
+        "module": "agent_prompt_router"
+      },
+      {
+        "skill": "drawdb-io-drawdb",
+        "module": "erd_generator"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "module": "karate_sim"
+      }
+    ],
+    "milestones": [
+      {
+        "n": 1,
+        "name": "Task Prompt Routing",
+        "goal": "Route complex natural language task prompts to specific agent personas using keyword routing rules.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.router import route_task\n\ndef test_route_task():\n    res = route_task('Search docs and calculate vector similarity')\n    assert 'agent' in res\n    assert res['agent'] != ''\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:30"
+      },
+      {
+        "n": 2,
+        "name": "Agent Schema Generation",
+        "goal": "Synthesize ERD database structures based on domain requirements extracted during agent routing.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.schema import build_schema_for_task\n\ndef test_build_schema_for_task():\n    res = build_schema_for_task('User and order management')\n    assert 'erd' in res\n    assert 'tables' in res\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:33"
+      },
+      {
+        "n": 3,
+        "name": "Agent Execution Contract Evaluator",
+        "goal": "Evaluate full agent task workflows by routing prompts, deriving relational schemas, and verifying output JSON payloads against Karate contract patterns.",
+        "test": "import sys\nsys.path.insert(0, 'src')\nfrom app.evaluator import evaluate_agent_workflow\n\ndef test_evaluate_agent_workflow():\n    prompt = 'Create user profile and log activity'\n    sample_output = {'user_id': 'u123', 'status': 'active'}\n    pattern = {'user_id': '#string', 'status': '#string'}\n    res = evaluate_agent_workflow(prompt, sample_output, pattern)\n    assert res['passed'] is True\n    assert 'routed_agent' in res\n    assert 'erd_schema' in res\n",
+        "status": "done",
+        "tries": 0,
+        "done_at": "2026-12-04T10:34"
+      }
+    ],
+    "status": "finished",
+    "created": "2026-12-04T10:24",
+    "objective": null,
+    "vendored": [
+      {
+        "skill": "deepset-ai-haystack",
+        "file": "agent_prompt_router.py",
+        "sha256": "1a9cf2089dcb862c"
+      },
+      {
+        "skill": "drawdb-io-drawdb",
+        "file": "erd_generator.py",
+        "sha256": "56ac50d27db57202"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "file": "flaky_detector.py",
+        "sha256": "67c4a0a89d60872d"
+      },
+      {
+        "skill": "karatelabs-karate",
+        "file": "karate_sim.py",
+        "sha256": "a1854045d23ec3fe"
+      }
+    ],
+    "log": [
+      {
+        "ts": "2026-12-04T10:24",
+        "from": "proposed",
+        "to": "active",
+        "why": "3 milestones; tools from ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate']"
+      },
+      {
+        "ts": "2026-12-04T10:34",
+        "from": "active",
+        "to": "finished",
+        "why": "all 3 milestones pass; skills used ['deepset-ai-haystack', 'drawdb-io-drawdb', 'karatelabs-karate']"
+      }
+    ],
+    "skills_used": [
+      "deepset-ai-haystack",
+      "drawdb-io-drawdb",
+      "karatelabs-karate"
     ]
   }
 ]

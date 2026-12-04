@@ -187,7 +187,7 @@
     "helped": 0
   },
   "305a1c7e35": {
-    "uses": 2,
+    "uses": 3,
     "helped": 1
   },
   "f04ee0493a": {
@@ -195,7 +195,7 @@
     "helped": 1
   },
   "6b7256d9cc": {
-    "uses": 1,
+    "uses": 2,
     "helped": 1
   },
   "2f6d30c7ca": {
@@ -335,7 +335,7 @@
     "helped": 0
   },
   "a4c39e9f5d": {
-    "uses": 3,
+    "uses": 4,
     "helped": 1
   },
   "daf28f246f": {
@@ -363,10 +363,22 @@
     "helped": 1
   },
   "b62a139fd0": {
-    "uses": 2,
-    "helped": 1
+    "uses": 3,
+    "helped": 2
   },
   "e54afcb5e2": {
+    "uses": 2,
+    "helped": 2
+  },
+  "5317e0d0a5": {
+    "uses": 1,
+    "helped": 1
+  },
+  "f7a0328f28": {
+    "uses": 1,
+    "helped": 1
+  },
+  "fb5a8733fb": {
     "uses": 1,
     "helped": 1
   }
