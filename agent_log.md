@@ -1105,3 +1105,6 @@
 - 2026-12-04 10:30 — project/proj-pipeline-diff-to-c4-architecture-se: 'proj-pipeline-diff-to-c4-architecture-se milestone 4: M4: Documentation Kit Assembly' PASSED on attempt 1 (src/app/doc_kit.py, src/app/__init__.py)
 - 2026-12-04 10:30 — project proj-pipeline-diff-to-c4-architecture-se: milestone 4 'M4: Documentation Kit Assembly' done; skills imported ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent']
 - 2026-12-04 10:30 — project proj-pipeline-diff-to-c4-architecture-se: active -> finished (all 4 milestones pass; skills used ['plantuml-plantuml', 'plantuml-stdlib-c4-plantuml', 'the-pr-agent-pr-agent'])
+- 2026-12-04 10:30 — projects: pushed 1 folder(s) to swings-ai-projects: proj-pipeline-diff-to-c4-architecture-se
+- 2026-12-04 10:30 — project proj-agent-task-router-data-schema-synth: milestone 1 'Task Prompt Routing' done; skills imported ['deepset-ai-haystack']
+- 2026-12-04 10:32 — llm: Gemini unavailable (504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired befo); the fallback provider answers this call

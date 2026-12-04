@@ -2237,7 +2237,8 @@
     "value": 1557.4,
     "finished": "2026-12-04T10:30",
     "minutes": 2.06,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
   },
   {
     "kind": "milestone",
@@ -2251,6 +2252,17 @@
     "value": 1575.417,
     "finished": "2026-12-04T10:28",
     "minutes": 4.02,
-    "estimate": 0.5
+    "estimate": 0.5,
+    "counted": true
+  },
+  {
+    "kind": "milestone",
+    "skill": "deepset-ai-haystack",
+    "goal": "proj-agent-task-router-data-schema-synth milestone 2: Agent Schema Generation",
+    "status": "todo",
+    "queued": "2026-12-04T10:30",
+    "project": "02780e2b",
+    "milestone": 2,
+    "objective": null
   }
 ]
