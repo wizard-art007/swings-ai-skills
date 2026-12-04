@@ -1061,3 +1061,4 @@
 - 2026-12-04 04:37 — project: proposal attempt 1 rejected (too similar to the recent project 'ArchDoc Kit Generator' (similarity 0.41, limit 0.3); propose a different problem, not a variation)
 - 2026-12-04 04:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
 - 2026-12-04 04:37 — project proj-release-pipeline-stage-token-budget: proposed -> active (2 milestones; tools from ['juliusbrussee-caveman', 'mermaid-js-mermaid'])
+- 2026-12-04 04:37 — llm: no strong Gemini model is usable and the fallback failed (fallback LLM 429 UNAVAILABLE); flash-lite answers
