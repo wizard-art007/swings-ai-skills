@@ -1660,6 +1660,10 @@
       "src/vendor/plantuml_plantuml/flake_hunter.py",
       "src/vendor/plantuml_plantuml/class_diagram_generator.py",
       "src/vendor/plantuml_plantuml/sequence_generator.py"
-    ]
+    ],
+    "projects_path": "experiments/proj-pipeline-diff-to-c4-architecture-se",
+    "published": "2026-12-04T10:30",
+    "pushed": "2026-12-04T10:30",
+    "projects_url": "https://github.com/wizard-art007/swings-ai-projects/tree/main/experiments/proj-pipeline-diff-to-c4-architecture-se"
   }
 }
