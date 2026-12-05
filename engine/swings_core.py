@@ -9914,3 +9914,110 @@ READ_ONLY_TOOLS |= {"compliance_status"}
 HEAL_PROTECTED |= {"scan_text", "scan_tool", "check_skill", "copy_score", "is_derived", "clean_room_rewrite", "compliance_step",
                    "tool_inventory", "save_as_skill", "_skill_context", "supervise", "supervise_cli", "topic_of", "_push_topic",
                    "_pr_body", "build_dashboard", "build_health_report"}
+
+# ===== Cell 49: Phase 6 F3c - housekeeping =====
+# Fixes found while F3 and F3b went live (5 Dec). A project copies its skills' tools into src/vendor/<skill>/; the
+# name reads like upstream code shipped without a licence, though Swings AI wrote those tools. Each vendored folder now
+# carries NOTICE.md (who wrote the tools, which upstream project the skill came from, under which licence, and any
+# tool derived from upstream), plus the skill's PROVENANCE.json and licence file. Like the skills' own licence files,
+# they travel in the one 'compliance' pull request, so the backfill of ~50 existing projects is one PR to review, not
+# 50; and the supervisor runs tests only for folders whose code changed, not for notice or licence files.
+VENDOR_NOTICE = "NOTICE.md"
+VENDOR_REFRESH_PER_RUN = 20         # projects brought up to date per run (all of it lands in the compliance PR)
+
+def vendor_notice_text(skill):
+    prov = load_provenance(skill)
+    src = prov.get("source") or (_jload(REGISTRY_FILE, {}).get(skill) or {}).get("url") or "unknown source"
+    lic = prov.get("license") or "not checked yet"
+    commit = (prov.get("upstream_commit") or "")[:12]
+    tools = prov.get("tools") or {}
+    derived = sorted(f for f, t in tools.items() if t.get("derived") and not t.get("rewritten"))
+    rewritten = sorted(f for f, t in tools.items() if t.get("rewritten"))
+    lines = [f"# Tools from the Swings AI skill `{skill}`", "",
+             "Swings AI wrote the Python tools in this folder for its skill "
+             f"`{skill}`. They are copied here so this project can use them; edit them in the skill, not here.", "",
+             f"- Skill built from: {src}" + (f" (commit {commit})" if commit else ""),
+             f"- Upstream licence: {lic}" + (" (licence file kept in this folder)" if lic not in ("not checked yet", "NOASSERTION") else ""),
+             "- Tools derived from upstream code (credited under the upstream licence): " + (", ".join(derived) or "none"),
+             "- Tools rewritten from a description only: " + (", ".join(rewritten) or "none"),
+             "- Full record: PROVENANCE.json in this folder and THIRD_PARTY_NOTICES.md at the skills repo root.", ""]
+    return "\n".join(lines)
+
+def write_vendor_notices(p):
+    """NOTICE.md, PROVENANCE.json and the licence file in each of the project's vendored skill folders. Returns the
+    number of files changed (0 when everything is already current)."""
+    d = _project_dir(p) / "src" / "vendor"
+    if not d.is_dir():
+        return 0
+    reg = _jload(REGISTRY_FILE, {})
+    skills = {v["skill"] for v in p.get("vendored", [])} | {t["skill"] for t in p.get("tools", []) if t.get("skill")}
+    changed = 0
+    for skill in sorted(skills):
+        dest = d / _vendor_pkg(skill)
+        if not dest.is_dir():
+            continue
+        want = {VENDOR_NOTICE: vendor_notice_text(skill)}
+        sdir = Path((reg.get(skill) or {}).get("path") or (SKILLS_DIR / skill))
+        for f in [sdir / PROVENANCE_NAME, *sorted(sdir.glob("LICEN*"))]:
+            if f.is_file():
+                want[f.name] = f.read_text(encoding="utf-8", errors="replace")
+        for name, text in want.items():
+            f = dest / name
+            if not f.exists() or f.read_text(encoding="utf-8", errors="replace") != text:
+                f.write_text(text, encoding="utf-8")
+                changed += 1
+    return changed
+
+def refresh_vendor_notices(limit=None):
+    """Active projects first, then any other project that is missing notices; at most `limit` projects a run, so the
+    backfill reaches each project's own pull request a few at a time."""
+    limit = VENDOR_REFRESH_PER_RUN if limit is None else limit
+    done = []
+    ps = sorted(load_projects(), key=lambda p: p.get("status") != "active")
+    for p in ps:
+        if len(done) >= limit:
+            break
+        try:
+            if write_vendor_notices(p):
+                done.append(p["slug"])
+        except Exception as e:
+            syslog("warn", "vendor-notice", f"{p.get('slug')}: {type(e).__name__}: {e}")
+    if done:
+        log(f"vendor notices: brought {', '.join(done)} up to date")
+    return done
+
+if "_setup_project_dir_before_f3c" not in globals():
+    _setup_project_dir_before_f3c = setup_project_dir
+def setup_project_dir(p):
+    _setup_project_dir_before_f3c(p)
+    write_vendor_notices(p)
+    readme = _project_dir(p) / "README.md"          # new projects only; old READMEs stay as they are (no 50 PRs)
+    if readme.exists():
+        readme.write_text(readme.read_text(encoding="utf-8").replace(
+            "## Skill tools used (copied into src/vendor/, with their licences)",
+            "## Skill tools used (written by Swings AI, copied into src/vendor/; see NOTICE.md in each folder)"), encoding="utf-8")
+
+if "_compliance_step_before_f3c" not in globals():
+    _compliance_step_before_f3c = compliance_step
+def compliance_step():
+    done = _compliance_step_before_f3c()
+    if time_left() > 240:
+        refresh_vendor_notices()
+    return done
+
+VENDOR_NOTICE_PATH = re.compile(r"^experiments/[^/]+/src/vendor/[^/]+/(NOTICE\.md|PROVENANCE\.json|LICEN[CS]E[^/]*|COPYING[^/]*)$")
+NON_CODE = re.compile(r"(^|/)(NOTICE\.md|PROVENANCE\.json|LICEN[CS]E[^/]*|COPYING[^/]*|THIRD_PARTY_NOTICES\.md)$")
+
+if "_topic_of_before_f3c" not in globals():
+    _topic_of_before_f3c = topic_of
+def topic_of(path, day=None):
+    """Notices, licence and provenance copies in a project's vendored folders go to the compliance pull request too."""
+    return "compliance" if VENDOR_NOTICE_PATH.search(path) else _topic_of_before_f3c(path, day)
+
+if "_test_roots_before_f3c" not in globals():
+    _test_roots_before_f3c = _test_roots
+def _test_roots(files):
+    """Run a folder's tests only when something other than a notice, licence or provenance file changed in it."""
+    return _test_roots_before_f3c([f for f in files if not NON_CODE.search(f)])
+
+HEAL_PROTECTED |= {"write_vendor_notices", "refresh_vendor_notices", "vendor_notice_text", "topic_of", "_test_roots"}

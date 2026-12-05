@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: swings-tests
+concurrency:                      # one queue per branch: a merge to main never cancels a pull request's run
+  group: swings-tests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   tests:
