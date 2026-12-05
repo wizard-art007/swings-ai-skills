@@ -36,6 +36,9 @@ projects = sc.load_projects()
 leaks = [p["slug"] for p in projects if any(p["slug"] in t or (p.get("title") and p["title"] in t) for t in pages.values())]
 expect(projects and not leaks, f"T4 no project names or titles in the public pages ({len(projects)} projects): {leaks[:3]}")
 
+if sc.WIKI_DIR.exists():                          # a copy of main may already hold the merged pages (5 Dec, PR #20)
+    for f in sc.WIKI_DIR.glob("*.md"):
+        f.unlink()
 w1, r1 = sc.build_wiki()
 files = sorted(f.name for f in sc.WIKI_DIR.glob("*.md"))
 expect(w1 == len(pages) and set(files) == set(pages), f"T5 the build writes every page into docs/wiki: {w1}")
