@@ -1,0 +1,28 @@
+{
+  "skill": "web-infra-dev-midscene",
+  "source": "https://github.com/web-infra-dev/midscene",
+  "checked": "2026-12-05T07:37",
+  "license": "MIT",
+  "upstream_commit": "e064306aa3deb307ea2c81d562633ef44c56ddec",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "e4b7fc99d9a2087a10394d879f265e41181bbac7ffb82d4ee9d7fdfa18901f1b"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "9d26ef3ec511840e10eeaaf1e1b211e196c838823baf6bf9033761f27ab349ce"
+    }
+  ],
+  "tools": {
+    "midscene_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "c35fbce734c2449a8f1908ca6a7e6e8964d72bfe7facc0ba0493ee8b4a36e82f"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

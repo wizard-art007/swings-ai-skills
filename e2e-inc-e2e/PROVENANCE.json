@@ -1,0 +1,28 @@
+{
+  "skill": "e2e-inc-e2e",
+  "source": "https://github.com/e2e-inc/e2e",
+  "checked": "2026-12-05T04:24",
+  "license": "Apache-2.0",
+  "upstream_commit": "47316ce69fac57e955b6858e249c8fd2043bc83a",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "304be75446faf62f8cae83f15a915056003965dafaeed43a25f33d6cc8548bb8"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "tools": {
+    "e2e_simulator.py": {
+      "written_by": "Swings AI",
+      "sha256": "78f7f24c76b9ae562e0adc8d704057021635185286d1394583d3922cd99d72ad"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
