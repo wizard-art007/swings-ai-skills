@@ -1,0 +1,28 @@
+{
+  "skill": "builderio-agent-native",
+  "source": "https://github.com/BuilderIO/agent-native",
+  "checked": "2026-12-05T10:21",
+  "license": "MIT",
+  "upstream_commit": "0b8cac2554761fe35951598079dc29f496446252",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "3cc9ec00836bef1a0ea6279bf1fa7ba7293ef069f7111f52848f17557e64aae8"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "dc40b458769a718adbc4456eeb52060385acd5cac3f48a6e98002fafbf84424c"
+    }
+  ],
+  "tools": {
+    "agent_native_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "2c71220b4e12d44cc1e693279178a5f05aef2852b1304c244dddbb4c519372b0"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

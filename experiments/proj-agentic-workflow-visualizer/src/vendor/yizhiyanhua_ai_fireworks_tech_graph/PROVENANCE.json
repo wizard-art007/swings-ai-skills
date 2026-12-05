@@ -1,0 +1,31 @@
+{
+  "skill": "yizhiyanhua-ai-fireworks-tech-graph",
+  "source": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
+  "checked": "2026-12-04T22:10",
+  "license": "MIT",
+  "upstream_commit": "8a6972ba36959aaf3e7d6803fe6fb560f86aa823",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "826013db481eefc9cc985904df7ae2aee1f658dc974e70b2d524202db8d6c13a"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "a71a3dde0999e54206cc012fd97f358e9407e030b1110bac31aaf83834ea2c6d"
+    }
+  ],
+  "tools": {
+    "diagram_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "4597fdd881b5581a762fd384cdcc6e944df491af1d22ebcd27ea562fb1effbea",
+      "copy": "3% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-04T22:10"
+    }
+  },
+  "copy_check": "done 2026-12-04T22:10",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

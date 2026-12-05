@@ -1,0 +1,38 @@
+{
+  "skill": "plantuml-stdlib-c4-plantuml",
+  "source": "https://github.com/plantuml-stdlib/C4-PlantUML",
+  "checked": "2026-12-04T22:10",
+  "license": "MIT",
+  "upstream_commit": "f998c46833daac592f3283ff08d7b8cd7e1558fb",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "e5c0a748d7af58946a5f8542c5544cab95a4e3ad0a5cd43645f7b7c6ceb8f886"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "72b90d259fedc994910705546590d07ab5bc850581f89e5a4d96ee4052e6747f"
+    }
+  ],
+  "tools": {
+    "c4_generator.py": {
+      "written_by": "Swings AI",
+      "sha256": "f980d90801b26253b24e34d0759a629cc6c6e9ba7bc78d69f6aeeb830cd0f9fc",
+      "copy": "5% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-04T22:10"
+    },
+    "c4_plantuml_generator.py": {
+      "written_by": "Swings AI",
+      "sha256": "86e56c8a10c024da9e666066b1a97d36f5fe79521a6f2720192e817588eb206c",
+      "copy": "0% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-04T22:10"
+    }
+  },
+  "copy_check": "done 2026-12-04T22:10",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

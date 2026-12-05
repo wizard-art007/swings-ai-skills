@@ -1,0 +1,28 @@
+{
+  "skill": "sebastianbergmann-php-code-coverage",
+  "source": "https://github.com/sebastianbergmann/php-code-coverage",
+  "checked": "2026-12-05T04:23",
+  "license": "BSD-3-Clause",
+  "upstream_commit": "49ea4372ef9e87b61f2ce19b22e068ec4ce7cd69",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "def9b66c9347eab5823247efbe692b642093953a3b05d489a9915681183591ab"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "45e50b328bedfa6a1106f257f421ede537e392c98c47d00291c7cd662ea02d9b"
+    }
+  ],
+  "tools": {
+    "test_coverage_analyzer.py": {
+      "written_by": "Swings AI",
+      "sha256": "6e52a46c4b8bedde2ba53803766b8103ec9dc89e4f4a1befaade2e61b7144243"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
