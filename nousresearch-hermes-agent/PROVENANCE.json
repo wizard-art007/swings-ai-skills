@@ -1,0 +1,28 @@
+{
+  "skill": "nousresearch-hermes-agent",
+  "source": "https://github.com/NousResearch/hermes-agent",
+  "checked": "2026-12-05T07:37",
+  "license": "MIT",
+  "upstream_commit": "e8b25c98fcd125e88a38f498bfce77f41fc45024",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "ca5c9f03262a10f7f996aa803b26a33f41a236f876c105da50367ff79de08271"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "821556e6336796450ab852d375117b48a4887e71d255794fd6318d99982a5ab6"
+    }
+  ],
+  "tools": {
+    "hermes_agent_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "0e7873c794e83fcc925adcf623220aa2bb2604387617dd7407d9bc564f4b8bf7"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

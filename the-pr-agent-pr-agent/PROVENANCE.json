@@ -1,0 +1,31 @@
+{
+  "skill": "the-pr-agent-pr-agent",
+  "source": "https://github.com/The-PR-Agent/pr-agent",
+  "checked": "2026-12-05T07:37",
+  "license": "MIT",
+  "upstream_commit": "e34269a5faca6de7c5ef29b0a8eee417ee3019d0",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "24aa81fd449cf199dc5cf615ceeee1fcbac1ec7b395191f77cf30d7d0b30a2e4"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "ea19f3b6bfd70ce0bf8d60fc5b15cdb789fcf86a63c0d6542977f888519f5788"
+    }
+  ],
+  "tools": {
+    "pr_agent_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "1946977e04b08d21af75e5bf65148b786b3bd2f5e90a902579b681a9c0d6d957",
+      "copy": "8% shared, longest run 2 lines",
+      "derived": false,
+      "copy_checked": "2026-12-05T07:37"
+    }
+  },
+  "copy_check": "done 2026-12-05T07:37",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
