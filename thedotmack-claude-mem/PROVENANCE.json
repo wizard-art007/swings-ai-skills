@@ -1,0 +1,28 @@
+{
+  "skill": "thedotmack-claude-mem",
+  "source": "https://github.com/thedotmack/claude-mem",
+  "checked": "2026-12-05T10:21",
+  "license": "Apache-2.0",
+  "upstream_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "e3c06c19712c2bcccc6bf71a1bdd22670074e57b8fd3e245c61ff96bedd7fc50"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "tools": {
+    "claude_mem_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "943048d4e53018f2464274991154745a419af83e1f778e6c8910ab077e15966d"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

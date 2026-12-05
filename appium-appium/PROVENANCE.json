@@ -1,0 +1,28 @@
+{
+  "skill": "appium-appium",
+  "source": "https://github.com/appium/appium",
+  "checked": "2026-12-05T10:21",
+  "license": "Apache-2.0",
+  "upstream_commit": "6f74257c944c8c2be47b0bff568ef61ae32931b1",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "447863334d1469f85d67918af12c6960e0e73fd0c73dc764574f8c582aad166d"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "5cb791a45cafc4bdaef57f3ba49fb7691a98c756e8148467f9e241295728490f"
+    }
+  ],
+  "tools": {
+    "appium_simulator.py": {
+      "written_by": "Swings AI",
+      "sha256": "9c8747ea2532e261de0524a3ddb12d559d8ea9e1326f914596fc4294b3f8c3d7"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

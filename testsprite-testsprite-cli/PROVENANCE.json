@@ -1,0 +1,31 @@
+{
+  "skill": "testsprite-testsprite-cli",
+  "source": "https://github.com/TestSprite/testsprite-cli",
+  "checked": "2026-12-05T10:21",
+  "license": "Apache-2.0",
+  "upstream_commit": "568f9c23399ff0f86d4b44b9927ad7f0a1a59cbd",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "743082c0b4855210100a90bcb6065478652b3ff6caf48ca4157f49688e35ebf8"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "e2bc77db08feef07abac89995c81d64c05db56e105928f6621196d6eb49119c0"
+    }
+  ],
+  "tools": {
+    "testsprite_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "135fde1befab02f855a79a918f8df23f249473b1de9a1b01fecdd0809468bec0",
+      "copy": "6% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-05T10:21"
+    }
+  },
+  "copy_check": "done 2026-12-05T10:21",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
