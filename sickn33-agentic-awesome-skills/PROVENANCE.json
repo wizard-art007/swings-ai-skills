@@ -1,0 +1,28 @@
+{
+  "skill": "sickn33-agentic-awesome-skills",
+  "source": "https://github.com/sickn33/agentic-awesome-skills",
+  "checked": "2026-12-05T04:23",
+  "license": "MIT",
+  "upstream_commit": "9e05ce648f142a2231fa2f616bb0928f535e0fd7",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "57102c7cf668a2ec1fe1a96ae7cfbefd2ba3a275a8ca93ce842f777a6146b9e5"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "af98370a7edc0f00ec46979d049517833c9a7fa2ba74e3cf8cc42f7db557299d"
+    }
+  ],
+  "tools": {
+    "aas_planner.py": {
+      "written_by": "Swings AI",
+      "sha256": "69f8f4f23bd42a52fc0d43f4e97f27a6fd680d986140ffcee40f9cc7bfdad654"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
