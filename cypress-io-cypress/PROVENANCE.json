@@ -1,0 +1,28 @@
+{
+  "skill": "cypress-io-cypress",
+  "source": "https://github.com/cypress-io/cypress",
+  "checked": "2026-12-05T10:21",
+  "license": "MIT",
+  "upstream_commit": "e3633795554b7cad0d762605ebd525936f7e7244",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "546bb79bd8b1640a8901ac03f611f8e7172a1515a74ade065d075d9203d56b27"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "c7af31883a4e19702ff66261f32113865368dd1bea7e7aa3ab19655fba9adba3"
+    }
+  ],
+  "tools": {
+    "cypress_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "7c52f767dce455a108b3b53e00a35c69a2525c198d6a5211deae2a81c5a3c78c"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

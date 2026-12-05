@@ -1,0 +1,28 @@
+{
+  "skill": "ahmadhassan-bted-openheart",
+  "source": "https://github.com/AhmadHassan-BTed/OpenHeart",
+  "checked": "2026-12-05T13:32",
+  "license": "MIT",
+  "upstream_commit": "69b77714694e1fb6c7e4cf1960e3561e088f5a1e",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "7f4bd030e7f6a8122bce17124ee07ed8c81223309eae7bb137772a25abc725c1"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "8ff9db264b4fd46404bc3f2451fc6796100d013600196100fcbcd25df9a3999f"
+    }
+  ],
+  "tools": {
+    "openheart_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "0a9720806ea22dfb2e6b33ac14cec21cb487f11cca49675d472173d58f66a8e9"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

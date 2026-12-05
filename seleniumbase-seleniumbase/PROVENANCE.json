@@ -1,7 +1,7 @@
 {
   "skill": "seleniumbase-seleniumbase",
   "source": "https://github.com/seleniumbase/SeleniumBase",
-  "checked": "2026-12-05T01:48",
+  "checked": "2026-12-05T16:03",
   "license": "MIT",
   "upstream_commit": "effee3f08a37fca5b7f02c94ac0525950ccba4e9",
   "from_upstream": [
