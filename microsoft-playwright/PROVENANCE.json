@@ -1,0 +1,28 @@
+{
+  "skill": "microsoft-playwright",
+  "source": "https://github.com/microsoft/playwright",
+  "checked": "2026-12-05T01:48",
+  "license": "Apache-2.0",
+  "upstream_commit": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "cf9e8876d1d9c833da7223883d0ac1d7301f9f11baeea084c39db70ef7850dc8"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    }
+  ],
+  "tools": {
+    "diagram_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "146f77393d06cffcc2c6fdb422cf602b6f5c874d281da8b954abc9b3304cf815"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
