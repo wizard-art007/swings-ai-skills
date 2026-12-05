@@ -6,11 +6,7 @@ from typing import Any, Dict, List, Optional
 
 
 def _strip_private_from_plantuml(plantuml: str) -> str:
-    """Remove lines that represent private members (leading underscore) from PlantUML output.
-
-    The vendor generator may include private members (e.g. ``#_internal()``) even when
-    ``include_private`` is False, so we defensively filter them out here.
-    """
+    """Remove lines that represent private members (leading underscore) from PlantUML output."""
     if not plantuml:
         return plantuml
 
@@ -78,7 +74,7 @@ def inspect_code_classes(source_code: str, include_private: bool = False) -> Dic
             - ``classes`` (dict): mapping of class name -> {name, methods, attributes}.
             - ``plantuml`` (str): PlantUML class diagram source.
     """
-    if not source_code or not source_code.strip():
+    if not source_code or not isinstance(source_code, str) or not source_code.strip():
         return {
             "class_count": 0,
             "classes": {},
