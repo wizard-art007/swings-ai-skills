@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-04 20:31)
+# Notebook sync report (2026-12-05 01:25)
 
 ## Self-fixes
 
@@ -39,8 +39,9 @@
 
 ## GitHub engine vs this notebook
 
-- **IDENTICAL**: GitHub runs exactly what this notebook builds.
-
-## After the export
-
-- IDENTICAL
+- Cell 49: 0 line(s) on GitHub vs 107 in the notebook; you edited this cell (will be exported)
+  ```diff
+  + 
+  + # ===== Cell 49: Phase 6 F3c - housekeeping =====
+  + # Fixes found while F3 and F3b went live (5 Dec). A project copies its skills' tools into src/vendor/<skill>/; the
+  ```
