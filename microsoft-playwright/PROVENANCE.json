@@ -1,7 +1,7 @@
 {
   "skill": "microsoft-playwright",
   "source": "https://github.com/microsoft/playwright",
-  "checked": "2026-12-05T01:48",
+  "checked": "2026-12-05T16:03",
   "license": "Apache-2.0",
   "upstream_commit": "2cfa0bc6777a4b385a39d02c398738c850f03602",
   "from_upstream": [

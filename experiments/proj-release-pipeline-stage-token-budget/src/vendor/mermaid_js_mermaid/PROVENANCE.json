@@ -1,0 +1,28 @@
+{
+  "skill": "mermaid-js-mermaid",
+  "source": "https://github.com/mermaid-js/mermaid",
+  "checked": "2026-12-05T16:03",
+  "license": "MIT",
+  "upstream_commit": "07a4df85aabd3a72b192095706fdc4f9eeb6602c",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "59ad779fc9c0971be567e3b5f4a4257f5519d3078c3a9e1da5be9b14c9c12b23"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80"
+    }
+  ],
+  "tools": {
+    "mermaid_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "be60475e21f1142dba9b4ce3564b3cd0ae38466026ed4dda29b36dea438dc275"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
