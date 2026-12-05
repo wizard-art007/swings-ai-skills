@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-04 20:31)
+# Notebook sync report (2026-12-05 02:11)
 
 ## Self-fixes
 
@@ -40,7 +40,3 @@
 ## GitHub engine vs this notebook
 
 - **IDENTICAL**: GitHub runs exactly what this notebook builds.
-
-## After the export
-
-- IDENTICAL

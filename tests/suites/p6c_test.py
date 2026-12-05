@@ -272,6 +272,11 @@ if wf.exists() and "SWINGS_BOT_TOKEN" in wf.read_text():
            and "fetch-depth: 0" in t and 'git push origin "HEAD:${GITHUB_REF_NAME}"' not in t and "SWINGS_GH_TOKEN" not in t
            and "contents: read" in t, "T13 the autopilot mints the App token, never pushes to main, and no longer gets the owner's token")
     expect("pull_request:" in tw.read_text(), "T13 the tests workflow runs on every pull request (the required check)")
+    c15 = D / "engine" / "notebook_cell15.py"
+    c15t = c15.read_text(encoding="utf-8") if c15.exists() else ""
+    if '"48", "49"' in c15t:                            # from F3c on (Cell 49 is an engine cell): the workflow file, or
+        expect("group: swings-tests-${{ github.ref }}" in tw.read_text() + c15t,   # the one Cell 15 writes next
+               "T13 each branch has its own test queue (a merge to main never cancels a pull request's run)")
     expect("contains(join(github.event.commits.*.message, ' | '), 'export engine')" in tw.read_text(),
            "T13 a push that holds an engine export is always tested, even when a sync merge comes last")
 
