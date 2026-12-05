@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -231,6 +231,45 @@ jobs:
         run: python -c "import sys; sys.path.insert(0, 'engine'); import swings_core as s; sys.exit(s.supervise_cli())"
 '''
 
+# Phase 6 F3e: the wiki copies docs/wiki/ from main. A wiki has no pull requests, so pages are reviewed as files in a
+# pull request first; only a merge to main (yours) changes the wiki. Notes.md on the wiki is yours and never touched.
+WIKI_WORKFLOW = '''name: Swings AI wiki
+on:
+  push:
+    branches: [main]
+    paths: ["docs/wiki/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: swings-wiki
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - name: Copy docs/wiki to the wiki
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.wiki.git" wiki
+          find wiki -maxdepth 1 -type f -name '*.md' ! -name 'Notes.md' -delete
+          cp docs/wiki/*.md wiki/
+          cd wiki
+          git config user.name "Swings AI"
+          git config user.email "swings-ai@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "wiki already up to date"; exit 0; fi
+          git commit -q -m "wiki: sync from main@${SHA:0:7}"
+          git push -q origin HEAD
+'''
+
 def export_engine():
     """Write engine/ + the workflow into the skills folder (re-run after editing notebook cells)."""
     (SKILLS_DIR / "engine").mkdir(exist_ok=True)
@@ -240,6 +279,7 @@ def export_engine():
     wf = SKILLS_DIR / ".github" / "workflows"; wf.mkdir(parents=True, exist_ok=True)
     (wf / "autopilot.yml").write_text(WORKFLOW)
     (wf / "tests.yml").write_text(TESTS_WORKFLOW)
+    (wf / "wiki.yml").write_text(WIKI_WORKFLOW)
     c15 = next((c for c in _notebook_cells() if c.startswith("# ===== Cell 15:")), "")   # this cell, so CI tests the real sync code
     (SKILLS_DIR / "engine" / "notebook_cell15.py").write_text(c15.split("# " + "\u25b6 notebook-only")[0], encoding="utf-8")
     compile((SKILLS_DIR / "engine" / "swings_core.py").read_text(), "swings_core.py", "exec")
