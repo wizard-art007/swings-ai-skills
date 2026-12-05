@@ -1,6 +1,6 @@
 # Swings AI tests
 
-`python tests/run_tests.py` runs the 20 suites (about 40 s); `--full` adds the 6-run simulated regression (about 3 min).
+`python tests/run_tests.py` runs the 21 suites (about 40 s); `--full` adds the 6-run simulated regression (about 3 min).
 Each suite runs on a throwaway copy of this repo with no tokens and a scripted stand-in for Gemini, so tests never
 touch GitHub, Gemini or the live state.
 
@@ -25,6 +25,7 @@ touch GitHub, Gemini or the live state.
 | p6b_test | Phase 6 F2: run data moves to the private logs repo and back each run; main keeps only code; agent counters split out |
 | p6c_test | Phase 6 F3: code goes to topic branches and pull requests, never to main; the engine never merges; the 5-PR queue; owner-only feedback |
 | p6s_test | Phase 6 F3b: licence files and provenance, quarantine, scans, the copy check and original rewrites, the supervisor's verdicts |
+| p6h_test | Phase 6 F3c: each project's vendored skill folder says who wrote the tools and where the skill came from; capped backfill in the one compliance PR; no tests run for notice-only changes |
 
 Since Phase 6 F2 this repo carries no run data (it lives in the private logs repo). A copy without it gets the frozen
 snapshot in `support/fixture_data.tar.gz` (state, memory, queue and experiments as of 4 Dec 2026), so CI and the Colab
