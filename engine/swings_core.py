@@ -10021,3 +10021,506 @@ def _test_roots(files):
     return _test_roots_before_f3c([f for f in files if not NON_CODE.search(f)])
 
 HEAL_PROTECTED |= {"write_vendor_notices", "refresh_vendor_notices", "vendor_notice_text", "topic_of", "_test_roots"}
+
+# ===== Cell 50: Phase 6 F3d - work tracking on GitHub =====
+# The system's plan lives in its own files (needs, projects and their milestones, quarantines). This cell mirrors
+# them to GitHub as labels, milestones and issues in the skills repo, so the owner's Projects board can show the work
+# (GitHub's built-in auto-add pulls in everything labelled 'swings-bot'). The files stay the source of truth; GitHub
+# is a view and an input channel:
+#   - one issue per open need, per quarantined skill, and per milestone of an active project; closed when done;
+#   - one GitHub milestone per project; the project's pull request gets that milestone and a kind label;
+#   - the owner's comments on these issues, and issues the owner opens, become needs; the owner closing a need issue
+#     dismisses the need. Anyone else's text is data and never becomes work (the skills repo is public).
+# Each issue carries a hidden marker, so a run updates its own issue instead of opening another. Issues are closed,
+# never deleted; at most TRACK_WRITES_PER_RUN writes a run.
+TRACK_FILE = STATE_DIR / "tracking.json"
+TRACK_WRITES_PER_RUN = 20
+TRACK_MARK = "<!-- swings:id={} -->"
+TRACK_MARK_RE = re.compile(r"<!-- swings:id=([\w:.\-/]+) -->")
+TRACK_LABELS = {
+    "swings-bot":        ("5319e7", "Opened by Swings AI"),
+    "kind:skill":        ("1d76db", "A skill and its tools"),
+    "kind:tool":         ("0e8a16", "A tool inside a skill"),
+    "kind:project":      ("fbca04", "A project the system is building"),
+    "kind:engine":       ("b60205", "The engine (notebook export)"),
+    "kind:agent":        ("c5def5", "An agent's prompt or settings"),
+    "kind:compliance":   ("006b75", "Licences, provenance, notices"),
+    "kind:docs":         ("0075ca", "Documentation and wiki pages"),
+    "kind:need":         ("d93f0b", "Something the system needs to fix or learn"),
+    "risk:security":     ("b60205", "A security finding"),
+    "status:quarantined": ("e99695", "Held back until a security finding is fixed"),
+    "status:blocked":    ("cccccc", "Parked: waiting on something"),
+    "source:owner":      ("7057ff", "Asked for by the owner"),
+}
+_TRACK = {"writes": 0, "run": None, "notes": []}
+
+def tracking_on():
+    return pr_flow_on() and bool(skills_repo())
+
+def _track_state():
+    st = _jload(TRACK_FILE, {})
+    for k, v in (("items", {}), ("milestones", {}), ("seen", []), ("owner_issues", {}), ("labels_ok", False)):
+        st.setdefault(k, v)
+    return st
+
+def _track_budget():
+    if _TRACK["run"] != _RUN.get("id"):
+        _TRACK.update(writes=0, run=_RUN.get("id"), notes=[])
+    return _TRACK["writes"] < TRACK_WRITES_PER_RUN
+
+def _track_write(method, path, payload=None):
+    """One counted write; (status, data). Nothing is ever deleted."""
+    if method == "DELETE":
+        raise ValueError("tracking never deletes")
+    _TRACK["writes"] += 1
+    return _gh_api(method, path, payload)
+
+_URL = re.compile(r"https?://[^\s)>\]]+")
+def _track_clean(text, limit=1500):
+    """Engine-made text for a public issue: hidden characters out, no @mentions, links only to github.com."""
+    text = BIDI.sub("", str(text or ""))
+    text = re.sub(r"@(?=[A-Za-z0-9])", "(at)", text)
+    text = _URL.sub(lambda m: m.group(0) if re.match(r"https://github\.com/", m.group(0)) else "(link removed)", text)
+    return text[:limit]
+
+def _fence(code, limit=2500):
+    code = BIDI.sub("", str(code or ""))[:limit].replace("```", "'''")
+    return f"```python\n{code}\n```"
+
+# ---------------------------------------------------------------- what GitHub should show
+def tracked_items():
+    """{id: {title, body, labels, open, milestone (project slug or None)}} from the engine's own files."""
+    out = {}
+    for n in _jload(NEEDS_FILE, []):
+        if not n.get("id"):
+            continue
+        is_open = n.get("status") in ("open", "parked")
+        labels = ["swings-bot", "kind:need"] + (["status:blocked"] if n.get("status") == "parked" else []) \
+                 + (["source:owner"] if n.get("type") in ("owner", "review") or n.get("from_issue") else []) \
+                 + (["risk:security"] if n.get("quarantine") else [])
+        ev = "\n".join(f"- {_track_clean(e, 300)}" for e in (n.get("evidence") or [])[:5])
+        body = (f"**Need** ({n.get('type') or 'internal'}, from {n.get('source') or 'the system'}, {n.get('ts', '')})\n\n"
+                f"{_track_clean(n.get('need'))}\n\n" + (f"**Planned action:** {_track_clean(n.get('action'), 600)}\n\n" if n.get("action") else "")
+                + (f"**Evidence**\n{ev}\n\n" if ev else "")
+                + "Comment here to steer it (only the owner's comments count); close it to dismiss the need.")
+        out[f"need:{n['id']}"] = {"title": ("Need: " + _track_clean(n.get("need"), 90)).strip(), "body": body,
+                                  "labels": labels, "open": is_open, "milestone": None}
+    for name, issues in quarantined_skills().items():
+        body = (f"Skill `{name}` is quarantined: its tools are not used until these findings are fixed.\n\n"
+                + "\n".join(f"- {_track_clean(i, 300)}" for i in issues[:15]) + "\n\nSee `"
+                + f"{name}/PROVENANCE.json` for the full record.")
+        out[f"quarantine:{name}"] = {"title": f"Quarantine: {name}", "body": body, "open": True, "milestone": None,
+                                     "labels": ["swings-bot", "kind:skill", "risk:security", "status:quarantined"]}
+    for p in load_projects():
+        if p.get("status") != "active" and not p.get("tracked"):
+            continue                                   # projects finished before F3d stay off the board
+        for m in p.get("milestones", []):
+            body = (f"**Project:** {_track_clean(p.get('title'), 200)} (`{p['slug']}`)\n\n"
+                    f"**Milestone {m['n']}:** {_track_clean(m.get('goal'), 800)}\n\n"
+                    f"**Acceptance test** (fixed before the work starts; the milestone is done when it passes):\n\n"
+                    f"{_fence(m.get('test'))}")
+            out[f"milestone:{p['slug']}:{m['n']}"] = {
+                "title": f"[{p['slug']}] {_track_clean(m.get('name') or ('M' + str(m['n'])), 100)}", "body": body,
+                "labels": ["swings-bot", "kind:project"], "milestone": p["slug"],
+                "open": p.get("status") == "active" and m.get("status") != "done"}
+    return out
+
+def _desired_hash(item):
+    return hashlib.sha256(json.dumps([item["title"], item["body"], sorted(item["labels"]), item["open"], item["milestone"]],
+                                     sort_keys=True).encode()).hexdigest()[:16]
+
+# ---------------------------------------------------------------- GitHub side
+def ensure_labels(st):
+    if st.get("labels_ok"):
+        return 0
+    code, data = _gh_api("GET", f"/repos/{skills_repo()}/labels?per_page=100")
+    have = {l.get("name") for l in data} if code == 200 and isinstance(data, list) else set()
+    made = 0
+    for name, (color, desc) in TRACK_LABELS.items():
+        if name not in have and _track_budget():
+            c, _ = _track_write("POST", f"/repos/{skills_repo()}/labels", {"name": name, "color": color, "description": desc})
+            made += c in (200, 201)
+    st["labels_ok"] = all(n in have for n in TRACK_LABELS) or made == len([n for n in TRACK_LABELS if n not in have])
+    return made
+
+def _milestone_number(st, slug):
+    if slug in st["milestones"]:
+        return st["milestones"][slug].get("number")
+    p = next((x for x in load_projects() if x.get("slug") == slug), {})
+    code, data = _gh_api("GET", f"/repos/{skills_repo()}/milestones?state=all&per_page=100")
+    for m in data if code == 200 and isinstance(data, list) else []:
+        if m.get("title") == slug:
+            st["milestones"][slug] = {"number": m["number"], "open": m.get("state") == "open"}
+            return m["number"]
+    if not _track_budget():
+        return None
+    code, m = _track_write("POST", f"/repos/{skills_repo()}/milestones",
+                           {"title": slug, "description": _track_clean(f"{p.get('title', slug)}: {p.get('goal', '')}", 700)})
+    if code in (200, 201):
+        st["milestones"][slug] = {"number": m["number"], "open": True}
+        return m["number"]
+    return None
+
+def _existing_issues():
+    """{marker id: issue} for the bot's issues (open and closed), found by their hidden marker."""
+    out = {}
+    for page in (1, 2, 3):
+        code, data = _gh_api("GET", f"/repos/{skills_repo()}/issues?state=all&labels=swings-bot&per_page=100&page={page}")
+        if code != 200 or not isinstance(data, list):
+            break
+        for i in data:
+            if i.get("pull_request"):
+                continue
+            m = TRACK_MARK_RE.search(i.get("body") or "")
+            if m:
+                out[m.group(1)] = i
+        if len(data) < 100:
+            break
+    return out
+
+def sync_tracking():
+    """Engine -> GitHub: open, update or close one issue per tracked item, within the write budget."""
+    st = _track_state()
+    ensure_labels(st)
+    want = tracked_items()
+    have = _existing_issues()
+    owner = _owner_login().lower()
+    opened = updated = closed = 0
+    for tid, item in sorted(want.items(), key=lambda kv: (not kv[1]["open"], kv[0])):
+        rec = st["items"].get(tid, {})
+        if rec.get("owner_closed"):
+            continue                                   # the owner closed it: never reopened or edited
+        issue = have.get(tid)
+        if not issue and rec.get("number"):                # label removed by hand: find it by number, not twice
+            code, data = _gh_api("GET", f"/repos/{skills_repo()}/issues/{rec['number']}")
+            issue = data if code == 200 and isinstance(data, dict) else None
+        if not issue and not item["open"]:
+            continue                                   # never open an issue only to close it
+        h = _desired_hash(item)
+        if issue and rec.get("hash") == h and (issue.get("state") == "open") == item["open"]:
+            continue
+        if issue and issue.get("state") == "closed" and item["open"] and \
+                str((issue.get("closed_by") or {}).get("login", "")).lower() == owner:
+            st["items"].setdefault(tid, {})["owner_closed"] = True
+            continue
+        if not _track_budget():
+            break
+        payload = {"title": item["title"][:250], "labels": item["labels"],
+                   "body": item["body"] + "\n\n" + TRACK_MARK.format(tid)}
+        if item.get("milestone"):
+            num = _milestone_number(st, item["milestone"])
+            if num:
+                payload["milestone"] = num
+        if not issue:
+            code, data = _track_write("POST", f"/repos/{skills_repo()}/issues", payload)
+            if code in (200, 201):
+                st["items"][tid] = {"number": data["number"], "hash": h}
+                opened += 1
+            continue
+        payload["state"] = "open" if item["open"] else "closed"
+        if not item["open"] and issue.get("state") == "open":
+            payload["state_reason"] = "completed"
+        code, _ = _track_write("PATCH", f"/repos/{skills_repo()}/issues/{issue['number']}", payload)
+        if code == 200:
+            st["items"][tid] = {**rec, "number": issue["number"], "hash": h}
+            closed += payload["state"] == "closed" and issue.get("state") == "open"
+            updated += not (payload["state"] == "closed" and issue.get("state") == "open")
+    for slug, m in st["milestones"].items():           # a finished or dropped project's milestone closes
+        p = next((x for x in load_projects() if x.get("slug") == slug), None)
+        if m.get("open") and p and p.get("status") != "active" and _track_budget():
+            c, _ = _track_write("PATCH", f"/repos/{skills_repo()}/milestones/{m['number']}", {"state": "closed"})
+            if c == 200:
+                m["open"] = False
+    _jsave(TRACK_FILE, st)
+    msg = f"{opened} opened, {updated} updated, {closed} closed; {_TRACK['writes']} of {TRACK_WRITES_PER_RUN} writes"
+    return msg
+
+def read_owner_input():
+    """GitHub -> engine: the owner's new issues and comments become needs; a need issue the owner closed is
+    dismissed. Everyone else's issues and comments are ignored."""
+    st = _track_state()
+    owner = _owner_login().lower()
+    needs = _jload(NEEDS_FILE, [])
+    by_num = {v.get("number"): k for k, v in st["items"].items() if v.get("number")}
+    new = 0
+    code, data = _gh_api("GET", f"/repos/{skills_repo()}/issues?state=all&creator={owner}&per_page=50&sort=created&direction=desc")
+    for i in data if code == 200 and isinstance(data, list) else []:
+        if i.get("pull_request") or TRACK_MARK_RE.search(i.get("body") or "") or str(i["number"]) in st["owner_issues"]:
+            continue
+        if str((i.get("user") or {}).get("login", "")).lower() != owner or i.get("state") != "open":
+            continue
+        nid = uuid.uuid4().hex[:8]
+        needs.append({"id": nid, "need": _track_clean(f"{i.get('title', '')}: {i.get('body') or ''}", 400), "domain": "",
+                      "type": "owner", "status": "open", "ts": _now_min(), "source": "owner_issue", "from_issue": i["number"],
+                      "evidence": [_track_clean(i.get("body") or i.get("title", ""), 300)]})
+        st["owner_issues"][str(i["number"])] = nid
+        new += 1
+    # comments on the bot's issues and on the owner's own request issues
+    watched = set(by_num) | {int(k) for k in st["owner_issues"]}
+    since = st.get("comments_since") or (datetime.datetime.utcnow() - datetime.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    code, data = _gh_api("GET", f"/repos/{skills_repo()}/issues/comments?since={since}&per_page=100&sort=created")
+    for c in data if code == 200 and isinstance(data, list) else []:
+        cid = str(c.get("id"))
+        num = int(str(c.get("issue_url", "")).rsplit("/", 1)[-1] or 0) if c.get("issue_url") else 0
+        if cid in st["seen"] or num not in watched:
+            continue
+        st["seen"] = (st["seen"] + [cid])[-2000:]
+        if str((c.get("user") or {}).get("login", "")).lower() != owner or not (c.get("body") or "").strip():
+            continue
+        body = _track_clean(c["body"], 400)
+        needs.append({"id": uuid.uuid4().hex[:8], "need": f"Owner on issue #{num}: {body[:240]}", "domain": "",
+                      "type": "owner", "status": "open", "ts": _now_min(), "source": "owner_comment", "from_issue": num,
+                      "about": by_num.get(num) or f"owner_issue:{num}", "evidence": [body[:300]]})
+        new += 1
+    st["comments_since"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    # a need issue the owner closed: the need is dismissed
+    dismissed = 0
+    for tid, rec in st["items"].items():
+        if not tid.startswith("need:") or rec.get("owner_closed") or not rec.get("number"):
+            continue
+        n = next((x for x in needs if x.get("id") == tid.split(":", 1)[1]), None)
+        if not n or n.get("status") not in ("open", "parked"):
+            continue
+        code, i = _gh_api("GET", f"/repos/{skills_repo()}/issues/{rec['number']}")
+        if code == 200 and i.get("state") == "closed" and str((i.get("closed_by") or {}).get("login", "")).lower() == owner:
+            n.update(status="dismissed", closed_reason="the owner closed its issue", closed=_now_min())
+            rec["owner_closed"] = True
+            dismissed += 1
+    _jsave(NEEDS_FILE, needs)
+    _jsave(TRACK_FILE, st)
+    return new, dismissed
+
+def tracking_step():
+    if not tracking_on():
+        return "tracking off (no bot token)"
+    _track_budget()
+    new, dismissed = read_owner_input()
+    msg = sync_tracking()
+    log(f"tracking: {new} new owner request(s), {dismissed} need(s) dismissed by the owner; issues {msg}")
+    return msg
+
+RUN_PIPELINE.insert(next(i for i, s in enumerate(RUN_PIPELINE) if s[0] == "compliance") + 1,
+                    ("tracking", lambda: tracking_step(), _not_colab, "autopilot"))
+
+# ---------------------------------------------------------------- pull requests: kind label and project milestone
+TOPIC_KIND = (("skill/", "kind:skill"), ("project/", "kind:project"), ("engine/", "kind:engine"), ("agent/", "kind:agent"),
+              ("compliance", "kind:compliance"), ("docs", "kind:docs"))
+if "_open_pr_before_f3d" not in globals():
+    _open_pr_before_f3d = _open_pr
+def _open_pr(topic, files, notes):
+    number = _open_pr_before_f3d(topic, files, notes)
+    try:
+        kind = next((k for pre, k in TOPIC_KIND if topic.startswith(pre)), None)
+        if kind:
+            _gh_api("POST", f"/repos/{skills_repo()}/issues/{number}/labels", {"labels": [PR_LABEL, kind]})
+        if topic.startswith("project/"):
+            st = _track_state()
+            num = _milestone_number(st, topic.split("/", 1)[1])
+            _jsave(TRACK_FILE, st)
+            if num:
+                _gh_api("PATCH", f"/repos/{skills_repo()}/issues/{number}", {"milestone": num})
+    except Exception as e:
+        syslog("warn", "tracking", f"PR #{number} labels: {type(e).__name__}: {e}")
+    return number
+
+# a project started from now on is tracked for its whole life (also after it finishes, to close its issues)
+if "_setup_project_dir_before_f3d" not in globals():
+    _setup_project_dir_before_f3d = setup_project_dir
+def setup_project_dir(p):
+    _setup_project_dir_before_f3d(p)
+    p["tracked"] = True
+
+def tracking_status():
+    st = _jload(TRACK_FILE, {})
+    items = st.get("items", {})
+    return {"issues": len(items), "owner_closed": sum(1 for v in items.values() if v.get("owner_closed")),
+            "milestones": len(st.get("milestones", {})), "owner_requests": len(st.get("owner_issues", {}))}
+
+if "_build_health_report_before_f3d" not in globals():
+    _build_health_report_before_f3d = build_health_report
+def build_health_report(days=7):
+    text, verdict = _build_health_report_before_f3d(days)
+    s = tracking_status()
+    text += (f"\n\n## Work on GitHub (Phase 6 F3d)\n\n- Issues kept by the system: {s['issues']} "
+             f"({s['owner_closed']} closed by you)\n- Project milestones: {s['milestones']}\n"
+             f"- Requests you opened as issues: {s['owner_requests']}\n")
+    return text, verdict
+
+HEAL_PROTECTED |= {"tracked_items", "sync_tracking", "read_owner_input", "tracking_step", "_track_clean", "_track_write",
+                   "ensure_labels", "_milestone_number", "_existing_issues", "_open_pr", "setup_project_dir"}
+
+# ===== Cell 51: Phase 6 F3e - the wiki the system keeps =====
+# Pages are built from the engine's own data with no LLM call, into docs/wiki/ in the skills repo. They reach the owner
+# as a 'docs' pull request; after the merge, the wiki workflow copies them to the GitHub wiki. So the wiki changes only
+# through the owner's merges. The skills repo is public, so its wiki is public: the owner chose (5 Dec) to keep project
+# details out of it. Pages hold only slow-changing facts (no star counts, no run counters), so a page changes when
+# the thing it describes changes, not on every run; the build runs at most once a day.
+WIKI_DIR = SKILLS_DIR / "docs" / "wiki"
+WIKI_STATE = STATE_DIR / "wiki.json"
+WIKI_PAGE_MAX = 60_000
+WIKI_FOOTER = ("Generated by Swings AI from `main` of the skills repo. Changes arrive as pull requests the owner reviews; "
+               "edits made here are replaced at the next sync, except on the page [Notes](Notes).")
+
+def _wiki_text(text, limit=2000):
+    """Upstream or engine text for a public page: the F3d cleaner, and lines aimed at AI readers dropped."""
+    lines = [l for l in _track_clean(text, limit * 2).splitlines() if not INJECTION.search(l)]
+    return "\n".join(lines)[:limit].strip()
+
+def _wiki_page_name(kind, name):
+    return f"{kind}-{re.sub(r'[^A-Za-z0-9-]+', '-', name).strip('-')}"
+
+def _wiki_saved(name):
+    try:
+        head = (SKILLS_DIR / name / "SKILL.md").read_text(encoding="utf-8", errors="replace")[:1500]
+    except OSError:
+        return ""
+    m = re.search(r"^saved:\s*(\d{4}-\d{2}-\d{2})", head, re.M)
+    return m.group(1) if m else ""
+
+def _skill_facts(name, reg):
+    s = reg.get(name) or {}
+    prov = load_provenance(name)
+    tools = [t for t in _tool_inventory_before_f3b() if t["skill"] == name] if "_tool_inventory_before_f3b" in globals() \
+        else [t for t in tool_inventory() if t["skill"] == name]
+    q = (prov.get("security") or {}).get("verdict") == "quarantine"
+    users = sum(1 for p in load_projects() if name in {v.get("skill") for v in p.get("vendored", [])})
+    return s, prov, tools, q, users
+
+def wiki_pages():
+    """{file name: markdown} for every page."""
+    reg = _jload(REGISTRY_FILE, {})
+    names = sorted(n for n in reg if (SKILLS_DIR / n / "SKILL.md").exists())
+    pages = {}
+    skill_rows, tool_rows, lic_rows, quarantined = [], [], [], []
+    for name in names:
+        s, prov, tools, q, users = _skill_facts(name, reg)
+        page = _wiki_page_name("Skill", name)
+        lic = prov.get("license") or s.get("license") or "not checked yet"
+        src = prov.get("source") or s.get("url") or ""
+        commit = (prov.get("upstream_commit") or "")[:12]
+        derived = sorted(f for f, t in (prov.get("tools") or {}).items() if t.get("derived") and not t.get("rewritten"))
+        lines = [f"# Skill: {name}", "", _wiki_text(s.get("description") or "(no description)", 600), "",
+                 "| | |", "|---|---|", f"| Built from | {src}{' (commit ' + commit + ')' if commit else ''} |",
+                 f"| Upstream licence | {lic} |", f"| Language upstream | {_wiki_text(s.get('language') or '-', 40)} |",
+                 f"| Saved | {_wiki_saved(name) or str(s.get('saved') or '-')[:10]} |",
+                 f"| Security check | {'QUARANTINED: its tools are not used' if q else (prov.get('security') or {}).get('verdict', 'not checked yet')} |",
+                 f"| Used by projects | {users} |", "", "## Tools", ""]
+        if tools:
+            for t in sorted(tools, key=lambda t: t["module"]):
+                lines.append(f"### `{t['module']}.py`")
+                lines += [f"- `{_wiki_text(f, 300)}`" for f in t.get("functions", [])[:20]] or ["- (no public functions)"]
+                lines.append("")
+                tool_rows.append(f"| `{t['module']}` | [{name}]({page}) | {len(t.get('functions', []))} |")
+        else:
+            lines += ["No tools yet.", ""]
+        lines += ["## Licence and source", "",
+                  f"Swings AI wrote the tools in `{name}/scripts/`. Files kept from upstream: "
+                  + (", ".join(f"`{f['file']}`" for f in prov.get("from_upstream", [])) or "none recorded yet") + ".",
+                  "Tools derived from upstream code (credited under its licence): " + (", ".join(derived) or "none") + ".",
+                  "", f"Full record: `{name}/PROVENANCE.json`."]
+        if q:
+            quarantined.append(name)
+            lines += ["", "## Quarantine findings", ""] + [f"- {_wiki_text(i, 300)}" for i in (prov.get("security") or {}).get("issues", [])[:15]]
+        pages[page + ".md"] = "\n".join(lines)
+        skill_rows.append(f"| [{name}]({page}) | {_wiki_text(s.get('description') or '', 110).replace('|', '/')} | {len(tools)} | {lic}{' (quarantined)' if q else ''} |")
+        lic_rows.append(f"| {name} | {src} | {lic} | {commit or '-'} |")
+    pages["Skills.md"] = "\n".join(["# Skills", "", f"{len(names)} skills. Each one is built from an open-source project; "
+                                    "Swings AI writes its tools.", "", "| Skill | What it covers | Tools | Licence |",
+                                    "|---|---|---|---|"] + skill_rows)
+    pages["Tools.md"] = "\n".join(["# Tools", "", f"{len(tool_rows)} tool modules across the skills.", "",
+                                   "| Tool | Skill | Functions |", "|---|---|---|"] + sorted(tool_rows))
+    pages["Security-and-compliance.md"] = "\n".join(
+        ["# Security and compliance", "",
+         "Every skill is checked for its upstream licence, what it keeps from upstream, unsafe code and copied code "
+         "(Phase 6 F3b). Every pull request gets a supervisor report. Quarantined skills offer no tools.", "",
+         "## Quarantined", ""] + ([f"- [{n}]({_wiki_page_name('Skill', n)})" for n in quarantined] or ["None."]) +
+        ["", "## Licences", "", "| Skill | Source | Licence | Upstream commit |", "|---|---|---|---|"] + lic_rows +
+        ["", "The full notices are in `THIRD_PARTY_NOTICES.md` at the repo root."])
+    steps = "\n".join(f"{i + 1}. `{s[0]}` ({s[3]})" for i, s in enumerate(RUN_PIPELINE))
+    pages["Engine.md"] = "\n".join(
+        ["# Engine", "", "Swings AI runs on GitHub Actions every few hours. The engine is exported from the Colab notebook "
+         "(`Swings_AI.ipynb`) to `engine/swings_core.py`; each run does these steps in order:", "", steps, "",
+         "## Rules it keeps", "",
+         "- Code reaches `main` only through pull requests the owner merges; the engine has no merge call at all.",
+         "- Each change goes to a topic branch (`swings/<kind>/<name>`); at most 5 pull requests are open at a time.",
+         "- Run data (state, memory, logs) lives in the private logs repo, not here.",
+         "- Outside code is used under its licence, with credit, or replaced by an original rewrite; never copied silently.",
+         "- Only the owner's comments and issues become work; anyone else's text is treated as data."])
+    pages["Owner-guide.md"] = "\n".join(
+        ["# Owner guide", "", "## Reviewing", "",
+         "- Pull requests from **swings-ai-bot** (labelled `swings-bot`): read the supervisor report in the description, "
+         "approve and merge, or close with a comment; a closed PR teaches the system what not to do.",
+         "- Engine exports from the notebook are your own pushes, so GitHub won't take your approval: once `tests` and "
+         "`supervisor` pass, merge with the admin bypass.", "", "## Steering", "",
+         "- Open an issue in the skills repo: it becomes a need on the next run.",
+         "- Comment on a `swings-bot` issue: it becomes a need about that item. Close a need issue to dismiss it.",
+         "- Your Projects board fills itself from items labelled `swings-bot`.", "", "## Pages", "",
+         "These pages are rebuilt from the system's data at most once a day and change only through your merges. "
+         "Write your own notes on [Notes](Notes)."])
+    rev = "origin/main" if git(["rev-parse", "-q", "--verify", "origin/main"], SKILLS_DIR).returncode == 0 else "HEAD"
+    merges = git(["log", "--merges", "--first-parent", "--format=%cs|%s", "-200", rev], SKILLS_DIR).stdout.splitlines()
+    weeks = {}
+    for line in merges:
+        day, _, subj = line.partition("|")
+        m = re.match(r"Merge pull request #(\d+) from [^/]+/swings/(.+)", subj)
+        if not m or not day:
+            continue
+        wk = datetime.date.fromisoformat(day).isocalendar()
+        weeks.setdefault(f"{wk[0]}-W{wk[1]:02d}", []).append(f"- #{m.group(1)} `{m.group(2)}` ({day})")
+    log_lines = ["# Changelog", "", "Pull requests merged into `main`, newest first.", ""]
+    for wk in sorted(weeks, reverse=True)[:12]:
+        log_lines += [f"## {wk}", ""] + weeks[wk] + [""]
+    pages["Changelog.md"] = "\n".join(log_lines if weeks else log_lines + ["None yet."])
+    pages["Home.md"] = "\n".join(
+        ["# Swings AI", "", "Swings AI is a self-improving system: it finds useful open-source projects, turns them into "
+         "skills with tools it writes itself, builds projects with those tools, and proposes every code change as a pull "
+         "request for its owner to review.", "",
+         f"- [Skills](Skills): {len(names)} skills", f"- [Tools](Tools): {len(tool_rows)} tool modules",
+         f"- [Security and compliance](Security-and-compliance): {len(quarantined)} quarantined",
+         "- [Engine](Engine): how a run works", "- [Changelog](Changelog): what was merged, week by week",
+         "- [Owner guide](Owner-guide): how to review and steer"])
+    pages["_Sidebar.md"] = "\n".join(["**Swings AI**", "", "- [Home](Home)", "- [Skills](Skills)", "- [Tools](Tools)",
+                                      "- [Security and compliance](Security-and-compliance)", "- [Engine](Engine)",
+                                      "- [Changelog](Changelog)", "- [Owner guide](Owner-guide)", "- [Notes](Notes)"])
+    pages["_Footer.md"] = WIKI_FOOTER
+    return {k: (v.rstrip() + "\n")[:WIKI_PAGE_MAX] for k, v in pages.items()}
+
+def build_wiki(force=False):
+    """Write docs/wiki/ (changed pages only; pages of skills that are gone are removed). Once a day unless forced.
+    Returns (written, removed) counts."""
+    st = _jload(WIKI_STATE, {})
+    today = datetime.date.today().isoformat()
+    if st.get("built") == today and not force:
+        return 0, 0
+    pages = wiki_pages()
+    WIKI_DIR.mkdir(parents=True, exist_ok=True)
+    written = removed = 0
+    for fname, text in pages.items():
+        f = WIKI_DIR / fname
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
+            f.write_text(text, encoding="utf-8")
+            written += 1
+    for f in WIKI_DIR.glob("*.md"):
+        if f.name not in pages:
+            f.unlink()
+            removed += 1
+    st.update(built=today, pages=len(pages))
+    _jsave(WIKI_STATE, st)
+    return written, removed                         # the run's last commit picks the pages up (topic 'docs')
+
+def wiki_step():
+    w, r = build_wiki()
+    if w or r:
+        log(f"wiki: {w} page(s) updated, {r} removed (they reach the wiki after you merge the docs pull request)")
+    return f"{w} written, {r} removed"
+
+RUN_PIPELINE.insert(next(i for i, s in enumerate(RUN_PIPELINE) if s[0] == "tracking") + 1,
+                    ("wiki", lambda: wiki_step(), _not_colab, "autopilot"))
+
+if "_topic_of_before_f3e" not in globals():
+    _topic_of_before_f3e = topic_of
+def topic_of(path, day=None):
+    """Wiki pages travel together in one 'docs' pull request."""
+    return "docs" if path.startswith("docs/") else _topic_of_before_f3e(path, day)
+
+HEAL_PROTECTED |= {"wiki_pages", "build_wiki", "wiki_step", "_wiki_text", "topic_of"}
