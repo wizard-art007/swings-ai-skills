@@ -18,6 +18,11 @@ D = sc.SKILLS_DIR
 reg = sc._jload(sc.REGISTRY_FILE, {})
 names = sorted(n for n in reg if (D / n / "SKILL.md").exists())
 expect(len(names) >= 10, f"T1 the live copy has skills: {len(names)}")
+# start from no records, as before the first compliance run: a copy of main after the licence backfill already has
+# real PROVENANCE.json files, whose real upstream commits would mask the fake ones these checks look for (5 Dec)
+for f in list(D.glob("*/PROVENANCE.json")) + [sc.NOTICES_FILE]:
+    if f.exists():
+        f.unlink()
 
 # ---- a fake GitHub: licence and commit APIs ----
 LIC = {"default": ("MIT", "LICENSE", "MIT License\n\nPermission is hereby granted, free of charge ...\n")}
