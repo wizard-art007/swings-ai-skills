@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-05T09:56",
+  "ts": "2026-12-05T19:55",
   "engine_sha": "abd141b4ad55d513",
   "cells": {
     "1": "aa3166b392b58c89",
@@ -146,8 +146,8 @@
     "skipped": false
   },
   "pull_request": {
-    "number": 8,
-    "branch": "swings/engine/export-20261205-0949",
-    "url": "https://github.com/wizard-art007/swings-ai-skills/pull/8"
+    "number": 22,
+    "branch": "swings/engine/export-20261205-1949",
+    "url": "https://github.com/wizard-art007/swings-ai-skills/pull/22"
   }
 }
