@@ -125,7 +125,10 @@ expect("[engine]" in prs[f"swings/engine/{day}"]["title"] and "[engine]" not in 
 body = prs["swings/project/proj-p6c"]["body"]
 expect("never merges" in body and "experiments/proj-p6c/src/app/core.py" in body and "state/projects.json" not in body and "tests" in body,
        "T3 the body lists the files and the checks; run data is never in a pull request")
-expect(all(GH["labels"].get(n) == [sc.PR_LABEL] for n in GH["prs"]), "T3 every pull request carries the swings-bot label")
+expect(all(sc.PR_LABEL in (GH["labels"].get(n) or []) for n in GH["prs"]), "T3 every pull request carries the swings-bot label")
+if hasattr(sc, "TOPIC_KIND"):                       # Phase 6 F3d: and a kind label from its topic
+    pnum = next(n for n, p in GH["prs"].items() if p["head"] == "swings/project/proj-p6c")
+    expect("kind:project" in GH["labels"].get(pnum, []), "T3 and a kind label from its topic")
 show = sh("git", "show", "swings/project/proj-p6c:experiments/proj-p6c/src/app/core.py", cwd=REMOTE).stdout
 expect("v1" in show, "T3 the branch holds the run's version of the files")
 
