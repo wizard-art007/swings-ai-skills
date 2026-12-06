@@ -1,7 +1,7 @@
 {
   "skill": "google-artemis",
   "source": "https://github.com/google/artemis",
-  "checked": "2026-12-05T07:37",
+  "checked": "2026-12-06T13:21",
   "license": "Apache-2.0",
   "upstream_commit": "351ca8422f7b5b54e80a9c1ce03a222e02415b6b",
   "from_upstream": [
@@ -20,10 +20,10 @@
       "sha256": "ed155f96e7d384ecdf9d7f7a5fcc2dda76abe705af4bacfae14c71fc24064551",
       "copy": "7% shared, longest run 2 lines",
       "derived": false,
-      "copy_checked": "2026-12-05T07:37"
+      "copy_checked": "2026-12-06T13:21"
     }
   },
-  "copy_check": "done 2026-12-05T07:37",
+  "copy_check": "done 2026-12-06T13:21",
   "security": {
     "verdict": "pass",
     "issues": []
