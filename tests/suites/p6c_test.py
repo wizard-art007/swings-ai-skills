@@ -226,8 +226,13 @@ sc.git(["fetch", "-q", "origin", "main"], D); sc.git(["reset", "-q", "--hard", "
 new_run("p6c-run-9")
 st = sc._jload(sc.PR_STATE_FILE, {})
 cnum = next(n for n, p in GH["prs"].items() if p["head"] == sk)
-expect(st["topics"][f"skill/{skill}"]["status"] == "conflict" and GH["prs"][cnum]["state"] == "closed" and sk not in remote_branches()
-       and any("no longer merges" in c["body"] for c in GH["comments"].get(cnum, [])), "T10 a conflicting branch is closed with a note and deleted")
+if hasattr(sc, "heal_topic"):                       # Phase 6 F3f: the conflict agent tries first; closing comes after 3 tries
+    cm = " ".join(c["body"] for c in GH["comments"].get(cnum, []))
+    expect(GH["prs"][cnum]["state"] == "open" and ("could not resolve" in cm or "resolved a conflict" in cm),
+           "T10 a conflicting branch is not closed at once: the conflict agent resolves it or reports it on the PR")
+else:
+    expect(st["topics"][f"skill/{skill}"]["status"] == "conflict" and GH["prs"][cnum]["state"] == "closed" and sk not in remote_branches()
+           and any("no longer merges" in c["body"] for c in GH["comments"].get(cnum, [])), "T10 a conflicting branch is closed with a note and deleted")
 expect(sc.git(["status", "--porcelain"], D).stdout.strip() == "" or "UU" not in sc.git(["status", "--porcelain"], D).stdout,
        "T10 the working folder is left clean (the merge was aborted)")
 
