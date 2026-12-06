@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-06 14:26)
+# Notebook sync report (2026-12-06 17:42)
 
 ## Self-fixes
 
@@ -39,9 +39,4 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 52: 0 line(s) on GitHub vs 572 in the notebook; you edited this cell (will be exported)
-  ```diff
-  + 
-  + # ===== Cell 52: Phase 6 F3f - graduation by request, a fair PR queue, the owner's to-do list, the conflict agent =====
-  + # The 6 Dec health check found: (1) graduating a project tried to create a GitHub repo every run, which the bot may
-  ```
+- **IDENTICAL**: GitHub runs exactly what this notebook builds.
