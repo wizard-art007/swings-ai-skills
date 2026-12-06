@@ -9,7 +9,7 @@ Generate diagrams from textual description
 | Language upstream | Java |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 15 |
+| Used by projects | 16 |
 
 ## Tools
 
@@ -22,6 +22,9 @@ Generate diagrams from textual description
 - `detect_flakiness(results) - Detect whether test executions exhibit flakiness.`
 - `detect_flaky_patterns(logs) - Parse input execution logs for intermittent test failure patterns.`
 - `generate_flake_sequence(analysis, title) - Generate PlantUML sequence diagram for flaky tests.`
+
+### `flaky_test_detector.py`
+- `detect_flaky_patterns(history) - Analyze test run history to identify flaky test patterns.`
 
 ### `sequence_generator.py`
 - `make_sequence(actors, messages, title, autonumber) - Generate PlantUML sequence-diagram text.`

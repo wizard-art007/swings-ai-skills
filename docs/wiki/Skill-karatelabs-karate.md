@@ -9,7 +9,7 @@ Test Automation Made Simple
 | Language upstream | Java |
 | Saved | 2026-11-30 |
 | Security check | pass |
-| Used by projects | 7 |
+| Used by projects | 8 |
 
 ## Tools
 

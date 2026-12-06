@@ -9,7 +9,7 @@ The agent harness performance optimization system. Skills, instincts, memory, se
 | Language upstream | JavaScript |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 5 |
+| Used by projects | 6 |
 
 ## Tools
 

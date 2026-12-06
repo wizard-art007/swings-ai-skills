@@ -21,7 +21,6 @@ None.
 | dayuanjiang-next-ai-draw-io | https://github.com/DayuanJiang/next-ai-draw-io | Apache-2.0 | 88a209da4f3a |
 | deepset-ai-haystack | https://github.com/deepset-ai/haystack | Apache-2.0 | 9ed16e372d84 |
 | drawdb-io-drawdb | https://github.com/drawdb-io/drawdb | AGPL-3.0 | e0832ef92484 |
-| e2e-inc-e2e | https://github.com/e2e-inc/e2e | Apache-2.0 | 47316ce69fac |
 | google-artemis | https://github.com/google/artemis | Apache-2.0 | 351ca8422f7b |
 | juliusbrussee-caveman | https://github.com/JuliusBrussee/caveman | Apache-2.0 | 41d4d9afb04a |
 | karatelabs-karate | https://github.com/karatelabs/karate | MIT | 2afd444ad9eb |
@@ -38,7 +37,6 @@ None.
 | the-pr-agent-pr-agent | https://github.com/The-PR-Agent/pr-agent | MIT | e34269a5faca |
 | thedotmack-claude-mem | https://github.com/thedotmack/claude-mem | Apache-2.0 | b1887292f0eb |
 | tt-a1i-archify | https://github.com/tt-a1i/archify | Apache-2.0 | 3dccf8168893 |
-| web-infra-dev-midscene | https://github.com/web-infra-dev/midscene | MIT | e064306aa3de |
 | yizhiyanhua-ai-fireworks-tech-graph | https://github.com/yizhiyanhua-ai/fireworks-tech-graph | MIT | 8a6972ba3695 |
 
 The full notices are in `THIRD_PARTY_NOTICES.md` at the repo root.
