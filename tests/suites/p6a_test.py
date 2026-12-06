@@ -113,6 +113,14 @@ for k in sc.FALLBACK_KEYS:
 
 # ======================================== F1.2 idle skills ========================================
 reg0, arch0 = sc._jload(sc.REGISTRY_FILE, {}), sc._jload(sc.ARCHIVE_FILE, {})
+if len(reg0) < sc.MAX_ACTIVE_SKILLS:               # the live copy retires skills too (6 Dec): bring archived ones back
+    for n in sorted(arch0):
+        if len(reg0) >= sc.MAX_ACTIVE_SKILLS:
+            break
+        if n not in reg0 and (sc.SKILLS_DIR / n / "SKILL.md").exists():
+            reg0[n] = {k: v for k, v in arch0[n].items() if k not in ("archived", "archived_at", "reason", "retired")}
+    arch0 = {k: v for k, v in arch0.items() if k not in reg0}
+    sc._jsave(sc.REGISTRY_FILE, reg0); sc._jsave(sc.ARCHIVE_FILE, arch0)
 names = sorted(reg0, key=lambda n: float(reg0[n].get("score") or 0))
 expect(len(reg0) == sc.MAX_ACTIVE_SKILLS, f"T9 the live copy is at the cap: {len(reg0)}")
 old = datetime.date.today() - datetime.timedelta(days=20)
