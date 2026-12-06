@@ -11,7 +11,7 @@ import os, sys, json, shutil, subprocess, tempfile, time, datetime, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-SUITES = ["lc_test", "f6_test", "f6_tamper", "f7_test", "pub_direct_test", "f8_test", "f9_test", "f10_test", "p5_test", "p5q_test", "p5b_test", "p5r_test", "p5d_test", "p5n_test", "p5c_test", "p5x_test", "p6a_test", "p6b_test", "p6c_test", "p6s_test", "p6h_test", "p6t_test", "p6w_test"]
+SUITES = ["lc_test", "f6_test", "f6_tamper", "f7_test", "pub_direct_test", "f8_test", "f9_test", "f10_test", "p5_test", "p5q_test", "p5b_test", "p5r_test", "p5d_test", "p5n_test", "p5c_test", "p5x_test", "p6a_test", "p6b_test", "p6c_test", "p6s_test", "p6h_test", "p6t_test", "p6w_test", "p6k_test", "p6d_test"]
 SKIP_DIRS = {".git", ".skill_repos", ".private_logs", ".projects_repo", "__pycache__", ".pytest_cache", "node_modules"}
 SECRETS = ("GITHUB_TOKEN", "SWINGS_GH_TOKEN", "GEMINI_API_KEY", "GOOGLE_API_KEY", "SWINGS_FALLBACK_API_KEY")
 
