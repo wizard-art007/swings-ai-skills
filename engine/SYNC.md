@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-05 09:50)
+# Notebook sync report (2026-12-05 19:49)
 
 ## Self-fixes
 
@@ -39,9 +39,8 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 50: 0 line(s) on GitHub vs 503 in the notebook; you edited this cell (will be exported)
-  ```diff
-  + 
-  + # ===== Cell 50: Phase 6 F3d - work tracking on GitHub =====
-  + # The system's plan lives in its own files (needs, projects and their milestones, quarantines). This cell mirrors
-  ```
+- **IDENTICAL**: GitHub runs exactly what this notebook builds.
+
+## After the export
+
+- IDENTICAL
