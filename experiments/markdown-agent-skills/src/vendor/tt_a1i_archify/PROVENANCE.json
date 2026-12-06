@@ -1,0 +1,28 @@
+{
+  "skill": "tt-a1i-archify",
+  "source": "https://github.com/tt-a1i/archify",
+  "checked": "2026-12-06T04:18",
+  "license": "Apache-2.0",
+  "upstream_commit": "3dccf81688933b5a019b2487c806ccf2c54e840b",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "tools": {
+    "archify_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "c77c8c152306fa7cc4f8d15bbe0bd170aa34b06c24ad3d8a7baf29574cc98cad"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

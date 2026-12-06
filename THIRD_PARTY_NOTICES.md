@@ -15,7 +15,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | drawdb-io-drawdb | [drawdb-io/drawdb](https://github.com/drawdb-io/drawdb) | AGPL-3.0 | e0832ef92484 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| e2e-inc-e2e | [e2e-inc/e2e](https://github.com/e2e-inc/e2e) | Apache-2.0 | 47316ce69fac | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | google-artemis | [google/artemis](https://github.com/google/artemis) | Apache-2.0 | 351ca8422f7b | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -32,5 +31,4 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | thedotmack-claude-mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Apache-2.0 | b1887292f0eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | tt-a1i-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | 3dccf8168893 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| web-infra-dev-midscene | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | MIT | e064306aa3de | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | yizhiyanhua-ai-fireworks-tech-graph | [yizhiyanhua-ai/fireworks-tech-graph](https://github.com/yizhiyanhua-ai/fireworks-tech-graph) | MIT | 8a6972ba3695 | README_source.md, LICENSE | none (all tools written by Swings AI) |

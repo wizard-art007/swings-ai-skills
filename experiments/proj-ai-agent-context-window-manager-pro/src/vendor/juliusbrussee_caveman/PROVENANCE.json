@@ -1,0 +1,31 @@
+{
+  "skill": "juliusbrussee-caveman",
+  "source": "https://github.com/JuliusBrussee/caveman",
+  "checked": "2026-12-06T10:10",
+  "license": "Apache-2.0",
+  "upstream_commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "283c9bd2cce0ec090b45e8b6ac50b692ecba3c861dd965327b133c325a90f7e1"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "tools": {
+    "llm_token_budget_estimator.py": {
+      "written_by": "Swings AI",
+      "sha256": "3af09232471d9182245249cd8846f66183fcecf9312376e2dba8ce10c6bacdbe",
+      "copy": "4% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-06T10:10"
+    }
+  },
+  "copy_check": "done 2026-12-06T10:10",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
