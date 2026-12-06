@@ -10524,3 +10524,575 @@ def topic_of(path, day=None):
     return "docs" if path.startswith("docs/") else _topic_of_before_f3e(path, day)
 
 HEAL_PROTECTED |= {"wiki_pages", "build_wiki", "wiki_step", "_wiki_text", "topic_of"}
+
+# ===== Cell 52: Phase 6 F3f - graduation by request, a fair PR queue, the owner's to-do list, the conflict agent =====
+# The 6 Dec health check found: (1) graduating a project tried to create a GitHub repo every run, which the bot may
+# not do (1 error a run, 18 rate-limit hits, "within free limits: no"); (3) the compliance and docs PRs used up the
+# 5-PR queue, so three runs did no work; (7) the dashboard said "nothing needs you" while 3 PRs in the projects repo
+# waited. And the owner asked for an agent that handles merge conflicts between PRs, tells the system what happened,
+# and lets it plan and heal. This cell does all four:
+#   - graduation asks the owner (an issue) to create the repo; once the bot can see it, the project arrives as a PR;
+#   - the compliance and docs PRs no longer count toward the 5;
+#   - what waits for the owner (projects-repo PRs, repos to create, conflicts) is on the dashboard and the board;
+#   - the conflict agent: before the run builds on an open branch it tries it against main. A conflict is resolved
+#     where that is safe (generated files are regenerated, JSON is merged key by key, code is merged by the LLM and
+#     must pass the topic's tests); the branch is updated and the PR gets a note. What it can't resolve becomes a
+#     need with a plan, the PR stays open and marked, and the work is redone from main only after 3 tries. Two open
+#     branches that only clash with each other are no longer closed: the later one waits a run.
+BOOKKEEPING_TOPICS = ("compliance", "docs")
+CONFLICT_REGEN = re.compile(r"(^|/)(THIRD_PARTY_NOTICES\.md|PROVENANCE\.json|NOTICE\.md|LICEN[CS]E[^/]*|COPYING[^/]*)$"
+                            r"|^docs/wiki/|^engine/(SYNC\.md|export\.json)$")
+CONFLICT_NEVER = re.compile(r"^(engine|\.github|tests)/")
+CONFLICT_LLM_PER_RUN = 2
+CONFLICT_LLM_MAX_BYTES = 40_000
+CONFLICT_MAX_TRIES = 3
+_CONF = {"run": None, "llm": 0, "report": []}
+GIT_IDENT = ["-c", "user.name=Swings AI", "-c", "user.email=swings-ai@users.noreply.github.com"]
+TRACK_LABELS.update({"needs-you": ("b60205", "Waiting for the owner"), "status:conflict": ("d93f0b", "Conflicts with main")})
+
+def _conf_run():
+    if _CONF["run"] != _RUN.get("id"):
+        _CONF.update(run=_RUN.get("id"), llm=0, report=[])
+    return _CONF
+
+def _code_open(topics):
+    return sum(1 for t in topics if t not in BOOKKEEPING_TOPICS)
+
+# =========================================== the conflict agent ===========================================
+def json_merge3(base, ours, theirs, path=""):
+    """Three-way merge of JSON values. Returns (merged, [conflicting paths])."""
+    if ours == theirs:
+        return ours, []
+    if ours == base:
+        return theirs, []
+    if theirs == base:
+        return ours, []
+    if isinstance(base, dict) and isinstance(ours, dict) and isinstance(theirs, dict):
+        out, bad = {}, []
+        for k in list(dict.fromkeys(list(ours) + list(theirs))):
+            m, b = json_merge3(base.get(k), ours.get(k), theirs.get(k), f"{path}/{k}")
+            bad += b
+            if m is not None:
+                out[k] = m
+        return out, bad
+    return ours, [path or "/"]
+
+def _stage(wt, n, f):
+    r = git(["show", f":{n}:{f}"], wt)
+    return r.stdout if r.returncode == 0 else None
+
+CONFLICT_PROMPT = ("Two branches changed the same file. Merge them into one file that keeps BOTH intents: the branch's "
+                   "change and main's change. Don't drop either side's behaviour, don't add anything new, don't explain.\n"
+                   "Reply with the complete merged file in one fenced block.\n\nFILE: {path}\n\n"
+                   "COMMON ANCESTOR:\n```\n{base}\n```\n\nBRANCH (the system's open work):\n```\n{ours}\n```\n\n"
+                   "MAIN (already merged by the owner):\n```\n{theirs}\n```\n")
+
+def llm_merge3(path, base, ours, theirs):
+    """The LLM's merge of one text file, or None when it is not safe to use."""
+    if max(len(base or ""), len(ours or ""), len(theirs or "")) > CONFLICT_LLM_MAX_BYTES:
+        return None
+    with _as_purpose("conflict"):
+        reply = llm(CONFLICT_PROMPT.format(path=path, base=base or "", ours=ours or "", theirs=theirs or ""),
+                    system="You merge source files exactly; you never invent behaviour.")
+    m = re.search(r"```[\w.+-]*\n(.*?)```", reply or "", re.S)
+    text = (m.group(1) if m else "").rstrip() + "\n"
+    if len(text.strip()) < 5 or re.search(r"^(<<<<<<<|=======|>>>>>>>)", text, re.M):
+        return None
+    if path.endswith(".py"):
+        try:
+            compile(text, path, "exec")
+        except SyntaxError:
+            return None
+        if scan_python(text, path):
+            return None
+    return text
+
+def resolve_conflicts(wt):
+    """In a worktree with a merge of main in progress: resolve what is safe. Returns (resolved, unresolved, used_llm)."""
+    files = [f for f in git(["diff", "--name-only", "--diff-filter=U"], wt).stdout.splitlines() if f]
+    resolved, unresolved, used_llm = [], [], False
+    for f in files:
+        if CONFLICT_NEVER.search(f):
+            unresolved.append((f, "engine, workflow or test file: only a new export from the notebook changes it"))
+            continue
+        if CONFLICT_REGEN.search(f):
+            if git(["checkout", "--theirs", "--", f], wt).returncode == 0 or _stage(wt, 3, f) is None:
+                if _stage(wt, 3, f) is None:
+                    git(["rm", "-q", "--", f], wt)
+                git(["add", "--", f], wt)
+                resolved.append((f, "generated file: took main's copy; the run regenerates it"))
+                continue
+        base, ours, theirs = _stage(wt, 1, f), _stage(wt, 2, f), _stage(wt, 3, f)
+        if ours is None or theirs is None:
+            unresolved.append((f, "deleted on one side and changed on the other"))
+            continue
+        if f.endswith(".json"):
+            try:
+                merged, bad = json_merge3(json.loads(base) if base else {}, json.loads(ours), json.loads(theirs))
+            except ValueError:
+                merged, bad = None, ["not valid JSON"]
+            if not bad:
+                (Path(wt) / f).write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                git(["add", "--", f], wt)
+                resolved.append((f, "JSON merged key by key"))
+            else:
+                unresolved.append((f, f"both sides changed {', '.join(bad[:3])}"))
+            continue
+        c = _conf_run()
+        if c["llm"] >= CONFLICT_LLM_PER_RUN:
+            unresolved.append((f, "code conflict: LLM merges used up this run"))
+            continue
+        c["llm"] += 1
+        try:
+            text = llm_merge3(f, base, ours, theirs)
+        except Exception as e:
+            text = None
+            syslog("warn", "conflict", f"{f}: LLM merge failed: {type(e).__name__}")
+        if text is None:
+            unresolved.append((f, "code conflict the LLM could not merge safely"))
+            continue
+        (Path(wt) / f).write_text(text, encoding="utf-8")
+        git(["add", "--", f], wt)
+        resolved.append((f, "code merged by the LLM, checked by the topic's tests"))
+        used_llm = True
+    return resolved, unresolved, used_llm
+
+def _conflict_tests(wt, files):
+    """The tests of every skill or project the files belong to, run in the worktree. Returns (ok, notes)."""
+    roots = set()
+    for f in files:
+        p = f.split("/")
+        if p[0] == "experiments" and len(p) > 2:
+            roots.add("/".join(p[:2]))
+        elif len(p) > 1 and (Path(wt) / p[0] / "SKILL.md").exists():
+            roots.add(p[0])
+    notes, ok = [], True
+    for root in sorted(r for r in roots if (Path(wt) / r / "tests").exists()):
+        good, out = run_sandboxed(Path(wt) / root, [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], timeout=300)
+        ok &= good
+        notes.append(f"{root}: tests {'pass' if good else 'FAIL'}")
+    return ok, notes
+
+def _topic_plan(topic):
+    if topic.startswith("project/"):
+        return ("redo the project's unmerged milestones from main (its milestones go back to 'todo'), after "
+                f"{CONFLICT_MAX_TRIES} tries")
+    if topic.startswith("skill/"):
+        return f"redo the skill's tool work from main after {CONFLICT_MAX_TRIES} tries"
+    if topic.startswith("engine/"):
+        return "the owner merges the other PRs, then runs Cell 15 again so the export is rebuilt on the new main"
+    return f"rebuild the files from main after {CONFLICT_MAX_TRIES} tries"
+
+def heal_topic(topic, number=None, st=None):
+    """Try the open branch against main. 'clean' | 'resolved' | 'unresolved' | 'skipped'."""
+    if topic.startswith("engine/"):
+        return "skipped"
+    st = st if st is not None else _pr_state()
+    t = st["topics"].setdefault(topic, {})
+    wt = Path(tempfile.mkdtemp(prefix="swings-conflict-"))
+    try:
+        if git(["worktree", "add", "-q", "--detach", str(wt), f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR).returncode != 0:
+            return "skipped"
+        r = git(GIT_IDENT + ["merge", "-q", "--no-edit", "-m", f"merge main into {topic}", "origin/main"], wt)
+        if r.returncode == 0:
+            t.pop("conflict", None)
+            return "clean"
+        resolved, unresolved, used_llm = resolve_conflicts(wt)
+        tests_ok, notes = (True, [])
+        if not unresolved and used_llm:
+            tests_ok, notes = _conflict_tests(wt, [f for f, _ in resolved])
+            if not tests_ok:
+                unresolved = [(f, "the LLM's merge failed the tests") for f, s in resolved if "LLM" in s]
+        if not unresolved:
+            git(GIT_IDENT + ["commit", "-q", "--no-edit"], wt)
+            p = _bot_git(["push", "-q", "origin", f"HEAD:refs/heads/{PR_PREFIX}{topic}"], wt)
+            if p.returncode != 0:
+                unresolved = [("(push)", _redact(p.stderr)[-150:])]
+        if not unresolved:
+            body = (f"Swings AI resolved a conflict with `main` (run {_RUN.get('id')}):\n\n"
+                    + "\n".join(f"- `{f}`: {s}" for f, s in resolved) + ("\n\n" + "\n".join(f"- {n}" for n in notes) if notes else "")
+                    + "\n\nPlease review the merge commit like any other change.")
+            if number:
+                _gh_api("POST", f"/repos/{skills_repo()}/issues/{number}/comments", {"body": body})
+            t.pop("conflict", None)
+            _pr_event(st, "conflict_resolved", topic, "; ".join(f for f, _ in resolved))
+            _save_experience({"kind": "conflict_resolved", "goal": f"merge main into {topic}", "outcome": "ok",
+                              "lesson": f"Conflict on {topic} in {', '.join(f for f, _ in resolved)[:200]} was resolved: "
+                                        + "; ".join(sorted({s for _, s in resolved}))[:200], "run": _RUN.get("id"), "ts": _now_min()})
+            _conf_run()["report"].append(f"{topic}: resolved {len(resolved)} file(s)")
+            log(f"conflict: {topic} resolved ({', '.join(f for f, _ in resolved)[:150]})")
+            return "resolved"
+        git(["merge", "--abort"], wt)
+        c = t.setdefault("conflict", {"tries": 0, "since": _now_min()})
+        c.update(tries=c.get("tries", 0) + 1, files=[f for f, _ in unresolved][:20], last=_now_min())
+        plan = _topic_plan(topic)
+        needs = _jload(NEEDS_FILE, [])
+        if not any(n.get("conflict_topic") == topic and n.get("status") in ("open", "parked") for n in needs):
+            needs.append({"id": uuid.uuid4().hex[:8], "need": f"PR #{number or '?'} ({topic}) conflicts with main in "
+                          + ", ".join(f for f, _ in unresolved[:4]), "domain": "", "type": "conflict", "status": "open",
+                          "ts": _now_min(), "source": "conflict_agent", "conflict_topic": topic, "from_pr": number,
+                          "action": plan, "evidence": [f"{f}: {why}" for f, why in unresolved[:6]]})
+            _jsave(NEEDS_FILE, needs)
+        if number and c["tries"] == 1:
+            _gh_api("POST", f"/repos/{skills_repo()}/issues/{number}/comments", {"body":
+                    f"Swings AI found a conflict with `main` it could not resolve safely:\n\n"
+                    + "\n".join(f"- `{f}`: {why}" for f, why in unresolved[:10])
+                    + (f"\n\nResolved: " + ", ".join(f"`{f}`" for f, _ in resolved) if resolved else "")
+                    + f"\n\nPlan: {plan}. The branch is not built on until then; you can also resolve it on GitHub."})
+            _gh_api("POST", f"/repos/{skills_repo()}/issues/{number}/labels", {"labels": ["status:conflict"]})
+        _pr_event(st, "conflict_unresolved", topic, "; ".join(f for f, _ in unresolved))
+        _conf_run()["report"].append(f"{topic}: {len(unresolved)} file(s) unresolved (try {c['tries']})")
+        log(f"conflict: {topic} not resolved (try {c['tries']}): {', '.join(f for f, _ in unresolved)[:150]}")
+        return "unresolved"
+    finally:
+        git(["worktree", "remove", "--force", str(wt)], SKILLS_DIR)
+        shutil.rmtree(wt, ignore_errors=True)
+
+def _redo_from_main(topic, st, number):
+    """After CONFLICT_MAX_TRIES: close the PR and delete the branch; the work is redone from main."""
+    t = st["topics"].setdefault(topic, {})
+    if number:
+        _close_pr(number, f"this branch still conflicts with main after {CONFLICT_MAX_TRIES} tries; the work is redone from main")
+    _delete_branch(topic)
+    t.update(status="conflict", closed=_now_min())
+    _pr_event(st, "conflict", topic)
+    if topic.startswith("project/"):
+        slug, since = topic.split("/", 1)[1], t.get("opened") or (t.get("conflict") or {}).get("since") or ""
+        ps = load_projects()
+        for p in ps:
+            if p.get("slug") != slug:
+                continue
+            redo = [m for m in p.get("milestones", []) if m.get("status") == "done" and str(m.get("done_at", "")) >= since]
+            for m in redo:
+                m.update(status="todo", tries=0, redo_reason="its code was in a PR that conflicted with main")
+            if redo and p.get("status") == "finished":
+                p["status"] = "active"
+            log(f"conflict: {slug}: {len(redo)} milestone(s) go back to 'todo'")
+        _jsave(PROJECTS_FILE, ps)
+    needs = _jload(NEEDS_FILE, [])
+    for n in needs:
+        if n.get("conflict_topic") == topic and n.get("status") in ("open", "parked"):
+            n.update(status="closed", closed=_now_min(), closed_reason="work redone from main")
+    _jsave(NEEDS_FILE, needs)
+
+# =========================================== run start and end, with the agent ===========================================
+def pr_sync_start():
+    """Run start: record what the owner did, read their feedback, heal the open branches against main, then build
+    on them. A branch that clashes only with another open branch waits a run instead of being closed."""
+    _PR.update(run=_RUN.get("id"), base=None, open=[], merged_in=[], skipped=[], paused=False)
+    if not pr_flow_on():
+        return "pull-request flow off (no bot token)"
+    _bot_git(["fetch", "-q", "--prune", "origin", "main", f"+refs/heads/{PR_PREFIX}*:refs/remotes/origin/{PR_PREFIX}*"])
+    base = git(["rev-parse", "origin/main"], SKILLS_DIR).stdout.strip()
+    _PR["base"] = base
+    st = _pr_state()
+    _record_outcomes(st)
+    fb = _read_owner_feedback(st)
+    prs = open_swing_prs()
+    _PR["open"] = [{"number": p["number"], "topic": p["head"]["ref"][len(PR_PREFIX):]} for p in prs]
+    nums = {p["topic"]: p["number"] for p in _PR["open"]}
+    for p in _PR["open"]:
+        st["topics"].setdefault(p["topic"], {}).update(status="open", number=p["number"])
+    branches = [b.strip()[len("origin/" + PR_PREFIX):] for b in
+                git(["branch", "-r", "--list", f"origin/{PR_PREFIX}*"], SKILLS_DIR).stdout.splitlines() if b.strip()]
+    healed = 0
+    for topic in sorted(branches):
+        if topic.startswith("engine/") or topic.startswith("publish/"):
+            _PR["skipped"].append(topic)              # unreviewed engine changes never run
+            continue
+        h = heal_topic(topic, nums.get(topic), st)
+        if h == "resolved":
+            healed += 1
+            _bot_git(["fetch", "-q", "origin", f"+refs/heads/{PR_PREFIX}{topic}:refs/remotes/origin/{PR_PREFIX}{topic}"])
+        elif h == "unresolved":
+            if (st["topics"].get(topic, {}).get("conflict") or {}).get("tries", 0) >= CONFLICT_MAX_TRIES:
+                _redo_from_main(topic, st, nums.get(topic))
+            else:
+                _PR["skipped"].append(topic)
+            continue
+        r = git(GIT_IDENT + ["merge", "-q", "--no-edit", "-m", f"build on open work: {topic}", f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR)
+        if r.returncode == 0:
+            _PR["merged_in"].append(topic)
+            continue
+        git(["merge", "--abort"], SKILLS_DIR)     # it merges with main but not with another open branch: wait a run
+        _PR["skipped"].append(topic)
+        _pr_event(st, "overlap", topic, "clashes with another open branch; waits a run")
+        log(f"prs: {topic} clashes with another open branch; not built on this run")
+    _PR["paused"] = _code_open(nums) >= PR_MAX_OPEN
+    _jsave(PR_STATE_FILE, st)
+    msg = (f"{len(_PR['open'])} open pull request(s) ({_code_open(nums)} code); built on {len(_PR['merged_in'])} open "
+           f"branch(es); {healed} conflict(s) resolved; {fb} new owner comment(s)"
+           + ("; new code work paused (queue full)" if _PR["paused"] else ""))
+    log(f"prs: {msg}")
+    return msg
+
+def pr_sync_end():
+    """Run end: every code change since the run's base goes to its topic branch; pull requests are opened while
+    fewer than PR_MAX_OPEN code PRs are open (compliance and docs PRs always open). Nothing is pushed to main."""
+    if not pr_flow_on() or not _PR.get("base") or _PR.get("run") != _RUN.get("id"):
+        return "pull-request flow off"
+    commit_skills("autopilot: last changes of the run")
+    changes = _changes_since(_PR["base"])
+    by_topic = {}
+    for _status, path in changes:
+        by_topic.setdefault(topic_of(path), []).append(path)
+    st = _pr_state()
+    open_now = {p["head"]["ref"][len(PR_PREFIX):]: p["number"] for p in open_swing_prs()}
+    pushed, opened, waiting = [], [], []
+    for topic, files in sorted(by_topic.items()):
+        if topic in _PR.get("skipped", []) and not topic.startswith("engine/"):
+            continue                                       # waiting on a conflict or an overlap: never pushed over
+        try:
+            r = _push_topic(topic, sorted(files), _PR["base"])
+            if r == "conflict" and heal_topic(topic, open_now.get(topic), st) == "resolved":
+                _bot_git(["fetch", "-q", "origin", f"+refs/heads/{PR_PREFIX}{topic}:refs/remotes/origin/{PR_PREFIX}{topic}"])
+                r = _push_topic(topic, sorted(files), _PR["base"])
+        except Exception as e:
+            syslog("error", "prs", f"{topic}: {type(e).__name__}: {e}")
+            continue
+        if r not in ("pushed", "unchanged", "conflict"):
+            continue
+        if r == "conflict":
+            c = (st["topics"].get(topic, {}).get("conflict") or {})
+            if c.get("tries", 0) >= CONFLICT_MAX_TRIES:
+                _redo_from_main(topic, st, open_now.pop(topic, None))
+            continue
+        t = st["topics"].setdefault(topic, {})
+        t.update(updated=_now_min(), files=len(files))
+        if r == "pushed":
+            pushed.append(topic)
+        if topic in open_now:
+            if r == "pushed":
+                _gh_api("POST", f"/repos/{skills_repo()}/issues/{open_now[topic]}/comments",
+                        {"body": f"Swings AI run {_RUN.get('id')} updated this pull request: " + "; ".join(_notes_for(_PR['base'], files)[:5])})
+            t.update(status="open", number=open_now[topic])
+        elif topic in BOOKKEEPING_TOPICS or _code_open(open_now) < PR_MAX_OPEN:
+            num = _open_pr(topic, sorted(files), _notes_for(_PR["base"], files))
+            open_now[topic] = num
+            t.update(status="open", number=num, opened=_now_min())
+            _pr_event(st, "opened", topic)
+            opened.append(f"#{num} {topic}")
+        else:
+            t.update(status="waiting")
+            waiting.append(topic)
+    for topic, t in sorted(st["topics"].items()):
+        if t.get("status") == "waiting" and topic not in open_now and topic not in waiting and \
+                (topic in BOOKKEEPING_TOPICS or _code_open(open_now) < PR_MAX_OPEN):
+            if git(["rev-parse", "--verify", "-q", f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR).returncode != 0:
+                t.update(status="gone")
+                continue
+            files = sorted(git(["diff", "--name-only", _PR["base"], f"origin/{PR_PREFIX}{topic}"], SKILLS_DIR).stdout.split())
+            num = _open_pr(topic, files, [f"work kept on {PR_PREFIX}{topic} while the queue was full"])
+            open_now[topic] = num
+            t.update(status="open", number=num, opened=_now_min())
+            opened.append(f"#{num} {topic}")
+    _jsave(PR_STATE_FILE, st)
+    msg = f"{len(pushed)} branch(es) updated; opened {', '.join(opened) or 'none'}; waiting for a slot: {', '.join(waiting) or 'none'}"
+    log(f"prs: {msg}")
+    return msg
+
+# =========================================== graduation by request ===========================================
+if "_graduate_project_before_f3f" not in globals():
+    _graduate_project_before_f3f = graduate_project
+def graduate_project(slug, dry_run=None):
+    """With the bot (no right to create repos): ask the owner for the repo, then bring the project in as a PR."""
+    if not pr_flow_on():
+        return _graduate_project_before_f3f(slug, dry_run)
+    dry_run = GITHUB_DRY_RUN if dry_run is None else dry_run
+    exps = load_experiments()
+    e = exps.get(slug)
+    if not e:
+        return f"unknown project {slug}"
+    why = graduation_check(e)
+    if why:
+        return f"{slug} stays a folder: {why}"
+    g = e.get("graduation") or {}
+    if g.get("status") == "pr_open":
+        return f"{slug}: graduation PR #{g.get('pr')} waits for your merge in {g.get('repo')}"
+    today = str(datetime.date.today())
+    if sum(1 for x in exps.values() if str(x.get("graduated", "")).startswith(today)) >= MAX_GRADUATIONS_PER_DAY:
+        return f"graduation limit ({MAX_GRADUATIONS_PER_DAY}/day) reached; {slug} graduates next time"
+    if dry_run:
+        return f"DRY RUN: would ask for a repo for {slug}"
+    owner, name = _owner_login(), EXPERIMENT_PREFIX + slug
+    code, repo = _gh_api("GET", f"/repos/{owner}/{name}")
+    if code != 200:
+        if g.get("status") != "waiting_for_repo":
+            e["graduation"] = {"status": "waiting_for_repo", "repo": f"{owner}/{name}", "asked": _now_min()}
+            exps[slug] = e
+            _jsave(EXPERIMENTS_FILE, exps)
+            log(f"projects: {slug} is ready to graduate; asked the owner to create {owner}/{name}")
+        return f"{slug} waits for you to create {owner}/{name} and add it to the bot"
+    url = repo.get("html_url") or f"https://github.com/{owner}/{name}"
+    remote = f"https://github.com/{owner}/{name}.git"
+    tmp = Path(tempfile.mkdtemp(prefix="swings-grad-"))
+    try:
+        git(["init", "-q", "-b", "main"], tmp)
+        git(["remote", "add", "origin", remote], tmp)
+        has_main = _bot_git(["ls-remote", "--heads", "origin", "main"], tmp).stdout.strip() != ""
+        if not has_main:                                   # an empty repo needs a main for the PR to point at
+            (tmp / "README.md").write_text(f"# {e.get('title', slug)}\n\nA Swings AI project. The code arrives as a pull request.\n")
+            git(["add", "-A"], tmp)
+            git(GIT_IDENT + ["commit", "-q", "-m", "start the repo"], tmp)
+            p = _bot_git(["push", "-q", "origin", "HEAD:refs/heads/main"], tmp)
+            if p.returncode != 0:
+                return f"{slug}: could not start {owner}/{name}: {_redact(p.stderr)[-120:]}"
+        else:
+            _bot_git(["fetch", "-q", "--depth", "1", "origin", "main"], tmp)
+            git(["checkout", "-q", "-B", "main", "FETCH_HEAD"], tmp)
+        if GITHUB.secret_scan(EXPERIMENTS_DIR / slug):
+            return f"{slug}: refused, possible secrets in the project folder"
+        for f in (EXPERIMENTS_DIR / slug).rglob("*"):
+            if f.is_file() and ".git" not in f.parts and "__pycache__" not in f.parts:
+                dst = tmp / f.relative_to(EXPERIMENTS_DIR / slug)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, dst)
+        git(["checkout", "-q", "-b", f"{PR_PREFIX}graduate"], tmp)
+        git(["add", "-A"], tmp)
+        git(GIT_IDENT + ["commit", "-q", "-m", f"graduate {slug} from the projects repo"], tmp)
+        p = _bot_git(["push", "-q", "-f", "origin", f"HEAD:refs/heads/{PR_PREFIX}graduate"], tmp)
+        if p.returncode != 0:
+            return f"{slug}: push to {owner}/{name} failed: {_redact(p.stderr)[-120:]}"
+        c2, pr = _gh_api("POST", f"/repos/{owner}/{name}/pulls", {"title": f"[swings] {e.get('title', slug)}",
+                         "head": f"{PR_PREFIX}graduate", "base": "main", "body": f"Swings AI project `{slug}`, graduated from "
+                         f"the projects repo: tests pass, {len(set(e.get('skills', [])))} skills used, all milestones done. "
+                         "Review and merge it to finish the graduation."})
+        if c2 not in (200, 201):
+            return f"{slug}: PR not opened ({c2})"
+        e["graduation"] = {"status": "pr_open", "repo": f"{owner}/{name}", "pr": pr["number"], "url": pr.get("html_url"), "asked": g.get("asked")}
+        e["repo_url"] = url
+        exps[slug] = e
+        _jsave(EXPERIMENTS_FILE, exps)
+        log(f"projects: {slug} graduation PR #{pr['number']} opened in {owner}/{name}")
+        return pr.get("html_url") or url
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+if "_graduation_check_before_f3f" not in globals():
+    _graduation_check_before_f3f = graduation_check
+def _set_graduation(g, **kw):
+    """Update the graduation record of the experiment that holds g (experiments are keyed by slug)."""
+    exps = load_experiments()
+    for slug, x in exps.items():
+        xg = x.get("graduation") or {}
+        if xg.get("repo") == g.get("repo") and xg.get("pr") == g.get("pr"):
+            xg.update(kw)
+            x["graduation"] = xg
+            if kw.get("status") == "merged":
+                x["graduated"] = kw.get("merged_at") or _now_min()
+    _jsave(EXPERIMENTS_FILE, exps)
+
+def graduation_check(e):
+    """A graduation PR counts as done once the owner merges it, and as declined if they close it."""
+    g = e.get("graduation") or {}
+    if g.get("status") == "declined":
+        return "the owner declined its graduation"
+    if g.get("status") == "pr_open":
+        if not pr_flow_on():
+            return "graduation PR open"
+        owner, name = g["repo"].split("/", 1)
+        code, pr = _gh_api("GET", f"/repos/{owner}/{name}/pulls/{g.get('pr')}")
+        if code == 200 and pr.get("merged_at"):
+            _set_graduation(g, status="merged", merged_at=pr["merged_at"][:16])
+            return "already graduated"
+        if code == 200 and pr.get("state") == "closed":
+            _set_graduation(g, status="declined")
+            return "the owner declined its graduation"
+        return None                                     # still open: graduate_ready reports that it waits
+    return _graduation_check_before_f3f(e)
+
+# =========================================== the owner's to-do list ===========================================
+_OWNER_TODO = {"run": None, "items": []}
+OWNER_TODO_FILE = STATE_DIR / "owner_todo.json"
+
+def owner_todo():
+    """What waits for the owner right now: projects-repo PRs, repos to create, PRs with unresolved conflicts."""
+    if _OWNER_TODO["run"] == _RUN.get("id") and _RUN.get("id"):
+        return _OWNER_TODO["items"]
+    items = []
+    if pr_flow_on():
+        try:
+            code, data = _gh_api("GET", f"/repos/{_owner_login()}/{PROJECTS_REPO_NAME}/pulls?state=open&per_page=50")
+            for p in data if code == 200 and isinstance(data, list) else []:
+                items.append({"id": f"projects_pr:{p['number']}", "kind": "projects_pr", "number": p["number"],
+                              "title": f"Review PR #{p['number']} in {PROJECTS_REPO_NAME}: {p.get('title', '')[:80]}",
+                              "url": p.get("html_url", "")})
+        except Exception as e:
+            syslog("warn", "tracking", f"projects repo PRs: {type(e).__name__}")
+    for slug, e in load_experiments().items():
+        g = e.get("graduation") or {}
+        if g.get("status") == "waiting_for_repo":
+            items.append({"id": f"graduate:{slug}", "kind": "repo", "slug": slug, "repo": g["repo"],
+                          "title": f"Create the private repo {g['repo']} for the graduating project {slug}"})
+        elif g.get("status") == "pr_open":
+            items.append({"id": f"graduate_pr:{slug}", "kind": "graduate_pr", "slug": slug,
+                          "title": f"Review the graduation PR #{g.get('pr')} in {g['repo']}", "url": g.get("url", "")})
+    for topic, t in _pr_state()["topics"].items():
+        c = t.get("conflict") or {}
+        if c and t.get("status") == "open":
+            items.append({"id": f"conflict:{topic}", "kind": "conflict", "topic": topic, "number": t.get("number"),
+                          "title": f"PR #{t.get('number')} ({topic}) conflicts with main (try {c.get('tries')} of {CONFLICT_MAX_TRIES})"})
+    _OWNER_TODO.update(run=_RUN.get("id"), items=items)
+    return items
+
+if "_tracked_items_before_f3f" not in globals():
+    _tracked_items_before_f3f = tracked_items
+def tracked_items():
+    out = _tracked_items_before_f3f()
+    for it in owner_todo():
+        if it["kind"] == "conflict":
+            continue                                     # a conflict is already a need issue and a PR label
+        if it["kind"] == "repo":
+            body = (f"The project `{it['slug']}` is ready to graduate (tests pass, all milestones done). The bot may not "
+                    "create repositories, so:\n\n1. Create a **private** repository named "
+                    f"`{it['repo'].split('/', 1)[1]}`, empty (no README).\n2. Add it to the **swings-ai-bot** installation "
+                    "(Settings, Applications, swings-ai-bot, Configure, Repository access).\n\nThe next run brings the project "
+                    "in as a pull request there. Close this issue to skip the graduation.")
+        else:
+            body = f"{it['title']}.\n\n{it.get('url', '')}\n\nThis closes by itself once the pull request is merged or closed."
+        out[it["id"]] = {"title": it["title"][:120], "body": body, "open": True, "milestone": None,
+                         "labels": ["swings-bot", "needs-you", "kind:project"]}
+    seen = _jload(OWNER_TODO_FILE, {})
+    for it in owner_todo():
+        if it["id"] in out:
+            seen[it["id"]] = out[it["id"]]["title"]
+    for tid, title in list(seen.items()):                # gone from the to-do list: its issue closes, same title
+        if tid not in out:
+            out[tid] = {"title": title, "body": "Done: the pull request was merged or closed, or the repo exists now.",
+                        "open": False, "milestone": None, "labels": ["swings-bot", "needs-you", "kind:project"]}
+    _jsave(OWNER_TODO_FILE, dict(list(seen.items())[-200:]))
+    return out
+
+if "_build_dashboard_before_f3f" not in globals():
+    _build_dashboard_before_f3f = build_dashboard
+def build_dashboard():
+    r = _build_dashboard_before_f3f()
+    try:
+        todo = owner_todo()
+        if todo and DASHBOARD_FILE.exists():
+            text = DASHBOARD_FILE.read_text()
+            lines = "\n".join(f"- {it['title']}" + (f" ({it['url']})" if it.get("url") else "") for it in todo[:12])
+            if "- Nothing. The system is running on its own." in text:
+                text = text.replace("- Nothing. The system is running on its own.", lines)
+            elif "## Needs you" in text:
+                text = text.replace("## Needs you\n", "## Needs you\n\n" + lines + "\n", 1)
+            DASHBOARD_FILE.write_text(text)
+    except Exception as e:
+        syslog("warn", "tracking", f"dashboard to-do: {type(e).__name__}: {e}")
+    return r
+
+if "_build_health_report_before_f3f" not in globals():
+    _build_health_report_before_f3f = build_health_report
+def build_health_report(days=7):
+    text, verdict = _build_health_report_before_f3f(days)
+    ev = [e for e in _pr_state().get("events", []) if _days_ago(e.get("ts", "")) <= days]
+    k = collections.Counter(e["kind"] for e in ev)
+    text += (f"\n\n## Merge conflicts (Phase 6 F3f)\n\n- Resolved by the system: {k.get('conflict_resolved', 0)}\n"
+             f"- Not resolved (need opened, PR kept): {k.get('conflict_unresolved', 0)}\n"
+             f"- Redone from main after {CONFLICT_MAX_TRIES} tries: {k.get('conflict', 0)}\n"
+             f"- Branches that waited a run (clashed with another open branch): {k.get('overlap', 0)}\n"
+             f"- Waiting for you: {len(owner_todo())}\n")
+    return text, verdict
+
+HEAL_PROTECTED |= {"_set_graduation", "heal_topic", "resolve_conflicts", "json_merge3", "llm_merge3", "_redo_from_main", "pr_sync_start",
+                   "pr_sync_end", "graduate_project", "graduation_check", "owner_todo", "tracked_items", "_conflict_tests"}
