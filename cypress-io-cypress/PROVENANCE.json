@@ -1,7 +1,7 @@
 {
   "skill": "cypress-io-cypress",
   "source": "https://github.com/cypress-io/cypress",
-  "checked": "2026-12-07T04:37",
+  "checked": "2026-12-07T19:46",
   "license": "MIT",
   "upstream_commit": "e3633795554b7cad0d762605ebd525936f7e7244",
   "from_upstream": [

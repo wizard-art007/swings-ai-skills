@@ -1,7 +1,7 @@
 {
   "skill": "nousresearch-hermes-agent",
   "source": "https://github.com/NousResearch/hermes-agent",
-  "checked": "2026-12-07T04:37",
+  "checked": "2026-12-07T19:46",
   "license": "MIT",
   "upstream_commit": "e8b25c98fcd125e88a38f498bfce77f41fc45024",
   "from_upstream": [
