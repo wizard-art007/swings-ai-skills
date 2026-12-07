@@ -8,14 +8,22 @@ file-deletion operations are performed.
 
 
 def _normalize_status(status):
-    """Normalize test outcome status strings to a canonical form."""
+    """
+    Normalize test outcome status strings to a canonical form.
+
+    Returns 'passed', 'failed', 'skipped', or string representation of unknown status.
+    """
     if status is None:
         return "unknown"
-    s = str(status).lower().strip()
-    if s in ("passed", "pass", "success", "ok", "true", "p"):
+    if isinstance(status, bool):
+        return "passed" if status else "failed"
+    s = str(status).strip().lower()
+    if s in ("passed", "pass", "success", "succeeded", "ok", "true", "1") or s.startswith("pass"):
         return "passed"
-    if s in ("failed", "fail", "failure", "error", "false", "f"):
+    if s in ("failed", "fail", "failure", "error", "err", "false", "0") or s.startswith("fail") or s.startswith("err"):
         return "failed"
+    if s in ("skipped", "skip", "disabled") or s.startswith("skip"):
+        return "skipped"
     return s
 
 
@@ -37,19 +45,21 @@ def detect_flaky_patterns(history):
             ``stable``), ``total_runs``, ``passed_attempts``,
             ``failed_attempts`` and ``total_attempts``.
     """
-    if not history:
+    if not history or not isinstance(history, list):
         return {}
 
     tests = {}
     for entry in history:
         if not isinstance(entry, dict):
             continue
-        test_name = (
-            entry.get("test_name")
-            or entry.get("test_id")
-            or entry.get("name")
-            or entry.get("id")
-        )
+
+        test_name = None
+        for key in ("test_name", "test_id", "name", "id"):
+            val = entry.get(key)
+            if val is not None and str(val).strip() != "":
+                test_name = str(val)
+                break
+
         if not test_name:
             continue
 
@@ -64,21 +74,26 @@ def detect_flaky_patterns(history):
         total_failed = 0
 
         for entry in entries:
-            raw_status = (
-                entry.get("status")
-                or entry.get("outcome")
-                or entry.get("result")
-            )
+            raw_status = None
+            for key in ("status", "outcome", "result"):
+                if key in entry and entry[key] is not None:
+                    raw_status = entry[key]
+                    break
+
             status = _normalize_status(raw_status)
-            run_id = (
-                entry.get("run_id")
-                or entry.get("commit_id")
-                or entry.get("build_id")
-                or "default_run"
-            )
-            attempt = entry.get("attempt", 1)
+
+            run_id = None
+            for key in ("run_id", "commit_id", "build_id", "job_id", "execution_id"):
+                if key in entry and entry[key] is not None:
+                    run_id = str(entry[key])
+                    break
+
+            if run_id is None:
+                run_id = "default_run"
+
+            attempt_raw = entry.get("attempt", 1)
             try:
-                attempt = int(attempt)
+                attempt = int(attempt_raw)
             except (ValueError, TypeError):
                 attempt = 1
 
@@ -94,8 +109,8 @@ def detect_flaky_patterns(history):
         is_retry_passed = False
         is_intermittent = False
 
-        # Check for retry passed within any run
-        for run_id, run_entries in by_run.items():
+        # Check for retry passed within any single run
+        for r_id, run_entries in by_run.items():
             failed_attempts = [e["attempt"] for e in run_entries if e["status"] == "failed"]
             passed_attempts = [e["attempt"] for e in run_entries if e["status"] == "passed"]
 
@@ -107,9 +122,12 @@ def detect_flaky_patterns(history):
         # Check across runs if not retry passed
         if not is_retry_passed and len(by_run) > 1:
             run_outcomes = set()
-            for run_id, run_entries in by_run.items():
-                attempts_sorted = sorted(run_entries, key=lambda x: x["attempt"])
-                run_outcomes.add(attempts_sorted[0]["status"])
+            for r_id, run_entries in by_run.items():
+                outcomes_in_run = set(e["status"] for e in run_entries)
+                if "passed" in outcomes_in_run:
+                    run_outcomes.add("passed")
+                elif "failed" in outcomes_in_run:
+                    run_outcomes.add("failed")
 
             if "passed" in run_outcomes and "failed" in run_outcomes:
                 is_intermittent = True
@@ -138,37 +156,31 @@ def detect_flaky_patterns(history):
 
 
 def summarize(results):
-    """
-    Produce a compact summary of detection results.
-
-    Args:
-        results (dict): Output of :func:`detect_flaky_patterns`.
-
-    Returns:
-        dict: Summary with ``total_tests``, ``total_flaky``, ``flaky_rate``
-            and a ``flaky_tests`` mapping of flaky test names to their
-            detected pattern.
-    """
-    if not results:
+    """Produce a compact summary of detection results."""
+    if not results or not isinstance(results, dict):
         return {
             "total_tests": 0,
-            "total_flaky": 0,
+            "flaky_tests": 0,
             "flaky_rate": 0.0,
-            "flaky_tests": {},
+            "patterns": {},
         }
 
-    total_tests = len(results)
-    flaky_tests = {}
-    for name, info in results.items():
-        if isinstance(info, dict) and info.get("is_flaky"):
-            flaky_tests[name] = info.get("pattern", "unknown")
+    total = len(results)
+    flaky_count = sum(1 for r in results.values() if isinstance(r, dict) and r.get("is_flaky"))
+    patterns = {}
+    for r in results.values():
+        if isinstance(r, dict):
+            p = r.get("pattern", "unknown")
+            patterns[p] = patterns.get(p, 0) + 1
 
-    total_flaky = len(flaky_tests)
-    flaky_rate = (total_flaky / total_tests) if total_tests else 0.0
+    flaky_rate = round(flaky_count / total, 4) if total > 0 else 0.0
 
     return {
-        "total_tests": total_tests,
-        "total_flaky": total_flaky,
+        "total_tests": total,
+        "flaky_tests": flaky_count,
         "flaky_rate": flaky_rate,
-        "flaky_tests": flaky_tests,
+        "patterns": patterns,
     }
+
+
+"""Patch for flaky_test_detector to enhance status normalization and flaky pattern detection."""
