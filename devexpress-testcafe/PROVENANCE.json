@@ -1,7 +1,7 @@
 {
   "skill": "devexpress-testcafe",
   "source": "https://github.com/DevExpress/testcafe",
-  "checked": "2026-12-08T01:41",
+  "checked": "2026-12-08T13:39",
   "license": "MIT",
   "upstream_commit": "7a10d5c16b8f37d653d49571fa40104caa60a5d8",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "b3bf92fc9099ef4cdc81cdb98a40930cfc985fdd1d621e35b9a74d6d5d7c8fea"
     }
   ],
-  "tools": {},
+  "tools": {
+    "testcafe_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "596ac6a6419747b308f1873990f9eb40c50abf2ac748baa65c600146852313c0"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }

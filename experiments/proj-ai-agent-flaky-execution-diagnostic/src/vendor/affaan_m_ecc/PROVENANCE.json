@@ -1,7 +1,7 @@
 {
   "skill": "affaan-m-ecc",
   "source": "https://github.com/affaan-m/ECC",
-  "checked": "2026-12-08T01:43",
+  "checked": "2026-12-08T13:39",
   "license": "MIT",
   "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
   "from_upstream": [
@@ -37,7 +37,7 @@
       "copy_checked": "2026-12-08T01:43"
     }
   },
-  "copy_check": "done 2026-12-08T01:43",
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
   "security": {
     "verdict": "pass",
     "issues": []
