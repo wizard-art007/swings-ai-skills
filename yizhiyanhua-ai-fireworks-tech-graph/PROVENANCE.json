@@ -1,7 +1,7 @@
 {
   "skill": "yizhiyanhua-ai-fireworks-tech-graph",
   "source": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
-  "checked": "2026-12-07T16:27",
+  "checked": "2026-12-08T04:27",
   "license": "MIT",
   "upstream_commit": "8a6972ba36959aaf3e7d6803fe6fb560f86aa823",
   "from_upstream": [
@@ -23,7 +23,7 @@
       "copy_checked": "2026-12-07T16:27"
     }
   },
-  "copy_check": "done 2026-12-07T16:27",
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
   "security": {
     "verdict": "pass",
     "issues": []
