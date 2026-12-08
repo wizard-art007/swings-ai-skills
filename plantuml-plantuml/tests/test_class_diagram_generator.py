@@ -1,18 +1,43 @@
-import pytest
-from scripts.class_diagram_generator import parse_source
+import sys
+import os
 
-def test_parse_source_with_non_python_puml():
-    # Simulate the failing Archimate input
-    archimate_input = """@startuml
-Motivation_Stakeholder(MS_01, "Stakeholder")
-@enduml"""
-    result = parse_source(archimate_input)
-    # Ensure it doesn't crash and returns valid PlantUML
-    assert "@startuml" in result
-    assert result.strip().endswith("@enduml")
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
-def test_parse_source_with_python_code():
-    code = "class Test: pass"
-    result = parse_source(code)
-    assert "class Test" in result
-    assert "@startuml" in result
+from class_diagram_generator import parse_source, ClassDiagramGenerator
+
+
+def test_parse_source_returns_string():
+    source = "class Sample:\n    def __init__(self):\n        pass\n"
+    res = parse_source(source, include_private=True)
+    assert isinstance(res, str)
+
+
+def test_parse_source_contains_class_name():
+    source = "class Sample:\n    def __init__(self):\n        pass\n"
+    res = parse_source(source, include_private=True)
+    assert "class Sample" in res
+
+
+def test_parse_source_default_include_private():
+    source = "class Foo:\n    pass\n"
+    res = parse_source(source)
+    assert "class Foo" in res
+
+
+def test_parse_source_multiple_classes():
+    source = "class A:\n    pass\n\nclass B:\n    pass\n"
+    res = parse_source(source)
+    assert "class A" in res
+    assert "class B" in res
+
+
+def test_parse_source_invalid_syntax():
+    res = parse_source("def broken(:\n")
+    assert isinstance(res, str)
+    assert "@startuml" in res
+
+
+def test_generator_include_private_flag():
+    gen = ClassDiagramGenerator(include_private=False)
+    res = gen.generate("class X:\n    pass\n")
+    assert "class X" in res

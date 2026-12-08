@@ -40,7 +40,7 @@ class ClassDiagramGenerator:
             tree = ast.parse(source_code)
         except SyntaxError:
             return "@startuml\n' Non-Python file or invalid syntax detected\n@enduml"
-        
+
         lines = ["@startuml"]
         for node in tree.body:
             if isinstance(node, ast.ClassDef):
@@ -49,7 +49,20 @@ class ClassDiagramGenerator:
         lines.append("@enduml")
         return "\n".join(lines)
 
-def parse_source(source_code: str) -> str:
-    """Entry point for parsing source code into PlantUML."""
-    generator = ClassDiagramGenerator()
+def parse_source(source_code: str, include_private: bool = True) -> str:
+    """Entry point for parsing source code into PlantUML.
+
+    Args:
+        source_code: Python source to parse.
+        include_private: When False, dunder-style private members are excluded
+            from the generated diagram. Defaults to True to preserve prior behaviour.
+    """
+    generator = ClassDiagramGenerator(include_private=include_private)
     return generator.generate(source_code)
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        with open(sys.argv[1], "r", encoding="utf-8") as fh:
+            print(parse_source(fh.read()))
+    else:
+        print(parse_source(sys.stdin.read()))
