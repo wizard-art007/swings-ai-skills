@@ -11,11 +11,11 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | appium-appium | [appium/appium](https://github.com/appium/appium) | Apache-2.0 | 6f74257c944c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | browser-use-browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | MIT | f109c3840bbb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | builderio-agent-native | [BuilderIO/agent-native](https://github.com/BuilderIO/agent-native) | MIT | 0b8cac255476 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| cypress-io-cypress | [cypress-io/cypress](https://github.com/cypress-io/cypress) | MIT | e3633795554b | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | drawdb-io-drawdb | [drawdb-io/drawdb](https://github.com/drawdb-io/drawdb) | AGPL-3.0 | e0832ef92484 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| google-artemis | [google/artemis](https://github.com/google/artemis) | Apache-2.0 | 351ca8422f7b | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
