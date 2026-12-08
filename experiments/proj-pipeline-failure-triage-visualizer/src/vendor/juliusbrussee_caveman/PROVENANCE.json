@@ -1,7 +1,7 @@
 {
   "skill": "juliusbrussee-caveman",
   "source": "https://github.com/JuliusBrussee/caveman",
-  "checked": "2026-12-08T04:27",
+  "checked": "2026-12-08T19:23",
   "license": "Apache-2.0",
   "upstream_commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
   "from_upstream": [
@@ -20,10 +20,10 @@
       "sha256": "3af09232471d9182245249cd8846f66183fcecf9312376e2dba8ce10c6bacdbe",
       "copy": "4% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-08T04:27"
+      "copy_checked": "2026-12-08T19:23"
     }
   },
-  "copy_check": "done 2026-12-08T04:27",
+  "copy_check": "done 2026-12-08T19:23",
   "security": {
     "verdict": "pass",
     "issues": []
