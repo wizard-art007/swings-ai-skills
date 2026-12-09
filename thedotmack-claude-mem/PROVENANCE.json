@@ -1,7 +1,7 @@
 {
   "skill": "thedotmack-claude-mem",
   "source": "https://github.com/thedotmack/claude-mem",
-  "checked": "2026-12-08T10:26",
+  "checked": "2026-12-09T01:41",
   "license": "Apache-2.0",
   "upstream_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
   "from_upstream": [
