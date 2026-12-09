@@ -69,3 +69,40 @@ def generate_schema(prompt):
         result = str(result)
 
     return result
+
+
+def build_quality_report(new_code, old_code, prompt):
+    """Produce a consolidated health report combining coverage delta and entity schema.
+
+    Args:
+        new_code: The new code snippet as a string.
+        old_code: The old code snippet as a string.
+        prompt: A string describing the database schema.
+
+    Returns:
+        A dict with 'coverage' and 'schema' keys containing the respective results.
+    """
+    # Defensive handling for None inputs
+    if new_code is None:
+        new_code = ''
+    if old_code is None:
+        old_code = ''
+    if prompt is None:
+        prompt = ''
+
+    # Ensure inputs are strings
+    if not isinstance(new_code, str):
+        new_code = str(new_code)
+    if not isinstance(old_code, str):
+        old_code = str(old_code)
+    if not isinstance(prompt, str):
+        prompt = str(prompt)
+
+    coverage = analyze_coverage(new_code, old_code)
+    schema = generate_schema(prompt)
+
+    return {
+        'coverage': coverage,
+        'schema': schema,
+    }
+
