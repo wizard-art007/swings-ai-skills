@@ -1,7 +1,7 @@
 {
   "skill": "drawdb-io-drawdb",
   "source": "https://github.com/drawdb-io/drawdb",
-  "checked": "2026-12-08T19:23",
+  "checked": "2026-12-09T11:06",
   "license": "AGPL-3.0",
   "upstream_commit": "e0832ef924842ec3e04181f58bde1b8b37410f27",
   "from_upstream": [
@@ -20,10 +20,10 @@
       "sha256": "56ac50d27db57202ebb2585d2f5bece432d06f918a5446a1349835b624e60b56",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-08T19:23"
+      "copy_checked": "2026-12-09T11:06"
     }
   },
-  "copy_check": "done 2026-12-08T19:23",
+  "copy_check": "done 2026-12-09T11:06",
   "security": {
     "verdict": "pass",
     "issues": []
