@@ -1,7 +1,7 @@
 {
   "skill": "browser-use-browser-use",
   "source": "https://github.com/browser-use/browser-use",
-  "checked": "2026-12-08T22:26",
+  "checked": "2026-12-09T14:07",
   "license": "MIT",
   "upstream_commit": "f109c3840bbbc707277928d5ffc0b3d3626f261b",
   "from_upstream": [
@@ -20,10 +20,10 @@
       "sha256": "4c174977cd0154253ed4184bd4f51f12460f56a71a060587c4457c5944a27904",
       "copy": "2% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-08T22:26"
+      "copy_checked": "2026-12-09T14:07"
     }
   },
-  "copy_check": "done 2026-12-08T22:26",
+  "copy_check": "done 2026-12-09T14:07",
   "security": {
     "verdict": "pass",
     "issues": []
