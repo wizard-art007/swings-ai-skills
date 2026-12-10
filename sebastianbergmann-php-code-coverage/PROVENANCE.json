@@ -1,7 +1,7 @@
 {
   "skill": "sebastianbergmann-php-code-coverage",
   "source": "https://github.com/sebastianbergmann/php-code-coverage",
-  "checked": "2026-12-09T11:06",
+  "checked": "2026-12-10T02:05",
   "license": "BSD-3-Clause",
   "upstream_commit": "49ea4372ef9e87b61f2ce19b22e068ec4ce7cd69",
   "from_upstream": [
