@@ -1,7 +1,7 @@
 {
   "skill": "agents365-ai-drawio-skill",
   "source": "https://github.com/Agents365-ai/drawio-skill",
-  "checked": "2026-12-09T19:27",
+  "checked": "2026-12-10T08:25",
   "license": "MIT",
   "upstream_commit": "9cc31843b5b7f18c9308bec0c374555c489b39fc",
   "from_upstream": [

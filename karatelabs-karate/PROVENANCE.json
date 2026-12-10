@@ -1,7 +1,7 @@
 {
   "skill": "karatelabs-karate",
   "source": "https://github.com/karatelabs/karate",
-  "checked": "2026-12-09T16:58",
+  "checked": "2026-12-10T08:25",
   "license": "MIT",
   "upstream_commit": "2afd444ad9ebd7a000323f36ece6c479e624bf5a",
   "from_upstream": [
@@ -20,17 +20,17 @@
       "sha256": "67c4a0a89d60872d569689c9937ad0452ab0d49c258966fc992646046b82ea55",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-09T16:58"
+      "copy_checked": "2026-12-10T08:25"
     },
     "karate_sim.py": {
       "written_by": "Swings AI",
       "sha256": "a1854045d23ec3fe9e64ed2055f6fb3718e1cae70e156d825ba4815631a5d0cd",
       "copy": "1% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-09T16:58"
+      "copy_checked": "2026-12-10T08:25"
     }
   },
-  "copy_check": "done 2026-12-09T16:58",
+  "copy_check": "done 2026-12-10T08:25",
   "security": {
     "verdict": "pass",
     "issues": []
