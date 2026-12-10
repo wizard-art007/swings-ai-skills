@@ -11,10 +11,23 @@ saved: 2026-12-10
 
 # ayghri/i-have-adhd
 
-Use this skill when the task involves: adhd, claude-, claude-code-plugin, claude-skills, developer-tools, productivity.
+## Summary
+The `ayghri/i-have-adhd` skill enforces concise, action-first, and numbered outputs for coding assistants, eliminating conversational filler, preamble, and postamble ("Hope this helps!").
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+- When configuring coding agents or CLI assistants to provide direct, low-cognitive-load responses.
+- When you want to prevent agents from burying the core answer behind paragraphs of analysis and pleasantries.
+- For tasks requiring clear, step-by-step instructions and immediate action items.
 
-## Summary from README
-ADHD-friendly outputs. No ADHD diagnosis needed! 🇬🇧 · 🇨🇳 · 🇪🇸 · 🇸🇦 · 🇫🇷 · 🇧🇷 · 🇷🇺 · 🇮🇩 · 🇩🇪 · 🇯🇵 · 🇮🇷 · 🇹🇷 · 🇻🇳 · 🇰🇷 · 🇹🇭 · 🇲🇲 ## Install Copy/paste into your CLI prompt: ```text Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions. ``` Or 🔗 [check the installation instructions](INSTALL.md). ## What it does A skill for your coding assistant that stops it from burying the answer. Action first. Steps numbered. No "Hope this helps!" [Kacper Rutkiewicz | AI Made Simple](https://youtu.be/NEl8kPWZP_Y) has made a good breakdown of an earlier version of the skill. ## What changes ## Before > Great question! Let me think about this. Your auth flow has a few moving pieces: the middleware, the token verification, and the cookie handling. Looking at `src/auth.ts`, the `verifyToken` function (around lines 42-58) seems to be using an older `jsonwebtoken` API. One approach would be to update the package and rewrite that function. After making the change, you'd want to run the auth tests to confirm nothing breaks. By the way, you might also want to look at your dependency versions overall. Hope this helps! Let me know if you want to dig deeper. ## After > Edit `src/auth.ts:42` to update the token validation. > > 1. Open `src/auth.ts` > 2. Replace `verifyToken` (lines 42–58) with the snippet below > 3. Run `npm test -- auth.spec.ts` > > Next: paste the first failing line if any test fails. ## The rules 10 rules. [...]
+## How to use
+Run the included simulator script to format text or test output structures according to the ADHD-friendly rules:
+
+```bash
+python adhd_formatter_sim.py --input "path/to/agent_response.txt"
+```
+
+To install or integrate the skill into your coding assistant workflow, reference the repository's `AGENTS.md` or follow the instructions in `INSTALL.md` from the cloned source repository.
+
+## Limitations
+- This skill modifies the formatting and tone of the assistant's output rather than changing core logical capabilities.
+- Relies on the host assistant adhering to system prompt constraints regarding output structure.
