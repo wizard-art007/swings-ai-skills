@@ -4,6 +4,12 @@ Pull requests merged into `main`, newest first.
 
 ## 2026-W50
 
+- #48 `skill/plantuml-plantuml` (2026-12-09)
+- #54 `project/cohere-transcribe-2-speech-recognition-c` (2026-12-09)
+- #51 `project/chess-openings-visualization` (2026-12-09)
+- #50 `docs` (2026-12-09)
+- #47 `project/proj-source-code-coverage-delta-database` (2026-12-09)
+- #46 `compliance` (2026-12-09)
 - #38 `skill/registry` (2026-12-07)
 - #41 `project/proj-source-code-coverage-delta-database` (2026-12-07)
 - #37 `skill/plantuml-plantuml` (2026-12-07)
