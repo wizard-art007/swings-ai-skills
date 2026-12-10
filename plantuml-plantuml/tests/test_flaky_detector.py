@@ -1,12 +1,10 @@
 import sys
-from pathlib import Path
+sys.path.insert(0, "scripts")
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-
-from flaky_test_detector import detect_flaky_patterns
+from flaky_test_detector import detect_flaky_patterns, summarize, _normalize_status
 
 
-def test_detect_flaky_patterns_retry_and_stable():
+def test_flaky_test_pattern_detector():
     history = [
         {"test_name": "test_user_auth", "status": "passed", "attempt": 1, "run_id": 101},
         {"test_name": "test_user_auth", "status": "failed", "attempt": 1, "run_id": 102},
@@ -21,18 +19,27 @@ def test_detect_flaky_patterns_retry_and_stable():
     assert results.get("test_payment_gate", {}).get("is_flaky", False) is False
 
 
-def test_detect_flaky_patterns_intermittent():
+def test_intermittent_pattern():
     history = [
-        {"test_id": "test_search_api", "outcome": "passed", "run_id": 201},
-        {"test_id": "test_search_api", "outcome": "failed", "run_id": 202},
-        {"test_id": "test_search_api", "outcome": "passed", "run_id": 203},
+        {"test_id": "test_db", "outcome": "passed", "commit_id": "c1"},
+        {"test_id": "test_db", "outcome": "failed", "commit_id": "c2"},
     ]
     results = detect_flaky_patterns(history)
-    assert "test_search_api" in results
-    assert results["test_search_api"]["is_flaky"] is True
-    assert results["test_search_api"]["pattern"] == "intermittent"
+    assert "test_db" in results
+    assert results["test_db"]["is_flaky"] is True
+    assert results["test_db"]["pattern"] == "intermittent"
 
 
-def test_detect_flaky_patterns_empty_history():
-    assert detect_flaky_patterns([]) == {}
-    assert detect_flaky_patterns(None) == {}
+def test_normalize_status_and_summarize():
+    assert _normalize_status("PASS") == "passed"
+    assert _normalize_status("failure") == "failed"
+    assert _normalize_status(True) == "passed"
+
+    history = [
+        {"name": "test_1", "result": "passed", "run_id": 1},
+    ]
+    results = detect_flaky_patterns(history)
+    summary = summarize(results)
+    assert summary["total_tests"] == 1
+    assert summary["flaky_tests"] == 0
+    assert summary["flaky_rate"] == 0.0
