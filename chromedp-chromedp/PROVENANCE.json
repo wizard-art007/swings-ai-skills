@@ -1,7 +1,7 @@
 {
   "skill": "chromedp-chromedp",
   "source": "https://github.com/chromedp/chromedp",
-  "checked": "2026-12-10T02:05",
+  "checked": "2026-12-10T16:54",
   "license": "MIT",
   "upstream_commit": "1c8f47d55984f286b06f754ecfa7775933c4dbe4",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "825f37ca7b6235d5f40cea575ce2418b375fb87f295197a00c00dcaea99d82fd"
     }
   ],
-  "tools": {},
+  "tools": {
+    "chromedp_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "c0126aaa3011b76f313f218ca60c827264d4e8cbe69a7d6a110239400b669e68"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
