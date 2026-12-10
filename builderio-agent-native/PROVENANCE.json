@@ -1,7 +1,7 @@
 {
   "skill": "builderio-agent-native",
   "source": "https://github.com/BuilderIO/agent-native",
-  "checked": "2026-12-10T08:25",
+  "checked": "2026-12-10T22:39",
   "license": "MIT",
   "upstream_commit": "0b8cac2554761fe35951598079dc29f496446252",
   "from_upstream": [
