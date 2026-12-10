@@ -1,7 +1,7 @@
 {
   "skill": "devexpress-testcafe",
   "source": "https://github.com/DevExpress/testcafe",
-  "checked": "2026-12-09T19:27",
+  "checked": "2026-12-10T10:59",
   "license": "MIT",
   "upstream_commit": "7a10d5c16b8f37d653d49571fa40104caa60a5d8",
   "from_upstream": [
@@ -20,12 +20,12 @@
       "sha256": "596ac6a6419747b308f1873990f9eb40c50abf2ac748baa65c600146852313c0",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-09T19:27"
+      "copy_checked": "2026-12-10T10:59"
     }
   },
   "security": {
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-09T19:27"
+  "copy_check": "done 2026-12-10T10:59"
 }
