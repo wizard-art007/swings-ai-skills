@@ -1,7 +1,7 @@
 {
   "skill": "dayuanjiang-next-ai-draw-io",
   "source": "https://github.com/DayuanJiang/next-ai-draw-io",
-  "checked": "2026-12-11T08:12",
+  "checked": "2026-12-11T22:32",
   "license": "Apache-2.0",
   "upstream_commit": "88a209da4f3aa69c5bcce2411ecb3abd749e7a2d",
   "from_upstream": [
@@ -20,10 +20,10 @@
       "sha256": "12cbbe5908f8246a8b58f619519cb3574035678394ee33fbafaa03aaca643f51",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-11T08:12"
+      "copy_checked": "2026-12-11T22:32"
     }
   },
-  "copy_check": "done 2026-12-11T08:12",
+  "copy_check": "done 2026-12-11T22:32",
   "security": {
     "verdict": "pass",
     "issues": []

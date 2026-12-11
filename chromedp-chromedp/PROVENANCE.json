@@ -1,7 +1,7 @@
 {
   "skill": "chromedp-chromedp",
   "source": "https://github.com/chromedp/chromedp",
-  "checked": "2026-12-11T08:12",
+  "checked": "2026-12-11T22:32",
   "license": "MIT",
   "upstream_commit": "1c8f47d55984f286b06f754ecfa7775933c4dbe4",
   "from_upstream": [
