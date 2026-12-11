@@ -1,7 +1,7 @@
 {
   "skill": "dietrichgebert-ponytail",
   "source": "https://github.com/DietrichGebert/ponytail",
-  "checked": "2026-12-10T16:54",
+  "checked": "2026-12-11T08:12",
   "license": "MIT",
   "upstream_commit": "386199a97450e45314772049c268b9a7f1312380",
   "from_upstream": [
@@ -20,12 +20,12 @@
       "sha256": "e6bc93053bc044c4f15180d9192d685d89825dfcbd2090c1f4e04f9fb3dc2db9",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-10T16:54"
+      "copy_checked": "2026-12-11T08:12"
     }
   },
   "security": {
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-10T16:54"
+  "copy_check": "done 2026-12-11T08:12"
 }
