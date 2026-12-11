@@ -1,7 +1,7 @@
 {
   "skill": "plantuml-plantuml",
   "source": "https://github.com/plantuml/plantuml",
-  "checked": "2026-12-10T19:50",
+  "checked": "2026-12-11T10:57",
   "license": "LGPL-3.0",
   "upstream_commit": "7b14a90cf89767dd776ef9b9826b7ce17ab447f6",
   "from_upstream": [
@@ -24,31 +24,31 @@
       "sha256": "4e7ac83eaa0fce8c396355294042f839eda65a24972fd2974fee3f8a3f6c116a",
       "copy": "7% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-10T19:50"
+      "copy_checked": "2026-12-11T10:57"
     },
     "flake_hunter.py": {
       "written_by": "Swings AI",
       "sha256": "630c9f0c8e0944922bf3864ecf5ec194c1375d71bbbb4970667a787d5510d9e9",
       "copy": "5% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-10T19:50"
+      "copy_checked": "2026-12-11T10:57"
     },
     "sequence_generator.py": {
       "written_by": "Swings AI",
       "sha256": "0021aa8a195b04a7a5531a6531fcf7a016252ba167e2c8a3c77135c8208a2b72",
       "copy": "3% shared, longest run 2 lines",
       "derived": false,
-      "copy_checked": "2026-12-10T19:50"
+      "copy_checked": "2026-12-11T10:57"
     },
     "flaky_test_detector.py": {
       "written_by": "Swings AI",
       "sha256": "f17edce579301c7efa77caa3a73585a10ca66bb5e5bcff014aa5e523bf006969",
       "copy": "1% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-10T19:50"
+      "copy_checked": "2026-12-11T10:57"
     }
   },
-  "copy_check": "done 2026-12-10T19:50",
+  "copy_check": "done 2026-12-11T10:57",
   "security": {
     "verdict": "pass",
     "issues": []
