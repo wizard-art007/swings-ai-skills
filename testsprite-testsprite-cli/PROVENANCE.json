@@ -1,7 +1,7 @@
 {
   "skill": "testsprite-testsprite-cli",
   "source": "https://github.com/TestSprite/testsprite-cli",
-  "checked": "2026-12-11T14:00",
+  "checked": "2026-12-12T04:48",
   "license": "Apache-2.0",
   "upstream_commit": "568f9c23399ff0f86d4b44b9927ad7f0a1a59cbd",
   "from_upstream": [
