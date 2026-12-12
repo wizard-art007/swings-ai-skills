@@ -1,0 +1,31 @@
+{
+  "skill": "dietrichgebert-ponytail",
+  "source": "https://github.com/DietrichGebert/ponytail",
+  "checked": "2026-12-12T13:42",
+  "license": "MIT",
+  "upstream_commit": "386199a97450e45314772049c268b9a7f1312380",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "12557e69530425f97d22ffe2929560a37d8c390e66d9f4d20a392890f60527bb"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab"
+    }
+  ],
+  "tools": {
+    "ponytail_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "e6bc93053bc044c4f15180d9192d685d89825dfcbd2090c1f4e04f9fb3dc2db9",
+      "copy": "0% shared, longest run 0 lines",
+      "derived": false,
+      "copy_checked": "2026-12-12T13:42"
+    }
+  },
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  },
+  "copy_check": "done 2026-12-12T13:42"
+}

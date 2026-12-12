@@ -1,7 +1,7 @@
 {
   "skill": "appium-appium",
   "source": "https://github.com/appium/appium",
-  "checked": "2026-12-09T04:51",
+  "checked": "2026-12-12T07:58",
   "license": "Apache-2.0",
   "upstream_commit": "6f74257c944c8c2be47b0bff568ef61ae32931b1",
   "from_upstream": [

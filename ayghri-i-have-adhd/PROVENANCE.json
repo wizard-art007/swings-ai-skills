@@ -1,0 +1,28 @@
+{
+  "skill": "ayghri-i-have-adhd",
+  "source": "https://github.com/ayghri/i-have-adhd",
+  "checked": "2026-12-12T13:42",
+  "license": "MIT",
+  "upstream_commit": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "76c15a703dd1dac46ef3839d59590d8d622b618483d683ea77c209da2ded6dcb"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c"
+    }
+  ],
+  "tools": {
+    "adhd_formatter_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "2862d054ce55000926e78b4d914598ac7003eae13f6e9c5762d812a27e829c29"
+    }
+  },
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
+}

@@ -1,0 +1,45 @@
+{
+  "skill": "affaan-m-ecc",
+  "source": "https://github.com/affaan-m/ECC",
+  "checked": "2026-12-12T10:36",
+  "license": "MIT",
+  "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    }
+  ],
+  "tools": {
+    "agent_memory_summarizer.py": {
+      "written_by": "Swings AI",
+      "sha256": "c64df3cca089f2cdbbe0f9e47f10bf0c2e95ac5dd96814b9810556494d386fb6",
+      "copy": "10% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-12T10:36"
+    },
+    "ecc_agent_harness.py": {
+      "written_by": "Swings AI",
+      "sha256": "17dcf3a7de3e1c071c22699b442441246379f0f0cc73d17eb834cf51ddb21ed0",
+      "copy": "9% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-12T10:36"
+    },
+    "ecc_diagram.py": {
+      "written_by": "Swings AI",
+      "sha256": "d5f795e3330328d6c88431292bdad40b3479063aa37820a5875a5272fbec6552",
+      "copy": "13% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-12T10:36"
+    }
+  },
+  "copy_check": "done 2026-12-12T10:36",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

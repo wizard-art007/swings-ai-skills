@@ -1,7 +1,7 @@
 {
   "skill": "coleam00-archon",
   "source": "https://github.com/coleam00/Archon",
-  "checked": "2026-12-09T04:51",
+  "checked": "2026-12-12T07:58",
   "license": "MIT",
   "upstream_commit": "c63ce8f9633c04d42caba446328820cc6029fa70",
   "from_upstream": [
@@ -20,12 +20,12 @@
       "sha256": "289cbe9e14dffe3af5cc2b9b010720e0d1bef45ba5675c03cbe3627a80464f4c",
       "copy": "5% shared, longest run 1 lines",
       "derived": false,
-      "copy_checked": "2026-12-09T04:51"
+      "copy_checked": "2026-12-12T07:58"
     }
   },
   "security": {
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-09T04:51"
+  "copy_check": "done 2026-12-12T07:58"
 }
