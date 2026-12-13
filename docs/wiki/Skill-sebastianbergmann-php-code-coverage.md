@@ -9,7 +9,7 @@ Library that provides collection, processing, and rendering functionality for PH
 | Language upstream | PHP |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 7 |
+| Used by projects | 8 |
 
 ## Tools
 

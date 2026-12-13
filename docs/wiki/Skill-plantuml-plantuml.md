@@ -25,6 +25,7 @@ Generate diagrams from textual description
 
 ### `flaky_test_detector.py`
 - `detect_flaky_patterns(history) - Analyze test run history to identify flaky test patterns.`
+- `summarize(results) - Produce a compact summary of detection results.`
 
 ### `sequence_generator.py`
 - `make_sequence(actors, messages, title, autonumber) - Generate PlantUML sequence-diagram text.`

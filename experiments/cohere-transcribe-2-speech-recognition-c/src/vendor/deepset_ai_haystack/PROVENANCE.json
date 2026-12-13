@@ -1,0 +1,28 @@
+{
+  "skill": "deepset-ai-haystack",
+  "source": "https://github.com/deepset-ai/haystack",
+  "checked": "2026-12-07T13:43",
+  "license": "Apache-2.0",
+  "upstream_commit": "9ed16e372d84b4f4238b438a81b8ccc36a1a8eea",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "e016e944fa840265e85e73520522c6152798330720d53d3d64fdffcc448554e6"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "3f0a3af7e9b0f3b6358aaa3c7501ab522a67dc5483b870e9a8b3db41ea42e249"
+    }
+  ],
+  "tools": {
+    "agent_prompt_router.py": {
+      "written_by": "Swings AI",
+      "sha256": "1a9cf2089dcb862ce19c3bea67165618e401a42fa33e6d201cd735aad2a66582"
+    }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

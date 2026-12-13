@@ -9,7 +9,7 @@ Free, simple, and intuitive online database diagram editor and SQL generator.
 | Language upstream | JavaScript |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 2 |
+| Used by projects | 3 |
 
 ## Tools
 

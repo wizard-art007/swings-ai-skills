@@ -17,7 +17,7 @@
 | `erd_generator` | [drawdb-io-drawdb](Skill-drawdb-io-drawdb) | 1 |
 | `flake_hunter` | [plantuml-plantuml](Skill-plantuml-plantuml) | 3 |
 | `flaky_detector` | [karatelabs-karate](Skill-karatelabs-karate) | 1 |
-| `flaky_test_detector` | [plantuml-plantuml](Skill-plantuml-plantuml) | 1 |
+| `flaky_test_detector` | [plantuml-plantuml](Skill-plantuml-plantuml) | 2 |
 | `gitdiagram_helper` | [ahmedkhaleel2004-gitdiagram](Skill-ahmedkhaleel2004-gitdiagram) | 2 |
 | `karate_sim` | [karatelabs-karate](Skill-karatelabs-karate) | 2 |
 | `llm_token_budget_estimator` | [juliusbrussee-caveman](Skill-juliusbrussee-caveman) | 1 |

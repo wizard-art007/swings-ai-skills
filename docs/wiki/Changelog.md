@@ -2,8 +2,23 @@
 
 Pull requests merged into `main`, newest first.
 
+## 2026-W50
+
+- #38 `skill/registry` (2026-12-07)
+- #41 `project/proj-source-code-coverage-delta-database` (2026-12-07)
+- #37 `skill/plantuml-plantuml` (2026-12-07)
+- #36 `project/markdown-agent-skills` (2026-12-07)
+- #35 `compliance` (2026-12-07)
+
 ## 2026-W49
 
+- #39 `engine/export-20261206-1742` (2026-12-06)
+- #34 `engine/export-20261206-1426` (2026-12-06)
+- #19 `compliance` (2026-12-06)
+- #20 `docs` (2026-12-06)
+- #21 `project/proj-ai-agent-context-window-manager-pro` (2026-12-06)
+- #22 `engine/export-20261205-1949` (2026-12-06)
+- #33 `project/proj-karate-e2e-api-scenario-flaky-failu` (2026-12-06)
 - #8 `engine/export-20261205-0949` (2026-12-05)
 - #9 `compliance` (2026-12-05)
 - #10 `project/proj-code-structure-architecture-topolog` (2026-12-05)

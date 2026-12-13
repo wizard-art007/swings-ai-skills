@@ -1,0 +1,56 @@
+{
+  "skill": "plantuml-plantuml",
+  "source": "https://github.com/plantuml/plantuml",
+  "checked": "2026-12-07T04:37",
+  "license": "LGPL-3.0",
+  "upstream_commit": "7b14a90cf89767dd776ef9b9826b7ce17ab447f6",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "505c8da9ccc27240efea59b7b621b81e381310372de922f64d204a1fef0c6143"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    },
+    {
+      "file": "patches/001-add-clear-javadoc-comments-to-every-publ.patch",
+      "sha256": "85d68aac17a3d272f9b128a02accbdf1674f1a40564f1bada0b419ccfe1abf02"
+    }
+  ],
+  "tools": {
+    "class_diagram_generator.py": {
+      "written_by": "Swings AI",
+      "sha256": "9245c24bccd220a48604a2b123d8a339a501522cb1cc183fe4758cd00bbb45fa",
+      "copy": "4% shared, longest run 2 lines",
+      "derived": false,
+      "copy_checked": "2026-12-07T04:37"
+    },
+    "flake_hunter.py": {
+      "written_by": "Swings AI",
+      "sha256": "630c9f0c8e0944922bf3864ecf5ec194c1375d71bbbb4970667a787d5510d9e9",
+      "copy": "5% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-07T04:37"
+    },
+    "sequence_generator.py": {
+      "written_by": "Swings AI",
+      "sha256": "0021aa8a195b04a7a5531a6531fcf7a016252ba167e2c8a3c77135c8208a2b72",
+      "copy": "3% shared, longest run 2 lines",
+      "derived": false,
+      "copy_checked": "2026-12-07T04:37"
+    },
+    "flaky_test_detector.py": {
+      "written_by": "Swings AI",
+      "sha256": "7ced526d61e84e3f20290f20ae12d767b1e7e8af80d484e826292b772a9cddd3",
+      "copy": "1% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-07T04:37"
+    }
+  },
+  "copy_check": "done 2026-12-07T04:37",
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
