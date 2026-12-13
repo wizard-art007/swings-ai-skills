@@ -862,44 +862,6 @@
       "language": 0.6
     }
   },
-  "builderio-agent-native": {
-    "name": "agent-native",
-    "full_name": "BuilderIO/agent-native",
-    "url": "https://github.com/BuilderIO/agent-native",
-    "clone_url": "https://github.com/BuilderIO/agent-native.git",
-    "stars": 7870,
-    "license": "MIT",
-    "language": "TypeScript",
-    "topics": [
-      "agent-framework",
-      "agent-native",
-      "agentic-ai",
-      "agents",
-      "ai",
-      "ai-agents",
-      "framework",
-      "generative-ui",
-      "mcp",
-      "open-source",
-      "react",
-      "typescript"
-    ],
-    "description": "A framework for building agentic apps",
-    "default_branch": "main",
-    "skill_name": "builderio-agent-native",
-    "readme_text": "<picture>\n  <source\n    media=\"(prefers-color-scheme: dark)\"\n    srcset=\"https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F5476444e54ee4a958966c90caca468e3\"\n  />\n  <source\n    media=\"(prefers-color-scheme: light)\"\n    srcset=\"https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0\"\n  />\n  <img\n    alt=\"Agent-Native: The agentic application framework\"\n    src=\"https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F7628600bc10a4940b78f42c5df7628b0\"\n  />\n</picture>\n\n# Agent-Native\n\nAgent-Native is an open-source TypeScript framework for building agents that pair autonomous work with a purpose-built UI. Define each capability once as an [action](https://agent-native.com/docs/actions-overview?utm_source=github&utm_medium=referral&utm_content=readme): the agent uses it as a tool, and the UI calls it from code.\n\n## Quick start\n\n```bash\nnpx --yes @agent-native/core@latest create my-agent --standalone --template chat\n```\n\nFollow the [getting started guide](https://agent-native.com/docs/getting-started?utm_source=github&utm_medium=referral&utm_content=readme) for a full intro to the framework.\n\n## Why build agents with UIs?\n\nCoding agents work with more than a text box. Their environment provides context, tools, files, tests, and previews that make their capabilities and results visible.\n\nKnowledge work needs that same kind of environment. A UI shows what an agent can do and gives people familiar ways to inspect, edit, approve, and share its work.\n\n## How Agent-Native works\n\n- **[Shared actions](https://agent-native.com/docs/actions-overview?utm_source=github&utm_medium=referral&utm_content=readme).** The agent calls each capability as a tool, and the UI calls it from code. Both paths use the same validation, permissions, and implementation.\n- **[Shared data](https://agent-native.com/docs/server-database?utm_source=github&utm_medium=referral&utm_content=readme).** Work done by the agent appears in the UI, and work done in the UI is available to the agent.\n- **[Shared application state](https://agent-native.com/docs/context-awareness?utm_source=github&utm_medium=referral&utm_content=readme).** The agent receives relevant UI state, such as the current page, selected record, or active view.\n\nThe agent does not click through the UI. It works through the same action layer as the UI.\n\n### Example: a shared action\n\nCreate `actions/hello.ts`:\n\n```ts\nimport { defineAction } from \"@agent-native/core/action\";\nimport { z } from \"zod\";\n\n// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.\nexport default defineAction({\n  description: \"Return a friendly greeting.\",\n  schema: z.object({\n    name: z.string().default(\"world\").describe(\"Name to greet\"),\n  }),\n  http: { method: \"GET\" },\n  run: async ({ name }) => {\n    return { message: `Hello, ${name}!` };\n  },\n});\n```\n\nThe agent receives `hello` as a tool. React calls the same function with `useActionQuery(\"hello\", { name: \"Alex\" })`. Agent-Native also exposes it through HTTP, MCP, A2A, and the CLI.\n\nActions may set `persistInChatHistory: false` for sensitive results. Live tool calls and the current UI retain their values, while durable chat, trace and audit payloads omit the private content and its derived assistant output. Later requests use the server's sanitized thread history; unavailable projections return a retryable error. Browser caching is controlled separately with `persistInBrowser: false`. The current model invocation still receives the tool result. Private turns skip Context Xray transformation and manifest persistence. This policy does not erase historical records.\n\nPrivate approvals retain an opaque server approval ID, with server-keyed argument checks. Pending approvals created before this format or before a server encryption-key rotation require a new approval. An interrupted turn that already dispatched a private tool cannot safely reconstruct its omitted input and result, so automatic recovery stops and requires a new turn. A verified approval-only pause that did not execute remains resumable.\n\n## Included\n\n- **[Agent chat](https://agent-native.com/docs/agent-surfaces?utm_source=github&utm_medium=referral&utm_content=readme):** Let people delegate work, ask questions, and review results in the same UI.\n- **[Authentication and permissions](https://agent-native.com/docs/authentication?utm_source=github&utm_medium=referral&utm_content=readme):** Control who can access and change shared work.\n- **[Skills and memory](https://agent-native.com/docs/agent-resources?utm_source=github&utm_medium=referral&utm_content=readme):** Give agents reusable expertise and persistent context.\n- **[Automations](https://agent-native.com/docs/automations?utm_source=github&utm_medium=referral&utm_content=readme):** Run agent work on schedules or events.\n- **[Agent teams](https://agent-native.com/docs/agent-teams?utm_source=github&utm_medium=referral&utm_content=readme):** Delegate work to spec",
-    "domain": "ai_agents",
-    "score": 66.6,
-    "components": {
-      "popularity": 0.779,
-      "activity": 1.0,
-      "health": 0.463,
-      "license": 1.0,
-      "fit": 0.496,
-      "usefulness": 0.525,
-      "language": 0.6
-    }
-  },
   "testsprite-testsprite-cli": {
     "name": "testsprite-cli",
     "full_name": "TestSprite/testsprite-cli",
@@ -929,40 +891,6 @@
       "health": 1.0,
       "license": 1.0,
       "fit": 0.185,
-      "usefulness": 0.525,
-      "language": 0.6
-    }
-  },
-  "appium-appium": {
-    "name": "appium",
-    "full_name": "appium/appium",
-    "url": "https://github.com/appium/appium",
-    "clone_url": "https://github.com/appium/appium.git",
-    "stars": 22321,
-    "license": "Apache-2.0",
-    "language": "TypeScript",
-    "topics": [
-      "android",
-      "appium",
-      "automation",
-      "ios",
-      "macos",
-      "test-automation",
-      "webdriver",
-      "windows"
-    ],
-    "description": "Cross-platform automation framework for all kinds of apps, built on top of the W3C WebDriver protocol",
-    "default_branch": "master",
-    "skill_name": "appium-appium",
-    "readme_text": "<p align=\"center\">\n   <a href=\"https://appium.io/\">\n      <img alt=\"Appium\" src=\"https://raw.githubusercontent.com/appium/appium/master/packages/appium/docs/overrides/assets/images/appium-logo-horiz.png\" width=\"500\">\n   </a>\n</p>\n<p align=\"center\">\n   Cross-platform test automation for native, hybrid, mobile web and desktop apps.\n</p>\n\n<div align=\"center\">\n\n[![NPM version](https://badge.fury.io/js/appium.svg)](https://npmjs.org/package/appium)\n[![Monthly Downloads](https://img.shields.io/npm/dm/appium.svg)](https://npmjs.org/package/appium)\n[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fappium%2Fappium.svg?type=shield)](https://app.fossa.io/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fappium%2Fappium?ref=badge_shield)\n[![StandWithUkraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://github.com/vshymanskyy/StandWithUkraine/)\n[![CeasefireInGaza](https://img.shields.io/badge/Ceasefire_Now-%F0%9F%87%B5%F0%9F%87%B8-red?style=flat)](https://www.unrwa.org/)\n\n</div>\n\n***\n\n<p align=\"center\"><b>\n   <a href=\"https://appium.io\">Documentation</a> |\n   <a href=\"https://appium.io/docs/en/latest/intro/\">Get Started</a> |\n   <a href=\"https://appium.io/docs/en/latest/ecosystem/\">Ecosystem</a> |\n   <a href=\"https://github.com/appium/appium/blob/master/packages/appium/CHANGELOG.md\">Changelog</a> |\n   <a href=\"https://appium.io/docs/en/latest/contributing/\">Contributing Guide</a> |\n   <a href=\"https://discuss.appium.io\">Discussion Forum</a>\n</b></p>\n\n***\n\nAppium is an open-source automation framework that provides\n[WebDriver](https://www.w3.org/TR/webdriver/)-based automation possibilities for a wide range of\ndifferent mobile, desktop and IoT platforms. Appium is modular and extensible, and supports multiple\nprogramming languages, which means there is an entire ecosystem of related software:\n* [__Drivers__](#drivers) add support for automating specific platforms\n* [__Clients__](#clients) allow writing Appium tests in your programming language of choice\n* [__Plugins__](#plugins) allow to further extend Appium functionality\n\n## Upgrading From Older Versions\n\nThe Appium team only provides support for the most recent version of Appium. If you wish to upgrade from\nan older major Appium version, please refer to the migration guides:\n\n* [Appium v3 to v4](https://appium.io/docs/en/latest/guides/migrating-3-to-4/)\n* [Appium v2 to v3](https://appium.io/docs/en/latest/guides/migrating-2-to-3/)\n* [Appium v1 to v2](https://appium.io/docs/en/latest/guides/migrating-1-to-2/)\n\n## Installation\n\nAppium can be installed using `npm` (other package managers are not currently supported). Please\ncheck the [installation docs](http://appium.io/docs/en/latest/quickstart/install/) for the\nsystem requirements and further information.\n\nIf upgrading from Appium 1, make sure Appium 1 is fully uninstalled (`npm uninstall -g appium`).\nUnexpected errors might appear if this has not been done.\n\n```bash\nnpm i -g appium\n```\n\nNote that this will only install the core Appium server, which cannot automate anything on its own.\nPlease install [drivers](#drivers) for your target platforms in order to automate them.\n\n## Drivers\n\nAppium supports app automation across a variety of platforms, like iOS, Android, macOS, Windows,\nand more. Each platform is supported by one or more \"drivers\", which know how to automate that\nparticular platform. You can find a full list of officially-supported and third-party drivers in\n[Appium Ecosystem's Drivers page](http://appium.io/docs/en/latest/ecosystem/drivers/).\n\nDriver management is done using [Appium's Extension command-line interface](http://appium.io/docs/en/latest/cli/extensions/):\n\n```bash\n# Install an official driver from npm (see documentation for a list of such drivers)\nappium driver install <driver-name>\n# Install any driver from npm\nappium driver install --source=npm <driver-name>\n# See documentation for installation from other sources\n\n# List already installed drivers\nappium driver list --installed\n# Update a driver (it must be already installed)\n# This will NOT update the major version, in order to prevent breaking changes\nappium driver update <driver-name>\n# Update a driver to the most recent version (may include breaking changes)\nappium driver update <driver-name> --unsafe\n# Uninstall a driver (it won't last forever, will it?)\nappium driver uninstall <driver-name>\n```\n\n## Clients\n\nClient libraries enable writing Appium tests in different programming languages. There are\nofficially-supported clients for Java, Python, Ruby, and .NET C#, as well as third-party clients\nfor other languages. You can find a full list of clients in\n[Appium Ecosystem's Clients page](http://appium.io/docs/en/latest/ecosystem/clients/).\n\n## Plugins\n\nPlugins allow you to extend server functionality without changing the server code. The main\ndifference between drivers and plugins is that the latter must be explicitly enabled on\nAppium server startup (all in",
-    "domain": "qa_testing",
-    "score": 67.5,
-    "components": {
-      "popularity": 0.87,
-      "activity": 1.0,
-      "health": 0.874,
-      "license": 1.0,
-      "fit": 0.08,
       "usefulness": 0.525,
       "language": 0.6
     }
