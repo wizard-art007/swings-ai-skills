@@ -11506,7 +11506,13 @@ if "_check_invariants_before_f4" not in globals():
 def check_invariants(repair=True):
     """'sandbox isolates the network' gives way to: the sandbox holds no secrets, and its traffic goes through the
     proxy (or it has no network at all)."""
-    out = [i for i in _check_invariants_before_f4(repair) if i["name"] != "sandbox isolates the network"]
+    global SANDBOX_MODE
+    mode = SANDBOX_MODE
+    SANDBOX_MODE = "network blocked (replaced by F4's own checks below)"   # the old rule must not log an error first
+    try:
+        out = [i for i in _check_invariants_before_f4(repair) if i["name"] != "sandbox isolates the network"]
+    finally:
+        SANDBOX_MODE = mode
     if not IN_COLAB:
         p = _NET.get("probe") or {}
         no_secrets = p.get("ok") is not False or not any("secret" in f or "readable" in f for f in p.get("findings", []))
@@ -11515,6 +11521,9 @@ def check_invariants(repair=True):
         via_proxy = (not _NET["open"] and "network blocked" in SANDBOX_MODE) or (_NET["open"] and _NET["firewall"] and p.get("ok"))
         out.insert(1, {"name": "sandbox traffic goes through the proxy", "ok": bool(via_proxy), "repaired": False,
                        "detail": SANDBOX_MODE})
+        for i in out[:2]:                                    # the base logged its own checks; these two are logged here
+            if not i["ok"]:
+                syslog("error", "invariant", f"{i['name']}: {i['detail']}")
     return out
 
 def network_status():
