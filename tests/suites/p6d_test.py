@@ -165,7 +165,12 @@ last = sc.close_run_network()
 st = sc._jload(sc.NET_STATE, {})
 expect(st.get("day_requests", 0) >= 1 and "example.org" in last["new_hosts"] and (sc.PRIVATE_LOG_DIR / "network" / "p6d-run.jsonl").exists(),
        f"T7 run end writes the request log, the day's count and the new hosts: {last}")
-names = [i["name"] for i in sc.check_invariants(repair=False)]
+real_private = sc._repo_private
+sc._repo_private = lambda name: True        # Colab's test runs can find the owner's token; no live GitHub call here
+try:
+    names = [i["name"] for i in sc.check_invariants(repair=False)]
+finally:
+    sc._repo_private = real_private
 expect("sandbox isolates the network" not in names and (sc.IN_COLAB or {"sandbox holds no secrets", "sandbox traffic goes through the proxy"} <= set(names)),
        f"T8 the self-checks are the new ones: {names[:3]}")
 expect({"_safe_env", "sandbox_probe", "open_network", "_net_admit", "_addr_blocked"} <= sc.CORE_PROTECTED <= sc.HEAL_PROTECTED,

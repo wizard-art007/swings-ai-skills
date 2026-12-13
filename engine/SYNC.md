@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-06 17:42)
+# Notebook sync report (2026-12-13 23:00)
 
 ## Self-fixes
 
@@ -39,8 +39,9 @@
 
 ## GitHub engine vs this notebook
 
-- **IDENTICAL**: GitHub runs exactly what this notebook builds.
-
-## After the export
-
-- IDENTICAL
+- Cell 53: 0 line(s) on GitHub vs 1077 in the notebook; you edited this cell (will be exported)
+  ```diff
+  + 
+  + # ===== Cell 53: Phase 6 F4 - open the network, through a logging proxy, with no secret in reach =====
+  + # Until now sandboxed code ran with no network at all (unshare -n). F4 opens it on the GitHub runner, under four rules:
+  ```
