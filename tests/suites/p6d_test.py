@@ -3,7 +3,7 @@ and private addresses and other ports, keeps the per-host rate and the run and d
 and logs each request; the sandbox gets an allow-listed environment with no secret; the probe finds secrets and
 readable private files; without the firewall the network stays closed; the self-checks name the new rules. Only local
 test servers are used; nothing leaves the machine."""
-import os, sys, json, re, threading, socket, http.server, urllib.request, urllib.error
+import os, sys, json, re, tempfile, threading, socket, http.server, urllib.request, urllib.error
 sys.path.insert(0, os.path.join(os.environ["SWINGS_SKILLS_DIR"], "engine"))
 import swings_core as sc
 FAILS = []
@@ -135,8 +135,13 @@ else:
 plain_env = sc._safe_env
 sc._safe_env = lambda home: {**plain_env(home), "LEAKED_TOKEN": "ghs_" + "q" * 36}
 ok2, f2 = sc.sandbox_probe()
+pdir = sc.Path(tempfile.mkdtemp(prefix="p6d-leak-"))
+_, seen = sc._plain_run_sandboxed(pdir, [sys.executable, "-c", "import os; print('LEAK', 'LEAKED_TOKEN' in os.environ)"], timeout=60)
 sc._safe_env = plain_env
-expect(not ok2 and any("secret" in f for f in f2), f"T5 a secret slipped into the sandbox fails the probe: {f2}")
+if "LEAK True" in seen:
+    expect(not ok2 and any("secret" in f for f in f2), f"T5 a secret slipped into the sandbox fails the probe: {f2}")
+else:   # e.g. GitHub's runner: sudo drops the variable before the sandbox starts, so there is nothing to find
+    expect(ok2 or not any("secret" in f for f in f2), f"T5 a secret the sandbox never receives is not reported ({seen.strip()[-40:]})")
 
 # ---- opening the network: closed unless the firewall rule is in and the probe is clean ----
 sc.stop_proxy()

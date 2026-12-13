@@ -7,7 +7,7 @@
 Every suite runs on a fresh copy of this repo with all tokens removed and Gemini replaced by a scripted stand-in
 (tests/support/fakellm.py), so a test can never touch GitHub, Gemini or the live state. Exit code 0 = all passed.
 """
-import os, sys, json, shutil, subprocess, tempfile, time, datetime, argparse
+import os, sys, json, glob, shutil, subprocess, tempfile, time, datetime, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -150,6 +150,14 @@ def run_regression(engine):
             rows.append(row)
             if r.returncode != 0 or row["status"] != "ok" or row["errors"]:
                 failed.append(f"run {i}: exit {r.returncode}, status {row['status']}, errors {row['errors']}")
+                logs = sorted(glob.glob(os.path.join(work, ".private_logs", "runs", "*", "*.jsonl")), key=os.path.getmtime)
+                for line in (open(logs[-1], encoding="utf-8").read().splitlines() if logs else []):
+                    try:
+                        e = json.loads(line)
+                    except ValueError:
+                        continue
+                    if e.get("level") == "error":                  # say WHICH error, so a CI-only failure can be fixed
+                        failed.append(f"  error in run {i}: [{e.get('component')}] {str(e.get('msg'))[:300]}")
                 if r.returncode != 0:
                     failed.append((r.stdout + r.stderr)[-2000:])
         if not any(r["breaker"] for r in rows if r["outage"]):
