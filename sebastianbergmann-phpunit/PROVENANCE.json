@@ -1,0 +1,22 @@
+{
+  "skill": "sebastianbergmann-phpunit",
+  "source": "https://github.com/sebastianbergmann/phpunit",
+  "checked": "2026-12-14T00:53",
+  "license": "BSD-3-Clause",
+  "upstream_commit": "c91b6378660020d5549f8ae0935a60be9f07a7ed",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "4a0ca6524aede8e0bba0f550175ffb7b65d41e65222dc6d14cf18bbc5c2ab031"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "5aa383bf44a3951bb4a2214c740a96e7795e473e1a0abc8d5812e6a3c1dbfc1e"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
