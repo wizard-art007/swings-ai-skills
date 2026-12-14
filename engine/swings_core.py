@@ -11345,10 +11345,18 @@ def remove_firewall(port):
     for rule in FW_RULES(port):                   # ["iptables", "-I", "OUTPUT", "1", <match...>] -> "-D OUTPUT <match...>"
         _fw([rule[0], "-D", "OUTPUT"] + rule[4:])
 
-PROBE = r'''
-import os, sys, json, socket
-out = {"env": dict(os.environ), "readable": [], "direct": None, "proxy": None}
-for p in sys.argv[2:]:
+PROBE = r"""
+import os, sys, json, socket, re, hashlib
+cfg = json.loads(sys.argv[1])
+env = dict(os.environ)
+pat = re.compile(cfg["pattern"])
+hashes = set(cfg["hashes"])
+out = {"n_env": len(env),
+       "names": sorted(k for k in env if any(h in k.upper() for h in cfg["hints"]))[:10],
+       "value_hit": any(hashlib.sha256(v.encode()).hexdigest() in hashes for v in env.values()),
+       "pattern_hit": any(pat.search(v) for v in env.values()),
+       "readable": [], "direct": None, "proxy": None}
+for p in cfg["paths"]:
     try:
         if os.path.isdir(p):
             os.listdir(p)
@@ -11357,7 +11365,7 @@ for p in sys.argv[2:]:
         out["readable"].append(p)
     except Exception:
         pass
-for target, key in ((("1.1.1.1", 443), "direct"), (("127.0.0.1", int(sys.argv[1])), "proxy")):
+for target, key in ((("1.1.1.1", 443), "direct"), (("127.0.0.1", int(cfg["port"])), "proxy")):
     s = socket.socket()
     s.settimeout(4)
     try:
@@ -11367,26 +11375,30 @@ for target, key in ((("1.1.1.1", 443), "direct"), (("127.0.0.1", int(sys.argv[1]
     finally:
         s.close()
 print("PROBE " + json.dumps(out))
-'''
+"""
 
 def sandbox_probe():
-    """Run the probe as the sandbox runs code. Returns (ok, findings)."""
+    """Run the probe as the sandbox runs code. Returns (ok, findings). The probe reports a short summary (names that
+    look secret, whether a known secret value or a token pattern is in its environment, readable paths, connections):
+    on GitHub's runner the full environment printed earlier was longer than the sandbox output kept (4,000
+    characters), so the report was cut and every run failed the check (13 Dec). Secret values never go to the
+    sandbox: it gets their sha256 only."""
     work = Path(tempfile.mkdtemp(prefix="swings-probe-"))
     (work / "probe.py").write_text(PROBE)
     paths = [str(p) for p in private_paths()]
-    probe_paths = paths + [str(Path(p) / "config") for p in paths if p.endswith(".git")]
-    ok_run, out = _plain_run_sandboxed(work, [sys.executable, "probe.py", str(_NET["port"] or 1), *probe_paths], timeout=60)
+    cfg = {"port": _NET["port"] or 1, "hints": list(SECRET_HINTS), "pattern": SECRET_PATTERNS.pattern,
+           "hashes": sorted({hashlib.sha256(v.encode()).hexdigest() for v in _secret_values()}),
+           "paths": paths + [str(Path(p) / "config") for p in paths if p.endswith(".git")]}
+    ok_run, out = _plain_run_sandboxed(work, [sys.executable, "probe.py", json.dumps(cfg)], timeout=60)
     shutil.rmtree(work, ignore_errors=True)
-    m = re.search(r"^PROBE (\{.*\})$", out, re.M)
-    if not m:
+    found = re.findall(r"^PROBE (\{.*\})$", out, re.M)
+    if not found:
         return False, [f"probe did not report: {out[-200:]}"]
-    d = json.loads(m.group(1))
+    d = json.loads(found[-1])
     findings = []
-    names = [k for k in d["env"] if any(h in k.upper() for h in SECRET_HINTS)]
-    if names:
-        findings.append(f"secret-like variable names in the sandbox: {names[:5]}")
-    vals = _secret_values()
-    if any(v in json.dumps(d["env"]) for v in vals) or SECRET_PATTERNS.search(json.dumps(d["env"])):
+    if d["names"]:
+        findings.append(f"secret-like variable names in the sandbox: {d['names'][:5]}")
+    if d["value_hit"] or d["pattern_hit"]:
         findings.append("a secret value is visible in the sandbox environment")
     if d["readable"]:
         findings.append(f"private paths readable by the sandbox: {d['readable'][:5]}")

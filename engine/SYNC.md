@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-13 23:38)
+# Notebook sync report (2026-12-13 23:59)
 
 ## Self-fixes
 
@@ -39,13 +39,12 @@
 
 ## GitHub engine vs this notebook
 
-- Cell 53: 1 line(s) on GitHub vs 10 in the notebook; you edited this cell (will be exported)
+- Cell 53: 17 line(s) on GitHub vs 29 in the notebook; you edited this cell (will be exported)
   ```diff
-  -     out = [i for i in _check_invariants_before_f4(repair) if i["name"] != "sandbox isolates the network"]
-  +     global SANDBOX_MODE
-  +     mode = SANDBOX_MODE
-  +     SANDBOX_MODE = "network blocked (replaced by F4's own checks below)"   # the old rule must not log an error first
-  +         for i in out[:2]:                                    # the base logged its own checks; these two are logged here
-  +             if not i["ok"]:
-  +                 syslog("error", "invariant", f"{i['name']}: {i['detail']}")
+  - PROBE = r'''
+  - import os, sys, json, socket
+  - out = {"env": dict(os.environ), "readable": [], "direct": None, "proxy": None}
+  + PROBE = r"""
+  + import os, sys, json, socket, re, hashlib
+  + cfg = json.loads(sys.argv[1])
   ```
