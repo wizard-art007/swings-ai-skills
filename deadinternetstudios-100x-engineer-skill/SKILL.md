@@ -11,10 +11,22 @@ saved: 2026-12-14
 
 # DeadInternetStudios/100x-engineer-skill
 
-Use this skill when the task involves: agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review, ai-coding-agent, ai-skills, claude-code-plugins, claude-code-skill, codex-cli.
-
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
-
 ## Summary from README
-# 100x ENGINEER SKILL ### No more "almost works" agentic coding [](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml) [](https://github.com/DeadInternetStudios/100x-engineer-skill/releases) [](https://nodejs.org/) [](LICENSE) [](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers) [](https://github.com/sponsors/DeadInternetStudios) [](https://github.com/sponsors/DeadInternetStudios) [](https://www.bestpractices.dev/projects/17870) [](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill) [](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill) [](https://coderabbit.ai) [](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub) [](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket) *100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.* English · Español · 中文 · Português · Русский · 日本語 · Français · Deutsch · العربية · हिन्दी · 한국어 · Bahasa Indonesia · Türkçe · Tiếng Việt · বাংলা · Italiano · Polski · ไทย · Українська · Nederlands Your agent says it's done. You open it and it *kinda* works. It always looks fine, but it's never quite ready to ship. **100x makes your coding agent solve the last 10% of development.** **It splits the work into small blocks, formally verifies each one, then checks that the blocks work together.** It is an [...]
+# 100x ENGINEER SKILL ### No more "almost works" agentic coding
+*100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.* It splits work into small blocks, formally verifies each one, and checks that the blocks integrate correctly.
+
+## When to use
+- Tasks requiring rigorous agentic code generation where "almost works" is insufficient.
+- Implementing features that benefit from formal methods, property-based testing, and model checking.
+- Code review and verification pipelines within developer tools or AI coding agents.
+
+## How to use
+Run the simulation and verification harness using the existing Python script:
+```bash
+python3 hundredx_sim.py
+```
+Integrate the verification workflow into your agent pipeline to split prompts into verified blocks.
+
+## Limitations
+- Requires strict adherence to formal specifications; poorly defined prompts will fail verification checks.
+- Computationally heavier than standard code generation due to formal methods and property-based testing overhead.
