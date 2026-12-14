@@ -9,7 +9,7 @@ why use many token when few token do trick. Skill + local proxy for coding agent
 | Language upstream | Go |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 5 |
+| Used by projects | 6 |
 
 ## Tools
 
