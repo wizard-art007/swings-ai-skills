@@ -20,7 +20,8 @@ def set_quota(recs):
     g = {"quota": {m: {"per_day": 20} for m in M if "lite" not in m}, "days": {day: recs}}
     sc._jsave(sc.GEMINI_QUOTA_FILE, g)
     return g
-g = set_quota({"gemini-3.8-flash": {"calls": 20, "used_up": True}, "gemini-3.7-flash": {"calls": 19}})
+# 3.7 has used 19 of its 20 calls, all answered (F3g, 6 Dec: a model whose calls fail is now tried after the others)
+g = set_quota({"gemini-3.8-flash": {"calls": 20, "used_up": True}, "gemini-3.7-flash": {"calls": 19, "ok": 19}})
 
 # ---- model order ----
 hi = sc.order_models(M, "milestone", g)

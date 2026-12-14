@@ -28,8 +28,11 @@ touch GitHub, Gemini or the live state.
 | p6h_test | Phase 6 F3c: each project's vendored skill folder says who wrote the tools and where the skill came from; capped backfill in the one compliance PR; no tests run for notice-only changes |
 | p6t_test | Phase 6 F3d: needs, quarantines and project milestones as labelled issues and milestones; one issue each, closed never deleted, write budget; only the owner's issues and comments become needs |
 | p6w_test | Phase 6 F3e: wiki pages from the engine's data (no LLM), stable, cleaned, no project details; once a day; one 'docs' PR; the wiki workflow copies docs/wiki only from main |
-| p6k_test | Phase 6 F3f: the conflict agent (generated files, JSON, LLM code merge checked by tests; need + plan; redo after 3 tries), branches that clash with each other wait, compliance/docs PRs outside the 5, graduation by request, the owner's to-do list |
+| p6k_test | Phase 6 F3f: the conflict agent (generated files, JSON, LLM code merge checked by tests; need + plan; redo after 3 tries), branches that clash with each other wait, compliance/docs PRs outside the 5, graduation by request, the owner's to-do list, one rolling publish PR |
 | p6d_test | Phase 6 F4: requests go through the logging proxy; private addresses, other ports and budgets refused (never failing the run); allow-listed sandbox environment; the secret probe; closed without the firewall |
+| p6g_test | Phase 6 F3g: important work tries the strong model with the best 3-day results first; a model failing today waits; failed calls keep a redacted message; internal needs close after 3 reviews without them and park after 7 days |
+| p6m_test | Phase 6 F3h: the milestone prompt lists the interface the fixed tests use; only the fixed tests decide, failing extra tests of the model are removed after a pass; the dashboard is built from the end of the run and shows the milestone pass rate |
+| p6p_test | Phase 6 F3i: the fallback is a pool (more models on the same provider, an optional second provider); a per-minute 429 moves to the next model at once; a daily 429 or retired model ends that model for the day; members ordered by results; keys never stored |
 
 Since Phase 6 F2 this repo carries no run data (it lives in the private logs repo). A copy without it gets the frozen
 snapshot in `support/fixture_data.tar.gz` (state, memory, queue and experiments as of 4 Dec 2026), so CI and the Colab

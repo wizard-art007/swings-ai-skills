@@ -1,4 +1,4 @@
-# Notebook sync report (2026-12-06 17:42)
+# Notebook sync report (2026-12-13 23:59)
 
 ## Self-fixes
 
@@ -39,8 +39,12 @@
 
 ## GitHub engine vs this notebook
 
-- **IDENTICAL**: GitHub runs exactly what this notebook builds.
-
-## After the export
-
-- IDENTICAL
+- Cell 53: 17 line(s) on GitHub vs 29 in the notebook; you edited this cell (will be exported)
+  ```diff
+  - PROBE = r'''
+  - import os, sys, json, socket
+  - out = {"env": dict(os.environ), "readable": [], "direct": None, "proxy": None}
+  + PROBE = r"""
+  + import os, sys, json, socket, re, hashlib
+  + cfg = json.loads(sys.argv[1])
+  ```
