@@ -268,6 +268,47 @@ sc._RUN["id"] = "p6k-run-10"
 items = sc.tracked_items()
 expect("projects_pr:3" in items and not items["projects_pr:3"]["open"] and items["projects_pr:3"]["title"].startswith("Review PR #3"),
        "T7 once merged, its issue closes with the same title")
+# ---- T9 (F3f.1): one rolling publish PR in the projects repo ----
+if hasattr(sc, "_open_publish_branch"):
+    import shutil, pathlib
+    os.environ["SWINGS_OWNER"] = OWNER
+    PREMOTE = os.path.join(TMP, "projects.git")
+    sh("git", "init", "-q", "--bare", "-b", "main", PREMOTE, cwd=TMP)
+    seed = os.path.join(TMP, "pseed"); sh("git", "clone", "-q", PREMOTE, seed, cwd=TMP)
+    write("README.md", "# projects\nindex v1\n", root=pathlib.Path(seed))
+    sh("git", "add", "-A", cwd=seed); sh("git", "-c", "user.name=o", "-c", "user.email=o@o", "commit", "-qm", "init", cwd=seed)
+    sh("git", "push", "-q", "origin", "HEAD:main", cwd=seed)
+    sh("git", "checkout", "-q", "-b", "swings/publish/2026-12-01", cwd=seed)
+    write("README.md", "# projects\nindex with old\n", root=pathlib.Path(seed)); write("experiments/old/a.py", "x = 1\n", root=pathlib.Path(seed))
+    sh("git", "add", "-A", cwd=seed); sh("git", "-c", "user.name=b", "-c", "user.email=b@b", "commit", "-qm", "publish old", cwd=seed)
+    sh("git", "push", "-q", "origin", "HEAD:swings/publish/2026-12-01", cwd=seed)
+    sh("git", "checkout", "-q", "main", cwd=seed)
+    write("README.md", "# projects\nindex v2 (main moved)\n", root=pathlib.Path(seed))
+    sh("git", "add", "-A", cwd=seed); sh("git", "-c", "user.name=o", "-c", "user.email=o@o", "commit", "-qm", "other publish merged", cwd=seed)
+    sh("git", "push", "-q", "origin", "HEAD:main", cwd=seed)
+    PD = sc.PROJECTS_DIR
+    shutil.rmtree(PD, ignore_errors=True)
+    sh("git", "clone", "-q", PREMOTE, str(PD), cwd=TMP)
+    GH["proj_prs"] = [{"number": 2, "state": "open", "title": "publish", "head": {"ref": "swings/publish/2026-12-01"}}]
+    write("experiments/new/b.py", "y = 2\n", root=PD); write("README.md", "# projects\nindex rebuilt by the run\n", root=PD)
+    n_calls = len(GH["calls"])
+    r9 = sc._projects_push("publish new")
+    files9 = sh("git", "ls-tree", "-r", "--name-only", "swings/publish/2026-12-01", cwd=PREMOTE).stdout
+    expect(r9 == "pushed to the open publish pull request" and "experiments/new/b.py" in files9 and "experiments/old/a.py" in files9
+           and "index rebuilt by the run" in sh("git", "show", "swings/publish/2026-12-01:README.md", cwd=PREMOTE).stdout,
+           f"T9 a publish goes onto the open publish PR's branch, main merged in, the index rebuilt: {r9}")
+    expect(sh("git", "merge-base", "--is-ancestor", "main", "swings/publish/2026-12-01", cwd=PREMOTE).returncode == 0,
+           "T9 the branch contains main, so the PR doesn't conflict")
+    expect(not any(m == "POST" and u.endswith(f"{sc.PROJECTS_REPO_NAME}/pulls") for m, u in GH["calls"][n_calls:])
+           and [b for b in sh("git", "branch", "--list", "swings/publish/*", cwd=PREMOTE).stdout.split() if b != "*"] == ["swings/publish/2026-12-01"],
+           "T9 no second publish branch or PR")
+    GH["proj_prs"] = []
+    write("experiments/newer/c.py", "z = 3\n", root=PD)
+    r9b = sc._projects_push("publish newer")
+    expect(r9b == "pushed to a pull request" and any(m == "POST" and u.endswith(f"{sc.PROJECTS_REPO_NAME}/pulls") for m, u in GH["calls"]),
+           f"T9 with no publish PR open, a day branch and a new PR: {r9b}")
+    os.environ.pop("SWINGS_OWNER", None)
+
 text, _ = sc.build_health_report()
 expect("## Merge conflicts (Phase 6 F3f)" in text, "T8 the weekly report has the conflict section")
 expect({"heal_topic", "resolve_conflicts", "pr_sync_start", "pr_sync_end", "graduate_project"} <= sc.HEAL_PROTECTED, "T8 protected from self-fixes")

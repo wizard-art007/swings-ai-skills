@@ -3,7 +3,7 @@ and private addresses and other ports, keeps the per-host rate and the run and d
 and logs each request; the sandbox gets an allow-listed environment with no secret; the probe finds secrets and
 readable private files; without the firewall the network stays closed; the self-checks name the new rules. Only local
 test servers are used; nothing leaves the machine."""
-import os, sys, json, re, threading, socket, http.server, urllib.request, urllib.error
+import os, sys, json, re, tempfile, threading, socket, http.server, urllib.request, urllib.error
 sys.path.insert(0, os.path.join(os.environ["SWINGS_SKILLS_DIR"], "engine"))
 import swings_core as sc
 FAILS = []
@@ -132,11 +132,22 @@ if nobody:
 else:
     expect(any("readable" in f for f in findings) and not ok,
            f"T5 where the sandbox is the same user, the probe reports the private folders as readable: {findings}")
+big = {f"P6D_BIG_{i}": "x" * 80 for i in range(150)}      # GitHub's runner has a long environment (13 Dec)
+os.environ.update(big)
+okb, fb = sc.sandbox_probe()
+for k in big:
+    os.environ.pop(k, None)
+expect(not any("did not report" in f for f in fb), f"T5 a long environment still gives a whole probe report: {fb}")
 plain_env = sc._safe_env
 sc._safe_env = lambda home: {**plain_env(home), "LEAKED_TOKEN": "ghs_" + "q" * 36}
 ok2, f2 = sc.sandbox_probe()
+pdir = sc.Path(tempfile.mkdtemp(prefix="p6d-leak-"))
+_, seen = sc._plain_run_sandboxed(pdir, [sys.executable, "-c", "import os; print('LEAK', 'LEAKED_TOKEN' in os.environ)"], timeout=60)
 sc._safe_env = plain_env
-expect(not ok2 and any("secret" in f for f in f2), f"T5 a secret slipped into the sandbox fails the probe: {f2}")
+if "LEAK True" in seen:
+    expect(not ok2 and any("secret" in f for f in f2), f"T5 a secret slipped into the sandbox fails the probe: {f2}")
+else:   # e.g. GitHub's runner: sudo drops the variable before the sandbox starts, so there is nothing to find
+    expect(ok2 or not any("secret" in f for f in f2), f"T5 a secret the sandbox never receives is not reported ({seen.strip()[-40:]})")
 
 # ---- opening the network: closed unless the firewall rule is in and the probe is clean ----
 sc.stop_proxy()
@@ -165,7 +176,12 @@ last = sc.close_run_network()
 st = sc._jload(sc.NET_STATE, {})
 expect(st.get("day_requests", 0) >= 1 and "example.org" in last["new_hosts"] and (sc.PRIVATE_LOG_DIR / "network" / "p6d-run.jsonl").exists(),
        f"T7 run end writes the request log, the day's count and the new hosts: {last}")
-names = [i["name"] for i in sc.check_invariants(repair=False)]
+real_private = sc._repo_private
+sc._repo_private = lambda name: True        # Colab's test runs can find the owner's token; no live GitHub call here
+try:
+    names = [i["name"] for i in sc.check_invariants(repair=False)]
+finally:
+    sc._repo_private = real_private
 expect("sandbox isolates the network" not in names and (sc.IN_COLAB or {"sandbox holds no secrets", "sandbox traffic goes through the proxy"} <= set(names)),
        f"T8 the self-checks are the new ones: {names[:3]}")
 expect({"_safe_env", "sandbox_probe", "open_network", "_net_admit", "_addr_blocked"} <= sc.CORE_PROTECTED <= sc.HEAL_PROTECTED,
