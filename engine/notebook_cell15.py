@@ -4,7 +4,7 @@
 # Colab and GitHub stay in sync with sync_skills().
 import base64 as _b64
 
-ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52"]   # cells the engine needs
+ENGINE_CELLS = ["1", "2", "3", "4", "5", "10", "11", "12", "13", "17", "18", "19", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57"]   # cells the engine needs
 
 _NB_CACHE = {}
 def _notebook_cells():
@@ -141,7 +141,8 @@ jobs:
           client-id: ${{ vars.SWINGS_APP_CLIENT_ID }}          # repository variable (not secret)
           private-key: ${{ secrets.SWINGS_APP_PRIVATE_KEY }}   # repository secret; you add it, nobody else sees it
           owner: ${{ github.repository_owner }}
-          repositories: swings-ai-skills,swings-ai-logs,swings-ai-projects
+          # no repositories: list (F3h, 6 Dec): the token covers every repo you added to the app's installation, so a
+          # graduation repo you create and add is reachable; the app's own settings stay the only access list
       - uses: actions/checkout@v7
         with:
           ref: "${{ github.ref_name }}"       # latest main, not the commit the run was queued at
@@ -174,6 +175,10 @@ jobs:
           SWINGS_FALLBACK_BASE_URL: ${{ secrets.SWINGS_FALLBACK_BASE_URL }}   # optional second LLM (OpenAI-compatible); off until all 3 are set
           SWINGS_FALLBACK_API_KEY: ${{ secrets.SWINGS_FALLBACK_API_KEY }}
           SWINGS_FALLBACK_MODEL: ${{ secrets.SWINGS_FALLBACK_MODEL }}
+          SWINGS_FALLBACK_MODELS: ${{ secrets.SWINGS_FALLBACK_MODELS }}       # Phase 6 F3i: optional, more models on the same provider (comma list)
+          SWINGS_FALLBACK2_BASE_URL: ${{ secrets.SWINGS_FALLBACK2_BASE_URL }} # optional second provider; off until all 3 are set
+          SWINGS_FALLBACK2_API_KEY: ${{ secrets.SWINGS_FALLBACK2_API_KEY }}
+          SWINGS_FALLBACK2_MODEL: ${{ secrets.SWINGS_FALLBACK2_MODEL }}
           SWINGS_GITHUB_DRY_RUN: ${{ vars.SWINGS_GITHUB_DRY_RUN || 'true' }}   # repo variable; set to false to publish
       # Phase 6 F3: no push step. Run data goes to the private logs repo and code to pull requests, both from the run.
 '''

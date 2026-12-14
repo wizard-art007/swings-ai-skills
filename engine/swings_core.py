@@ -11096,3 +11096,1101 @@ def build_health_report(days=7):
 
 HEAL_PROTECTED |= {"_set_graduation", "heal_topic", "resolve_conflicts", "json_merge3", "llm_merge3", "_redo_from_main", "pr_sync_start",
                    "pr_sync_end", "graduate_project", "graduation_check", "owner_todo", "tracked_items", "_conflict_tests"}
+
+# ===== Cell 53: Phase 6 F4 - open the network, through a logging proxy, with no secret in reach =====
+# Until now sandboxed code ran with no network at all (unshare -n). F4 opens it on the GitHub runner, under four rules:
+#   1. Every request goes through a small proxy the engine runs for the run (127.0.0.1). A firewall rule lets the
+#      sandbox user 'nobody' reach that proxy and nothing else, so code cannot go around it.
+#   2. The proxy refuses local and private addresses, only allows ports 80 and 443, and keeps budgets (per host a
+#      minute, per run, per day). Hitting a limit refuses the request and records a warning; the run never fails.
+#   3. The sandbox gets a short allow-list of environment variables, and the engine's private folders (private logs,
+#      projects clone, .git, the runner's temp files) are owner-only, so 'nobody' can read no secret.
+#   4. Each run starts with a probe in the sandbox. Any secret in its environment, any private file it can read, or a
+#      direct connection that skips the proxy closes the network again for that run and fails a self-check.
+# Where the firewall rule cannot be installed (Colab, or a runner without sudo), the network stays closed as before.
+# Every request is logged (time, host, port, method, bytes, status; for HTTPS only host and bytes) to the private logs.
+import socket as _socket, socketserver as _socketserver, threading as _threading, ipaddress as _ipaddress, select as _select
+
+NET_ALLOWED_PORTS = {80, 443}
+NET_HOST_PER_MIN = 30
+NET_RUN_REQUESTS = 500
+NET_RUN_BYTES = 100 * 2**20
+NET_DAY_REQUESTS = 2000
+NET_LOG_KEEP = 2000                     # requests kept in the run's log
+NET_STATE = STATE_DIR / "network.json"
+SANDBOX_USER_UID = 65534                # 'nobody'
+SANDBOX_ENV_ALLOW = ("PATH", "LANG", "LC_ALL", "JAVA_HOME", "GOROOT", "NODE_PATH", "PYTHONPATH")
+_NET = {"open": False, "port": None, "server": None, "mode": None, "log": [], "requests": 0, "bytes": 0, "refused": {},
+        "per_host": {}, "warned": set(), "day_used": 0, "probe": None, "firewall": False, "lock": _threading.Lock()}
+
+# tokens GitHub Apps and Groq use were not in the redaction list
+SECRET_PATTERNS = re.compile(SECRET_PATTERNS.pattern + r"|(gh[sur]_[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,})")
+
+def _addr_blocked(ip):
+    a = _ipaddress.ip_address(ip)
+    return a.is_private or a.is_loopback or a.is_link_local or a.is_reserved or a.is_multicast or a.is_unspecified
+
+def _net_refuse(host, why):
+    with _NET["lock"]:
+        _NET["refused"][why] = _NET["refused"].get(why, 0) + 1
+        key = (host, why.split(":")[0])
+        if key not in _NET["warned"]:
+            _NET["warned"].add(key)
+            syslog("warn", "network", f"proxy refused {host}: {why}")
+    return why
+
+def _net_admit(host, port):
+    """None if the request may go ahead, else the reason it is refused. Counts the request."""
+    if port not in NET_ALLOWED_PORTS:
+        return f"port {port} is not allowed (only 80 and 443)"
+    now = time.time()
+    with _NET["lock"]:
+        if _NET["requests"] >= NET_RUN_REQUESTS:
+            return f"budget: {NET_RUN_REQUESTS} requests a run used"
+        if _NET["bytes"] >= NET_RUN_BYTES:
+            return f"budget: {NET_RUN_BYTES // 2**20} MB a run used"
+        if _NET["day_used"] + _NET["requests"] >= NET_DAY_REQUESTS:
+            return f"budget: {NET_DAY_REQUESTS} requests a day used"
+        hits = [t for t in _NET["per_host"].get(host, []) if now - t < 60]
+        if len(hits) >= NET_HOST_PER_MIN:
+            return f"rate: {NET_HOST_PER_MIN} requests a minute to {host}"
+        _NET["per_host"][host] = hits + [now]
+        _NET["requests"] += 1
+    return None
+
+def _net_resolve(host, port):
+    """The first public address of host; raises ValueError when any address is local or private."""
+    infos = _socket.getaddrinfo(host, port, type=_socket.SOCK_STREAM)
+    addrs = [i[4][0] for i in infos]
+    if not addrs:
+        raise ValueError("no address")
+    bad = [a for a in addrs if _addr_blocked(a)]
+    if bad:
+        raise ValueError(f"local or private address {bad[0]}")
+    return infos[0]
+
+def _net_record(entry):
+    with _NET["lock"]:
+        _NET["bytes"] += entry.get("bytes", 0)
+        if len(_NET["log"]) < NET_LOG_KEEP:
+            _NET["log"].append(entry)
+
+def _pipe(a, b, limit):
+    """Copy both ways until one side closes or the run's byte budget is used; returns bytes moved."""
+    moved = 0
+    socks = [a, b]
+    while True:
+        r, _, x = _select.select(socks, [], socks, 30)
+        if x or not r:
+            break
+        for s in r:
+            try:
+                data = s.recv(65536)
+            except OSError:
+                data = b""
+            if not data:
+                return moved
+            (b if s is a else a).sendall(data)
+            moved += len(data)
+            if _NET["bytes"] + moved > limit:
+                return moved
+    return moved
+
+class _ProxyHandler(_socketserver.BaseRequestHandler):
+    def _reply(self, code, text):
+        body = f"Swings proxy: {text}\n".encode()
+        self.request.sendall(f"HTTP/1.1 {code} {'Forbidden' if code == 403 else 'Bad Gateway'}\r\nContent-Length: "
+                             f"{len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
+
+    def handle(self):
+        t0, c = time.time(), self.request
+        c.settimeout(30)
+        try:
+            head = b""
+            while b"\r\n\r\n" not in head and len(head) < 65536:
+                chunk = c.recv(4096)
+                if not chunk:
+                    return
+                head += chunk
+            line = head.split(b"\r\n", 1)[0].decode("latin-1")
+            method, target, _ = (line.split(" ") + ["", "", ""])[:3]
+            if method == "CONNECT":
+                host, _, port = target.rpartition(":")
+                port = int(port or 443)
+                rest = b""
+            else:
+                m = re.match(r"http://([^/:]+)(?::(\d+))?(/.*)?$", target)
+                if not m:
+                    return self._reply(403, "only absolute http:// requests or CONNECT are proxied")
+                host, port = m.group(1), int(m.group(2) or 80)
+                head = head.replace(target.encode("latin-1"), (m.group(3) or "/").encode("latin-1"), 1)
+                rest = head
+            host = host.strip("[]").lower()
+            why = _net_admit(host, port)
+            if why:
+                _net_refuse(host, why)
+                _net_record({"ts": _now_min(), "host": host, "port": port, "method": method, "status": "refused", "why": why, "bytes": 0})
+                return self._reply(403, why)
+            try:
+                info = _net_resolve(host, port)
+            except (ValueError, OSError) as e:
+                why = _net_refuse(host, f"address: {e}")
+                _net_record({"ts": _now_min(), "host": host, "port": port, "method": method, "status": "refused", "why": why, "bytes": 0})
+                return self._reply(403, why)
+            u = _socket.socket(info[0], info[1], info[2])
+            u.settimeout(30)
+            try:
+                u.connect(info[4])
+            except OSError as e:
+                _net_record({"ts": _now_min(), "host": host, "port": port, "method": method, "status": "error",
+                             "why": type(e).__name__, "bytes": 0})
+                return self._reply(502, f"could not reach {host}: {type(e).__name__}")
+            status, moved = ("tunnel" if method == "CONNECT" else None), 0
+            if method == "CONNECT":
+                c.sendall(b"HTTP/1.1 200 Connection established\r\n\r\n")
+            else:
+                u.sendall(rest)
+                first = u.recv(65536)
+                if first:
+                    status = (first.split(b"\r\n", 1)[0].decode("latin-1").split(" ")[1:2] or ["?"])[0]
+                    c.sendall(first)
+                    moved = len(rest) + len(first)
+            moved += _pipe(c, u, NET_RUN_BYTES)
+            u.close()
+            _net_record({"ts": _now_min(), "host": host, "port": port, "method": method, "status": status,
+                         "bytes": moved, "ms": int((time.time() - t0) * 1000)})
+        except Exception as e:
+            syslog("warn", "network", f"proxy: {type(e).__name__}: {str(e)[:120]}")
+
+class _ProxyServer(_socketserver.ThreadingMixIn, _socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+def start_proxy():
+    if _NET["server"]:
+        return _NET["port"]
+    srv = _ProxyServer(("127.0.0.1", 0), _ProxyHandler)
+    _NET.update(server=srv, port=srv.server_address[1])
+    _threading.Thread(target=srv.serve_forever, daemon=True, name="swings-proxy").start()
+    return _NET["port"]
+
+def stop_proxy():
+    if _NET["server"]:
+        try:
+            _NET["server"].shutdown(); _NET["server"].server_close()
+        except Exception:
+            pass
+    _NET.update(server=None)
+
+# ---------------------------------------------------------------- the sandbox side
+_PLAIN_SANDBOX = (SANDBOX_SUDO, SANDBOX_PREFIX, SANDBOX_MODE)
+if "_safe_env_before_f4" not in globals():
+    _safe_env_before_f4 = _safe_env
+def _safe_env(home):
+    """Allow-list, not a copy of the engine's environment: no secret can be passed on by mistake."""
+    env = {k: os.environ[k] for k in SANDBOX_ENV_ALLOW if os.environ.get(k)}
+    env.update(HOME=str(home), TMPDIR=str(home), PYTHONDONTWRITEBYTECODE="1")
+    if _NET["open"] and _NET["port"]:
+        proxy = f"http://127.0.0.1:{_NET['port']}"
+        env.update(HTTP_PROXY=proxy, HTTPS_PROXY=proxy, http_proxy=proxy, https_proxy=proxy, NO_PROXY="", no_proxy="",
+                   SWINGS_NETWORK="proxy")
+    else:
+        env["SWINGS_NETWORK"] = "off"
+    return env
+
+def private_paths():
+    """Folders and files no sandboxed code may read."""
+    out = [PRIVATE_LOG_DIR, PROJECTS_DIR, SKILLS_DIR / ".git", Path.home() / ".gitconfig", Path.home() / ".git-credentials",
+           Path.home() / ".config"]
+    for k in ("RUNNER_TEMP", "GITHUB_ENV", "GITHUB_OUTPUT", "GITHUB_STATE", "GITHUB_PATH"):
+        if os.environ.get(k):
+            out.append(Path(os.environ[k]))
+    return [p for p in out if p.exists()]
+
+def lock_private_paths():
+    locked = []
+    for p in private_paths():
+        try:
+            os.chmod(p, 0o700 if p.is_dir() else 0o600)
+            locked.append(str(p))
+        except OSError as e:
+            syslog("warn", "network", f"could not lock {p}: {e}")
+    return locked
+
+def _fw(args):
+    cmd = (SANDBOX_SUDO or []) + list(args)
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+
+FW_RULES = lambda port: [
+    ["iptables", "-I", "OUTPUT", "1", "-m", "owner", "--uid-owner", str(SANDBOX_USER_UID), "-j", "REJECT"],
+    ["iptables", "-I", "OUTPUT", "1", "-m", "owner", "--uid-owner", str(SANDBOX_USER_UID), "-d", "127.0.0.1", "-p", "tcp",
+     "--dport", str(port), "-j", "ACCEPT"],
+    ["ip6tables", "-I", "OUTPUT", "1", "-m", "owner", "--uid-owner", str(SANDBOX_USER_UID), "-j", "REJECT"]]
+
+def install_firewall(port):
+    """Let 'nobody' reach the proxy port and nothing else. Returns True only when every rule is in."""
+    if IN_COLAB or not SANDBOX_SUDO or "nobody" not in _PLAIN_SANDBOX[2]:
+        return False
+    if shutil.which("iptables") is None:
+        return False
+    for rule in FW_RULES(port):
+        r = _fw(rule)
+        if r.returncode != 0:
+            syslog("warn", "network", f"firewall rule failed: {' '.join(rule[:3])}: {r.stderr.strip()[:120]}")
+            remove_firewall(port)
+            return False
+    return True
+
+def remove_firewall(port):
+    for rule in FW_RULES(port):                   # ["iptables", "-I", "OUTPUT", "1", <match...>] -> "-D OUTPUT <match...>"
+        _fw([rule[0], "-D", "OUTPUT"] + rule[4:])
+
+PROBE = r"""
+import os, sys, json, socket, re, hashlib
+cfg = json.loads(sys.argv[1])
+env = dict(os.environ)
+pat = re.compile(cfg["pattern"])
+hashes = set(cfg["hashes"])
+out = {"n_env": len(env),
+       "names": sorted(k for k in env if any(h in k.upper() for h in cfg["hints"]))[:10],
+       "value_hit": any(hashlib.sha256(v.encode()).hexdigest() in hashes for v in env.values()),
+       "pattern_hit": any(pat.search(v) for v in env.values()),
+       "readable": [], "direct": None, "proxy": None}
+for p in cfg["paths"]:
+    try:
+        if os.path.isdir(p):
+            os.listdir(p)
+        else:
+            open(p, "rb").read(1)
+        out["readable"].append(p)
+    except Exception:
+        pass
+for target, key in ((("1.1.1.1", 443), "direct"), (("127.0.0.1", int(cfg["port"])), "proxy")):
+    s = socket.socket()
+    s.settimeout(4)
+    try:
+        s.connect(target); out[key] = "connected"
+    except Exception as e:
+        out[key] = type(e).__name__
+    finally:
+        s.close()
+print("PROBE " + json.dumps(out))
+"""
+
+def sandbox_probe():
+    """Run the probe as the sandbox runs code. Returns (ok, findings). The probe reports a short summary (names that
+    look secret, whether a known secret value or a token pattern is in its environment, readable paths, connections):
+    on GitHub's runner the full environment printed earlier was longer than the sandbox output kept (4,000
+    characters), so the report was cut and every run failed the check (13 Dec). Secret values never go to the
+    sandbox: it gets their sha256 only."""
+    work = Path(tempfile.mkdtemp(prefix="swings-probe-"))
+    (work / "probe.py").write_text(PROBE)
+    paths = [str(p) for p in private_paths()]
+    cfg = {"port": _NET["port"] or 1, "hints": list(SECRET_HINTS), "pattern": SECRET_PATTERNS.pattern,
+           "hashes": sorted({hashlib.sha256(v.encode()).hexdigest() for v in _secret_values()}),
+           "paths": paths + [str(Path(p) / "config") for p in paths if p.endswith(".git")]}
+    ok_run, out = _plain_run_sandboxed(work, [sys.executable, "probe.py", json.dumps(cfg)], timeout=60)
+    shutil.rmtree(work, ignore_errors=True)
+    found = re.findall(r"^PROBE (\{.*\})$", out, re.M)
+    if not found:
+        return False, [f"probe did not report: {out[-200:]}"]
+    d = json.loads(found[-1])
+    findings = []
+    if d["names"]:
+        findings.append(f"secret-like variable names in the sandbox: {d['names'][:5]}")
+    if d["value_hit"] or d["pattern_hit"]:
+        findings.append("a secret value is visible in the sandbox environment")
+    if d["readable"]:
+        findings.append(f"private paths readable by the sandbox: {d['readable'][:5]}")
+    if _NET["open"]:
+        if d["direct"] == "connected":
+            findings.append("a direct connection skipped the proxy")
+        if d["proxy"] != "connected":
+            findings.append(f"the proxy is not reachable from the sandbox ({d['proxy']})")
+    return not findings, findings
+
+def _close_network(why):
+    global SANDBOX_SUDO, SANDBOX_PREFIX, SANDBOX_MODE
+    SANDBOX_SUDO, SANDBOX_PREFIX, SANDBOX_MODE = _PLAIN_SANDBOX
+    if _NET["firewall"] and _NET["port"]:
+        remove_firewall(_NET["port"])
+    _NET.update(open=False, firewall=False, mode=f"closed: {why}")
+    stop_proxy()
+
+def open_network():
+    """Run start: proxy, firewall, locked private folders, then the probe. Anything wrong keeps the network closed."""
+    global SANDBOX_SUDO, SANDBOX_PREFIX, SANDBOX_MODE
+    st = _jload(NET_STATE, {})
+    today = datetime.date.today().isoformat()
+    _NET.update(log=[], requests=0, bytes=0, refused={}, per_host={}, warned=set(), probe=None,
+                day_used=st.get("day_requests", 0) if st.get("day") == today else 0)
+    lock_private_paths()
+    if "network blocked" not in _PLAIN_SANDBOX[2]:
+        _NET["mode"] = f"closed: no isolation to start from ({_PLAIN_SANDBOX[2]})"
+        return _NET["mode"]
+    port = start_proxy()
+    if not install_firewall(port):
+        _close_network("the firewall rule could not be installed here")
+        ok, findings = sandbox_probe()
+        _NET["probe"] = {"ok": ok, "findings": findings}
+        return _NET["mode"]
+    _NET["firewall"] = True
+    SANDBOX_SUDO = _PLAIN_SANDBOX[0]
+    SANDBOX_PREFIX = [x for x in _PLAIN_SANDBOX[1] if x not in ("unshare", "-n")]
+    SANDBOX_MODE = "network via logging proxy + runs as 'nobody'"
+    _NET.update(open=True, mode=SANDBOX_MODE)
+    ok, findings = sandbox_probe()
+    _NET["probe"] = {"ok": ok, "findings": findings}
+    if not ok:
+        syslog("error", "network", "sandbox probe failed; the network stays closed this run: " + "; ".join(findings)[:300])
+        _close_network("the sandbox probe failed")
+    return _NET["mode"]
+
+def network_summary():
+    hosts = {}
+    for e in _NET["log"]:
+        h = hosts.setdefault(e["host"], {"requests": 0, "bytes": 0, "refused": 0})
+        h["requests"] += 1; h["bytes"] += e.get("bytes", 0); h["refused"] += e.get("status") == "refused"
+    return {"mode": _NET["mode"], "requests": _NET["requests"], "bytes": _NET["bytes"], "refused": dict(_NET["refused"]),
+            "hosts": hosts, "probe": _NET["probe"]}
+
+def close_run_network():
+    """Run end: write the request log and the day's count; remove the firewall rule; stop the proxy."""
+    s = network_summary()
+    st = _jload(NET_STATE, {})
+    today = datetime.date.today().isoformat()
+    if st.get("day") != today:
+        st.update(day=today, day_requests=0)
+    st["day_requests"] = st.get("day_requests", 0) + _NET["requests"]
+    known = set(st.get("known_hosts", []))
+    new = sorted(h for h in s["hosts"] if h not in known)
+    st["known_hosts"] = sorted(known | set(s["hosts"]))[-500:]
+    st["last_run"] = {"run": _RUN.get("id"), "mode": s["mode"], "requests": s["requests"], "bytes": s["bytes"],
+                      "refused": s["refused"], "new_hosts": new[:20], "probe": s["probe"],
+                      "top": sorted(((h, v["requests"]) for h, v in s["hosts"].items()), key=lambda x: -x[1])[:8]}
+    _jsave(NET_STATE, st)
+    if _NET["log"]:
+        d = PRIVATE_LOG_DIR / "network"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{_RUN.get('id', 'run')}.jsonl").write_text("\n".join(json.dumps(e) for e in _NET["log"]) + "\n")
+    if _NET["firewall"] and _NET["port"]:
+        remove_firewall(_NET["port"])
+    stop_proxy()
+    _NET.update(open=False, firewall=False)
+    if s["requests"] or s["refused"]:
+        log(f"network: {s['requests']} request(s), {s['bytes'] // 1024} KB, {sum(s['refused'].values())} refused; "
+            f"new hosts: {', '.join(new[:5]) or 'none'}")
+    return st["last_run"]
+
+if "_start_run_log_before_f4" not in globals():
+    _start_run_log_before_f4 = start_run_log
+def start_run_log(source="actions"):
+    rid = _start_run_log_before_f4(source)
+    if not IN_COLAB:
+        try:
+            mode = open_network()
+            syslog("info", "network", f"sandbox network: {mode}", probe=_NET.get("probe"))
+        except Exception as e:
+            syslog_exception("network", e)
+            try:
+                _close_network(f"{type(e).__name__}")
+            except Exception:
+                pass
+    return rid
+
+if "_finish_run_log_before_f4" not in globals():
+    _finish_run_log_before_f4 = finish_run_log
+def finish_run_log(status="ok"):
+    try:
+        if _NET.get("mode"):
+            close_run_network()
+    except Exception as e:
+        syslog_exception("network", e)
+    return _finish_run_log_before_f4(status)
+
+# ---------------------------------------------------------------- self-checks
+CORE_PROTECTED |= {"_safe_env", "sandbox_probe", "open_network", "_net_admit", "_net_resolve", "_addr_blocked",
+                   "install_firewall", "lock_private_paths", "private_paths", "_close_network"}
+HEAL_PROTECTED |= CORE_PROTECTED | {"start_proxy", "stop_proxy", "close_run_network", "network_summary"}
+
+if "_check_invariants_before_f4" not in globals():
+    _check_invariants_before_f4 = check_invariants
+def check_invariants(repair=True):
+    """'sandbox isolates the network' gives way to: the sandbox holds no secrets, and its traffic goes through the
+    proxy (or it has no network at all)."""
+    global SANDBOX_MODE
+    mode = SANDBOX_MODE
+    SANDBOX_MODE = "network blocked (replaced by F4's own checks below)"   # the old rule must not log an error first
+    try:
+        out = [i for i in _check_invariants_before_f4(repair) if i["name"] != "sandbox isolates the network"]
+    finally:
+        SANDBOX_MODE = mode
+    if not IN_COLAB:
+        p = _NET.get("probe") or {}
+        no_secrets = p.get("ok") is not False or not any("secret" in f or "readable" in f for f in p.get("findings", []))
+        out.insert(0, {"name": "sandbox holds no secrets", "ok": bool(no_secrets), "repaired": False,
+                       "detail": "; ".join(p.get("findings", [])) or "probe clean"})
+        via_proxy = (not _NET["open"] and "network blocked" in SANDBOX_MODE) or (_NET["open"] and _NET["firewall"] and p.get("ok"))
+        out.insert(1, {"name": "sandbox traffic goes through the proxy", "ok": bool(via_proxy), "repaired": False,
+                       "detail": SANDBOX_MODE})
+        for i in out[:2]:                                    # the base logged its own checks; these two are logged here
+            if not i["ok"]:
+                syslog("error", "invariant", f"{i['name']}: {i['detail']}")
+    return out
+
+def network_status():
+    return (_jload(NET_STATE, {}) or {}).get("last_run") or {}
+
+if "_build_dashboard_before_f4" not in globals():
+    _build_dashboard_before_f4 = build_dashboard
+def build_dashboard():
+    r = _build_dashboard_before_f4()
+    try:
+        s = network_status()
+        if s and DASHBOARD_FILE.exists():
+            top = ", ".join(f"{h} ({n})" for h, n in s.get("top", [])[:5]) or "none"
+            line = (f"\n- Network: {s.get('mode')}; last run {s.get('requests', 0)} request(s), "
+                    f"{sum((s.get('refused') or {}).values())} refused; top hosts: {top}; new hosts: "
+                    f"{', '.join(s.get('new_hosts', [])[:5]) or 'none'}\n")
+            DASHBOARD_FILE.write_text(DASHBOARD_FILE.read_text() + line)
+    except Exception as e:
+        syslog("warn", "network", f"dashboard line: {e}")
+    return r
+
+if "_build_health_report_before_f4" not in globals():
+    _build_health_report_before_f4 = build_health_report
+def build_health_report(days=7):
+    text, verdict = _build_health_report_before_f4(days)
+    s = network_status()
+    text += (f"\n\n## Network (Phase 6 F4)\n\n- Sandbox: {s.get('mode') or SANDBOX_MODE}\n"
+             f"- Last run: {s.get('requests', 0)} request(s), {s.get('bytes', 0) // 1024} KB, "
+             f"{sum((s.get('refused') or {}).values())} refused\n"
+             f"- Secret probe: {'clean' if (s.get('probe') or {}).get('ok', True) else 'FAILED: ' + '; '.join(s['probe']['findings'])}\n")
+    return text, verdict
+
+# ===== Cell 54: Phase 6 F3f.1 - one rolling publish PR in the projects repo =====
+# 6 Dec: the projects repo had publish PRs #1 and #2 open for days; each day's branch started from main and rewrote
+# README.md (the projects index), so once one was merged the others conflicted. Now a run publishes onto the branch
+# of the publish PR that is already open (main merged in first, the index rebuilt by the run), and opens a new
+# day branch only when no publish PR is open. So there is at most one publish PR, and it never conflicts with itself.
+def _open_publish_branch(repo):
+    code, prs = _gh_api("GET", f"/repos/{repo}/pulls?state=open&per_page=50")
+    refs = []
+    for p in prs if code == 200 and isinstance(prs, list) else []:
+        h = p.get("head")
+        ref = h.get("ref") if isinstance(h, dict) else h
+        if isinstance(ref, str) and ref.startswith(f"{PR_PREFIX}publish/"):
+            refs.append(ref)
+    return sorted(refs)[0] if refs else None
+
+def _projects_push(message):
+    """With the bot token, publishing goes to the open publish PR's branch, or to swings/publish/<day> and a new PR."""
+    if not pr_flow_on():
+        return _projects_push_before_f3(message)
+    owner = GITHUB.whoami()
+    repo = f"{owner}/{PROJECTS_REPO_NAME}"
+    rolling = _open_publish_branch(repo)
+    branch = rolling or f"{PR_PREFIX}publish/{datetime.date.today().isoformat()}"
+    ident = ["-c", "user.name=Swings AI", "-c", "user.email=swings-ai@users.noreply.github.com"]
+    git(["add", "-A"], PROJECTS_DIR)
+    git(["stash", "-q"], PROJECTS_DIR)
+    _bot_git(["fetch", "-q", "origin", "main", f"+refs/heads/{branch}:refs/remotes/origin/{branch}"], PROJECTS_DIR)
+    has = git(["rev-parse", "--verify", "-q", f"origin/{branch}"], PROJECTS_DIR).returncode == 0
+    git(["checkout", "-q", "-B", "swings-publish", f"origin/{branch}" if has else "HEAD"], PROJECTS_DIR)
+    if has and git(ident + ["merge", "-q", "--no-edit", "-X", "ours", "origin/main"], PROJECTS_DIR).returncode != 0:
+        git(["merge", "--abort"], PROJECTS_DIR)        # the run's files below win anyway; never leave a half merge
+    git(["checkout", "-q", "stash@{0}", "--", "."], PROJECTS_DIR)
+    git(["stash", "drop", "-q"], PROJECTS_DIR)
+    git(["add", "-A"], PROJECTS_DIR)
+    if git(["diff", "--cached", "--quiet"], PROJECTS_DIR).returncode == 0:
+        return "nothing to push"
+    git(ident + ["commit", "-q", "-m", message], PROJECTS_DIR)
+    r = _bot_git(["push", "-q", "origin", f"HEAD:refs/heads/{branch}"], PROJECTS_DIR)
+    if r.returncode != 0:
+        raise RuntimeError(f"projects push failed: {_redact(r.stderr)[-200:]}")
+    if rolling:
+        return "pushed to the open publish pull request"
+    code, prs = _gh_api("GET", f"/repos/{repo}/pulls?state=open&head={owner}:{branch}")
+    if code == 200 and not prs:
+        _gh_api("POST", f"/repos/{repo}/pulls", {"title": f"[swings] publish {datetime.date.today().isoformat()}",
+                                                 "head": branch, "base": "main",
+                                                 "body": "Projects Swings AI finished. Review and merge to publish them; "
+                                                         "later publishes are added to this PR until it is merged."})
+    return "pushed to a pull request"
+
+HEAL_PROTECTED |= {"_projects_push", "_open_publish_branch"}
+
+# ===== Cell 55: Phase 6 F3g - the strong model that answers goes first; internal needs close when the gap is gone =====
+# Health check 6 Dec: (1) important work asked gemini-3.8-flash first because it is the newest, yet it answered 2 of 18
+# calls on 4 Dec and 2 of 17 on 5 Dec (overloaded or failing), while gemini-3.6-flash answered 18 of 19; every failed
+# try cost a retry back-off, and the failures were counted as "other" with no message to say why. (2) Internal needs
+# from the self-review (e.g. "High failure rate in milestone tasks") were routed to the evolver every 3 days and never
+# closed: only needs about one agent (key agent:symptom) had a closing rule. This cell fixes both; nothing else changes.
+MODEL_SCORE_DAYS = 3                # success rate over the last 3 Pacific days orders the strong models
+STRONG_BAD_MIN_CALLS = 6            # a strong model with 6+ calls today ...
+STRONG_BAD_RATE = 0.25              # ... and under 25% answered is skipped until midnight Pacific
+INTERNAL_NEED_ABSENT_REVIEWS = 3    # an internal need closes when 3 self-reviews in a row no longer report it
+INTERNAL_NEED_PARK_DAYS = 7         # still reported after 7 days -> parked, a decision for the owner
+INTERNAL_NEED_MATCH = 0.5           # gap title vs need text similarity that counts as "reported again"
+_F3G = {"gap_llm_ok": False}
+
+# =========================================== (1) model choice by results ===========================================
+def model_success(model, days=MODEL_SCORE_DAYS, g=None):
+    """(answered + 1) / (calls + 2) over the last few Pacific days: 0.5 for a model never tried."""
+    g = g or _gemini_state()
+    recent = [g["days"][d].get(model, {}) for d in sorted(g["days"])[-days:]]
+    ok, calls = sum(r.get("ok", 0) for r in recent), sum(r.get("calls", 0) for r in recent)
+    return round((ok + 1) / (calls + 2), 3)
+
+def _bad_today(model, g=None):
+    rec = (g or _gemini_state())["days"].get(_pacific_day(), {}).get(model, {})
+    calls = rec.get("calls", 0)
+    return calls >= STRONG_BAD_MIN_CALLS and rec.get("ok", 0) / calls < STRONG_BAD_RATE
+
+if "_order_models_before_f3g" not in globals():
+    _order_models_before_f3g = order_models
+def order_models(models, purpose, g=None):
+    """High-value work: the strong model with the best recent results first (newest first on a tie), models failing
+    today after it, flash-lite last. Low-value work keeps its order (flash-lite first)."""
+    g = g or _gemini_state()
+    if low_value(purpose):
+        return _order_models_before_f3g(models, purpose, g)
+    room = {m: _room(m, g) for m in models}
+    pos = {m: i for i, m in enumerate(models)}
+    score = {m: model_success(m, g=g) for m in models}
+    return sorted(models, key=lambda m: (room[m] == 0, _is_lite(m), _bad_today(m, g), -score[m], pos[m]))
+
+if "_strong_models_usable_before_f3g" not in globals():
+    _strong_models_usable_before_f3g = strong_models_usable
+def strong_models_usable(models=None):
+    """As before, and a strong model that answered under a quarter of its calls today (6+) waits until tomorrow."""
+    g = _gemini_state()
+    return [m for m in _strong_models_usable_before_f3g(models) if not _bad_today(m, g)]
+
+if "_metered_generate_before_f3g" not in globals():
+    _metered_generate_before_f3g = _metered_generate
+def _metered_generate(inner, client_models, *a, **kw):
+    """The meter as before; a failed call also keeps its (redacted) message, so 'other' failures can be explained."""
+    try:
+        return _metered_generate_before_f3g(inner, client_models, *a, **kw)
+    except GeminiQuotaUsed:
+        raise
+    except Exception as e:
+        try:
+            model = kw.get("model") or (a[0] if a else "?")
+            g = _gemini_state(); rec = _gemini_rec(g, model)
+            rec["last_error"] = _redact(f"{type(e).__name__}: {e}")[:160]
+            rec["last_error_at"] = _now()
+            _jsave(GEMINI_QUOTA_FILE, g)
+        except Exception:
+            pass
+        raise
+
+def model_ranking():
+    """The order important work tries the Gemini models in, with each model's recent results."""
+    g = _gemini_state()
+    day = g["days"].get(_pacific_day(), {})
+    models = list(dict.fromkeys(list(globals().get("_GEMINI_CACHE") or []) or
+                                [m for d in sorted(g["days"])[-MODEL_SCORE_DAYS:] for m in g["days"][d]]))
+    out = []
+    for m in order_models(models, "milestone", g):
+        rec = day.get(m, {})
+        recent = [g["days"][d].get(m, {}) for d in sorted(g["days"])[-MODEL_SCORE_DAYS:]]
+        out.append({"model": m, "score": model_success(m, g=g), "lite": _is_lite(m),
+                    "answered": sum(r.get("ok", 0) for r in recent), "calls": sum(r.get("calls", 0) for r in recent),
+                    "today": "used up" if rec.get("used_up") else "failing, skipped" if _bad_today(m, g) else "usable",
+                    "last_error": rec.get("last_error", "")})
+    return out
+
+TOOLS.register("model_ranking", model_ranking,
+               "Gemini models in the order important work tries them, with answered/calls over the last 3 days.")
+
+# =========================================== (2) internal needs close by absence ===========================================
+if "_gap_analysis_before_f3g" not in globals():
+    _gap_analysis_before_f3g = _gap_analysis
+def _gap_analysis(caps, ev):
+    """As before; notes whether the LLM review really ran (only then can a missing gap close a need)."""
+    _F3G["gap_llm_ok"] = False
+    out = _gap_analysis_before_f3g(caps, ev)
+    _F3G["gap_llm_ok"] = True
+    return out
+
+def _internal_open(n):
+    return (n.get("type") == "internal" and n.get("source") == "self_review" and not n.get("capability")
+            and not _key_of(n) and n.get("status") == "open")
+
+def judge_internal_needs(gaps, needs=None, llm_ok=True):
+    """Count, per open internal need, the reviews in a row that no longer report it; close after 3, park after 7 days
+    if it is still reported. Returns {'closed': n, 'parked': n}; the caller saves the needs."""
+    titles = [str(g.get("title", "")) for g in gaps if not g.get("capability")]
+    out = {"closed": 0, "parked": 0}
+    for n in needs if needs is not None else []:
+        if not _internal_open(n):
+            continue
+        seen = any(_similar_text(n.get("need", ""), t) >= INTERNAL_NEED_MATCH for t in titles)
+        if seen:
+            n["review_absent"], n["review_seen"] = 0, _now()
+            if _age_days(n.get("ts", "")) >= INTERNAL_NEED_PARK_DAYS:
+                why = (f"still reported by the self-review after {int(_age_days(n.get('ts', '')))} days; "
+                       "the evolver could not fix it")
+                n["owner_decision"] = True
+                record_decision("need.parked", n["id"], f"internal need parked: {n.get('need', '')[:80]}", why)
+                _move(n, "parked", why)
+                out["parked"] += 1
+        elif llm_ok:
+            n["review_absent"] = n.get("review_absent", 0) + 1
+            if n["review_absent"] >= INTERNAL_NEED_ABSENT_REVIEWS:
+                why = f"resolved: the last {n['review_absent']} self-reviews no longer report it"
+                n.update(closed=_now(), closed_by=why)
+                _move(n, "closed", why)
+                out["closed"] += 1
+    return out
+
+if "_sync_needs_before_f3g" not in globals():
+    _sync_needs_before_f3g = _sync_needs
+def _sync_needs(gaps, caps):
+    created = _sync_needs_before_f3g(gaps, caps)
+    try:
+        ids = {c.get("id") for c in created}
+        needs = _jload(NEEDS_FILE, [])
+        fresh = [n for n in needs if n.get("id") not in ids]          # a need filed by this review is not judged by it
+        r = judge_internal_needs(gaps, fresh, llm_ok=_F3G.get("gap_llm_ok", False))
+        _jsave(NEEDS_FILE, needs)
+        if r["closed"] or r["parked"]:
+            log(f"needs: internal needs judged by the self-review: {r['closed']} closed, {r['parked']} parked")
+    except Exception as e:
+        syslog("warn", "needs", f"internal needs: {type(e).__name__}: {e}")
+    return created
+
+if "_build_health_report_before_f3g" not in globals():
+    _build_health_report_before_f3g = build_health_report
+def build_health_report(days=7):
+    text, verdict = _build_health_report_before_f3g(days)
+    try:
+        rows = model_ranking()
+        lines = "\n".join(f"| {r['model']} | {r['answered']}/{r['calls']} | {r['score']:.2f} | {r['today']} |"
+                          for r in rows)
+        needs = _jload(NEEDS_FILE, [])
+        moved = collections.Counter(l["to"] for n in needs if n.get("type") == "internal" and not n.get("key")
+                                    for l in n.get("log", []) if _days_ago(l.get("ts", "")) <= days and
+                                    "self-review" in str(l.get("why", "")))
+        text += (f"\n\n## Model choice and internal needs (Phase 6 F3g)\n\n"
+                 f"Order important work tries ({MODEL_SCORE_DAYS}-day results):\n\n"
+                 "| Model | Answered/calls | Score | Today |\n|---|---|---|---|\n" + lines +
+                 f"\n\n- Internal needs closed (no longer reported): {moved.get('closed', 0)}\n"
+                 f"- Internal needs parked for you (still reported after {INTERNAL_NEED_PARK_DAYS} days): "
+                 f"{moved.get('parked', 0)}\n")
+    except Exception as e:
+        syslog("warn", "health", f"F3g section: {type(e).__name__}: {e}")
+    return text, verdict
+
+HEAL_PROTECTED |= {"order_models", "strong_models_usable", "_metered_generate", "model_success", "_bad_today",
+                   "judge_internal_needs", "_sync_needs", "_gap_analysis", "model_ranking"}
+
+# ===== Cell 56: Phase 6 F3h - milestones that know their interface; the model's own tests never block; dashboard up to date =====
+# Health check 6 Dec, 14 days of milestone work: 91 of 114 tasks passed (80%), but 86 attempts failed on the way:
+# 43 on an assertion, 18 on an import (the test imports a name the code never defined, e.g. generate_flaky_sequence),
+# 12 on a wrong call or attribute, 6 on a missing dict key ('file_count'); 11 failed only on the model's OWN optional
+# tests/test_extra_*.py, and 2 tasks were lost that way. (1) The prompt now lists the interface the fixed tests use:
+# the modules and names they import, how they call them, and the keys and attributes they read from the results.
+# (2) Only the fixed acceptance tests decide; the model's extra tests run after a pass and a failing one is removed.
+# (3) The dashboard was one run behind: it used the PR list and the owner's to-do from the start of the run, so on
+# 6 Dec it said "0 open, nothing needs you" in the run that opened 4 PRs and asked for a repo. Both are refreshed at
+# the end of the run now. (4) The dashboard shows the milestone pass rate for the last 2 days (target: over 70%).
+MILESTONE_TARGET = 0.7
+EXTRA_TESTS = re.compile(r"(?:FAILED|ERROR)\s+(tests/test_extra_\w+\.py)")
+
+# =========================================== (1) the interface the tests use ===========================================
+def _test_contract(src):
+    """{module: {name: {"calls": [...], "keys": [...], "attrs": [...]}}} from one acceptance test (no LLM)."""
+    try:
+        tree = ast.parse(src or "")
+    except SyntaxError:
+        return {}
+    out, names = {}, {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] == "app":
+            for a in n.names:
+                out.setdefault(n.module, {}).setdefault(a.name, {"calls": [], "keys": [], "attrs": []})
+                names[a.asname or a.name] = (n.module, a.name)
+    results = {}                                            # variable -> (module, name) whose result it holds
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in names:
+            mod, name = names[n.func.id]
+            sig = f"{len(n.args)} positional" + (f", keywords {', '.join(k.arg for k in n.keywords if k.arg)}"
+                                                  if any(k.arg for k in n.keywords) else "")
+            calls = out[mod][name]["calls"]
+            if sig not in calls:
+                calls.append(sig)
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Name) \
+                and n.value.func.id in names:
+            for t in n.targets:
+                if isinstance(t, ast.Name):
+                    results[t.id] = names[n.value.func.id]
+    for n in ast.walk(tree):
+        base = n.value if isinstance(n, (ast.Subscript, ast.Attribute)) else None
+        if not (isinstance(base, ast.Name) and base.id in results):
+            continue
+        mod, name = results[base.id]
+        rec = out[mod][name]
+        if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):
+            if n.slice.value not in rec["keys"]:
+                rec["keys"].append(n.slice.value)
+        elif isinstance(n, ast.Attribute) and not n.attr.startswith("_") and n.attr not in rec["attrs"]:
+            rec["attrs"].append(n.attr)
+    return out
+
+def contract_text(tests):
+    """The REQUIRED INTERFACE block for the prompt, from the acceptance tests up to the current milestone."""
+    merged = {}
+    for src in tests:
+        for mod, names in _test_contract(src).items():
+            for name, rec in names.items():
+                m = merged.setdefault(mod, {}).setdefault(name, {"calls": [], "keys": [], "attrs": []})
+                for k in rec:
+                    m[k] += [x for x in rec[k] if x not in m[k]]
+    lines = []
+    for mod in sorted(merged):
+        path = "src/" + mod.replace(".", "/") + ".py"
+        for name, rec in sorted(merged[mod].items()):
+            bits = []
+            if rec["calls"]:
+                bits.append("called with " + " or ".join(rec["calls"][:3]))
+            if rec["keys"]:
+                bits.append("its result is read with the keys " + ", ".join(repr(k) for k in rec["keys"][:12]))
+            if rec["attrs"]:
+                bits.append("its result is read with the attributes " + ", ".join(rec["attrs"][:12]))
+            lines.append(f"- {path} must define `{name}`" + (": " + "; ".join(bits) if bits else ""))
+    if not lines:
+        return ""
+    return ("REQUIRED INTERFACE (read from the acceptance tests; the names, call shapes and result keys must match "
+            "exactly, or the tests fail on import or lookup):\n" + "\n".join(lines[:40]) + "\n\n")
+
+# =========================================== (2) only the fixed tests decide ===========================================
+def _prune_extra_tests(p):
+    """After a pass: run the model's optional tests; a file that fails is removed (the fixed tests already pass)."""
+    d = _project_dir(p)
+    if not list((d / "tests").glob("test_extra_*.py")):
+        return []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        work = Path(tmp) / "p"
+        shutil.copytree(d, work, ignore=shutil.ignore_patterns(".git", "outputs"))
+        ok, out = run_sandboxed(work, [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
+                                memory_mb=2048)
+    if ok:
+        return []
+    bad = sorted(set(EXTRA_TESTS.findall(out or "")))
+    for rel in bad:
+        f = d / rel
+        if f.exists():
+            f.unlink()
+    if bad:
+        commit_skills(f"project/{p['slug']}: removed the model's own tests that fail ({', '.join(bad)})")
+        log(f"project {p['slug']}: the fixed tests pass; removed {len(bad)} extra test file(s) of the model that fail: "
+            f"{', '.join(bad)}")
+    return bad
+
+def _milestone_task(skill, t):
+    projects = load_projects()
+    p = next((x for x in projects if x["id"] == t.get("project")), None)
+    if not p or p["status"] != "active":
+        return False
+    m = p["milestones"][t["milestone"] - 1]
+    _install_tests(p, upto=m["n"])                            # the fixed tests are always the real ones
+    plan = "\n".join(f"{'->' if x['n'] == m['n'] else '  '} {x['n']}. {x['name']}: {x['goal']} [{x['status']}]"
+                     for x in p["milestones"])
+    contract = contract_text([x["test"] for x in p["milestones"] if x["n"] <= m["n"]])
+    prompt = (f"PROJECT: {p['title']}\nGOAL: {p['goal']}\nMILESTONES:\n{plan}\n\nCURRENT MILESTONE: {m['n']} - {m['name']}\n"
+              f"{m['goal']}\n\nACCEPTANCE TEST (tests/test_m{m['n']}.py, fixed, must pass; earlier milestone tests must keep "
+              f"passing):\n```python\n{m['test']}\n```\n\n{contract}SKILL TOOLS YOU SHOULD BUILD ON (already in src/vendor/, "
+              f"do not copy or edit them, import them):\n{_vendor_api(p)}\n\nCURRENT CODE:\n{_app_sources(p)}\n\n"
+              "Write or change files under src/app/ only (and optional extra tests as tests/test_extra_<name>.py; only "
+              "the fixed tests decide, and an extra test that fails is removed). "
+              "Use the skill tools above where they fit instead of re-implementing them. Standard library only besides "
+              "them; no network, no subprocess, no eval/exec.\n" + FILE_FORMAT)
+    plain = globals()["parse_files"]
+    def only_project_files(text):
+        files = plain(text)
+        for k in [k for k in files if not ALLOWED_PROJECT_FILE.fullmatch(k)]:
+            files.pop(k)
+            log(f"project {p['slug']}: dropped the LLM's write to {k} (only src/app and extra tests may change)")
+        return files
+    globals()["parse_files"] = only_project_files
+    try:
+        ok = agent._attempt(_project_dir(p), prompt, f"{p['slug']} milestone {m['n']}: {m['name']}",
+                            test_cmd=[sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                                      "--ignore-glob=*test_extra_*", "tests"],
+                            label=f"project/{p['slug']}", memory_mb=2048)
+    finally:
+        globals()["parse_files"] = plain
+    if ok:
+        try:
+            _prune_extra_tests(p)
+        except Exception as e:                                 # the pass stands; the extras are only a bonus
+            syslog("warn", "projects", f"extra tests of {p['slug']}: {type(e).__name__}: {e}")
+    return ok
+
+TASK_HANDLERS["milestone"] = _experienced(lambda skill, t: "milestone", lambda skill, t: t.get("goal", ""),
+                                          lambda skill, t: skill.get("skill_name"))(_milestone_task)
+
+def milestone_rate(days=2):
+    """(passed, tasks) of milestone tasks over the last few days, from the experience log."""
+    since = (datetime.datetime.now() - datetime.timedelta(days=days)).isoformat(timespec="minutes")
+    ms = [e for e in _load_experiences() if e.get("kind") == "milestone" and str(e.get("ts", "")) >= since]
+    return sum(e.get("outcome") == "done" for e in ms), len(ms)
+
+TOOLS.register("milestone_rate", lambda: dict(zip(("passed", "tasks"), milestone_rate())),
+               "Milestone tasks passed over the last 2 days.")
+
+# =========================================== (3) the dashboard at the end of the run ===========================================
+if "_pr_sync_end_before_f3h" not in globals():
+    _pr_sync_end_before_f3h = pr_sync_end
+def pr_sync_end():
+    """As before; then the open-PR list and the owner's to-do are read again, so the dashboard shows this run's end."""
+    r = _pr_sync_end_before_f3h()
+    try:
+        if pr_flow_on():
+            _PR["open"] = [{"number": p["number"], "topic": p["head"]["ref"][len(PR_PREFIX):]} for p in open_swing_prs()]
+        _OWNER_TODO.update(run=None, items=[])
+    except Exception as e:
+        syslog("warn", "prs", f"end-of-run PR list: {type(e).__name__}: {e}")
+    return r
+
+if "_build_dashboard_before_f3h" not in globals():
+    _build_dashboard_before_f3h = build_dashboard
+def build_dashboard():
+    _OWNER_TODO.update(run=None, items=[])                     # never the to-do list from earlier in the run
+    out = _build_dashboard_before_f3h()
+    try:
+        ok, n = milestone_rate()
+        line = (f"- Milestones, last 2 days: {ok} of {n} passed" + (f" ({ok / n:.0%}; target over {MILESTONE_TARGET:.0%})"
+                                                                    if n else ""))
+        text = DASHBOARD_FILE.read_text(encoding="utf-8")
+        mark = "## This week\n\n"
+        if mark in text:
+            DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + line + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"milestone line not added: {type(e).__name__}: {e}")
+    return out
+
+HEAL_PROTECTED |= {"_milestone_task", "_test_contract", "contract_text", "_prune_extra_tests", "milestone_rate",
+                   "pr_sync_end", "build_dashboard"}
+
+# ===== Cell 57: Phase 6 F3i - a pool of fallback models instead of one =====
+# Health check 6 Dec: the fallback (one Groq model) answered 11 of 16 calls; 5 were per-minute 429s. Groq's free plan
+# limits each MODEL separately (30 requests and 8K tokens a minute, 1K requests and 200K tokens a day), and one
+# milestone prompt is several thousand tokens, so one model allows about one important call a minute. (GitHub Models,
+# planned as the first extra provider, was retired on 30 Jul 2026.) Now the fallback is a pool:
+#   - the model in SWINGS_FALLBACK_MODEL, plus more models on the SAME provider and key: SWINGS_FALLBACK_MODELS
+#     (comma list); on Groq, with no list set, the other large free chat model is added (gpt-oss-120b / qwen3.8-27b);
+#   - optionally a second provider: SWINGS_FALLBACK2_BASE_URL / _API_KEY / _MODEL (any OpenAI-compatible API).
+# A per-minute 429 cools that one model and the next one answers at once; a daily 429 or an unknown model ends that
+# model for the day; the members are tried by their results over 3 days. The whole fallback is out only when every
+# member is. Usage totals stay where the reports read them; each member's numbers are kept beside them.
+# The second provider is OVERFLOW (tier 2): it is asked only when every first-provider model is cooling or out, because
+# its free allowance is small (OpenRouter, 6 Dec: 50 free-model requests a day for the whole account, 20 a minute).
+# Its model setting may be a comma list (free models come and go); on OpenRouter only ':free' models are used unless
+# SWINGS_FALLBACK2_ALLOW_PAID is 'true', so a typo can never spend credits; our own cap for it is
+# SWINGS_FALLBACK2_MAX_PER_DAY (45). A reply with no text counts as a failure and the next model is asked.
+# The 'test_fallback' switch on the Run workflow button now also tries every member once and logs each result.
+GROQ_POOL_DEFAULT = ("openai/gpt-oss-120b", "qwen/qwen3.8-27b")
+POOL_SCORE_DAYS = 3
+POOL2_MAX_PER_DAY = int(os.environ.get("SWINGS_FALLBACK2_MAX_PER_DAY", "45") or 45)
+DAILY_429 = re.compile(r"per[ _-]day|\(rpd\)|\(tpd\)|daily", re.I)
+MODEL_GONE = re.compile(r"decommissioned|does not exist|model_not_found|not found|no longer supported|unknown model", re.I)
+
+def fallback_pool():
+    """The members: [{"id", "base", "key", "model"}] (keys never leave this list; ids are host:model)."""
+    s = _fallback_settings()
+    members = []
+    def add(base, key, model, tier=1):
+        model = (model or "").strip()
+        host = base.split("//")[-1].split("/")[0]
+        mid = host + ":" + model
+        if tier == 2 and "openrouter.ai" in host and not model.endswith(":free") and \
+                os.environ.get("SWINGS_FALLBACK2_ALLOW_PAID", "").strip().lower() != "true":
+            return                                   # never a paid model by accident
+        if model and all(m["id"] != mid for m in members):
+            members.append({"id": mid, "base": base.rstrip("/"), "key": key, "model": model, "tier": tier})
+    if s:
+        base, key = s["SWINGS_FALLBACK_BASE_URL"], s["SWINGS_FALLBACK_API_KEY"]
+        add(base, key, s["SWINGS_FALLBACK_MODEL"])
+        extra = [m for m in os.environ.get("SWINGS_FALLBACK_MODELS", "").split(",") if m.strip()]
+        if not extra and "api.groq.com" in base:
+            extra = list(GROQ_POOL_DEFAULT)
+        for m in extra:
+            add(base, key, m)
+    s2 = {k: os.environ.get(f"SWINGS_FALLBACK2_{k}", "").strip() for k in ("BASE_URL", "API_KEY", "MODEL")}
+    if all(s2.values()):
+        for model in s2["MODEL"].split(","):
+            add(s2["BASE_URL"], s2["API_KEY"], model, tier=2)
+    return members
+
+def _member_day(day, mid):
+    return day.setdefault("members", {}).setdefault(mid, {"calls": 0, "ok": 0, "rate_minute": 0, "used_up": False})
+
+def member_score(mid, u=None):
+    u = u if u is not None else _jload(FALLBACK_USAGE_FILE, {})
+    recent = [u[d].get("members", {}).get(mid, {}) for d in sorted(u)[-POOL_SCORE_DAYS:]]
+    ok, calls = sum(r.get("ok", 0) for r in recent), sum(r.get("calls", 0) for r in recent)
+    return round((ok + 1) / (calls + 2), 3)
+
+def _pool_order(members, u, day, now=None):
+    """Members to ask, best first: those not out for the day and not cooling after a per-minute 429. When every
+    live member is cooling, they are all asked in the order their cooling ends (the old one-model behaviour)."""
+    now = now or time.time()
+    if members and not day.get("used_up") and all(_member_day(day, m["id"])["used_up"] for m in members):
+        for m in members:                                # the day flag is the master switch: cleared, all are back
+            _member_day(day, m["id"])["used_up"] = False
+    tier2_calls = sum(_member_day(day, m["id"])["calls"] for m in members if m.get("tier") == 2)
+    live = [m for m in members if not _member_day(day, m["id"])["used_up"]
+            and (m.get("tier", 1) == 1 or tier2_calls < POOL2_MAX_PER_DAY)]
+    ready = [m for m in live if _member_day(day, m["id"]).get("cool_until", 0) <= now]
+    if not ready:
+        return sorted(live, key=lambda m: (_member_day(day, m["id"]).get("cool_until", 0), m.get("tier", 1)))
+    pos = {m["id"]: i for i, m in enumerate(members)}
+    return sorted(ready, key=lambda m: (m.get("tier", 1), -member_score(m["id"], u), pos[m["id"]]))
+
+def _fallback_once(prompt, system="You are an expert software engineer."):
+    """One fallback answer from the pool. When no member answers, the last 429 is raised (with the wait it asked for,
+    so the retry waits once); the day is marked out only when every member is out for the day."""
+    members = fallback_pool()
+    u, day = _fallback_today()
+    purpose = _purpose()
+    last = None
+    try:
+        for m in _pool_order(members, u, day):
+            rec = _member_day(day, m["id"])
+            day["calls"] += 1; day["by_purpose"][purpose] = day["by_purpose"].get(purpose, 0) + 1
+            rec["calls"] += 1; _fb_run()["calls"] += 1
+            try:
+                r = requests.post(m["base"] + "/chat/completions",
+                                  headers={"Authorization": f"Bearer {m['key']}", "Content-Type": "application/json"},
+                                  json={"model": m["model"], "temperature": 0.2,
+                                        "messages": [{"role": "system", "content": system},
+                                                     {"role": "user", "content": prompt}]},
+                                  timeout=FALLBACK_TIMEOUT)
+            except Exception as e:
+                day["errors"] += 1; _fb_run()["errors"] += 1
+                rec["last_error"] = _redact(f"{type(e).__name__}: {e}")[:160]
+                last = RuntimeError(f"fallback LLM UNAVAILABLE: {type(e).__name__}")
+                continue
+            if r.status_code == 429:
+                kind = "daily" if DAILY_429.search(str(getattr(r, "text", "") or "")) else "minute"
+                day[f"rate_{kind}"] = day.get(f"rate_{kind}", 0) + 1
+                day["errors"] += 1; _fb_run()["errors"] += 1
+                if kind == "daily":
+                    rec["used_up"] = True
+                else:
+                    rec["rate_minute"] += 1
+                    wait = _retry_wait(r)
+                    secs = GROQ_RETRY_DEFAULT_WAIT if wait is None else max(0.0, wait)
+                    rec["cool_until"] = time.time() + secs
+                last = FallbackRateLimited(f"fallback LLM 429 UNAVAILABLE ({kind} limit)", _retry_wait(r), kind)
+                continue
+            gone = r.status_code == 404 or (r.status_code == 400 and MODEL_GONE.search(r.text or ""))
+            if r.status_code >= 500 or r.status_code == 413 or gone:
+                day["errors"] += 1; _fb_run()["errors"] += 1
+                if gone:                             # a retired or unknown model: out for today, the pool goes on
+                    rec["used_up"] = True            # (413: this prompt is over this model's per-minute size)
+                rec["last_error"] = _redact(f"HTTP {r.status_code}: {r.text}")[:160]
+                last = RuntimeError(f"fallback LLM {r.status_code} UNAVAILABLE" if r.status_code >= 500 else
+                                    f"fallback LLM refused the call: HTTP {r.status_code}: {_redact(r.text)[:200]}")
+                continue
+            if not r.ok:
+                day["errors"] += 1; _fb_run()["errors"] += 1
+                raise RuntimeError(f"fallback LLM refused the call: HTTP {r.status_code}: {_redact(r.text)[:200]}")
+            try:
+                text = (r.json()["choices"][0]["message"]["content"] or "").strip()
+            except (ValueError, KeyError, IndexError, TypeError):
+                text = ""
+            if not text:                             # an empty reply (e.g. a reasoning model that ran out of room)
+                day["errors"] += 1; _fb_run()["errors"] += 1
+                rec["last_error"] = "empty reply"
+                last = RuntimeError("fallback LLM UNAVAILABLE: empty reply")
+                continue
+            day["ok"] += 1; rec["ok"] += 1; _fb_run()["ok"] += 1
+            day["last_member"] = m["id"]
+            return text
+        if members and all(_member_day(day, m["id"])["used_up"] for m in members):
+            day["used_up"] = True
+        if last is None:                                 # nobody left to ask today
+            raise FallbackRateLimited("fallback LLM 429 UNAVAILABLE (daily limit)", None, "daily")
+        raise last                                       # a per-minute 429 keeps its own wait for the retry
+    finally:
+        _jsave(FALLBACK_USAGE_FILE, {k: u[k] for k in sorted(u)[-30:]})
+
+if "_fallback_ready_before_f3i" not in globals():
+    _fallback_ready_before_f3i = fallback_ready
+def fallback_ready():
+    """Our own daily cap counts per member (each has its own provider limits); out when every member is out."""
+    members = fallback_pool()
+    if not members:
+        return False
+    day = _fallback_today()[1]
+    return day["calls"] < FALLBACK_MAX_PER_DAY * len(members) and not day.get("used_up")
+
+def pool_status():
+    u = _jload(FALLBACK_USAGE_FILE, {})
+    day = u.get(str(datetime.date.today()), {})
+    out = []
+    for m in fallback_pool():
+        rec = day.get("members", {}).get(m["id"], {})
+        out.append({"member": m["id"], "tier": m.get("tier", 1), "score": member_score(m["id"], u), "today": f"{rec.get('ok', 0)}/{rec.get('calls', 0)}",
+                    "rate_minute": rec.get("rate_minute", 0), "out_today": bool(rec.get("used_up")),
+                    "last_error": rec.get("last_error", "")})
+    return out
+
+if "_fallback_selftest_before_f3i" not in globals():
+    _fallback_selftest_before_f3i = fallback_selftest
+def fallback_selftest():
+    """As before (one call through the pool), then one tiny call to EVERY member, each logged on its own line."""
+    rec = _fallback_selftest_before_f3i()
+    pool = []
+    for m in fallback_pool():
+        one = {"member": m["id"], "tier": m.get("tier", 1), "ok": False}
+        t0 = time.time()
+        try:
+            r = requests.post(m["base"] + "/chat/completions",
+                              headers={"Authorization": f"Bearer {m['key']}", "Content-Type": "application/json"},
+                              json={"model": m["model"], "temperature": 0, "max_tokens": 400,
+                                    "messages": [{"role": "system", "content": "You are a health check. Answer in one word."},
+                                                 {"role": "user", "content": "Reply with the single word OK."}]},
+                              timeout=FALLBACK_TIMEOUT)
+            if r.ok:
+                out = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                one.update(ok=bool(out.strip()), detail=f"answered {_redact(out.strip())[:30]!r} in {time.time() - t0:.1f} s"
+                           if out.strip() else "empty reply")
+            else:
+                one["detail"] = _redact(f"HTTP {r.status_code}: {r.text}")[:200]
+        except Exception as e:
+            one["detail"] = _redact(f"{type(e).__name__}: {e}")[:200]
+        pool.append(one)
+        msg = f"fallback pool test: {m['id']} (tier {one['tier']}): {'OK' if one['ok'] else 'FAILED'} - {one['detail']}"
+        log(msg)
+        syslog("info" if one["ok"] else "warn", "llm", msg)
+    rec["pool"] = pool
+    _jsave(FALLBACK_TEST_FILE, rec)
+    return rec
+
+TOOLS.register("fallback_pool", pool_status, "The fallback models (provider:model), their results today and score.")
+
+if "_build_dashboard_before_f3i" not in globals():
+    _build_dashboard_before_f3i = build_dashboard
+def build_dashboard():
+    out = _build_dashboard_before_f3i()
+    try:
+        rows = pool_status()
+        if rows:
+            line = "- Fallback pool today: " + "; ".join(f"{r['member']} {r['today']}" + (" (out)" if r["out_today"] else "")
+                                                        for r in rows)
+            text = DASHBOARD_FILE.read_text(encoding="utf-8")
+            mark = "## This week\n\n"
+            if mark in text:
+                DASHBOARD_FILE.write_text(_redact(text.replace(mark, mark + line + "\n", 1)), encoding="utf-8")
+    except Exception as e:
+        syslog("warn", "dashboard", f"pool line not added: {type(e).__name__}: {e}")
+    return out
+
+HEAL_PROTECTED |= {"fallback_pool", "_fallback_once", "fallback_ready", "_pool_order", "member_score", "pool_status",
+                   "build_dashboard", "fallback_selftest"}
