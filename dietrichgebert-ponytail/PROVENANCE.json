@@ -1,7 +1,7 @@
 {
   "skill": "dietrichgebert-ponytail",
   "source": "https://github.com/DietrichGebert/ponytail",
-  "checked": "2026-12-14T08:50",
+  "checked": "2026-12-14T22:35",
   "license": "MIT",
   "upstream_commit": "386199a97450e45314772049c268b9a7f1312380",
   "from_upstream": [
@@ -27,5 +27,5 @@
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-14T08:50"
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
