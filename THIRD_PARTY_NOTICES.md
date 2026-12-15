@@ -17,7 +17,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dietrichgebert-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | 386199a97450 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| drawdb-io-drawdb | [drawdb-io/drawdb](https://github.com/drawdb-io/drawdb) | AGPL-3.0 | e0832ef92484 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -29,7 +28,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | sebastianbergmann-phpunit | [sebastianbergmann/phpunit](https://github.com/sebastianbergmann/phpunit) | BSD-3-Clause | c91b63786600 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | seleniumbase-seleniumbase | [seleniumbase/SeleniumBase](https://github.com/seleniumbase/SeleniumBase) | MIT | effee3f08a37 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sickn33-agentic-awesome-skills | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT | 9e05ce648f14 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| testsprite-testsprite-cli | [TestSprite/testsprite-cli](https://github.com/TestSprite/testsprite-cli) | Apache-2.0 | 568f9c23399f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | thedotmack-claude-mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Apache-2.0 | b1887292f0eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | tt-a1i-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | 3dccf8168893 | README_source.md, LICENSE | none (all tools written by Swings AI) |
