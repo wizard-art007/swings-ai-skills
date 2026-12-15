@@ -1,0 +1,22 @@
+{
+  "skill": "liam-hq-liam",
+  "source": "https://github.com/liam-hq/liam",
+  "checked": "2026-12-15T22:37",
+  "license": "Apache-2.0",
+  "upstream_commit": "c138d8d934ff412ff19a4d078a1872212c78467b",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "89e8357137d7870b4a7c17f6995422b48bf05baa20e4a5d919f243ee9756ca06"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "51f8d29f4597ef46812f96da168917bc213838d32ec7cd3c0a6b5df24d17daa0"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
