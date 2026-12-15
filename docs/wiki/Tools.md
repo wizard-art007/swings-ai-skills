@@ -1,6 +1,6 @@
 # Tools
 
-27 tool modules across the skills.
+29 tool modules across the skills.
 
 | Tool | Skill | Functions |
 |---|---|---|
@@ -11,20 +11,22 @@
 | `bpmn_generator` | [agents365-ai-drawio-skill](Skill-agents365-ai-drawio-skill) | 1 |
 | `c4_generator` | [plantuml-stdlib-c4-plantuml](Skill-plantuml-stdlib-c4-plantuml) | 2 |
 | `c4_plantuml_generator` | [plantuml-stdlib-c4-plantuml](Skill-plantuml-stdlib-c4-plantuml) | 5 |
+| `chromedp_sim` | [chromedp-chromedp](Skill-chromedp-chromedp) | 8 |
 | `class_diagram_generator` | [plantuml-plantuml](Skill-plantuml-plantuml) | 1 |
 | `diagram_helper` | [agents365-ai-drawio-skill](Skill-agents365-ai-drawio-skill) | 8 |
 | `diagram_helper` | [yizhiyanhua-ai-fireworks-tech-graph](Skill-yizhiyanhua-ai-fireworks-tech-graph) | 8 |
 | `ecc_diagram` | [affaan-m-ecc](Skill-affaan-m-ecc) | 2 |
-| `erd_generator` | [drawdb-io-drawdb](Skill-drawdb-io-drawdb) | 1 |
 | `flake_hunter` | [plantuml-plantuml](Skill-plantuml-plantuml) | 3 |
 | `flaky_detector` | [karatelabs-karate](Skill-karatelabs-karate) | 1 |
 | `flaky_test_detector` | [plantuml-plantuml](Skill-plantuml-plantuml) | 2 |
 | `gitdiagram_helper` | [ahmedkhaleel2004-gitdiagram](Skill-ahmedkhaleel2004-gitdiagram) | 2 |
+| `hundredx_sim` | [deadinternetstudios-100x-engineer-skill](Skill-deadinternetstudios-100x-engineer-skill) | 2 |
 | `karate_sim` | [karatelabs-karate](Skill-karatelabs-karate) | 2 |
 | `llm_token_budget_estimator` | [juliusbrussee-caveman](Skill-juliusbrussee-caveman) | 1 |
 | `mermaid_helper` | [mermaid-js-mermaid](Skill-mermaid-js-mermaid) | 3 |
 | `next_ai_draw_io_helper` | [dayuanjiang-next-ai-draw-io](Skill-dayuanjiang-next-ai-draw-io) | 2 |
 | `openheart_helper` | [ahmadhassan-bted-openheart](Skill-ahmadhassan-bted-openheart) | 4 |
+| `phpunit_sim` | [sebastianbergmann-phpunit](Skill-sebastianbergmann-phpunit) | 2 |
 | `pr_agent_sim` | [the-pr-agent-pr-agent](Skill-the-pr-agent-pr-agent) | 1 |
 | `sequence_generator` | [plantuml-plantuml](Skill-plantuml-plantuml) | 1 |
 | `skill_diagram` | [seleniumbase-seleniumbase](Skill-seleniumbase-seleniumbase) | 2 |

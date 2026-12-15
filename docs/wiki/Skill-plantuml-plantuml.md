@@ -9,7 +9,7 @@ Generate diagrams from textual description
 | Language upstream | Java |
 | Saved | 2026-11-26 |
 | Security check | pass |
-| Used by projects | 16 |
+| Used by projects | 17 |
 
 ## Tools
 

@@ -9,7 +9,7 @@ A Node.js tool to automate end-to-end web testing.
 | Language upstream | JavaScript |
 | Saved | 2026-12-08 |
 | Security check | pass |
-| Used by projects | 0 |
+| Used by projects | 1 |
 
 ## Tools
 
