@@ -13,7 +13,15 @@ Drive Chrome from Go over the Chrome DevTools Protocol: browser automation, web 
 
 ## Tools
 
-No tools yet.
+### `chromedp_sim.py`
+- `navigate(url)`
+- `click(selector, by)`
+- `send_keys(selector, text, by)`
+- `set_value(selector, val, by)`
+- `value(selector, ref, by)`
+- `text(selector, ref, by)`
+- `title(ref)`
+- `location(ref)`
 
 ## Licence and source
 

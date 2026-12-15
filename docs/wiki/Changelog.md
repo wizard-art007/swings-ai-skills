@@ -2,6 +2,16 @@
 
 Pull requests merged into `main`, newest first.
 
+## 2026-W51
+
+- #55 `skill/coleam00-archon` (2026-12-14)
+- #67 `docs` (2026-12-14)
+- #62 `skill/devexpress-testcafe` (2026-12-14)
+- #61 `project/proj-autonomous-sdlc-agent-workflow-toke` (2026-12-14)
+- #60 `compliance` (2026-12-14)
+- #59 `charter` (2026-12-14)
+- #77 `engine/export-20261213-2300` (2026-12-14)
+
 ## 2026-W50
 
 - #48 `skill/plantuml-plantuml` (2026-12-09)
