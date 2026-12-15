@@ -1074,5 +1074,51 @@
       "usefulness": 0.5,
       "language": 0.3
     }
+  },
+  "liam-hq-liam": {
+    "name": "liam",
+    "full_name": "liam-hq/liam",
+    "url": "https://github.com/liam-hq/liam",
+    "clone_url": "https://github.com/liam-hq/liam.git",
+    "stars": 5199,
+    "license": "Apache-2.0",
+    "language": "TypeScript",
+    "topics": [
+      "data-visualization",
+      "database",
+      "database-schema",
+      "documentation",
+      "documentation-tool",
+      "entity-relationship-diagram",
+      "er-diagram",
+      "erd",
+      "nodejs",
+      "orm",
+      "postgresql",
+      "prisma",
+      "react-flow",
+      "reactjs",
+      "ruby-on-rails",
+      "sql",
+      "tbls",
+      "typescript",
+      "visualization",
+      "webassembly"
+    ],
+    "description": "Automatically generates beautiful and easy-to-read ER diagrams from your database.",
+    "default_branch": "main",
+    "skill_name": "liam-hq-liam",
+    "domain": "diagrams",
+    "score": 58.9,
+    "components": {
+      "popularity": 0.743,
+      "activity": 0.989,
+      "health": 0.473,
+      "license": 1.0,
+      "fit": 0.079,
+      "usefulness": 0.5,
+      "language": 0.6
+    },
+    "added_for_need": "b40db784"
   }
 }
