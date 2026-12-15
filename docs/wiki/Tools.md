@@ -1,16 +1,17 @@
 # Tools
 
-25 tool modules across the skills.
+27 tool modules across the skills.
 
 | Tool | Skill | Functions |
 |---|---|---|
 | `agent_memory_summarizer` | [affaan-m-ecc](Skill-affaan-m-ecc) | 1 |
 | `agent_prompt_router` | [deepset-ai-haystack](Skill-deepset-ai-haystack) | 1 |
 | `archify_helper` | [tt-a1i-archify](Skill-tt-a1i-archify) | 6 |
+| `archon_workflow_sim` | [coleam00-archon](Skill-coleam00-archon) | 1 |
 | `bpmn_generator` | [agents365-ai-drawio-skill](Skill-agents365-ai-drawio-skill) | 1 |
 | `c4_generator` | [plantuml-stdlib-c4-plantuml](Skill-plantuml-stdlib-c4-plantuml) | 2 |
 | `c4_plantuml_generator` | [plantuml-stdlib-c4-plantuml](Skill-plantuml-stdlib-c4-plantuml) | 5 |
-| `class_diagram_generator` | [plantuml-plantuml](Skill-plantuml-plantuml) | 3 |
+| `class_diagram_generator` | [plantuml-plantuml](Skill-plantuml-plantuml) | 1 |
 | `diagram_helper` | [agents365-ai-drawio-skill](Skill-agents365-ai-drawio-skill) | 8 |
 | `diagram_helper` | [yizhiyanhua-ai-fireworks-tech-graph](Skill-yizhiyanhua-ai-fireworks-tech-graph) | 8 |
 | `ecc_diagram` | [affaan-m-ecc](Skill-affaan-m-ecc) | 2 |
@@ -29,3 +30,4 @@
 | `skill_diagram` | [seleniumbase-seleniumbase](Skill-seleniumbase-seleniumbase) | 2 |
 | `taste_diagram` | [leonxlnx-taste-skill](Skill-leonxlnx-taste-skill) | 2 |
 | `test_coverage_analyzer` | [sebastianbergmann-php-code-coverage](Skill-sebastianbergmann-php-code-coverage) | 1 |
+| `testcafe_sim` | [devexpress-testcafe](Skill-devexpress-testcafe) | 1 |

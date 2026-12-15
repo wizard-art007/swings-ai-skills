@@ -14,9 +14,7 @@ Generate diagrams from textual description
 ## Tools
 
 ### `class_diagram_generator.py`
-- `parse_source(source_code, include_private) - Parse raw Python source code and return PlantUML string.`
-- `parse_file(file_path, include_private) - Parse a Python source file and return PlantUML string.`
-- `main(argv) - CLI entry point for Python-to-PlantUML class diagram generator.`
+- `parse_source(source_code, include_private) - Entry point for parsing source code into PlantUML.`
 
 ### `flake_hunter.py`
 - `detect_flakiness(results) - Detect whether test executions exhibit flakiness.`
