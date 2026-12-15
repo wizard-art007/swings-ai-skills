@@ -495,52 +495,6 @@
     },
     "added_for_need": "8e0b4e27"
   },
-  "drawdb-io-drawdb": {
-    "name": "drawdb",
-    "full_name": "drawdb-io/drawdb",
-    "url": "https://github.com/drawdb-io/drawdb",
-    "clone_url": "https://github.com/drawdb-io/drawdb.git",
-    "stars": 40508,
-    "license": "AGPL-3.0",
-    "language": "JavaScript",
-    "topics": [
-      "database",
-      "database-design",
-      "database-diagram",
-      "database-schema",
-      "dbml",
-      "diagram-editor",
-      "editor",
-      "er-diagram",
-      "erd",
-      "erdiagram",
-      "indexeddb",
-      "mariadb",
-      "mcp",
-      "oracle-database",
-      "oracle-db",
-      "postgresql",
-      "schema-design",
-      "sql",
-      "sql-server",
-      "sqlite"
-    ],
-    "description": "Free, simple, and intuitive online database diagram editor and SQL generator.",
-    "default_branch": "main",
-    "skill_name": "drawdb-io-drawdb",
-    "domain": "diagrams",
-    "score": 71.2,
-    "components": {
-      "popularity": 0.922,
-      "activity": 0.999,
-      "health": 0.727,
-      "license": 0.3,
-      "fit": 0.038,
-      "usefulness": 0.962,
-      "language": 0.6
-    },
-    "added_for_need": "966f88c3"
-  },
   "sebastianbergmann-php-code-coverage": {
     "name": "php-code-coverage",
     "full_name": "sebastianbergmann/php-code-coverage",
@@ -859,39 +813,6 @@
       "license": 1.0,
       "fit": 0.291,
       "usefulness": 0.939,
-      "language": 0.6
-    }
-  },
-  "testsprite-testsprite-cli": {
-    "name": "testsprite-cli",
-    "full_name": "TestSprite/testsprite-cli",
-    "url": "https://github.com/TestSprite/testsprite-cli",
-    "clone_url": "https://github.com/TestSprite/testsprite-cli.git",
-    "stars": 5266,
-    "license": "Apache-2.0",
-    "language": "TypeScript",
-    "topics": [
-      "ai",
-      "cli",
-      "e2e-testing",
-      "playwright",
-      "qa",
-      "test-automation",
-      "testing"
-    ],
-    "description": "Official TestSprite CLI \u2014 AI-powered automated testing from your terminal",
-    "default_branch": "main",
-    "skill_name": "testsprite-testsprite-cli",
-    "readme_text": "<div align=\"center\">\n\n<a href=\"https://www.testsprite.com\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/testsprite-logo-dark.png\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/testsprite-logo-light.png\">\n    <img src=\"assets/testsprite-logo-light.png\" alt=\"TestSprite\" width=\"420\">\n  </picture>\n</a>\n\n### The verification layer for the agentic coding era.\n\nAI ships code in minutes \u2014 verifying it hasn't. `testsprite` opens your live app, uses it like a real user, and shows your coding agent exactly what broke \u2014 so it fixes its own work before a bug ever reaches you.\n\n<sub><b>Proof, in public: verification beats model size.</b> With this CLI in the loop, the cheapest model in the field shipped the most correct app on an open leaderboard \u2014 <b>89%</b>, at half the cost of the priciest one. <a href=\"https://codercup.ai\">See the leaderboard \u2192</a></sub>\n\n<p>\n  <a href=\"https://www.npmjs.com/package/@testsprite/testsprite-cli\"><img src=\"https://img.shields.io/npm/v/@testsprite/testsprite-cli?color=19C379&label=npm\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/@testsprite/testsprite-cli\"><img src=\"https://img.shields.io/npm/dm/@testsprite/testsprite-cli?color=19C379&label=downloads\" alt=\"npm downloads\"></a>\n  <a href=\"#quickstart\"><img src=\"https://img.shields.io/badge/node-20.19%2B%20%7C%2022.13%2B%20%7C%2024%2B-19C379\" alt=\"Node 20.19+, 22.13+, or 24+\"></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-0A0A0A\" alt=\"License Apache 2.0\"></a>\n  <a href=\"https://github.com/TestSprite/testsprite-cli/actions/workflows/ci.yml\"><img src=\"https://github.com/TestSprite/testsprite-cli/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n</p>\n\n<p>\n  <a href=\"https://www.testsprite.com\"><img src=\"https://img.shields.io/badge/testsprite.com-19C379?style=for-the-badge&logoColor=white\" alt=\"Website\"></a>\n  <a href=\"https://docs.testsprite.com/cli/getting-started/overview\"><img src=\"https://img.shields.io/badge/Docs-0A0A0A?style=for-the-badge\" alt=\"Docs\"></a>\n  <a href=\"https://x.com/Test_Sprite\"><img src=\"https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white\" alt=\"Follow on X\"></a>\n  <a href=\"https://www.linkedin.com/company/testsprite\"><img src=\"https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white\" alt=\"LinkedIn\"></a>\n  <a href=\"https://discord.gg/GXWFjCe4an\"><img src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join our Discord\"></a>\n</p>\n\n\u2b50 _Help us reach more developers and grow the TestSprite community. Star this repo!_\n\n</div>\n\n<video src=\"https://github.com/user-attachments/assets/eca90a91-93ef-49f6-8d13-86b4eb25f4cf\" controls muted></video>\n\n<p align=\"center\"><sub><b><a href=\"https://github.com/user-attachments/assets/eca90a91-93ef-49f6-8d13-86b4eb25f4cf\">\u25b6 Watch the launch video</a></b> \u2014 the three hard limits every coding agent hits, and the loop that breaks them (4 min).</sub></p>\n\n---\n\n## What is it?\n\n[TestSprite](https://www.testsprite.com) is the AI testing platform 100,000+ teams use to test their software, frontend and backend \u2014 in the cloud, against the live product, not mocks. This repo is its official CLI.\n\nIt puts that platform in your coding agent's hands: the agent verifies every behavior it ships, and what broke comes back as **one result** \u2014 the failed step, its cause and a fix \u2014 it can act on, with no dashboard scraping. Humans drive the same surface from a terminal or CI.\n\n## \u2b50\ufe0f Star the Repository\n\n<img width=\"900\" height=\"506\" alt=\"testsprite-repo-star-fast\" src=\"https://github.com/user-attachments/assets/8c3975df-8d47-4d6c-a485-135b80f779a5\" />\n\nIf you find `testsprite` useful, a GitHub Star \u2b50\ufe0f would be greatly appreciated \u2014 it helps other builders (and their agents) find the project, and stars notify you about new releases.\n\n## Quickstart\n\nYou need Node.js 20.19+ on the 20.x line, 22.13+ on 22.x, or 24 or later. [Using 0.16? Read its command reference.](https://github.com/TestSprite/testsprite-cli/blob/v0.16.0/DOCUMENTATION.md)\n\nFrom your app's repository, install the CLI and run setup. It prompts for your [workspace API key](https://www.testsprite.com/dashboard-v3/settings/apikey) and installs the skills for the coding agents it detects.\n\n```bash\nnpm install -g @testsprite/testsprite-cli\ntestsprite --version\ntestsprite setup\ntestsprite auth status\n```\n\n**Choose your project and target.** Run `testsprite project list` to find an existing project. For a new frontend project, create it and add the URL where your app is running. Replace the URL below with yours and set `PROJECT_ID` to the ID printed by `project create`.\n\n```bash\ntestsprite project create --type frontend --name \"Checkout\"\nPROJECT_ID=your-project-id\ntestsprite project env create \"$PROJECT_ID\" --name staging --url https://staging.example.com\n```\n\n**Get your first test.** Ask the project's ag",
-    "domain": "qa_testing",
-    "score": 68.2,
-    "components": {
-      "popularity": 0.744,
-      "activity": 0.999,
-      "health": 1.0,
-      "license": 1.0,
-      "fit": 0.213,
-      "usefulness": 0.525,
       "language": 0.6
     }
   },
