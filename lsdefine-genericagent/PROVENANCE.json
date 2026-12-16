@@ -1,7 +1,7 @@
 {
   "skill": "lsdefine-genericagent",
   "source": "https://github.com/lsdefine/GenericAgent",
-  "checked": "2026-12-16T01:30",
+  "checked": "2026-12-16T13:17",
   "license": "MIT",
   "upstream_commit": "b7366afc904093b2587e0ea6389f034f35fe6d07",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "1d4ed949b4ec9b506d44198033115b8b9847aa0515f9d3465ab2b0d8f7d65a87"
     }
   ],
-  "tools": {},
+  "tools": {
+    "genericagent_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "3a8b07a16c3147b8cf66571a9aec1963c20542f9d79148feac9d0f46bb3e3ada"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
