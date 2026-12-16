@@ -1,0 +1,22 @@
+{
+  "skill": "lsdefine-genericagent",
+  "source": "https://github.com/lsdefine/GenericAgent",
+  "checked": "2026-12-16T01:30",
+  "license": "MIT",
+  "upstream_commit": "b7366afc904093b2587e0ea6389f034f35fe6d07",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "56e2af7c7dd8f05fc9a9682c5045ad5e428deb79001771b95c825f049ffa92e2"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "1d4ed949b4ec9b506d44198033115b8b9847aa0515f9d3465ab2b0d8f7d65a87"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

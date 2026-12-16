@@ -21,6 +21,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | liam-hq-liam | [liam-hq/liam](https://github.com/liam-hq/liam) | Apache-2.0 | c138d8d934ff | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| lsdefine-genericagent | [lsdefine/GenericAgent](https://github.com/lsdefine/GenericAgent) | MIT | b7366afc9040 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | mermaid-js-mermaid | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | MIT | 07a4df85aabd | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | microsoft-playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 | 2cfa0bc6777a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | plantuml-plantuml | [plantuml/plantuml](https://github.com/plantuml/plantuml) | LGPL-3.0 | 7b14a90cf897 | README_source.md, LICENSE, patches/001-add-clear-javadoc-comments-to-every-publ.patch | none (all tools written by Swings AI) |
