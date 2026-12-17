@@ -1,7 +1,7 @@
 {
   "skill": "liam-hq-liam",
   "source": "https://github.com/liam-hq/liam",
-  "checked": "2026-12-16T10:07",
+  "checked": "2026-12-17T01:35",
   "license": "Apache-2.0",
   "upstream_commit": "c138d8d934ff412ff19a4d078a1872212c78467b",
   "from_upstream": [
@@ -18,6 +18,10 @@
     "liam_helper.py": {
       "written_by": "Swings AI",
       "sha256": "9e7aa06d8fbfe54cfbbac72436583548c9bab32020fb605694c92fc9c7ccbc0b"
+    },
+    "erd_generator.py": {
+      "written_by": "Swings AI",
+      "sha256": "62d79e11e8e11e2cfd456e2df6b2159328d74b4dd1d69ba0324bdb20dd082bc7"
     }
   },
   "security": {
