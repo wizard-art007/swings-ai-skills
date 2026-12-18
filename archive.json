@@ -526,5 +526,36 @@
     "added_for_need": "966f88c3",
     "archived": "2026-12-15",
     "reason": "idle: no project used it in 7 days (score 71.2 below the median)"
+  },
+  "sebastianbergmann-phpunit": {
+    "name": "phpunit",
+    "full_name": "sebastianbergmann/phpunit",
+    "url": "https://github.com/sebastianbergmann/phpunit",
+    "clone_url": "https://github.com/sebastianbergmann/phpunit.git",
+    "stars": 20069,
+    "license": "BSD-3-Clause",
+    "language": "PHP",
+    "topics": [
+      "php",
+      "phpunit",
+      "testing-tools"
+    ],
+    "description": "The PHP Unit Testing framework.",
+    "default_branch": "main",
+    "skill_name": "sebastianbergmann-phpunit",
+    "readme_text": "[![PHPUnit](.github/img/phpunit.svg)](https://phpunit.de/?ref=github)\n\n[![CI Status](https://github.com/sebastianbergmann/phpunit/workflows/CI/badge.svg)](https://github.com/sebastianbergmann/phpunit/actions)\n[![codecov](https://codecov.io/gh/sebastianbergmann/phpunit/branch/main/graph/badge.svg?token=0yzBUK8Wri)](https://codecov.io/gh/sebastianbergmann/phpunit)\n[![Latest Stable Version](https://poser.pugx.org/phpunit/phpunit/v)](https://packagist.org/packages/phpunit/phpunit)\n[![Total Downloads](https://poser.pugx.org/phpunit/phpunit/downloads)](https://packagist.org/packages/phpunit/phpunit/stats)\n[![Monthly Downloads](https://poser.pugx.org/phpunit/phpunit/d/monthly)](https://packagist.org/packages/phpunit/phpunit/stats)\n[![Daily Downloads](https://poser.pugx.org/phpunit/phpunit/d/daily)](https://packagist.org/packages/phpunit/phpunit/stats)\n\n# PHPUnit\n\nPHPUnit is a programmer-oriented testing framework for PHP.\nIt is an instance of the xUnit architecture for unit testing frameworks.\n\n## Installation\n\nWe distribute a [PHP Archive (PHAR)](https://php.net/phar) that has all required dependencies of PHPUnit bundled in a single file:\n\n```bash\n$ wget https://phar.phpunit.de/phpunit-X.Y.phar\n\n$ php phpunit-X.Y.phar --version\n```\n\nPlease replace `X.Y` with the version of PHPUnit you are interested in.\n\nAlternatively, you may use [Composer](https://getcomposer.org/) to download and install PHPUnit as well as its dependencies.\nPlease refer to the [documentation](https://phpunit.de/documentation.html?ref=github) for details on how to install PHPUnit.\n\n## Contribute\n\nPlease refer to [CONTRIBUTING.md](https://github.com/sebastianbergmann/phpunit/blob/main/.github/CONTRIBUTING.md) for information on how to contribute to PHPUnit and its related projects.\n\nA big \"Thank you!\" to everyone who has contributed to PHPUnit, its [documentation](https://github.com/sebastianbergmann/phpunit-documentation-english), or one of its dependencies!\nYou can find a detailed list of contributors on every PHPUnit related package on GitHub.\n\nHere is a list of all components that are primarily developed and maintained by [Sebastian Bergmann](https://sebastian-bergmann.de/open-source.html?ref=github):\n\n* [phpunit/phpunit](https://github.com/sebastianbergmann/phpunit)\n* [phpunit/php-code-coverage](https://github.com/sebastianbergmann/php-code-coverage)\n* [phpunit/php-file-iterator](https://github.com/sebastianbergmann/php-file-iterator)\n* [phpunit/php-invoker](https://github.com/sebastianbergmann/php-invoker)\n* [phpunit/php-text-template](https://github.com/sebastianbergmann/php-text-template)\n* [phpunit/php-timer](https://github.com/sebastianbergmann/php-timer)\n* [sebastian/choice-sequence](https://github.com/sebastianbergmann/choice-sequence)\n* [sebastian/cli-parser](https://github.com/sebastianbergmann/cli-parser)\n* [sebastian/comparator](https://github.com/sebastianbergmann/comparator)\n* [sebastian/complexity](https://github.com/sebastianbergmann/complexity)\n* [sebastian/diff](https://github.com/sebastianbergmann/diff)\n* [sebastian/environment](https://github.com/sebastianbergmann/environment)\n* [sebastian/exporter](https://github.com/sebastianbergmann/exporter)\n* [sebastian/file-filter](https://github.com/sebastianbergmann/file-filter)\n* [sebastian/git-state](https://github.com/sebastianbergmann/git-state)\n* [sebastian/global-state](https://github.com/sebastianbergmann/global-state)\n* [sebastian/lines-of-code](https://github.com/sebastianbergmann/lines-of-code)\n* [sebastian/object-enumerator](https://github.com/sebastianbergmann/object-enumerator)\n* [sebastian/object-reflector](https://github.com/sebastianbergmann/object-reflector)\n* [sebastian/recursion-context](https://github.com/sebastianbergmann/recursion-context)\n* [sebastian/type](https://github.com/sebastianbergmann/type)\n* [sebastian/version](https://github.com/sebastianbergmann/version)\n* [sebastian/version-requirement](https://github.com/sebastianbergmann/version-requirement)\n\nIn addition to the components listed above, PHPUnit depends on the components listed below:\n\n* [nikic/php-parser](https://github.com/nikic/php-parser)\n* [staabm/side-effects-detector](https://github.com/staabm/side-effects-detector)\n\nThese tools are used to develop PHPUnit:\n\n* [Composer](https://getcomposer.org/)\n* [PHP-CS-Fixer](https://cs.symfony.com/)\n* [PHP-Scoper](https://github.com/humbug/php-scoper)\n* [PHPStan](https://phpstan.org/)\n\n## Sponsors\n\nIt has taken [Sebastian Bergmann](https://sebastian-bergmann.de/open-source.html?ref=github) thousands of hours to develop, test, and support PHPUnit.\n[**You can sponsor his Open Source work through GitHub Sponsors**](https://github.com/sponsors/sebastianbergmann), for example.\n\nThese businesses support Sebastian Bergmann's work on PHPUnit:\n\n<table>\n    <tbody>\n        <tr>\n            <td style=\"width: 30%; vertical-align: middle;\"><a href=\"https://www.bubbleshooter.net/\"><img alt=\"Bubble Shooter\" src=\".github/img/bubble-shooter.png\" style=\"width: 200px;\"",
+    "domain": "qa_testing",
+    "score": 63.5,
+    "components": {
+      "popularity": 0.861,
+      "activity": 1.0,
+      "health": 0.954,
+      "license": 1.0,
+      "fit": 0.051,
+      "usefulness": 0.525,
+      "language": 0.3
+    },
+    "archived": "2026-12-18",
+    "reason": "made room for need 8b2ab9eb"
   }
 }
