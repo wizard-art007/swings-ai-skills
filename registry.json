@@ -1132,48 +1132,5 @@
       "usefulness": 0.525,
       "language": 1.0
     }
-  },
-  "chartdb-chartdb": {
-    "name": "chartdb",
-    "full_name": "chartdb/chartdb",
-    "url": "https://github.com/chartdb/chartdb",
-    "clone_url": "https://github.com/chartdb/chartdb.git",
-    "stars": 23245,
-    "license": "AGPL-3.0",
-    "language": "TypeScript",
-    "topics": [
-      "database",
-      "db",
-      "db-migration",
-      "editor",
-      "erd",
-      "mariadb",
-      "mssql",
-      "mysql",
-      "postgresql",
-      "react",
-      "react-flow",
-      "schema-migrations",
-      "sql",
-      "sqlite",
-      "typescript",
-      "visualization",
-      "xyflow"
-    ],
-    "description": "Database diagrams editor that allows you to visualize and design your DB with a single query.",
-    "default_branch": "main",
-    "skill_name": "chartdb-chartdb",
-    "domain": "diagrams",
-    "score": 54.2,
-    "components": {
-      "popularity": 0.873,
-      "activity": 1.0,
-      "health": 0.404,
-      "license": 0.3,
-      "fit": 0.039,
-      "usefulness": 0.5,
-      "language": 0.6
-    },
-    "added_for_need": "8b2ab9eb"
   }
 }
