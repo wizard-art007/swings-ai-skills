@@ -10,6 +10,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ayghri-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | e32d02007cdb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | browser-use-browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | MIT | f109c3840bbb | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| chartdb-chartdb | [chartdb/chartdb](https://github.com/chartdb/chartdb) | AGPL-3.0 | ee95448d154c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | chromedp-chromedp | [chromedp/chromedp](https://github.com/chromedp/chromedp) | MIT | 1c8f47d55984 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -27,7 +28,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | plantuml-plantuml | [plantuml/plantuml](https://github.com/plantuml/plantuml) | LGPL-3.0 | 7b14a90cf897 | README_source.md, LICENSE, patches/001-add-clear-javadoc-comments-to-every-publ.patch | none (all tools written by Swings AI) |
 | plantuml-stdlib-c4-plantuml | [plantuml-stdlib/C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) | MIT | f998c46833da | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sebastianbergmann-php-code-coverage | [sebastianbergmann/php-code-coverage](https://github.com/sebastianbergmann/php-code-coverage) | BSD-3-Clause | 49ea4372ef9e | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| sebastianbergmann-phpunit | [sebastianbergmann/phpunit](https://github.com/sebastianbergmann/phpunit) | BSD-3-Clause | c91b63786600 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | seleniumbase-seleniumbase | [seleniumbase/SeleniumBase](https://github.com/seleniumbase/SeleniumBase) | MIT | effee3f08a37 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sickn33-agentic-awesome-skills | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT | 9e05ce648f14 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
