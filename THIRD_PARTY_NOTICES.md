@@ -10,7 +10,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ayghri-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | e32d02007cdb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | browser-use-browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | MIT | f109c3840bbb | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| chartdb-chartdb | [chartdb/chartdb](https://github.com/chartdb/chartdb) | AGPL-3.0 | ee95448d154c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | chromedp-chromedp | [chromedp/chromedp](https://github.com/chromedp/chromedp) | MIT | 1c8f47d55984 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
