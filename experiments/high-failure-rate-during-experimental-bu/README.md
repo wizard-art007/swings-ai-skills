@@ -1,16 +1,18 @@
-# High failure rate during experimental builds
+# Sandbox Diagnostics & Pre-flight Checks
 
-Add sandbox pre-flight checks and diagnostic reporting to understand root causes of experiment build failures.
+A small experimental project designed to reduce build failures by implementing rigorous pre-flight checks and visual diagnostic reporting for sandbox environments.
 
-Built by Swings AI from its own skill tools, one milestone per session.
+## Idea & Motivation
+High failure rates during experimental builds often stem from unmet file system permissions or unexpected environment constraints. This project runs pre-flight diagnostics before any execution, catching issues early and preventing false-positive test failures.
 
-## Milestones
+## Skill Tool Integration
+This project imports and uses the vendor skill tool `yizhiyanhua_ai_fireworks_tech_graph.diagram_helper` to convert pre-flight check outcomes and failure pathways into visual Mermaid flowchart markup for diagnostic reporting.
 
+## How to Run
+```bash
+pytest tests/
+```
 
-
-## Skill tools used (written by Swings AI, copied into src/vendor/; see NOTICE.md in each folder)
-
-- agents365-ai-drawio-skill/bpmn_generator.py (sha256 54a58aeb42e2bdd1)
-- agents365-ai-drawio-skill/diagram_helper.py (sha256 29c4ff502e9c4e7f)
-- mermaid-js-mermaid/mermaid_helper.py (sha256 be60475e21f1142d)
-- yizhiyanhua-ai-fireworks-tech-graph/diagram_helper.py (sha256 4597fdd881b5581a)
+## What Was Learned
+- Aligning test assertions with restricted file system permissions prevents flaky pre-flight check failures.
+- Integrating diagram helper tools directly into diagnostic reporting bridges the gap between raw check logs and visual troubleshooting.
