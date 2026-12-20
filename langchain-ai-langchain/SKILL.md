@@ -11,10 +11,31 @@ saved: 2026-12-20
 
 # langchain-ai/langchain
 
-Use this skill when the task involves: agents, ai, ai-agents, anthropic, chatgpt, deepagents, enterprise, framework, gemini, generative-ai.
+## Summary
+LangChain is a framework for building agents and LLM-powered applications. It connects interoperable components and third-party integrations to simplify AI application development and future-proof workflows.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+- Building LLM-powered applications, chat interfaces, and intelligent agents.
+- Orchestrating multi-step prompt chains with various model providers (OpenAI, Anthropic, Gemini).
+- Integrating external tools, retrievers, and memory components into language model workflows.
 
-## Summary from README
-The agent engineering platform. LangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves. > [!TIP] > Just getting started? Check out **[Deep Agents](https://docs.langchain.com/oss/python/deepagents/)** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more. ## Quickstart ```bash uv add langchain ``` ```python from langchain.chat_models import init_chat_model model = init_chat_model("openai:gpt-5.5") result = model.invoke("Hello, world!") ``` If you're looking for more advanced customization or agent orchestration, check out [LangGraph](https://github.com/langchain-ai/langgraph), our framework for building controllable agent workflows. For an equivalent JS/TS library, check out [LangChain.js](https://github.com/langchain-ai/langchainjs). > [!TIP] > For developing, debugging, and deploying AI agents and LLM applications, see [LangSmith](https://docs.langchain.com/langsmith/home). ## LangChain ecosystem While the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications. - **[Deep [...]
+## How to use
+
+### Installation
+```bash
+uv add langchain
+```
+
+### Quickstart Example
+```python
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model("openai:gpt-5.5")
+result = model.invoke("Hello, world!")
+print(result)
+```
+
+## Limitations
+- High abstraction layers can occasionally obscure fine-grained control over underlying API payloads.
+- Rapid ecosystem evolution (frequent updates across sub-packages like `langchain-core` and `langgraph`) requires careful dependency management.
+- Execution depends on external LLM provider availability, rate limits, and latency.
