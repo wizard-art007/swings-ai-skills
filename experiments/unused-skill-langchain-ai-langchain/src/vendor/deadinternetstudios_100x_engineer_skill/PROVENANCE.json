@@ -1,0 +1,31 @@
+{
+  "skill": "deadinternetstudios-100x-engineer-skill",
+  "source": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "checked": "2026-12-19T09:51",
+  "license": "MIT",
+  "upstream_commit": "09aefcb502e00eb500818ca362036ba99d082f98",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "38977dbea49a88c6ec6d2f337be01a1736752999917447fb2a7f589cf478ef47"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "1f4ccb31aea5cd9457327d361500fc51221e097a9cfd8e50c5a256b976a780e0"
+    }
+  ],
+  "tools": {
+    "hundredx_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "4e33b93d3daf2ba56dfedca93aaa2f888c324bed110d79fadaf80b9924e4e8db",
+      "copy": "0% shared, longest run 0 lines",
+      "derived": false,
+      "copy_checked": "2026-12-19T09:51"
+    }
+  },
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  },
+  "copy_check": "done 2026-12-19T09:51"
+}

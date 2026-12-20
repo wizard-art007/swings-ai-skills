@@ -19,6 +19,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | dietrichgebert-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | 386199a97450 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| langchain-ai-langchain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | MIT | 849d7189db39 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | liam-hq-liam | [liam-hq/liam](https://github.com/liam-hq/liam) | Apache-2.0 | c138d8d934ff | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | lsdefine-genericagent | [lsdefine/GenericAgent](https://github.com/lsdefine/GenericAgent) | MIT | b7366afc9040 | README_source.md, LICENSE | none (all tools written by Swings AI) |
