@@ -9,7 +9,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | ahmadhassan-bted-openheart | [AhmadHassan-BTed/OpenHeart](https://github.com/AhmadHassan-BTed/OpenHeart) | MIT | 69b77714694e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ayghri-i-have-adhd | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | MIT | e32d02007cdb | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| browser-use-browser-use | [browser-use/browser-use](https://github.com/browser-use/browser-use) | MIT | f109c3840bbb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | chromedp-chromedp | [chromedp/chromedp](https://github.com/chromedp/chromedp) | MIT | 1c8f47d55984 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -31,6 +30,5 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | seleniumbase-seleniumbase | [seleniumbase/SeleniumBase](https://github.com/seleniumbase/SeleniumBase) | MIT | effee3f08a37 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sickn33-agentic-awesome-skills | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT | 9e05ce648f14 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| thedotmack-claude-mem | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Apache-2.0 | b1887292f0eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | tt-a1i-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | 3dccf8168893 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | yizhiyanhua-ai-fireworks-tech-graph | [yizhiyanhua-ai/fireworks-tech-graph](https://github.com/yizhiyanhua-ai/fireworks-tech-graph) | MIT | 8a6972ba3695 | README_source.md, LICENSE | none (all tools written by Swings AI) |
