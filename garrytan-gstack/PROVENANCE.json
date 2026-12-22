@@ -1,0 +1,22 @@
+{
+  "skill": "garrytan-gstack",
+  "source": "https://github.com/garrytan/gstack",
+  "checked": "2026-12-22T01:26",
+  "license": "MIT",
+  "upstream_commit": "fab7520ebf22c2d5fac7dbe51363b72f4098b49c",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "77a001113cfd6df8ab0306b9d7fc34451a613d942bc177908cb2cb9bdd4af176"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

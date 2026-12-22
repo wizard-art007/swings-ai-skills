@@ -16,6 +16,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dietrichgebert-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | 386199a97450 | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| garrytan-gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | fab7520ebf22 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | langchain-ai-langchain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | MIT | 849d7189db39 | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -24,6 +25,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | lsdefine-genericagent | [lsdefine/GenericAgent](https://github.com/lsdefine/GenericAgent) | MIT | b7366afc9040 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | mermaid-js-mermaid | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | MIT | 07a4df85aabd | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | microsoft-playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 | 2cfa0bc6777a | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| pierridotite-mobile-agent-testers | [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) | MIT | 1fcaed694158 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | plantuml-plantuml | [plantuml/plantuml](https://github.com/plantuml/plantuml) | LGPL-3.0 | 7b14a90cf897 | README_source.md, LICENSE, patches/001-add-clear-javadoc-comments-to-every-publ.patch | none (all tools written by Swings AI) |
 | plantuml-stdlib-c4-plantuml | [plantuml-stdlib/C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) | MIT | f998c46833da | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sebastianbergmann-php-code-coverage | [sebastianbergmann/php-code-coverage](https://github.com/sebastianbergmann/php-code-coverage) | BSD-3-Clause | 49ea4372ef9e | README_source.md, LICENSE | none (all tools written by Swings AI) |

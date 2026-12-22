@@ -1,0 +1,22 @@
+{
+  "skill": "pierridotite-mobile-agent-testers",
+  "source": "https://github.com/pierridotite/mobile-agent-testers",
+  "checked": "2026-12-22T01:26",
+  "license": "MIT",
+  "upstream_commit": "1fcaed69415856a5e529ede8bdccb0534ea8d8a9",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "acbb14781a89f7af19f9abb47dc6a6db0ef1ca77a673197a12bec5424b190261"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "81e82d595666a63f321b6d407a674942c90d1046a7156104b8d30168d1d92870"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
