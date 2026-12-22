@@ -1,7 +1,7 @@
 {
   "skill": "garrytan-gstack",
   "source": "https://github.com/garrytan/gstack",
-  "checked": "2026-12-22T01:26",
+  "checked": "2026-12-22T13:20",
   "license": "MIT",
   "upstream_commit": "fab7520ebf22c2d5fac7dbe51363b72f4098b49c",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
     }
   ],
-  "tools": {},
+  "tools": {
+    "gstack_ship_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "d792db8fa1c00995b485c93e1cd695838b1d8b0f14dff648c9b4bd5dbcbe9c71"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
