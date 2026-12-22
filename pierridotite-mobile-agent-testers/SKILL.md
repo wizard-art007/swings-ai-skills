@@ -11,10 +11,31 @@ saved: 2026-12-22
 
 # pierridotite/mobile-agent-testers
 
-Use this skill when the task involves: accessibility-testing, ai-agents, ai-testing, android, android-emulator, claude, claude-code, e2e-testing, exploratory-testing, expo.
+Automated mobile application testing framework utilizing parallel Claude Code agents across simulated iOS and Android environments.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+Use this skill for:
+- Automated exploratory testing of mobile apps (React Native, Flutter, Expo).
+- Detecting UI/UX regressions, layout breaks, and accessibility issues.
+- Validating multilingual support and translation accuracy in mobile flows.
+- Parallelized E2E testing on CI/CD (GitHub Actions) without physical device farms.
 
-## Summary from README
-# mobile-agent-testers **20 AI testers on 20 different phones, in parallel, on GitHub's free runners.** [](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml) [](https://github.com/pierridotite/mobile-agent-testers/stargazers) [](LICENSE) [](https://doi.org/10.5281/zenodo.24565285) **[Examples](docs/examples.md)** · **[Dashboard demo](https://pierridotite.github.io/mobile-agent-testers/)** · **[Compare](docs/compare.md)** · **[FAQ](docs/faq.md)** · **[Personas](personas.json)** · **[Contributing](CONTRIBUTING.md)** English · [简体中文](i18n/zh-CN/README.md) · [日本語](i18n/ja/README.md) · [Español](i18n/es/README.md) · [Português](i18n/pt-BR/README.md) · [Tiếng Việt](i18n/vi/README.md) · [Türkçe](i18n/tr/README.md) · [Deutsch](i18n/de/README.md) · [हिन्दी](i18n/hi/README.md) · [한국어](i18n/ko/README.md) · [العربية](i18n/ar/README.md) · [Русский](i18n/ru/README.md) · [Bahasa Indonesia](i18n/id/README.md) · [Italiano](i18n/it/README.md) · [Svenska](i18n/sv/README.md) · [Polski](i18n/pl/README.md) · [Shqip](i18n/sq/README.md) Part of the agent testers built on ECR: **mobile-agent-testers** · [web-agent-testers](https://github.com/pierridotite/web-agent-testers) · [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) · [home page](https://pierridotite.github.io/explore-compile-replay/) **In short.** Each tester is a Claude Code agent with its own Android emulator or iOS Simulator on GitHub Actions. It plays a persona (iPhone [...]
+## How to use
+The core orchestration is handled via Python scripts integrated with mobile simulators.
+
+- **Initialize Simulation:**
+  Run the primary simulator script to launch configured agent personas:
+  `python mobile_agent_sim.py --config ./personas.json --target <app_path>`
+
+- **Parallel Execution:**
+  The framework leverages GitHub Actions workflows. To trigger a test run:
+  `gh workflow run tests.yml -f platform=android -f device=pixel_7_pro`
+
+- **Reporting:**
+  Results are aggregated into a dashboard format; check the `docs/examples.md` for output structure or access the generated logs in `runs/`.
+
+## Limitations
+- **Emulator Constraints:** Performance and fidelity depend on the host runner's capacity to handle multiple Android/iOS simulators simultaneously.
+- **Complexity:** Highly non-linear app flows may require custom `personas.json` definitions to ensure the agents remain on task.
+- **Latency:** As an LLM-based testing solution, execution time is higher than traditional script-based automation (e.g., Appium).
+- **Environment:** Requires GitHub Actions environments configured for hardware acceleration (KVM) to run emulators effectively.
