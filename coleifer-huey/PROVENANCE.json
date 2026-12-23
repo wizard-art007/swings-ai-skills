@@ -1,0 +1,22 @@
+{
+  "skill": "coleifer-huey",
+  "source": "https://github.com/coleifer/huey",
+  "checked": "2026-12-23T04:08",
+  "license": "MIT",
+  "upstream_commit": "43a8c3a37aa6133b85544152b5e41cc71d1fb26c",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "f68291dc623d4e8912efed5105672ec672ee07f3e4694563932757d62209a5f0"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "a4b2c19135a1e6a43b661f5d817e28dc3f28b621ff969d870e47eb98adcd3250"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

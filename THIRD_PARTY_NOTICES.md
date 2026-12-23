@@ -9,6 +9,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | ahmadhassan-bted-openheart | [AhmadHassan-BTed/OpenHeart](https://github.com/AhmadHassan-BTed/OpenHeart) | MIT | 69b77714694e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| coleifer-huey | [coleifer/huey](https://github.com/coleifer/huey) | MIT | 43a8c3a37aa6 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deadinternetstudios-100x-engineer-skill | [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | MIT | 09aefcb502e0 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
