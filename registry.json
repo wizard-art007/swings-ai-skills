@@ -1090,5 +1090,37 @@
       "usefulness": 0.5,
       "language": 1.0
     }
+  },
+  "coleifer-huey": {
+    "name": "huey",
+    "full_name": "coleifer/huey",
+    "url": "https://github.com/coleifer/huey",
+    "clone_url": "https://github.com/coleifer/huey.git",
+    "stars": 6085,
+    "license": "MIT",
+    "language": "Python",
+    "topics": [
+      "dank",
+      "django",
+      "python",
+      "queue",
+      "redis",
+      "task-queue"
+    ],
+    "description": "a little task queue for python",
+    "default_branch": "master",
+    "skill_name": "coleifer-huey",
+    "domain": "diagrams",
+    "score": 62.1,
+    "components": {
+      "popularity": 0.757,
+      "activity": 1.0,
+      "health": 0.7,
+      "license": 1.0,
+      "fit": 0.086,
+      "usefulness": 0.5,
+      "language": 1.0
+    },
+    "added_for_need": "51b03c07"
   }
 }
