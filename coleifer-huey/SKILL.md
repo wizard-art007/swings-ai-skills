@@ -11,10 +11,42 @@ saved: 2026-12-23
 
 # coleifer/huey
 
-Use this skill when the task involves: dank, django, python, queue, redis, task-queue.
+## Summary
+Huey is a lightweight alternative task queue written in Python with a clean and simple API. It supports multiple storage backends including Redis, Valkey, Redict, PostgreSQL, SQLite, file-system, and in-memory storage. Huey offers zero external dependencies (though `redis-py` or `psycopg` may be required depending on the chosen broker). Features include multi-process, multi-thread, or greenlet task execution models, delayed and scheduled execution, crontab-like recurring tasks, automatic retries, task prioritization, result storage, expiration, locking, rate-limits, timeouts, pipelines, chains, fan-out groups, and chords (map/reduce). It also includes native Django integration.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+- Implementing background task processing and asynchronous job queues in Python applications.
+- Scheduling delayed or recurring tasks (crontab-style) without heavy infrastructure.
+- Managing task pipelines, chains, and fan-out/map-reduce workflows.
+- Integrating simple task queues into Django projects.
 
-## Summary from README
-.. image:: https://media.charlesleifer.com/blog/photos/huey3-logo.png *a lightweight alternative*. huey is: * a task queue * written in python * clean and simple API huey has: * support for redis (or valkey/redict), postgres, sqlite, file-system, or in-memory storage * zero dependencies (``redis-py`` required to use redis-like brokers, ``psycopg`` for postgres). * `example code `_. * `django `_ integration (native or via django.tasks) with admin integration for visibility and management. * `documentation `_. huey supports: * multi-process, multi-thread or greenlet task execution models * schedule tasks to execute at a given time, or after a given delay * schedule recurring tasks, like a crontab * automatically retry tasks that fail * task prioritization * task result storage * task expiration * task locking, rate-limits and timeouts * task pipelines and chains * groups (fan-out), chords (map / reduce) .. image:: https://i.imgur.com/2EpRs.jpg At a glance ----------- .. code-block:: python from huey import RedisHuey, crontab # Or PostgresHuey, SqliteHuey, FileHuey, etc... huey = RedisHuey('my-app', host='redis.myapp.com') @huey.task() def add_numbers(a, b): return a + b @huey.task(retries=2, retry_delay=60) def flaky_task(url): # This task might fail, in which case it will be retried up to 2 times # with a delay of 60s between retries. return this_might_fail(url) @huey.periodic_task(crontab(minute='0', hour='3')) def nightly_backup(): sync_all_data() Calling a [...]
+## How to use
+Huey can be used directly in Python code by instantiating a broker-specific huey object and registering tasks via decorators.
+
+### Example Code
+```python
+from huey import RedisHuey, crontab
+
+# Initialize the huey task queue with a Redis broker
+huey = RedisHuey('my-app', host='localhost')
+
+@huey.task()
+def add_numbers(a, b):
+    return a + b
+
+@huey.task(retries=2, retry_delay=60)
+def flaky_task(url):
+    # Retries up to 2 times with a 60s delay on failure
+    return do_something(url)
+
+@huey.periodic_task(crontab(minute='0', hour='3'))
+def nightly_backup():
+    sync_all_data()
+```
+
+### Existing scripts
+- `huey_helper.py`: Utility script for managing or interacting with huey tasks within the project environment.
+
+## Limitations
+- Requires a compatible backend broker (such as Redis, PostgreSQL, or SQLite) running and accessible for task distribution and storage.
+- Python-centric; does not natively support cross-language task workers out of the box.
