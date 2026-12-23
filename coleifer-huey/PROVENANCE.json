@@ -1,7 +1,7 @@
 {
   "skill": "coleifer-huey",
   "source": "https://github.com/coleifer/huey",
-  "checked": "2026-12-23T04:08",
+  "checked": "2026-12-23T16:09",
   "license": "MIT",
   "upstream_commit": "43a8c3a37aa6133b85544152b5e41cc71d1fb26c",
   "from_upstream": [
@@ -14,9 +14,18 @@
       "sha256": "a4b2c19135a1e6a43b661f5d817e28dc3f28b621ff969d870e47eb98adcd3250"
     }
   ],
-  "tools": {},
+  "tools": {
+    "huey_helper.py": {
+      "written_by": "Swings AI",
+      "sha256": "9af32f7013429f86d523c920192fad828825337e63aaa6f9d01d8913ec7ece4f",
+      "copy": "1% shared, longest run 1 lines",
+      "derived": false,
+      "copy_checked": "2026-12-23T16:09"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "done 2026-12-23T16:09"
 }
