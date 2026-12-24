@@ -11,10 +11,30 @@ saved: 2026-12-24
 
 # keploy/keploy
 
-Use this skill when the task involves: agentic-ai, ai-testing-tool, api-testing, code-quality, mock, mock-data-generator, mock-framework, test-automation, test-automation-framework, test-generation.
+## When to use
+Use this skill when the task involves:
+- Generating automated API, integration, and E2E tests from real user traffic or traffic flows.
+- Creating code-less mocks and stubs for HTTP calls, databases (Postgres, MySQL, MongoDB), and message queues (Kafka, RabbitMQ).
+- Setting up isolated production-like sandboxes for testing distributed systems or microservices.
+- Improving test coverage quickly without modifying application source code (leveraging eBPF network-layer capture).
+- Executing test-generation, test-automation, or running simulation scripts via `keploy_sim.py`.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## How to use
+- **Source Code**: Cloned on demand via `ensure_repo(skill)`. Refer to `README_source.md` for upstream details.
+- **Simulation Script**: Run the existing simulation script to test integration flows within the sandbox:
+  ```bash
+  python3 keploy_sim.py
+  ```
+- **Recording Traffic**: Capture API interactions and generate test cases/mocks automatically (requires appropriate kernel support for eBPF or containerized execution):
+  ```bash
+  keploy record -c "your-app-command"
+  ```
+- **Replaying Tests**: Replay recorded test cases and verify application behavior against captured mocks:
+  ```bash
+  keploy test -c "your-app-command" --delay 1
+  ```
 
-## Summary from README
-⚡️ API tests faster than unit tests, from user traffic ⚡️ 🌟 The must-have tool for developers in the AI-Gen era for 90% test coverage 🌟 --- [Keploy](https://keploy.io) is a **developer‑centric API and integration testing tool** that auto‑generates **tests and data‑mocks** faster than unit tests. It records API calls, database queries, and streaming events — then replays them as tests. Under the hood, Keploy **uses eBPF to capture traffic at the network layer,** but for you it’s completely **code‑less** and **language‑agnostic**. > 🐰 **Fun fact:** Keploy uses itself for testing! Check out our swanky coverage badge: [](https://coveralls.io/github/keploy/keploy?branch=main&kill_cache=1) &nbsp; --- # Key Highlights ## 🎯 No code changes Just run your app with `keploy record`. Real API + integration flows are automatically captured as tests and mocks. *(Keploy uses eBPF under the hood to capture traffic, so you **don’t need** to add any SDKs or modify code.)* ## 📹 Record and Replay complex Flows Keploy can record and replay complex, distributed API flows as mocks and stubs. It's like having a very light-weight time machine for your tests—saving you tons of time! 👉 [Read the docs on record-replay](https://keploy.io/docs/keploy-explained/introduction/) ## 🐇 Complete Infra‑Virtualization (beyond HTTP mocks) Unlike tools that only mock HTTP endpoints, Keploy records **databases** (Postgres, MySQL, MongoDB), **streaming/queues** (Kafka, RabbitMQ), external APIs, and more. It [...]
+## Limitations
+- **Environment Constraints**: Relies heavily on eBPF capabilities under the hood, which may require specific Linux kernel versions or privileged container permissions when running in restricted sandboxes.
+- **Traffic Dependency**: Relies on actual runtime traffic or invocation flows to generate test cases; unexercised code paths or edge cases not hit during recording will not generate corresponding tests.
+- **Complex Statefulness**: Distributed systems with highly dynamic, non-deterministic states may require custom mock assertions or manual adjustments to generated YAML test files.
