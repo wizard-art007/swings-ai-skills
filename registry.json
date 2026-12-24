@@ -1116,5 +1116,41 @@
       "usefulness": 0.5,
       "language": 0.6
     }
+  },
+  "activiti-activiti": {
+    "name": "Activiti",
+    "full_name": "Activiti/Activiti",
+    "url": "https://github.com/Activiti/Activiti",
+    "clone_url": "https://github.com/Activiti/Activiti.git",
+    "stars": 10560,
+    "license": "Apache-2.0",
+    "language": "Java",
+    "topics": [
+      "activiti",
+      "bpm",
+      "bpmn",
+      "business-process",
+      "cloud",
+      "hxps",
+      "java",
+      "microservices",
+      "product-activiti",
+      "spring"
+    ],
+    "description": "Activiti is a light-weight workflow and Business Process Management (BPM) Platform targeted at business people, developers and system admins. Its core is a super-fast and rock-solid BPMN 2 process engine for Java. It's open-source and distributed under the Apache license. Activiti runs in any Java application, on a server, on a cluster or in the cloud. It integrates perfectly with Spring, it is extremely lightweight and based on simple concepts. ",
+    "default_branch": "develop",
+    "skill_name": "activiti-activiti",
+    "domain": "diagrams",
+    "score": 52.7,
+    "components": {
+      "popularity": 0.805,
+      "activity": 1.0,
+      "health": 0.107,
+      "license": 1.0,
+      "fit": 0.086,
+      "usefulness": 0.5,
+      "language": 0.6
+    },
+    "added_for_need": "524ac803"
   }
 }
