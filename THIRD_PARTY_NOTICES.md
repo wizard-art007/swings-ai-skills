@@ -4,6 +4,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 
 | Skill | Source | Licence | Upstream commit | Files kept from upstream | Derived tools (credited) |
 |---|---|---|---|---|---|
+| activiti-activiti | [Activiti/Activiti](https://github.com/Activiti/Activiti) | Apache-2.0 | b22e18be62c9 | README_source.md, LICENSE.txt | none (all tools written by Swings AI) |
 | affaan-m-ecc | [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | 4adeee6732a1 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmadhassan-bted-openheart | [AhmadHassan-BTed/OpenHeart](https://github.com/AhmadHassan-BTed/OpenHeart) | MIT | 69b77714694e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
