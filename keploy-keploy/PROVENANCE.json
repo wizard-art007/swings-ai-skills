@@ -1,0 +1,22 @@
+{
+  "skill": "keploy-keploy",
+  "source": "https://github.com/keploy/keploy",
+  "checked": "2026-12-24T01:25",
+  "license": "Apache-2.0",
+  "upstream_commit": "a542c081bfba95024bff90f2e96d635b3e006b3c",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "e7a4825432e279e8940dcb24e354e2571f8659a17813905d0465eec66e6aa6e3"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "0b113ce452e5690666fc4e8d09a20254cad18e00423c34208c9e8579bee9df8b"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

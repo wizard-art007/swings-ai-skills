@@ -5,7 +5,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | Skill | Source | Licence | Upstream commit | Files kept from upstream | Derived tools (credited) |
 |---|---|---|---|---|---|
 | affaan-m-ecc | [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | 4adeee6732a1 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| agents365-ai-drawio-skill | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | MIT | 9cc31843b5b7 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmadhassan-bted-openheart | [AhmadHassan-BTed/OpenHeart](https://github.com/AhmadHassan-BTed/OpenHeart) | MIT | 69b77714694e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | ahmedkhaleel2004-gitdiagram | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | MIT | 4b8160922343 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | coleam00-archon | [coleam00/Archon](https://github.com/coleam00/Archon) | MIT | c63ce8f9633c | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -18,6 +17,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | garrytan-gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | fab7520ebf22 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| keploy-keploy | [keploy/keploy](https://github.com/keploy/keploy) | Apache-2.0 | a542c081bfba | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | langchain-ai-langchain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | MIT | 849d7189db39 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | liam-hq-liam | [liam-hq/liam](https://github.com/liam-hq/liam) | Apache-2.0 | c138d8d934ff | README_source.md, LICENSE | none (all tools written by Swings AI) |
