@@ -1,7 +1,7 @@
 {
   "skill": "langchain-ai-langchain",
   "source": "https://github.com/langchain-ai/langchain",
-  "checked": "2026-12-23T16:09",
+  "checked": "2026-12-24T07:30",
   "license": "MIT",
   "upstream_commit": "849d7189db394b0287395d54f295448929a2f0b3",
   "from_upstream": [
