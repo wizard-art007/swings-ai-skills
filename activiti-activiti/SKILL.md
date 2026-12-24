@@ -11,10 +11,30 @@ saved: 2026-12-24
 
 # Activiti/Activiti
 
-Use this skill when the task involves: activiti, bpm, bpmn, business-process, cloud, hxps, java, microservices, product-activiti, spring.
+## Summary
+Activiti is a lightweight workflow and Business Process Management (BPM) platform targeted at business people, developers, and system administrators. Its core is a super-fast and rock-solid BPMN 2 process engine for Java. It is distributed under the Apache-2.0 license, runs in any Java application, on servers, clusters, or in the cloud, and integrates seamlessly with Spring.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+Use this skill when your task involves:
+- Designing, executing, or managing BPMN 2.0 business processes and workflows in Java applications.
+- Integrating workflow engines into Spring or microservices architectures.
+- Managing process definitions, process instances, tasks, and historical workflow data using Activiti APIs.
+- Automating business processes in cloud-native environments.
 
-## Summary from README
-# Activiti [](https://gitter.im/Activiti/Activiti7?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) [](https://github.com/Activiti/Activiti/actions/workflows/main.yml) [](https://www.codacy.com/gh/Activiti/Activiti?utm_source=github.com&utm_medium=referral&utm_content=Activiti/Activiti&utm_campaign=Badge_Grade) [](https://github.com/Activiti/Activiti/blob/develop/LICENSE.txt) [](https://cla-assistant.io/Activiti/Activiti) [](https://www.meterian.io/report/gh/Activiti/Activiti) [](https://www.meterian.io/report/gh/Activiti/Activiti) [](https://www.meterian.io/report/gh/Activiti/Activiti) Homepage: Activiti is a light-weight workflow and Business Process Management (BPM) Platform targeted at business people, developers and system admins. Its core is a super-fast and rock-solid BPMN 2 process engine for Java. It's open-source and distributed under the Apache license. Activiti runs in any Java application, on a server, on a cluster or in the cloud. It integrates perfectly with Spring, it is extremely lightweight and based on simple concepts. \***\*NOTE: We moved to the master branch all the content of the development branch that we were using to design and code the next major version of the project. If you want to contribute with version 6.x please look at the 6.x branch.\*\*** If you want to read more about our Repositories structure you can read our [GitBook](https://activiti.gitbooks.io/activiti-7-developers-guide/content/). ## Preview [...]
+## How to use
+The repository source is cloned on demand via `ensure_repo(skill)`. Helper scripts are available to interact with the project workspace.
+
+- **Helper script:** `activiti_helper.py`
+- **Run helper operations:**
+  ```bash
+  python3 activiti_helper.py --help
+  ```
+- **Build or test the project (standard Maven workflow within the repository):**
+  ```bash
+  mvn clean test
+  ```
+
+## Limitations
+- Requires a compatible Java Runtime Environment (JDK) and Maven configured in the environment.
+- Heavy enterprise workflows or complex cluster/cloud deployments may require external database configurations (e.g., H2, MySQL, PostgreSQL) and proper Spring Boot configurations.
+- Upstream development practices follow specific branching structures (such as main/master vs. older 6.x branches); ensure compatibility with the targeted major version of Activiti.
