@@ -1,7 +1,7 @@
 {
   "skill": "keploy-keploy",
   "source": "https://github.com/keploy/keploy",
-  "checked": "2026-12-24T01:25",
+  "checked": "2026-12-24T16:01",
   "license": "Apache-2.0",
   "upstream_commit": "a542c081bfba95024bff90f2e96d635b3e006b3c",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "0b113ce452e5690666fc4e8d09a20254cad18e00423c34208c9e8579bee9df8b"
     }
   ],
-  "tools": {},
+  "tools": {
+    "keploy_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "af615314f916b5bccd7b36f0ee6fb4b17bf458163d242e98b561507b6ba0e66d"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
