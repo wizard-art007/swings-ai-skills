@@ -1,7 +1,7 @@
 {
   "skill": "deadinternetstudios-100x-engineer-skill",
   "source": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-  "checked": "2026-12-23T19:11",
+  "checked": "2026-12-24T10:04",
   "license": "MIT",
   "upstream_commit": "09aefcb502e00eb500818ca362036ba99d082f98",
   "from_upstream": [
@@ -27,5 +27,5 @@
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-23T19:11"
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
