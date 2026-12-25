@@ -1,7 +1,7 @@
 {
   "skill": "activiti-activiti",
   "source": "https://github.com/Activiti/Activiti",
-  "checked": "2026-12-24T19:07",
+  "checked": "2026-12-25T10:00",
   "license": "Apache-2.0",
   "upstream_commit": "b22e18be62c992380e4bee997fd072cbb6f68e93",
   "from_upstream": [
@@ -20,12 +20,12 @@
       "sha256": "2c104deb1252a441108707a4e0cd92393dedb84b00b7c6b427cbac82decdff04",
       "copy": "0% shared, longest run 0 lines",
       "derived": false,
-      "copy_checked": "2026-12-24T19:07"
+      "copy_checked": "2026-12-25T10:00"
     }
   },
   "security": {
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-24T19:07"
+  "copy_check": "done 2026-12-25T10:00"
 }
