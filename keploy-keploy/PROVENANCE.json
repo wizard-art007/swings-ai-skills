@@ -1,7 +1,7 @@
 {
   "skill": "keploy-keploy",
   "source": "https://github.com/keploy/keploy",
-  "checked": "2026-12-25T07:30",
+  "checked": "2026-12-25T21:55",
   "license": "Apache-2.0",
   "upstream_commit": "a542c081bfba95024bff90f2e96d635b3e006b3c",
   "from_upstream": [
