@@ -4,7 +4,7 @@
     "full_name": "plantuml/plantuml",
     "url": "https://github.com/plantuml/plantuml",
     "clone_url": "https://github.com/plantuml/plantuml.git",
-    "stars": 13488,
+    "stars": 13490,
     "license": "LGPL-3.0",
     "language": "Java",
     "topics": [
@@ -25,11 +25,11 @@
     "score": 85.1,
     "components": {
       "popularity": 0.826,
-      "activity": 1.0,
-      "health": 0.43,
+      "activity": 0.997,
+      "health": 0.429,
       "license": 0.7,
       "fit": 1.0,
-      "usefulness": 0.956,
+      "usefulness": 0.957,
       "language": 0.6
     }
   },
@@ -38,7 +38,7 @@
     "full_name": "yizhiyanhua-ai/fireworks-tech-graph",
     "url": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
     "clone_url": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph.git",
-    "stars": 12237,
+    "stars": 12252,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -54,13 +54,13 @@
     "skill_name": "yizhiyanhua-ai-fireworks-tech-graph",
     "readme_text": "[English](README.md) | [\u4e2d\u6587](README.zh.md)\n\n[Release history](docs/releases/README.md) \u00b7 [Changelog](CHANGELOG.md)\n\n# fireworks-tech-graph\n\n> **Stop drawing diagrams by hand.** Describe your system in English or Chinese \u2014 get geometry-safe SVG, PNG, focused SVG-to-GIF motion, and offline interactive technical diagrams.\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)\n[![GitHub Release](https://img.shields.io/github/v/release/yizhiyanhua-ai/fireworks-tech-graph)](https://github.com/yizhiyanhua-ai/fireworks-tech-graph/releases)\n[![Codex Skill](https://img.shields.io/badge/Codex-Skill-10a37f)](https://learn.chatgpt.com/docs/build-skills)\n[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-d97757)](https://code.claude.com/docs/en/skills)\n[![12 Visual Styles](https://img.shields.io/badge/Styles-12-purple)]()\n[![14 Diagram Types](https://img.shields.io/badge/Diagram%20Types-14-green)]()\n[![UML Support](https://img.shields.io/badge/UML-Full%20Support-orange)]()\n\n---\n\n## Output quality\n\nThe current checkout adds complete-text reporting and stronger supporting text across the default themes. Add `\"text_policy\": \"strict\"` to reject visible truncation before output is written; reports preserve the full source label and explain how to recover. Chinese descriptions use the available second line. See [visual quality](references/visual-quality.md) for theme-specific guidance and measurement limits.\n\n```bash\npython3 \"$SKILL_ROOT/scripts/fireworks.py\" version\npython3 \"$SKILL_ROOT/scripts/fireworks.py\" export-png diagram.svg diagram.png --width 1920\n```\n\n`version` reports the package, actual Skill root and Git state when available. `doctor` distinguishes SVG/HTML support from optional PNG/GIF dependencies. PNG export checks the root canvas, bounds image size, writes atomically and reads the resulting pixel dimensions back. The browser PNG exporter remains available for Chromium fidelity. The showcase GIFs below are the published 1.2.0 references; this unreleased upgrade preserves their motion contracts.\n\n\n## Overview\n\n`fireworks-tech-graph` is one Agent Skill that works unchanged in **Codex and Claude Code**. It turns natural language descriptions into polished, geometry-checked SVG diagrams, high-resolution PNGs, validated SVG-to-GIF semantic motion, and offline interactive HTML. The focused animation path accepts a generated semantic SVG and emits one compact, probed GIF. It ships with **11 generator-backed styles** and **1 AI-authored style (Dark Luxury)**. Four engineering-first styles add executable contracts for C4 reviews, cloud deployments, event streams, and reliability investigations, alongside deep AI/Agent domain patterns and all 14 UML diagram types.\n\n```\nUser: \"Generate a Mem0 memory architecture diagram, dark style\"\n  \u2192 Skill classifies: Memory Architecture Diagram, Style 2\n  \u2192 Generates SVG with swim lanes, cylinders, semantic arrows\n  \u2192 Exports 1920px PNG\n  \u2192 Reports: mem0-architecture.svg / mem0-architecture.png\n```\n\n---\n\n## Sponsors\n\nInterested in becoming a sponsor? Contact: <a href=\"mailto:ccc7574@gmail.com\">ccc7574@gmail.com</a>\n\n---\n\n## Work With the Builder\n\nThis project is also a proof surface for a broader capability: turning vague AI/devtool workflows into constrained, reusable systems with validation, documentation, export paths, and product-facing polish.\n\nIf you are building agent infrastructure, AI IDEs, internal copilots, developer tools, technical documentation systems, or applied AI workflow products, I am open to scoped paid sprints, design-partner work, and founding engineer conversations.\n\n- Founder-facing profile: https://bradzhang.dev/en\n- Commercial case study: https://bradzhang.dev/en/case-studies/fireworks-tech-graph\n- Work with me: https://bradzhang.dev/en/work-with-me\n\n---\n\n## Showcase\n\n> The animated previews use the user-approved 5.75-second settled-flow timeline: routes draw in first, then the final topology keeps live data moving for two additional seconds. Each full-size GIF is 960px wide at 20fps / 115 frames; the 3\u00d74 overview is an optimized 1200px preview. Lossless 1920px PNGs remain in `assets/samples/` as static regression baselines.\n\n![Animated 12-style showcase \u2014 one distinct engineering scenario per style](assets/samples/showcase-12-styles.gif)\n\nThe v1.2.0 overview above and every full-size animated sample below come from the approved regression set. Each style keeps a distinct scenario while sharing the same geometry, text-fit, wire-routing, and semantic-motion quality gates.\n\n### Style 1 \u2014 Flat Icon (default)\n*Mem0 Memory Architecture \u2014 personal-memory extraction, conflict resolution, storage, and retrieval*\n![Style 1 \u2014 Flat Icon](assets/samples/sample-style1-flat.gif)\n\n### Style 2 \u2014 Dark Terminal\n*Tool Call Flow \u2014 dark terminal execution, source grounding, retrieval, and answer synthesis*\n![Style 2 \u2014 Dark Terminal](assets/samples/sample-style2-dark.gif)\n\n### Style 3 \u2014 Blueprint\n*Microservices Architecture \u2014 engineeri",
     "domain": "diagrams",
-    "score": 80.2,
+    "score": 76.5,
     "components": {
       "popularity": 0.818,
-      "activity": 0.513,
+      "activity": 0.51,
       "health": 1.0,
       "license": 1.0,
-      "fit": 0.62,
+      "fit": 0.402,
       "usefulness": 0.875,
       "language": 1.0
     }
@@ -70,7 +70,7 @@
     "full_name": "plantuml-stdlib/C4-PlantUML",
     "url": "https://github.com/plantuml-stdlib/C4-PlantUML",
     "clone_url": "https://github.com/plantuml-stdlib/C4-PlantUML.git",
-    "stars": 7481,
+    "stars": 7482,
     "license": "MIT",
     "language": "PlantUML",
     "topics": [
@@ -87,13 +87,13 @@
     "skill_name": "plantuml-stdlib-c4-plantuml",
     "readme_text": "[![release][Release Badge]][Release Page]\n[![license MIT][License Badge]][License Page]\n &nbsp; &nbsp; &nbsp;\n[![commits since][Commits Since Badge]][Commit Page]\n[![last commit][Last Commit Badge]][Commit Page]\n[![build result][Tests Badge]][Tests Page]\n\n[Release Badge]: https://img.shields.io/github/v/release/plantuml-stdlib/C4-PlantUML?display_name=tag\n[Release Page]: https://github.com/plantuml-stdlib/C4-PlantUML/releases/latest\n[License Badge]: https://img.shields.io/github/license/plantuml-stdlib/C4-PlantUML\n[License Page]: https://github.com/plantuml-stdlib/C4-PlantUML/blob/master/LICENSE\n\n[Commits Since Badge]: https://img.shields.io/github/commits-since/plantuml-stdlib/C4-PlantUML/latest?label=new%20unreleased%20changes\n[Last Commit Badge]: https://img.shields.io/github/last-commit/plantuml-stdlib/C4-PlantUML?color=yellow\n[Commit Page]: https://github.com/plantuml-stdlib/C4-PlantUML/commits\n[Tests Badge]: https://github.com/plantuml-stdlib/C4-PlantUML/actions/workflows/run-percy-tests.yml/badge.svg\n[Tests Page]: https://github.com/plantuml-stdlib/C4-PlantUML/actions/workflows/run-percy-tests.yml\n\n# C4-PlantUML\n\n[comment]: # (\"image is based on percy/C4_Container Diagram Sample - bigbankplc-styles.puml with NEW_C4_STYLE\")\n[![Container diagram for Internet Banking System (with !NEW_C4_STYLE=1)](https://www.plantuml.com/plantuml/svg/hLP1Zzis4xthLqoSV8YCJxj6aEHIm42yjjfiOAzToycs9sKaZIKY5AcIb1sZw7ylALdMoWcGGthPDMSuxpq-3KTwfmqgKvVSUmcO6dP0Gne47M7-1lJ9SFAUFOIFyVnD7Et-N8RJLvxtZ8cKrnb1OKobVvbC51vlSsQAEgargLGAGyBSfhASL1o5Gx_H9kCicSpVt6nSwEDgEIbH6r8s5Czj1J91whPoIhpe_VenteJRQFqGhp_kblSFeJ-s0dUOQz1rLKbbG4ZG5QQaWGam1O70ai1FK5C6iWtL8YF5cM0Y1qT6qfmgqW4S2vOMa4dnqdI07HgAKoaLZM_1CjxlBs55eEYlcYnErb5ooabamVa_6Ffgu6YDQ8kWG0r6GaAGqPu9ohnPbeMSIXB6diKV9PX-iOMNyuy2UB6tYxdaKarVXCjm5Jxiub_NzizylLnlRJx9s-pe-UlNRnUpjwv65rZHD6HvOIAMKHQvjJ-scLRPpWgRTcoGTdJWaoi1xMh6ex6JjoNUI4Dz4gd3jeVgzCoss_NZK0stE8FiqqHaJfoc2zG5PKichA81XMEO_8SyqfYUntlsmZ332QOmklWB6SDSOGbxgU1U65A23DoX-E8w93ffGoNupHFyxDf-1F-7KTpyxI_0v_78Qw5R1i_RaD9I-6cjZIn91J2__1hDe0k3t3TDarYw01gIgYb4tiG0qrJMmkYHLTzgYUzi84DryjDN5kjQyMWCVti009S3-aTAOgmgk_cH4fXL5MSf6YR5o8O-u043Y2hbJhlwD7Un1N5si38QQThOlIcSRp2Wo9hmXJVfdDhChCWXiwxGmaKspUbcWpavzeurIXMhJ00paTSSbGjlb3omZ3GWvzzdsTSYTTAHCtC28ozEQZWmT3LCWJqm94eUDQbl99KoOPpEVgpSuY9g_Zo0Fx14nSHG371MCdV5TPreCY3tFo6k5G0P7LXAr_8MYP-XGJUmt7Cu_tHgej-NC5WRgKY36wwWA6VQA7JSm8HjvBBv7K3Ht3F0sXIGAif868PS1wwlI6lWChSBCkdjDqQT9uDrYhcMtTn_ltCMqcvJVTt0kHyuv4onmCrDnrnFlvrzO--VIz-7NurF9J8UwoPWYSARbLr3ky4nxme2rf0YXnLBbTHoRo3ycXOeSWBTxXm_nJnhwr4jfjWhBEbg2lIsk_xikY2rWUvyJyq7J6Hj-XO8BdSv0ADGQ6oSwEttjiIVp8l-rdxKf1tt-zrk4zcDmtswmX_kwPg-XslfuWStx1FPpuW6hfy0PwGcE6o8Zh2PrG5yiE_bIKFUFyqcTKRe5VmSK7ndYtlP_MKPWcu9Cmrx9SjcO1qLCwJ1I4TqvbdSpIta1VE9MrTD5bbO3NJZeWr6BsJOZmCDrtMrjltHqqUhtQO5wWypAB_gojwd_WrffzLgUUrLdxRmxLVJClmjV5ZuOsylfI45cSAZQ5ystOSN76xXV-w1CodySUEP-ophitRvgKjxxwpAkkJ_0W00 \"Container diagram for Internet Banking System (with !NEW_C4_STYLE=1)\")](https://www.plantuml.com/plantuml/uml/hLP1Zzis4xthLqoSV8YCJxj6aEHIm42yjjfiOAzToycs9sKaZIKY5AcIb1sZw7ylALdMoWcGGthPDMSuxpq-3KTwfmqgKvVSUmcO6dP0Gne47M7-1lJ9SFAUFOIFyVnD7Et-N8RJLvxtZ8cKrnb1OKobVvbC51vlSsQAEgargLGAGyBSfhASL1o5Gx_H9kCicSpVt6nSwEDgEIbH6r8s5Czj1J91whPoIhpe_VenteJRQFqGhp_kblSFeJ-s0dUOQz1rLKbbG4ZG5QQaWGam1O70ai1FK5C6iWtL8YF5cM0Y1qT6qfmgqW4S2vOMa4dnqdI07HgAKoaLZM_1CjxlBs55eEYlcYnErb5ooabamVa_6Ffgu6YDQ8kWG0r6GaAGqPu9ohnPbeMSIXB6diKV9PX-iOMNyuy2UB6tYxdaKarVXCjm5Jxiub_NzizylLnlRJx9s-pe-UlNRnUpjwv65rZHD6HvOIAMKHQvjJ-scLRPpWgRTcoGTdJWaoi1xMh6ex6JjoNUI4Dz4gd3jeVgzCoss_NZK0stE8FiqqHaJfoc2zG5PKichA81XMEO_8SyqfYUntlsmZ332QOmklWB6SDSOGbxgU1U65A23DoX-E8w93ffGoNupHFyxDf-1F-7KTpyxI_0v_78Qw5R1i_RaD9I-6cjZIn91J2__1hDe0k3t3TDarYw01gIgYb4tiG0qrJMmkYHLTzgYUzi84DryjDN5kjQyMWCVti009S3-aTAOgmgk_cH4fXL5MSf6YR5o8O-u043Y2hbJhlwD7Un1N5si38QQThOlIcSRp2Wo9hmXJVfdDhChCWXiwxGmaKspUbcWpavzeurIXMhJ00paTSSbGjlb3omZ3GWvzzdsTSYTTAHCtC28ozEQZWmT3LCWJqm94eUDQbl99KoOPpEVgpSuY9g_Zo0Fx14nSHG371MCdV5TPreCY3tFo6k5G0P7LXAr_8MYP-XGJUmt7Cu_tHgej-NC5WRgKY36wwWA6VQA7JSm8HjvBBv7K3Ht3F0sXIGAif868PS1wwlI6lWChSBCkdjDqQT9uDrYhcMtTn_ltCMqcvJVTt0kHyuv4onmCrDnrnFlvrzO--VIz-7NurF9J8UwoPWYSARbLr3ky4nxme2rf0YXnLBbTHoRo3ycXOeSWBTxXm_nJnhwr4jfjWhBEbg2lIsk_xikY2rWUvyJyq7J6Hj-XO8BdSv0ADGQ6oSwEttjiIVp8l-rdxKf1tt-zrk4zcDmtswmX_kwPg-XslfuWStx1FPpuW6hfy0PwGcE6o8Zh2PrG5yiE_bIKFUFyqcTKRe5VmSK7ndYtlP_MKPWcu9Cmrx9SjcO1qLCwJ1I4TqvbdSpIta1VE9MrTD5bbO3NJZeWr6BsJOZmCDrtMrjltHqqUhtQO5wWypAB_gojwd_WrffzLgUUrLdxRmxLVJClmjV5ZuOsylfI45cSAZQ5ystOSN76xXV-w1CodySUEP-ophitRvgKjxxwpAkkJ_0W00)\n\nC4-PlantUML combines the benefits of [PlantUML](https://plantuml.com/) and the [C4 model](https://c4model.com/) for providing a simple way of describing and communicating software architectures \u2013 especially during up-front design sessions \u2013 with an intuitive language using open source and platform independent tools.\n\nC4-PlantUML includes macros, stereotypes, and other goodies (like VSCode Snippets) for creating C4 diagrams with PlantUML.\n\n- [\ud83d\udcc4 C4-PlantUML](#c4-plantuml)\n  - [Getting Started](#getting-started)\n ",
     "domain": "diagrams",
-    "score": 76.7,
+    "score": 76.5,
     "components": {
       "popularity": 0.775,
-      "activity": 0.403,
+      "activity": 0.4,
       "health": 0.973,
       "license": 1.0,
-      "fit": 0.662,
+      "fit": 0.625,
       "usefulness": 0.929,
       "language": 0.3
     }
@@ -103,7 +103,7 @@
     "full_name": "AhmadHassan-BTed/OpenHeart",
     "url": "https://github.com/AhmadHassan-BTed/OpenHeart",
     "clone_url": "https://github.com/AhmadHassan-BTed/OpenHeart.git",
-    "stars": 5872,
+    "stars": 5867,
     "license": "MIT",
     "language": "Rust",
     "topics": [
@@ -122,13 +122,13 @@
     "skill_name": "ahmadhassan-bted-openheart",
     "readme_text": "<div align=\"center\">\n\n# OpenHeart\n\n### Succinct Compositional Program Graph (SCPG) Engine & UML Diagram Studio\n\n[![Rust: 1.88+](https://img.shields.io/badge/rust-1.88+-orange.svg?style=flat-square&logo=rust)](Cargo.toml)\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)\n[![Live Studio](https://img.shields.io/badge/Live_Studio-GitHub_Pages-success.svg?style=flat-square&logo=github)](https://ahmadhassan-bted.github.io/OpenHeart/)\n[![CI](https://github.com/AhmadHassan-BTed/OpenHeart/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AhmadHassan-BTed/OpenHeart/actions/workflows/ci.yml)\n[![Status: experimental](https://img.shields.io/badge/status-experimental-yellow.svg?style=flat-square)](docs/status.md)\n[![Maintainer: Ahmad Hassan (B-Ted)](https://img.shields.io/badge/maintainer-Ahmad_Hassan_(B--Ted)-blueviolet.svg?style=flat-square)](https://github.com/AhmadHassan-BTed)\n\n<br/>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/276412?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-276412\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/276412/daily?language=Rust\" width=\"250\" height=\"55\" alt=\"Trendshift Daily Rust\"/>\n  </a>\n    <a href=\"https://trendshift.io/repositories/276412?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-276412\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/276412/weekly?language=Rust\" width=\"250\" height=\"55\" alt=\"Trendshift Weekly Rust\"/>\n  </a>\n  <a href=\"https://trendshift.io/repositories/276412?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-276412\">\n    <img src=\"https://trendshift.io/api/badge/trendshift/repositories/276412/daily\" width=\"250\" height=\"55\" alt=\"Trendshift Daily\"/>\n  </a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/assets/scpg_overview.svg\" alt=\"OpenHeart SCPG Architecture\" width=\"100%\" />\n</p>\n\n<p align=\"center\">\n  An experimental static program-analysis engine for Java: a ten-phase Rust pipeline from tree-sitter ingestion to symbol tables, control-flow and SSA form, call graphs, path summaries and UML diagrams, with a browser-based diagram studio.\n</p>\n\n</div>\n\n---\n\n## Project Status\n\nOpenHeart is **experimental research software**. The pipeline runs end to end on Java sources, but several analyses are partial, and several diagram views are still templates whose content does not depend on the analysed program. Before relying on any output, read **[Implementation Status, Support Matrix & Claims Ledger](docs/status.md)**. That page is the source of truth for what the code does, and it records every earlier headline claim that has been withdrawn (including \"128\u00d7 memory compression\", \"F1 = 1.0000 across six languages\", \"zero-copy memory mapping\", IFDS, Andersen points-to and Rudell sifting).\n\n| Area | State |\n|---|---|\n| Languages | **Java** only (Tier 1, experimental). Only the Java and JavaScript tree-sitter grammars are linked, and only Java has adapters for every phase. No other language \u2014 Kotlin included \u2014 is supported; see the [language support matrix](docs/status.md#2-language-support-matrix). |\n| Accuracy | No independent accuracy benchmark exists yet. Any future number must follow the [measurement protocol](docs/status.md#7-measurement-protocol). |\n| Space and speed | Not measured. No space or speed figure is claimed until the benchmark suites in the measurement protocol report one. |\n| Diagrams | Some views are derived from the analysed program and others are templates or not yet derived; the [diagram provenance matrix](docs/status.md#5-diagram-provenance-matrix) records which. |\n\nStatus tables in this README and in `docs/status.md` record the code as audited at commit `fc218cd`. An entry changes only in the change that fixes it, with links to the module and to a test that asserts an expected result.\n\n---\n\n## System Overview\n\nOpenHeart is built around a design called the **Succinct Compositional Program Graph (SCPG)**, a 7-tuple graph model\n\n$$\\mathcal{G} = (V, E, \\nu, \\varepsilon, \\tau, \\rho, \\Sigma_\\Phi)$$\n\nthat layers lexical tokens, a Balanced Parentheses (BP) AST, Compressed Sparse Row (CSR) control-flow graphs, Static Single-Assignment (SSA) data flow, call graphs and Reduced Ordered Binary Decision Diagram (ROBDD) path summaries over one monotonic `token_id` traceability anchor. The formal model, its intended complexity bounds and the research paper describe the **design target**; [docs/status.md](docs/status.md) describes how far the reference implementation has reached it.\n\nDesigned, created, and maintained by **Ahmad Hassan (B-Ted)**.\n\n---\n\n## What the Code Does Today\n\n- **Java ingestion** with tree-sitter and `tree-sitter-java`: monotonic 32-bit `token_id` anchors, an FNV-1a string interner and 16-byte token records in a `.tca` artifact with a CRC-64/ECMA trailer.\n- **BP-encoded AST** (`.bpa`) with rank/select-based navigation",
     "domain": "diagrams",
-    "score": 71.8,
+    "score": 70.1,
     "components": {
       "popularity": 0.754,
-      "activity": 0.925,
+      "activity": 0.922,
       "health": 0.688,
       "license": 1.0,
-      "fit": 0.241,
+      "fit": 0.14,
       "usefulness": 0.944,
       "language": 0.3
     }
@@ -138,7 +138,7 @@
     "full_name": "tt-a1i/archify",
     "url": "https://github.com/tt-a1i/archify",
     "clone_url": "https://github.com/tt-a1i/archify.git",
-    "stars": 113706,
+    "stars": 114113,
     "license": "Apache-2.0",
     "language": "JavaScript",
     "topics": [
@@ -168,13 +168,13 @@
     "skill_name": "tt-a1i-archify",
     "readme_text": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/archify-lockup-dark.svg\" />\n    <img src=\"docs/assets/archify-lockup-light.svg\" alt=\"Archify\" width=\"440\" height=\"121\" />\n  </picture>\n</p>\n<h3 align=\"center\">Turn anything you want to understand, plan, or share into an interactive visual.</h3>\n\n<p align=\"center\"><img src=\"docs/assets/archify-readme-hero.png\" alt=\"Archify \u2014 interactive diagrams\" width=\"960\" /></p>\n\n<p align=\"center\"><strong>Official channels\uff1a</strong> <a href=\"https://archify.si\">archify.si</a> \u00b7 <a href=\"https://github.com/tt-a1i/archify\">GitHub</a><br/>Archify is free and open source. Third-party online services and paid plans are operated by their respective providers and do not represent Archify. <a href=\"#official-services\">Service details \u2192</a></p>\n\n<p align=\"center\">Start with an idea, a question, or a plan. Describe it to your AI agent, and Archify turns it into an interactive HTML you can explore, customize, and share. From travel itineraries and learning maps to complex systems\u2014make it your own.</p>\n\n<p align=\"center\"><strong>10 diagram types \u00b7 One-page answers in 4 styles \u00b7 Architecture Diagnosis \u00b7 Story walkthroughs with 1080p video \u00b7 PR/MR walkthroughs</strong></p>\n\n<p align=\"center\">See what the community is creating\u2014and imagine what you could make next.</p>\n\n<p align=\"center\">\n  <a href=\"https://archify.si/gallery.html\"><strong>Live demos</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"#start\"><strong>Get started</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"https://archify.si/guide.html\"><strong>Scenario guide</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"#community\"><strong>Community</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"./README_ZH.md\"><strong>\u7b80\u4f53\u4e2d\u6587</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"./README_JA.md\"><strong>\u65e5\u672c\u8a9e</strong></a> &nbsp;\u00b7&nbsp;\n  <a href=\"./README_KO.md\"><strong>\ud55c\uad6d\uc5b4</strong></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/31352?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-31352\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/31352\" alt=\"tt-a1i/archify | Trendshift\" width=\"250\" height=\"55\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/tt-a1i/archify/stargazers\"><img src=\"https://img.shields.io/github/stars/tt-a1i/archify?style=flat-square&amp;color=E5B650&amp;logo=github&amp;label=Stars\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://skills.sh/tt-a1i/archify/archify\"><img src=\"https://img.shields.io/badge/installs-130K%2B-0EA5E9?style=flat-square\" alt=\"130K+ installs on skills.sh\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache--2.0-22c55e?style=flat-square\" alt=\"Apache License 2.0\" /></a>\n  <a href=\"#installation-options\"><img src=\"https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Cursor_%7C_OpenCode_%7C_Copilot-7C3AED?style=flat-square\" alt=\"Works with Claude Code, Codex, Cursor, OpenCode, and GitHub Copilot\" /></a>\n  <a href=\"CHANGELOG.md#332--2026-11-25\"><img src=\"https://img.shields.io/badge/version-3.3.2-0891b2?style=flat-square\" alt=\"Stable version 3.3.2\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://archify.si/\"><img src=\"https://img.shields.io/badge/Website-0891B2?style=for-the-badge\" alt=\"Archify website\" /></a>\n  <a href=\"https://discord.gg/6xWMjgCeUq\"><img src=\"https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white\" alt=\"Join Archify on Discord\" /></a>\n  <a href=\"#community\"><img src=\"https://img.shields.io/badge/WeChat-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white\" alt=\"Archify WeChat group\" /></a>\n  <a href=\"#community\"><img src=\"https://img.shields.io/badge/QQ-1688D8?style=for-the-badge&amp;logo=qq&amp;logoColor=white\" alt=\"Archify QQ group\" /></a>\n  <a href=\"https://x.com/t20000622yy\"><img src=\"https://img.shields.io/badge/Creator_on_X-181717?style=for-the-badge&amp;logo=x&amp;logoColor=white\" alt=\"Follow the creator on X\" /></a>\n  <a href=\"#support-archify\"><img src=\"https://img.shields.io/badge/Support-E2500E?style=for-the-badge\" alt=\"Support Archify\" /></a>\n</p>\n\n<p align=\"center\"><a href=\"#sponsors\"><strong>\u2764\ufe0f Partners & sponsors: Kimi Work \u00b7 Supercode \u00b7 OpenLux</strong></a></p>\n\n## See Archify in action\n\n<!-- archify-launch-video -->\n\nhttps://github.com/user-attachments/assets/6a0d6637-e3af-43af-a733-4b4b53da0542\n\n**One sentence. Your repo, mapped.** Watch the 60-second tour: map a whole repository, put the findings on your architecture diagram, walk through a real PR, and export it as video. [Try the interactive examples \u2197](https://archify.si/gallery.html)\n\n<a id=\"start\"></a>\n\n### Install, then describe your idea\n\nWorks with Cursor, Claude Code, Codex CLI, and OpenCode. See installation options below for additional integrations.\n\n**With an AI agent.** Paste this:\n\n```text\nInstall Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt\n```\n\nSend",
     "domain": "diagrams",
-    "score": 89.9,
+    "score": 82.5,
     "components": {
       "popularity": 1.0,
       "activity": 1.0,
-      "health": 0.812,
+      "health": 0.815,
       "license": 1.0,
-      "fit": 0.75,
+      "fit": 0.35,
       "usefulness": 0.969,
       "language": 0.6
     }
@@ -184,7 +184,7 @@
     "full_name": "affaan-m/ECC",
     "url": "https://github.com/affaan-m/ECC",
     "clone_url": "https://github.com/affaan-m/ECC.git",
-    "stars": 327501,
+    "stars": 328955,
     "license": "MIT",
     "language": "JavaScript",
     "topics": [
@@ -202,13 +202,13 @@
     "skill_name": "affaan-m-ecc",
     "readme_text": "<p align=\"center\">\n  <img src=\"assets/hero.png\" alt=\"ECC - the agent harness operating system\" width=\"100%\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.star-history.com/affaan-m/ecc\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=trending&theme=dark\" />\n      <img src=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=trending\" alt=\"GitHub Trending Repository of the Day\" height=\"46\" />\n    </picture>\n  </a>\n  <a href=\"https://www.star-history.com/affaan-m/ecc\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=rank&theme=dark\" />\n      <img src=\"https://api.star-history.com/badge?repo=affaan-m/ECC&type=rank\" alt=\"Star History Global Rank\" height=\"46\" />\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <strong>Language:</strong>\n  <a href=\"README.md\">English</a> |\n  <a href=\"docs/ar/README.md\">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a> |\n  <a href=\"docs/pt-BR/README.md\">Portugu\u00eas (Brasil)</a> |\n  <a href=\"README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a> |\n  <a href=\"docs/zh-TW/README.md\">\u7e41\u9ad4\u4e2d\u6587</a> |\n  <a href=\"docs/ja-JP/README.md\">\u65e5\u672c\u8a9e</a> |\n  <a href=\"docs/ko-KR/README.md\">\ud55c\uad6d\uc5b4</a> |\n  <a href=\"docs/tr/README.md\">T\u00fcrk\u00e7e</a> |\n  <a href=\"docs/ru/README.md\">\u0420\u0443\u0441\u0441\u043a\u0438\u0439</a> |\n  <a href=\"docs/vi-VN/README.md\">Ti\u1ebfng Vi\u1ec7t</a> |\n  <a href=\"docs/th/README.md\">\u0e44\u0e17\u0e22</a> |\n  <a href=\"docs/de-DE/README.md\">Deutsch</a> |\n  <a href=\"docs/es/README.md\">Espa\u00f1ol</a> |\n  <a href=\"docs/uk-UA/README.md\">\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430</a> |\n  <a href=\"docs/pl/README.md\">Polski</a> |\n  <a href=\"docs/bn/README.md\">\u09ac\u09be\u0982\u09b2\u09be</a> |\n  <a href=\"docs/it-IT/README.md\">Italiano</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://discord.gg/36yGMHGFbR\"><img src=\"https://img.shields.io/discord/1496644400590094540?logo=discord&logoColor=white&label=Discord&color=5865F2\" alt=\"Discord\" /></a>\n  <a href=\"https://ecc.tools\"><img src=\"https://img.shields.io/badge/Website-ecc.tools-E07856?logo=googlechrome&logoColor=white\" alt=\"Website\" /></a>\n  <a href=\"https://github.com/apps/ecc-tools\"><img src=\"https://img.shields.io/badge/GitHub%20App-ECC%20Tools-181717?logo=github&logoColor=white\" alt=\"GitHub App\" /></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"MIT license\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/affaan-m/ECC\"><img src=\"https://img.shields.io/github/stars/affaan-m/ECC?style=flat\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://github.com/affaan-m/ECC/forks\"><img src=\"https://img.shields.io/github/forks/affaan-m/ECC?style=flat\" alt=\"GitHub forks\" /></a>\n  <a href=\"https://github.com/affaan-m/ECC/graphs/contributors\"><img src=\"https://img.shields.io/github/contributors/affaan-m/ECC?style=flat\" alt=\"Contributors\" /></a>\n  <a href=\"https://github.com/marketplace/ecc-tools\"><img src=\"https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.ecc.tools%2Fbadge%2Finstalls&logo=github\" alt=\"GitHub App installs\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/ecc-universal\"><img src=\"https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal&logo=npm\" alt=\"ecc-universal npm downloads\" /></a>\n  <a href=\"https://www.npmjs.com/package/ecc-agentshield\"><img src=\"https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield&logo=npm\" alt=\"ecc-agentshield npm downloads\" /></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white\" alt=\"Shell\" />\n  <img src=\"https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white\" alt=\"TypeScript\" />\n  <img src=\"https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white\" alt=\"Python\" />\n  <img src=\"https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white\" alt=\"Go\" />\n  <img src=\"https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white\" alt=\"Java\" />\n  <img src=\"https://img.shields.io/badge/-Perl-39457E?logo=perl&logoColor=white\" alt=\"Perl\" />\n  <img src=\"https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white\" alt=\"Markdown\" />\n</p>\n\n> [!WARNING]\n> **Official sources only.** Install ECC only from verified channels: the GitHub repository [github.com/affaan-m/ECC](https://github.com/affaan-m/ECC), the npm packages [`ecc-universal`](https://www.npmjs.com/package/ecc-universal) and [`ecc-agentshield`](https://www.npmjs.com/package/ecc-agentshield), the [GitHub App](https://github.com/apps/ecc-tools), the plugin slug `ecc@ecc`, and the project website [ecc.tools](https://ecc.tools). Third-party re-uploads and unofficial mirrors are not maintained or reviewed by the project and may contain malware.\n\n## Install with Claude Code\n\nUse the [guided setup](#install-ecc) or [native plugin commands](#claude-code-details). Both install the same `ecc@ecc` plugin. Choose one and do not stack a full manual Claude install on top.\n\n<div align=\"center\">\n\n<table aria-label=\"ECC primary links\">\n<tr>\n<td width=\"33%\" align=\"center\"",
     "domain": "ai_agents",
-    "score": 80.7,
+    "score": 80.3,
     "components": {
       "popularity": 1.0,
-      "activity": 1.0,
-      "health": 0.952,
+      "activity": 0.997,
+      "health": 0.948,
       "license": 1.0,
-      "fit": 0.143,
+      "fit": 0.113,
       "usefulness": 0.983,
       "language": 0.6
     }
@@ -218,7 +218,7 @@
     "full_name": "microsoft/playwright",
     "url": "https://github.com/microsoft/playwright",
     "clone_url": "https://github.com/microsoft/playwright.git",
-    "stars": 103281,
+    "stars": 103447,
     "license": "Apache-2.0",
     "language": "TypeScript",
     "topics": [
@@ -243,13 +243,13 @@
     "skill_name": "microsoft-playwright",
     "readme_text": "# \ud83c\udfad Playwright\n\n[![npm version](https://img.shields.io/npm/v/playwright.svg)](https://www.npmjs.com/package/playwright) <!-- GEN:chromium-version-badge -->[![Chromium version](https://img.shields.io/badge/chromium-159.0.8154.33-blue.svg?logo=google-chrome)](https://www.chromium.org/Home)<!-- GEN:stop --> <!-- GEN:firefox-version-badge -->[![Firefox version](https://img.shields.io/badge/firefox-160.0-blue.svg?logo=firefoxbrowser)](https://www.mozilla.org/en-US/firefox/new/)<!-- GEN:stop --> <!-- GEN:webkit-version-badge -->[![WebKit version](https://img.shields.io/badge/webkit-27.2-blue.svg?logo=safari)](https://webkit.org/)<!-- GEN:stop --> [![Join Discord](https://img.shields.io/badge/join-discord-informational)](https://aka.ms/playwright/discord)\n\n## [Documentation](https://playwright.dev) | [API reference](https://playwright.dev/docs/api/class-playwright)\n\nPlaywright is a framework for web automation and testing. It drives Chromium, Firefox, and WebKit with a single API \u2014 in your tests, in your scripts, and as a tool for AI agents.\n\n## Get Started\n\nChoose the path that fits your workflow:\n\n| | Best for | Install |\n|---|---|---|\n| **[Playwright Test](#playwright-test)** | End-to-end testing | `npm init playwright@latest` |\n| **[Playwright CLI](#playwright-cli)** | Coding agents (Claude Code, Copilot) | `npm i -g @playwright/cli@latest` |\n| **[Playwright MCP](#playwright-mcp)** | AI agents and LLM-driven automation | `npx @playwright/mcp@latest` |\n| **[Playwright Library](#playwright-library)** | Browser automation scripts | `npm i playwright` |\n| **[VS Code Extension](#vs-code-extension)** | Test authoring and debugging in VS Code | [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) |\n\n---\n\n## Playwright Test\n\nPlaywright Test is a full-featured test runner built for end-to-end testing. It runs tests across Chromium, Firefox, and WebKit with full browser isolation, auto-waiting, and web-first assertions.\n\n### Install\n\n```bash\nnpm init playwright@latest\n```\n\nOr add manually:\n\n```bash\nnpm i -D @playwright/test\nnpx playwright install\n```\n\n### Write a test\n\n```TypeScript\nimport { test, expect } from '@playwright/test';\n\ntest('has title', async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n  await expect(page).toHaveTitle(/Playwright/);\n});\n\ntest('get started link', async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n  await page.getByRole('link', { name: 'Get started' }).click();\n  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();\n});\n```\n\n### Run tests\n\n```bash\nnpx playwright test\n```\n\nTests run in parallel across all configured browsers, in headless mode by default. Each test gets a fresh browser context \u2014 full isolation with near-zero overhead.\n\n### Key capabilities\n\n**Auto-wait and web-first assertions.** No artificial timeouts. Playwright waits for elements to be actionable, and assertions automatically retry until conditions are met.\n\n**Locators.** Find elements with resilient locators that mirror how users see the page:\n\n```TypeScript\npage.getByRole('button', { name: 'Submit' })\npage.getByLabel('Email')\npage.getByPlaceholder('Search...')\npage.getByTestId('login-form')\n```\n\n**Test isolation.** Each test runs in its own browser context \u2014 equivalent to a fresh browser profile. Save authentication state once and reuse it across tests:\n\n```TypeScript\n// Save state after login\nawait page.context().storageState({ path: 'auth.json' });\n\n// Reuse in other tests\ntest.use({ storageState: 'auth.json' });\n```\n\n**Tracing.** Capture execution traces, screenshots, and videos on failure. Inspect every action, DOM snapshot, network request, and console message in the [Trace Viewer](https://playwright.dev/docs/trace-viewer):\n\n```TypeScript\n// playwright.config.ts\nexport default defineConfig({\n  use: {\n    trace: 'on-first-retry',\n  },\n});\n```\n\n```bash\nnpx playwright show-trace trace.zip\n```\n\n<!-- TODO: screenshot of trace viewer -->\n\n**Parallelism.** Tests run in parallel by default across all configured browsers.\n\n[Full testing documentation](https://playwright.dev/docs/intro)\n\n---\n\n## Playwright CLI\n\n[Playwright CLI](https://github.com/microsoft/playwright-cli) is a command-line interface for browser automation designed for coding agents. It's more token-efficient than MCP \u2014 commands avoid loading large tool schemas and accessibility trees into the model context.\n\n### Install\n\n```bash\nnpm install -g @playwright/cli@latest\n```\n\nOptionally install skills for richer agent integration:\n\n```bash\nplaywright-cli install --skills\n```\n\n### Usage\n\nPoint your coding agent at a task:\n\n```\nTest the \"add todo\" flow on https://demo.playwright.dev/todomvc using playwright-cli.\nTake screenshots for all successful and failing scenarios.\n```\n\nOr run commands directly:\n\n```bash\nplaywright-cli open https://demo.playwright.dev/todomvc/ --headed\nplaywright-cli type \"Buy groceries\"\nplaywright-cli press Enter\nplaywright-cli scree",
     "domain": "qa_testing",
-    "score": 75.6,
+    "score": 71.7,
     "components": {
       "popularity": 1.0,
       "activity": 1.0,
-      "health": 0.983,
+      "health": 0.978,
       "license": 1.0,
-      "fit": 0.548,
+      "fit": 0.362,
       "usefulness": 0.55,
       "language": 0.6
     }
@@ -259,7 +259,7 @@
     "full_name": "mermaid-js/mermaid",
     "url": "https://github.com/mermaid-js/mermaid",
     "clone_url": "https://github.com/mermaid-js/mermaid.git",
-    "stars": 91620,
+    "stars": 91642,
     "license": "MIT",
     "language": "TypeScript",
     "topics": [
@@ -277,13 +277,13 @@
     "skill_name": "mermaid-js-mermaid",
     "readme_text": "<p align=\"center\">\n<img src=\"https://raw.githubusercontent.com/mermaid-js/mermaid/develop/docs/public/favicon.svg\" height=\"150\">\n</p>\n<h1 align=\"center\">\nMermaid\n</h1>\n<p align=\"center\">\nGenerate diagrams from Markdown-like text.\n<p>\n<p align=\"center\">\n  <a href=\"https://www.npmjs.com/package/mermaid\"><img src=\"https://img.shields.io/npm/v/mermaid?color=ff3670&label=\"></a>\n<p>\n\n<p align=\"center\">\n<a href=\"https://mermaid.ai/live/\"><b>Live Editor!</b></a>\n</p>\n<p align=\"center\">\n <a href=\"https://mermaid.ai/open-source/\">\ud83d\udcd6 Documentation</a> | <a href=\"https://mermaid.ai/open-source/intro/\">\ud83d\ude80 Getting Started</a> | <a href=\"https://www.jsdelivr.com/package/npm/mermaid\">\ud83c\udf10 CDN</a> | <a href=\"https://discord.gg/sKeNQX4Wtj\" title=\"Discord invite\">\ud83d\ude4c Join Us</a>\n</p>\n<p align=\"center\">\n<a href=\"./README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a>\n</p>\n<p align=\"center\">\nTry Live Editor previews of future releases: <a href=\"https://develop.git.mermaid.live/\" title=\"Try the mermaid version from the develop branch.\">Develop</a> | <a href=\"https://next.git.mermaid.live/\" title=\"Try the mermaid version from the next branch.\">Next</a>\n</p>\n\n<br>\n<br>\n\n[![NPM](https://img.shields.io/npm/v/mermaid)](https://www.npmjs.com/package/mermaid)\n[![Build CI Status](https://github.com/mermaid-js/mermaid/actions/workflows/build.yml/badge.svg)](https://github.com/mermaid-js/mermaid/actions/workflows/build.yml)\n[![npm minified gzipped bundle size](https://img.shields.io/bundlephobia/minzip/mermaid)](https://bundlephobia.com/package/mermaid)\n[![Coverage Status](https://codecov.io/github/mermaid-js/mermaid/branch/develop/graph/badge.svg)](https://app.codecov.io/github/mermaid-js/mermaid/tree/develop)\n[![CDN Status](https://img.shields.io/jsdelivr/npm/hm/mermaid)](https://www.jsdelivr.com/package/npm/mermaid)\n[![NPM Downloads](https://img.shields.io/npm/dm/mermaid)](https://www.npmjs.com/package/mermaid)\n[![Join our Discord!](https://img.shields.io/static/v1?message=join%20chat&color=9cf&logo=discord&label=discord)](https://discord.gg/sKeNQX4Wtj)\n[![Twitter Follow](https://img.shields.io/badge/Social-mermaidjs__-blue?style=social&logo=X)](https://twitter.com/mermaidjs_)\n[![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://argos-ci.com?utm_source=mermaid&utm_campaign=oss)\n[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/mermaid-js/mermaid/badge)](https://securityscorecards.dev/viewer/?uri=github.com/mermaid-js/mermaid)\n\n<img src=\"./img/header.png\" alt=\"\" />\n\n:trophy: **Mermaid was nominated and won the [JS Open Source Awards (2019)](https://osawards.com/javascript/2019) in the category \"The most exciting use of technology\"!!!**\n\n**Thanks to all involved, people committing pull requests, people answering questions! \ud83d\ude4f**\n\n<a href=\"https://mermaid.js.org/landing/\"><img src=\"https://github.com/mermaid-js/mermaid/blob/master/docs/intro/img/book-banner-post-release.jpg\" alt='Banner for \"The Official Guide to Mermaid.js\" book'></a>\n\n## Table of content\n\n<details>\n<summary>Expand contents</summary>\n\n- [About](#about)\n- [Examples](#examples)\n- [Release](#release)\n- [Related projects](#related-projects)\n- [Contributors](#contributors---)\n- [Security and safe diagrams](#security-and-safe-diagrams)\n- [Reporting vulnerabilities](#reporting-vulnerabilities)\n- [Appreciation](#appreciation)\n\n</details>\n\n## About\n\n<!-- <Main description>   -->\n\nMermaid is a JavaScript-based diagramming and charting tool that uses Markdown-inspired text definitions and a renderer to create and modify complex diagrams. The main purpose of Mermaid is to help documentation catch up with development.\n\n> Doc-Rot is a Catch-22 that Mermaid helps to solve.\n\nDiagramming and documentation costs precious developer time and gets outdated quickly.\nBut not having diagrams or docs ruins productivity and hurts organizational learning.<br/>\nMermaid addresses this problem by enabling users to create easily modifiable diagrams. It can also be made part of production scripts (and other pieces of code).<br/>\n<br/>\n\nMermaid allows even non-programmers to easily create detailed diagrams through the [Mermaid Live Editor](https://mermaid.live/).<br/>\nFor video tutorials, visit our [Tutorials](https://mermaid.js.org/ecosystem/tutorials.html) page.\nUse Mermaid with your favorite applications, check out the list of [Integrations and Usages of Mermaid](https://mermaid.js.org/ecosystem/integrations-community.html).\n\nYou can also use Mermaid within [GitHub](https://github.blog/2022-02-14-include-diagrams-markdown-files-mermaid/) as well many of your other favorite applications\u2014check out the list of [Integrations and Usages of Mermaid](https://mermaid.js.org/ecosystem/integrations-community.html).\n\nFor a more detailed introduction to Mermaid and some of its more basic uses, look to the [Beginner's Guide](https://mermaid.js.org/intro/getting-started.html), [Usage](https://mermaid.js.org/config/usage.html) and [Tutorials](https://mermaid.js.org/ecosystem/tutorials.html).\n\nOur PR V",
     "domain": "diagrams",
-    "score": 77.4,
+    "score": 76.0,
     "components": {
       "popularity": 0.992,
       "activity": 1.0,
-      "health": 0.587,
+      "health": 0.584,
       "license": 1.0,
-      "fit": 0.289,
+      "fit": 0.21,
       "usefulness": 0.944,
       "language": 0.6
     }
@@ -293,7 +293,7 @@
     "full_name": "Leonxlnx/taste-skill",
     "url": "https://github.com/Leonxlnx/taste-skill",
     "clone_url": "https://github.com/Leonxlnx/taste-skill.git",
-    "stars": 132927,
+    "stars": 133602,
     "license": "MIT",
     "language": "JavaScript",
     "topics": [
@@ -314,13 +314,13 @@
     "skill_name": "leonxlnx-taste-skill",
     "readme_text": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/taste-skill-wordmark-dark.png\" />\n    <img src=\"assets/taste-skill-wordmark.png\" alt=\"Taste Skill\" width=\"340\" />\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://tasteskill.dev\" title=\"Visit tasteskill.dev\"><img src=\"https://img.shields.io/badge/website-tasteskill.dev-24292f?style=flat\" alt=\"Visit tasteskill.dev\" /></a>\n  &nbsp;\n  <a href=\"https://tastecode.dev\" title=\"Visit tastecode.dev\"><img src=\"https://img.shields.io/badge/new-TasteCode-ff6b00?style=flat\" alt=\"New: TasteCode\" /></a>\n  &nbsp;\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white\" alt=\"MIT License\" /></a>\n  &nbsp;\n  <a href=\"CHANGELOG.md\"><img src=\"https://img.shields.io/badge/changelog-view-24292f?style=flat\" alt=\"Changelog\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://tastecode.dev\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/readme-tastecode-dark.webp\" />\n      <img src=\"assets/readme-tastecode.webp\" alt=\"TasteCode is here. Taste Skill as a desktop app, with a design agent built in. Free and open source. Download at tastecode.dev\" width=\"100%\" />\n    </picture>\n  </a>\n</p>\n\n<h3 align=\"center\">Sponsors</h3>\n\n<table align=\"center\">\n  <tr>\n    <td align=\"center\" width=\"104\">\n      <a href=\"https://serpapi.com/?utm_source=tasteskill\">\n        <img src=\"assets/sponsors/serpapi-icon.svg\" alt=\"SerpApi\" width=\"72\" height=\"72\" />\n      </a>\n    </td>\n    <td><a href=\"https://serpapi.com/?utm_source=tasteskill\"><strong>SerpApi</strong></a> \u00b7 SerpApi is the world's leading provider of search data, pioneering APIs that turn search engine results into structured, developer-ready information.</td>\n  </tr>\n  <tr>\n    <td align=\"center\" width=\"104\">\n      <a href=\"https://interfaces.dev/?utm_source=tasteskill&utm_medium=sponsorship\">\n        <img src=\"assets/sponsors/interfaces-dev-icon.webp\" alt=\"Interfaces\" width=\"52\" height=\"52\" />\n      </a>\n    </td>\n    <td><sub><a href=\"https://interfaces.dev/?utm_source=tasteskill&utm_medium=sponsorship\"><strong>interfaces.dev</strong></a> \u00b7 A design engineering magazine by <a href=\"https://github.com/jakubkrehel\"><strong>Jakub Krehel</strong></a></sub></td>\n  </tr>\n  <tr>\n    <td align=\"center\" width=\"104\">\n      <a href=\"https://reactbits.dev\">\n        <picture>\n          <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/reactbits-icon-dark.svg\" />\n          <img src=\"assets/sponsors/reactbits-icon-light.svg\" alt=\"React Bits\" width=\"52\" height=\"52\" />\n        </picture>\n      </a>\n    </td>\n    <td><sub><a href=\"https://reactbits.dev\"><strong>React Bits</strong></a> \u00b7 animated React components for creative interfaces</sub></td>\n  </tr>\n  <tr>\n    <td align=\"center\" width=\"104\"><a href=\"https://img.ly/\"><img src=\"assets/sponsors/imgly-logo.svg\" alt=\"IMG.LY\" width=\"52\" height=\"52\" /></a></td>\n    <td><sub><a href=\"https://img.ly/\"><strong>IMG.LY</strong></a> \u00b7 CreativeEditor SDK</sub></td>\n  </tr>\n  <tr>\n    <td align=\"center\" width=\"104\"><a href=\"https://www.sent.dm\"><img src=\"assets/sponsors/sentdm.png\" alt=\"Sent.dm\" width=\"52\" height=\"52\" /></a></td>\n    <td><sub><a href=\"https://www.sent.dm\"><strong>Sent.dm</strong></a> \u00b7 messaging APIs for SMS, WhatsApp, and RCS</sub></td>\n  </tr>\n</table>\n\n<p align=\"center\"><sub><a href=\"https://github.com/sponsors/Leonxlnx\">Become a sponsor</a></sub></p>\n\n**Taste Skill** (`tasteskill 2.5.1`) is an Agent Skill that makes coding agents build professional company websites at the `figma.com` and `x.ai` level instead of assembling a generic landing page. Every build uses plain copy, one design system, one section per screen, equal left and right edges, real photographs (licensed stand-ins when the client has none), real brand icons and real product UI, a hero entrance and one or two dealt moments on every page, quiet micro-interactions, and shader effects and scroll scenes kept strictly for tech, gaming and software pages, all verified in a real browser by a checker and a finish gate that enforce the rules.\n\nPages built from a single brief in earlier v2 runs:\n\n<table>\n  <tr>\n    <td width=\"50%\"><img src=\"examples/v2/coffee-storefront.webp\" alt=\"Coffee shop page with a drawn storefront as its hero\" /></td>\n    <td width=\"50%\"><img src=\"examples/v2/night-dates.webp\" alt=\"Techno night page with its dates set into an archive photograph\" /></td>\n  </tr>\n  <tr>\n    <td width=\"50%\"><img src=\"examples/v2/coffee-roast.webp\" alt=\"Coffee shop page section showing the roast in four photographs\" /></td>\n    <td width=\"50%\"><img src=\"examples/v2/coffee-questions.webp\" alt=\"Coffee shop page questions as stacked index cards\" /></td>\n  </tr>\n</table>\n\nThe photographs are real, found in open archives and credited by the skill ([credits](examples/v2/CREDITS.md)). Watch the [launch film](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0).\n\n## Install\n",
     "domain": "ai_agents",
-    "score": 80.1,
+    "score": 79.9,
     "components": {
       "popularity": 1.0,
       "activity": 1.0,
-      "health": 0.971,
+      "health": 0.97,
       "license": 1.0,
-      "fit": 0.184,
+      "fit": 0.167,
       "usefulness": 0.929,
       "language": 0.6
     }
@@ -330,7 +330,7 @@
     "full_name": "seleniumbase/SeleniumBase",
     "url": "https://github.com/seleniumbase/SeleniumBase",
     "clone_url": "https://github.com/seleniumbase/SeleniumBase.git",
-    "stars": 13344,
+    "stars": 13347,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -356,13 +356,13 @@
     "skill_name": "seleniumbase-seleniumbase",
     "readme_text": "<!-- SeleniumBase Docs -->\n<!-- mcp-name: io.github.seleniumbase/seleniumbase -->\n\n<meta property=\"og:site_name\" content=\"SeleniumBase\">\n<meta property=\"og:title\" content=\"SeleniumBase: Python Web Automation and E2E Testing. Includes stealth options.\" />\n<meta property=\"og:description\" content=\"Fast, easy, and reliable Web/UI testing with Python. Includes stealth options.\" />\n<meta property=\"og:keywords\" content=\"Python, pytest, selenium, webdriver, testing, automation, seleniumbase, framework, dashboard, recorder, reports, screenshots\">\n<meta property=\"og:image\" content=\"https://seleniumbase.github.io/cdn/img/nice_logo_8t.png\" />\n\n<h3 align=\"center\" class=\"hero__title\"><a href=\"https://github.com/seleniumbase/SeleniumBase/\"><img src=\"https://seleniumbase.github.io/cdn/img/nice_logo_8t.png\" alt=\"SeleniumBase\" title=\"SeleniumBase\" width=\"400\" /></a><br />Reliable browser automation for testing, scraping, and stealth.</h3>\n\n<p align=\"center\">\n<a href=\"https://pypi.python.org/pypi/seleniumbase\" target=\"_blank\" rel=\"noopener\"><img src=\"https://img.shields.io/pypi/v/seleniumbase.svg?style=flat-square&color=3399EE\" alt=\"PyPI version\" height=\"20\" /></a> <a href=\"https://github.com/seleniumbase/SeleniumBase/actions\" target=\"_blank\" rel=\"noopener\"><img src=\"https://img.shields.io/github/actions/workflow/status/seleniumbase/SeleniumBase/python-package.yml?branch=master&style=flat-square&label=CI\" alt=\"CI_status\" height=\"20\" /></a> <a href=\"https://seleniumbase.io\" target=\"_blank\" rel=\"noopener\"><img src=\"https://img.shields.io/badge/docs-seleniumbase.io-11BBAA.svg?style=flat-square\" alt=\"SeleniumBase Docs\" height=\"20\" /></a> <a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/LICENSE\" target=\"_blank\" rel=\"noopener\"><img src=\"https://img.shields.io/badge/license-MIT-33A6C6.svg?style=flat-square\" title=\"SeleniumBase\" height=\"20\" /></a> <a href=\"https://pepy.tech/projects/seleniumbase?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=daily&viewType=line&versions=*\" target=\"_blank\" rel=\"noopener\"><img src=\"https://static.pepy.tech/badge/seleniumbase\" alt=\"SeleniumBase PyPI downloads\" height=\"20\" /></a> <a href=\"https://www.youtube.com/playlist?list=PLp9uKicxkBc5UIlGi2BuE3aWC7JyXpD3m\" target=\"_blank\" rel=\"noopener\"><img src=\"https://badgen.net/badge/YouTube/playlist/AA55BB?icon=youtube\" alt=\"YouTube\" height=\"20\" /></a>\n</p>\n\n<p align=\"center\">\n<a href=\"#python_installation\">\ud83d\ude80 Start</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/features_list.md\">\ud83c\udff0 Features</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/customizing_test_runs.md\">\ud83c\udf9b\ufe0f Options</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/ReadMe.md\">\ud83d\udcda Examples</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/seleniumbase/console_scripts/ReadMe.md\">\ud83d\udcbb Scripts</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/locale_codes.md\">\ud83d\uddfe Locales</a>\n<br />\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/method_summary.md\">\ud83d\udcd7 API</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/cdp_mode_methods.md\">\ud83d\udcd8 Stealth API</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/syntax_formats.md\"> \ud83d\udd20 Syntax Formats</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/recorder_mode.md\">\ud83d\udd34 Recorder</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/example_logs/ReadMe.md\">\ud83d\udcca Dashboard</a>\n<br />\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/commander.md\">\ud83c\udf96\ufe0f GUI</a> |\n<a href=\"https://seleniumbase.io/demo_page\">\ud83d\udcf0 Test Page</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/uc_mode.md\">\ud83d\udc64 UC Mode</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/ReadMe.md\">\ud83d\udc19 CDP Mode</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/chart_maker/ReadMe.md\">\ud83d\udcf6 Charts</a> |\n<a href=\"https://seleniumbase.io/devices/?url=seleniumbase.io\">\ud83d\udda5\ufe0f Farm</a>\n<br />\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/how_it_works.md\">\ud83d\udc41\ufe0f How</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/tree/master/examples/migration/raw_selenium\">\ud83d\ude9d Migration</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/playwright/ReadMe.md\">\ud83c\udfad Stealthy Playwright</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/master_qa/ReadMe.md\">\ud83d\udec2 MasterQA</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/examples/tour_examples/ReadMe.md\">\ud83d\ude8e Tours</a>\n<br />\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/mcp_servers/\">\ud83e\udd16 MCP</a> |\n<a href=\"https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/js_package_manager.md\">\ud83d\udfe8 JS Tools</a> |\n<a href=\"https://github.com",
     "domain": "qa_testing",
-    "score": 79.8,
+    "score": 79.3,
     "components": {
       "popularity": 0.825,
-      "activity": 0.995,
-      "health": 0.934,
+      "activity": 0.999,
+      "health": 0.942,
       "license": 1.0,
-      "fit": 0.186,
+      "fit": 0.142,
       "usefulness": 0.958,
       "language": 1.0
     }
@@ -372,7 +372,7 @@
     "full_name": "deepset-ai/haystack",
     "url": "https://github.com/deepset-ai/haystack",
     "clone_url": "https://github.com/deepset-ai/haystack.git",
-    "stars": 27316,
+    "stars": 27329,
     "license": "Apache-2.0",
     "language": "Python",
     "topics": [
@@ -401,14 +401,14 @@
     "default_branch": "main",
     "skill_name": "deepset-ai-haystack",
     "domain": "ai_agents",
-    "score": 79.7,
+    "score": 78.2,
     "components": {
       "popularity": 0.887,
       "activity": 1.0,
-      "health": 0.69,
+      "health": 0.674,
       "license": 1.0,
-      "fit": 0.27,
-      "usefulness": 0.974,
+      "fit": 0.192,
+      "usefulness": 0.975,
       "language": 1.0
     },
     "added_for_need": "e747bf71"
@@ -418,7 +418,7 @@
     "full_name": "JuliusBrussee/caveman",
     "url": "https://github.com/JuliusBrussee/caveman",
     "clone_url": "https://github.com/JuliusBrussee/caveman.git",
-    "stars": 128447,
+    "stars": 128763,
     "license": "Apache-2.0",
     "language": "Go",
     "topics": [
@@ -437,13 +437,13 @@
     "default_branch": "main",
     "skill_name": "juliusbrussee-caveman",
     "domain": "ai_agents",
-    "score": 76.7,
+    "score": 75.0,
     "components": {
       "popularity": 1.0,
-      "activity": 1.0,
-      "health": 0.903,
+      "activity": 0.997,
+      "health": 0.902,
       "license": 1.0,
-      "fit": 0.212,
+      "fit": 0.125,
       "usefulness": 0.829,
       "language": 0.6
     },
@@ -454,7 +454,7 @@
     "full_name": "sebastianbergmann/php-code-coverage",
     "url": "https://github.com/sebastianbergmann/php-code-coverage",
     "clone_url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-    "stars": 8918,
+    "stars": 8919,
     "license": "BSD-3-Clause",
     "language": "PHP",
     "topics": [],
@@ -462,13 +462,13 @@
     "default_branch": "main",
     "skill_name": "sebastianbergmann-php-code-coverage",
     "domain": "qa_testing",
-    "score": 70.0,
+    "score": 69.7,
     "components": {
       "popularity": 0.79,
       "activity": 1.0,
-      "health": 0.963,
+      "health": 0.985,
       "license": 1.0,
-      "fit": 0.082,
+      "fit": 0.053,
       "usefulness": 0.816,
       "language": 0.3
     },
@@ -479,7 +479,7 @@
     "full_name": "DayuanJiang/next-ai-draw-io",
     "url": "https://github.com/DayuanJiang/next-ai-draw-io",
     "clone_url": "https://github.com/DayuanJiang/next-ai-draw-io.git",
-    "stars": 37682,
+    "stars": 37712,
     "license": "Apache-2.0",
     "language": "TypeScript",
     "topics": [
@@ -505,13 +505,13 @@
     "skill_name": "dayuanjiang-next-ai-draw-io",
     "readme_text": "<div align=\"center\">\n\n# Next AI Draw.io\n\n**Draw and edit draw.io diagrams by chatting with an AI.**\n\nEnglish | [\u4e2d\u6587](./docs/cn/README_CN.md) | [\u65e5\u672c\u8a9e](./docs/ja/README_JA.md)\n\n[![TrendShift](https://trendshift.io/api/badge/repositories/15449)](https://next-ai-drawio.jiang.jp/)\n\n[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)\n[![Sponsor](https://img.shields.io/badge/Sponsor-\u2764-ea4aaa)](https://github.com/sponsors/DayuanJiang)\n\n[**Live Demo**](https://next-ai-drawio.jiang.jp/) \u00b7 [**Docs**](https://next-ai-drawio.jiang.jp/en/docs) \u00b7 [**Gallery**](https://next-ai-drawio.jiang.jp/en/gallery) \u00b7 [**Desktop App**](https://github.com/DayuanJiang/next-ai-draw-io/releases) \u00b7 [**MCP Server**](https://next-ai-drawio.jiang.jp/en/mcp)\n\n</div>\n\nhttps://github.com/user-attachments/assets/66b9f12f-219f-4d62-acc0-0725e6850eec\n\nDescribe a diagram in a sentence and the AI draws it on a real draw.io canvas. Edit it by hand like any draw.io file, or select a few shapes and tell the AI what to change. Every AI change is a version you can compare, restore or undo, and the result exports as `.drawio`, `.png` or `.svg`.\n\nAvailable as a web app, a desktop app for Windows, macOS and Linux, and an MCP server for AI agents such as Claude Code, Cursor and VS Code.\n\n## Highlights\n\n**Draw**\n\n-   Architecture diagrams, flowcharts, sequence diagrams and more from one sentence, with built-in AWS, Azure, GCP and Kubernetes icon libraries\n-   Connectors can carry a flowing animation\n-   Upload a screenshot or a sketch and the AI redraws it; upload PDF, Markdown, code and other text files and get a diagram of their content\n\n**Edit**\n\n-   Edit by chat: changes stream onto the canvas and the shapes the AI just changed are highlighted\n-   Ask about a selection: select shapes on the canvas and the AI changes only those\n-   Versions and undo: every AI change is a version card with a thumbnail; compare it with the canvas, restore it or undo it, and Ctrl+Z on the canvas also takes back an AI change in one step\n-   It is a normal draw.io diagram: double-click to rename, drag, restyle, use several pages, and export as `.drawio`, `.png`, `.svg` or `.drawio.svg` at any time\n\n**Use**\n\n-   25 model providers, including an OpenAI-compatible preset for any other URL; enter your own API key in the browser and it stays on your machine\n-   Models that reason show their thinking\n-   Dark mode; the interface is available in English, Simplified Chinese, Traditional Chinese and Japanese\n\n## Examples\n\n<div align=\"center\">\n<table width=\"100%\">\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <strong>Highly available web app on AWS</strong><br />\n      <p><strong>Prompt:</strong> Draw an AWS architecture for a highly available web app across two Availability Zones with AWS icons: Route 53, CloudFront with AWS WAF, an Application Load Balancer, ECS Fargate services in private subnets, Aurora PostgreSQL with a writer and a reader, ElastiCache for Redis, S3 for static assets, NAT gateways, and CloudWatch for monitoring.</p>\n      <p><strong>Model:</strong> Claude Opus 5.5, in Claude Code with the MCP server</p>\n      <img src=\"./public/gallery/aws-ha.svg\" alt=\"Highly available web app on AWS\" width=\"400\" />\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <strong>Kubernetes deployment for a web shop</strong><br />\n      <p><strong>Prompt:</strong> Draw a Kubernetes deployment for a web shop: an ingress, web and API deployments with their services and pods, a Redis StatefulSet with a persistent volume, a ConfigMap, a Secret, and an autoscaler on the API.</p>\n      <p><strong>Model:</strong> Claude Opus 5.5, in Claude Code with the MCP server</p>\n      <img src=\"./public/gallery/kubernetes.svg\" alt=\"Kubernetes deployment for a web shop\" width=\"400\" />\n    </td>\n  </tr>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <strong>ER diagram of an online shop</strong><br />\n      <p><strong>Prompt:</strong> Draw an ER diagram for an online shop: customers, addresses, orders, order items, products, categories and payments, with primary and foreign keys and the cardinality of each relationship.</p>\n      <p><strong>Model:</strong> Claude Opus 5.5, in Claude Code with the MCP server</p>\n      <img src=\"./public/gallery/er-shop.svg\" alt=\"ER diagram of an online shop\" width=\"400\" />\n    </td>\n    <td width=\"50%\" valign=\"top\">\n      <strong>BPMN expense claim process</strong><br />\n      <p><strong>Prompt:</strong> Draw a BPMN process for an expense claim: an employee submits it, the manager approves or rejects it, finance checks the receipts and pays, and the claim goes back to the employee when receipts are missing.</p>\n      <p><strong>Model:</strong> Claude Opus 5.5, in Claude Code with the MCP server</p>\n      <img src=\"./public/gallery/bpmn-expense.svg\" alt=\"BPMN expense claim process\" width=\"400\" />\n    </td>\n  </tr>\n  <tr>\n    <td width=\"50%\" valign=\"top\">\n      <strong>Transformer architecture with animate",
     "domain": "diagrams",
-    "score": 80.8,
+    "score": 78.4,
     "components": {
       "popularity": 0.915,
       "activity": 1.0,
-      "health": 0.931,
+      "health": 0.939,
       "license": 1.0,
-      "fit": 0.362,
+      "fit": 0.227,
       "usefulness": 0.9,
       "language": 0.6
     }
@@ -521,7 +521,7 @@
     "full_name": "sickn33/agentic-awesome-skills",
     "url": "https://github.com/sickn33/agentic-awesome-skills",
     "clone_url": "https://github.com/sickn33/agentic-awesome-skills.git",
-    "stars": 54703,
+    "stars": 55063,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -551,13 +551,13 @@
     "skill_name": "sickn33-agentic-awesome-skills",
     "readme_text": "<!-- registry-sync: version=21.4.0; skills=3151; stars=50392; updated_at=2026-11-26T18:50:23+00:00 -->\n# Agentic Awesome Skills \u2014 AI Skills & AAS Core\n\n> **Find reusable instructions for your project, inspect their complete files, and keep an exact skill set you can review and reuse.**\n\nAgentic Awesome Skills is a library of 3,151+ installable `SKILL.md` playbooks for Claude Code, Codex, Cursor, Gemini CLI and other AI coding agents. AAS Core helps Codex or Claude search the complete local catalog, record the skills the agent chooses, and preview a plan you can inspect before changing a target. Core does not rank or recommend skills.\n\n**Start here:** [Explore the skill catalog](https://aaskills.tech/core/) \u00b7 [Codex setup](https://aaskills.tech/docs/codex-cli-skills/) \u00b7 [Claude Code setup](https://aaskills.tech/docs/claude-code-skills/) \u00b7 [Install or update without npm](#installation)\n\n> [!IMPORTANT]\n> **npm publishing paused.** Publishing new AAS versions to npm is paused while the maintainer account is locked. Use GitHub for current skills and updates. [Installation and update guide](docs/users/getting-started.md#install-and-update-without-npm).\n\n**Project identity:** Agentic Awesome Skills (AAS) was previously named **Antigravity Awesome Skills**. The official repository is [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), and the official website is [aaskills.tech](https://aaskills.tech/). Original code and tooling use MIT; original written content uses CC BY 4.0. Imported skills retain their own license and attribution requirements; see [License](#license).\n\n**Current release: V21.4.0.** AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. [Read the AAS Core preview guide](https://github.com/sickn33/agentic-awesome-skills/blob/v21.4.0/docs/users/aas-core.md) for setup and exact trust boundaries.\n\nThis README tracks `main`. Features listed under [Unreleased](CHANGELOG.md#unreleased) require a later release; the versioned guide describes the published package.\n\nThis is an independent community project, not affiliated with or endorsed by Google. Google, Antigravity, Gemini, and related names describe compatibility and install targets. The GitHub repository is canonical; the [hosted catalog](https://aaskills.tech/) and browser-local Workbench are companion discovery and review surfaces.\n\n[![GitHub stars](https://img.shields.io/badge/\u2b50%2050%2C000%2B%20Stars-gold?style=for-the-badge)](https://github.com/sickn33/agentic-awesome-skills/stargazers)\n[![Follow @AASkills_ on X](https://img.shields.io/badge/Follow-%40AASkills__-black?style=for-the-badge&logo=x)](https://x.com/AASkills_)\n[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)\n[![Claude Code](https://img.shields.io/badge/Claude%20Code-Anthropic-purple)](https://claude.ai)\n[![Cursor](https://img.shields.io/badge/Cursor-AI%20IDE-orange)](https://cursor.sh)\n[![Codex CLI](https://img.shields.io/badge/Codex%20CLI-OpenAI-green)](https://github.com/openai/codex)\n[![Autohand Code](https://img.shields.io/badge/Autohand%20Code-CLI-blue)](https://github.com/autohandai/code-cli)\n[![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-Google-blue)](https://github.com/google-gemini/gemini-cli)\n[![Latest Release](https://img.shields.io/github/v/release/sickn33/agentic-awesome-skills?display_name=tag&style=for-the-badge)](https://github.com/sickn33/agentic-awesome-skills/releases/latest)\n[![Direct skill distribution](https://img.shields.io/badge/Direct%20skills-GitHub-black?style=for-the-badge&logo=github)](#installation)\n[![Kiro](https://img.shields.io/badge/Kiro-AWS-orange?style=for-the-badge)](https://kiro.dev)\n[![Copilot](https://img.shields.io/badge/Copilot-GitHub-lightblue?style=for-the-badge)](https://github.com/features/copilot)\n[![OpenCode](https://img.shields.io/badge/OpenCode-CLI-gray?style=for-the-badge)](https://github.com/opencode-ai/opencode)\n[![Antigravity](https://img.shields.io/badge/Antigravity-AI%20IDE-red?style=for-the-badge)](https://github.com/sickn33/agentic-awesome-skills)\n\n## Table of Contents\n\n- [Watch the Introduction](#watch-the-introduction)\n- [Support the Project](#support-the-project)\n- [AAS Core: Agent-First Preview](#aas-core-agent-first-preview)\n- [Installation](#installation)\n- [Choose Your Tool](#choose-your-tool)\n- [Recommended Specialized Plugins](#recommended-specialized-plugins)\n- [Bundles & Workflows](#bundles--workflows)\n- [Browse 3,151+ Skills](#browse-3151-skills)\n- [Troubleshooting](#troubleshooting)\n- [Stable Skills Manifest v1](#stable-skills-manifest-v1)\n- [Contributing](#contributing)\n- [Community](#community)\n- [Credits & Sources](#credits--sources)\n- [Top Contributors](#top-contributors)\n- [Repo Contributors](#repo-contributors)\n- [Star History](#star-history)\n- [License](#license)\n\n## Watch the Introduction\n\nA 40-second introduction to Agentic Awesome Skills and AAS C",
     "domain": "ai_agents",
-    "score": 73.0,
+    "score": 67.7,
     "components": {
       "popularity": 0.948,
       "activity": 1.0,
-      "health": 0.987,
+      "health": 0.992,
       "license": 1.0,
-      "fit": 0.383,
+      "fit": 0.117,
       "usefulness": 0.525,
       "language": 1.0
     }
@@ -567,7 +567,7 @@
     "full_name": "ahmedkhaleel2004/gitdiagram",
     "url": "https://github.com/ahmedkhaleel2004/gitdiagram",
     "clone_url": "https://github.com/ahmedkhaleel2004/gitdiagram.git",
-    "stars": 20545,
+    "stars": 20663,
     "license": "MIT",
     "language": "TypeScript",
     "topics": [
@@ -596,10 +596,10 @@
     "score": 71.1,
     "components": {
       "popularity": 0.863,
-      "activity": 0.999,
-      "health": 0.534,
+      "activity": 1.0,
+      "health": 0.532,
       "license": 1.0,
-      "fit": 0.164,
+      "fit": 0.165,
       "usefulness": 0.9,
       "language": 0.6
     }
@@ -609,7 +609,7 @@
     "full_name": "The-PR-Agent/pr-agent",
     "url": "https://github.com/The-PR-Agent/pr-agent",
     "clone_url": "https://github.com/The-PR-Agent/pr-agent.git",
-    "stars": 17231,
+    "stars": 17279,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -628,13 +628,13 @@
     "skill_name": "the-pr-agent-pr-agent",
     "readme_text": "\n\n<br />\n\n<div align=\"center\">\n\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-dark.png\" width=\"330\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-light.png\" width=\"330\">\n  <img src=\"https://raw.githubusercontent.com/The-PR-Agent/pr-agent/main/docs/static/img/logo-light.png\" alt=\"logo\" width=\"330\">\n\n</picture>\n<br>\nThe Original Open-Source PR Reviewer\n<br><br>\n<a href=\"https://github.com/The-PR-Agent/pr-agent/releases/latest\">\n<img alt=\"Release\" src=\"https://img.shields.io/github/v/release/The-PR-Agent/pr-agent?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://pypi.org/project/pr-agent/\">\n<img alt=\"PyPI\" src=\"https://img.shields.io/pypi/v/pr-agent?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://hub.docker.com/r/pragent/pr-agent\">\n<img alt=\"Docker Hub\" src=\"https://img.shields.io/badge/docker%20hub-pragent%2Fpr--agent-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white\" height=\"20\">\n</a>\n<a href=\"https://docs.pr-agent.ai/\">\n<img alt=\"Documentation\" src=\"https://img.shields.io/badge/docs-docs.pr--agent.ai-267bbd?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://codecov.io/gh/The-PR-Agent/pr-agent\">\n<img alt=\"Coverage\" src=\"https://img.shields.io/codecov/c/github/The-PR-Agent/pr-agent/main?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://github.com/The-PR-Agent/pr-agent/blob/main/LICENSE\">\n<img alt=\"License\" src=\"https://img.shields.io/github/license/The-PR-Agent/pr-agent?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://github.com/the-pr-agent/pr-agent/commits/main\">\n<img alt=\"GitHub\" src=\"https://img.shields.io/github/last-commit/the-pr-agent/pr-agent/main?style=for-the-badge\" height=\"20\">\n</a>\n<a href=\"https://github.com/The-PR-Agent/pr-agent/actions/workflows/build-and-test.yaml?query=branch%3Amain\">\n<img alt=\"Build and test\" src=\"https://img.shields.io/github/actions/workflow/status/The-PR-Agent/pr-agent/build-and-test.yaml?branch=main&amp;event=push&amp;style=for-the-badge\" height=\"20\">\n</a>\n</div>\n\n---\n\n This repository contains the open-source PR Agent Project.\n It is not the Qodo offering for open-source projects.\n\nPR-Agent is an open-source, AI-powered code review agent and a community-maintained legacy project of Qodo. It is distinct from Qodo's primary AI code review offering, which provides a feature-rich, context-aware experience. Qodo offers a free version for open-source projects and integrates seamlessly with GitHub, GitLab, Bitbucket, and Azure DevOps for high-quality automated reviews.\n\n\n## Sponsors\n\nPR-Agent is a community-maintained open-source project, with its ongoing development supported by our sponsors. If you'd like to support the project, consider [becoming a sponsor](https://github.com/sponsors/naorpeled).\n\n<p align=\"center\">\n  <h3 align=\"center\">\ud83e\udd47 Gold Sponsor</h3>\n</p>\n\n<p align=\"center\">\n  <a target=\"_blank\" href=\"https://www.qodo.ai/\">\n    <img alt=\"Qodo \u2014 Gold sponsor\" src=\"https://www.qodo.ai/wp-content/uploads/2025/03/qodo-logo.svg\" width=\"150\">\n  </a>\n</p>\n\n<p align=\"center\">\n  <a target=\"_blank\" href=\"https://www.qodo.ai/solutions/open-source/\">Free version of Qodo for open-source projects</a>\n</p>\n\n\n## Table of Contents\n\n- [Getting Started](#getting-started)\n- [Why Use PR-Agent?](#why-use-pr-agent)\n- [Features](#features)\n- [See It in Action](#see-it-in-action)\n- [How It Works](#how-it-works)\n- [Data Privacy](#data-privacy)\n- [Contributing](#contributing)\n\n## Getting Started\n\n> [!NOTE]\n> **Docker Hub namespace migration.** Releases `0.34.2` and later are published under [`pragent/pr-agent`](https://hub.docker.com/r/pragent/pr-agent). Older releases (up to and including `v0.31`) remain available at the legacy [`codiumai/pr-agent`](https://hub.docker.com/r/codiumai/pr-agent) namespace as a frozen archive \u2014 no new images are pushed there. Update any pinned `image:` / `docker pull` / `uses: docker://` references when upgrading to `0.34.2+`.\n\n### \ud83d\ude80 Quick Start for PR-Agent\n\n#### 1. GitHub Action (Recommended)\n\nAdd automated PR reviews to your repository with a simple workflow file:\n\n```yaml\n# .github/workflows/pr-agent.yml\nname: PR Agent\non:\n  pull_request:\n    # PR-Agent skips synchronize by default. Include it in github_action_config.pr_actions\n    # for auto commands, or enable github_action_config.handle_push_trigger for push_commands (takes precedence).\n    types: [opened, synchronize]\njobs:\n  pr_agent_job:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      issues: write\n      pull-requests: write\n    steps:\n    - name: PR Agent action step\n      uses: the-pr-agent/pr-agent@main\n      env:\n        OPENAI_KEY: ${{ secrets.OPENAI_KEY }}\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n```\n[Full GitHub Action setup guide](https://docs.pr-agent.ai/installation/github/#run-as-a-github-action)\n\n#### 2. CLI Usage (Local Deve",
     "domain": "ai_agents",
-    "score": 77.0,
+    "score": 72.1,
     "components": {
-      "popularity": 0.847,
-      "activity": 1.0,
-      "health": 0.62,
+      "popularity": 0.848,
+      "activity": 0.997,
+      "health": 0.612,
       "license": 1.0,
-      "fit": 0.57,
+      "fit": 0.323,
       "usefulness": 0.748,
       "language": 1.0
     }
@@ -644,7 +644,7 @@
     "full_name": "karatelabs/karate",
     "url": "https://github.com/karatelabs/karate",
     "clone_url": "https://github.com/karatelabs/karate.git",
-    "stars": 9034,
+    "stars": 9035,
     "license": "MIT",
     "language": "Java",
     "topics": [
@@ -670,13 +670,13 @@
     "skill_name": "karatelabs-karate",
     "readme_text": "# Karate\n\n**The open-source tool that combines API testing, mocks, performance testing, and UI automation into a single, unified framework.**\n\n[![Maven Central](https://img.shields.io/maven-central/v/io.karatelabs/karate-core.svg)](https://central.sonatype.com/namespace/io.karatelabs)\n[![Build Status](https://github.com/karatelabs/karate/actions/workflows/cicd.yml/badge.svg?branch=main)](https://github.com/karatelabs/karate/actions?query=workflow%3Acicd)\n[![GitHub release](https://img.shields.io/github/release/karatelabs/karate.svg)](https://github.com/karatelabs/karate/releases)\n[![Twitter Follow](https://img.shields.io/twitter/follow/getkarate?style=social)](https://twitter.com/getkarate)\n[![GitHub Stars](https://img.shields.io/github/stars/karatelabs/karate?style=social)](https://github.com/karatelabs/karate/stargazers)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/karatelabs/karate/badge)](https://scorecard.dev/viewer/?uri=github.com/karatelabs/karate)\n\n<table>\n<tr>\n<td>\n\n<h2><strong>\ud83d\udcd6 Documentation:</strong>\n<a href=\"https://docs.karatelabs.io\">docs.karatelabs.io</a></h2>\n\n<details>\n<summary>Looking for the old README?</summary>\n\nThe previous README monolith is preserved at:\n\n**[github.com/karatelabs/karate/tree/v1.5.2.RC2](https://github.com/karatelabs/karate/tree/v1.5.2.RC2)**\n\nAnchor links (e.g. `#syntax-guide`, `#configuration`) can be appended to navigate directly to specific sections.\n</details>\n\n<details>\n<summary>Karate v2 development notes</summary>\n\nSee [README_V2.md](./README_V2.md) for v2 module descriptions, feature highlights, and migration notes.\n</details>\n\n</td>\n<td width=\"30%\">\n<a href=\"https://karatelabs.io\">\n<picture>\n<source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/karatelabs/.github/main/profile/karate-labs-wide-black.png\">\n<img src=\"https://raw.githubusercontent.com/karatelabs/.github/main/profile/karate-labs-wide.png\" />\n</picture>\n</a>\n</td>\n</tr>\n</table>\n\n<div> \n  <a href=\"https://github.com/karatelabs/karate/wiki/Support\">\n    <img src=\"https://img.shields.io/badge/Support-Resources-red.svg\"/>\n  </a>\n</div>\n\n\n\n",
     "domain": "qa_testing",
-    "score": 77.1,
+    "score": 75.2,
     "components": {
       "popularity": 0.791,
-      "activity": 0.999,
-      "health": 0.9,
+      "activity": 1.0,
+      "health": 0.863,
       "license": 1.0,
-      "fit": 0.225,
+      "fit": 0.142,
       "usefulness": 0.939,
       "language": 0.6
     }
@@ -686,7 +686,7 @@
     "full_name": "coleam00/Archon",
     "url": "https://github.com/coleam00/Archon",
     "clone_url": "https://github.com/coleam00/Archon.git",
-    "stars": 24191,
+    "stars": 24209,
     "license": "MIT",
     "language": "TypeScript",
     "topics": [
@@ -706,13 +706,13 @@
     "skill_name": "coleam00-archon",
     "readme_text": "<p align=\"center\">\n  <img src=\"assets/logo.png\" alt=\"Archon\" width=\"160\" />\n</p>\n\n<h1 align=\"center\">Archon</h1>\n\n<p align=\"center\">\n  The simplest way to build the software that builds your software.<br/>\n  YAML workflows that can do anything.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/13964\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/13964\" alt=\"coleam00%2FArchon | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-blue.svg\" alt=\"License: MIT\" /></a>\n  <a href=\"https://github.com/coleam00/Archon/actions/workflows/test.yml\"><img src=\"https://github.com/coleam00/Archon/actions/workflows/test.yml/badge.svg\" alt=\"CI\" /></a>\n  <a href=\"https://archon.diy/docs/\"><img src=\"https://img.shields.io/badge/docs-archon.diy-blue\" alt=\"Docs\" /></a>\n</p>\n\n---\n\nArchon is a factory builder. You describe how work should get done as YAML workflows, and Archon runs them with AI agents, scripts and your decisions in the places that need them. Software is the first factory: the bundled SDLC pack takes an issue to a merged pull request. The same engine runs any process you can describe.\n\nTake yourself out of the loop and sit on top of it. Runs do the work, queues keep it moving, and a run comes to you only when it needs a decision you own.\n\n## Why Archon\n\nAsk a coding agent to fix a bug and the result depends on the run. It may skip the plan, forget the tests or ignore your PR template. You end up supervising every step.\n\nArchon turns your process into a workflow you own. The workflow fixes the steps, the checks and the gates. The agent supplies the judgment inside each step. That gives you:\n\n- **The same process every time.** Plan, implement, review, validate, open the PR, in the order you wrote down.\n- **Human on the loop, not in it.** Queues take work forward on their own. When a run reaches a decision it can't make, it pauses as one attention item: what it is, why it matters, a recommendation and the choices. You answer and it carries on.\n- **Governance built in.** Approval gates, a full event log and transcript for every run, and the cost of every run, all stored in your own database.\n- **Your agents, your subscriptions.** Archon is not another coding agent. It runs Claude Code, Codex and Pi through their own CLIs and SDKs, with the accounts and project guidance you already have.\n- **Self-hosted.** One install on your machine or server. SQLite by default, PostgreSQL if you want it.\n\n## What it looks like\n\nA workflow is a graph of nodes. Agents judge, code computes, and you decide where it matters:\n\n```yaml\n# .archon/workflows/build-feature.yaml\nname: build-feature\ndescription: Plan, implement until the tests pass, ask for approval, open the PR.\nnodes:\n  - id: plan\n    prompt: \"Read the request and the code. Write an implementation plan.\"\n\n  - id: implement\n    depends_on: [plan]\n    loop:\n      prompt: \"Implement the next step of the plan.\"\n      until_bash: \"bun run test\"          # your test command; code decides when it is done\n      max_iterations: 10\n      fresh_context: true\n\n  - id: approve\n    depends_on: [implement]\n    wait:                                 # the run pauses and asks you\n      attention: \"Review the change. Approve, or reject to stop.\"\n      form: approval\n\n  - id: stop\n    depends_on: [approve]\n    when: \"$approve.output.decision == 'reject'\"\n    cancel: \"Rejected at review.\"\n\n  - id: pr\n    depends_on: [approve]\n    when: \"$approve.output.decision == 'approve'\"\n    prompt: \"Push the branch and open a pull request.\"\n```\n\n```mermaid\nflowchart LR\n  plan[\"plan<br/>(agent)\"] --> implement[\"implement<br/>(agent, loops until the tests pass)\"]\n  implement --> approve{\"approve<br/>(waits for you)\"}\n  approve -- reject --> stop[\"stop\"]\n  approve -- approve --> pr[\"pr<br/>(agent)\"]\n```\n\nSave it in your repository's `.archon/workflows/`, swap `bun run test` for your own test command, and run it:\n\n```bash\narchon workflow run build-feature \"Add dark mode to the settings page\"\n```\n\nRepository runs get their own git worktree by default, so several can work on one repository at once.\n\n## A software factory: issue in, merged PR out\n\nThe bundled `sdlc` pack is a working factory for a repository:\n\n1. **You open an issue.** `archon-intake` checks it against the current code and decides what it needs: a plan, an investigation, straight to delivery, or a maintainer's look.\n2. **The build queue picks it up.** `archon-build-queue` takes a ready issue, writes the brief and runs `archon-ship`: plan, implement, review through specialist lenses, fix the findings, wait for CI. It stops at a pull request whose review says Ready, asking once for any check no round can run, or at one a maintainer's `ready` answer hands on; the merge gate checks either the same way.\n3. **The merge queue lands it.** `archon-merge-queue` merges the clear ready pull requests",
     "domain": "ai_agents",
-    "score": 78.5,
+    "score": 76.2,
     "components": {
       "popularity": 0.877,
-      "activity": 1.0,
-      "health": 0.654,
+      "activity": 0.997,
+      "health": 0.65,
       "license": 1.0,
-      "fit": 0.637,
+      "fit": 0.523,
       "usefulness": 0.794,
       "language": 0.6
     }
@@ -722,7 +722,7 @@
     "full_name": "DevExpress/testcafe",
     "url": "https://github.com/DevExpress/testcafe",
     "clone_url": "https://github.com/DevExpress/testcafe.git",
-    "stars": 9890,
+    "stars": 9891,
     "license": "MIT",
     "language": "JavaScript",
     "topics": [
@@ -742,13 +742,13 @@
     "skill_name": "devexpress-testcafe",
     "readme_text": "<p align=\"center\">\n <a href=\"https://www.devexpress.com/products/testcafestudio/?utm_source=github.com&utm_medium=referral&utm_campaign=tc-gh-banner\">\n     <img src=\"https://raw.github.com/DevExpress/testcafe/master/media/testcafe-studio-banner.png\" alt=\"Try TestCafe Studio IDE\" />\n </a>\n</p>\n\n<p align=\"center\">\n    <a href=\"https://testcafe.io\">\n        <img src=\"https://raw.githubusercontent.com/DevExpress/testcafe/master/media/testcafe-logo.svg?sanitize=true\" alt=\"testcafe\" />\n    </a>\n</p>\n\n<p align=\"center\">\n<a href=\"https://github.com/DevExpress/testcafe/commits/master\"><img alt=\"Tests\" src=\"https://img.shields.io/github/checks-status/DevExpress/testcafe/master?label=Tests\"></a>\n<a href=\"https://github.com/DevExpress/testcafe/actions/workflows/test-dependencies.yml\"><img alt=\"Test Dependencies\" src=\"https://github.com/DevExpress/testcafe/actions/workflows/test-dependencies.yml/badge.svg\" /></a>\n<a href=\"https://www.npmjs.com/package/testcafe\"><img alt=\"NPM Version\" src=\"https://img.shields.io/npm/v/testcafe.svg\" data-canonical-src=\"https://img.shields.io/npm/v/testcafe.svg\" style=\"max-width:100%;\"></a>\n</p>\n\n<p align=\"center\">\n<i> Automate end-to-end web testing with TestCafe, a Node.js-based testing framework.</i><br><br>\nTestCafe is <strong>free</strong> and as easy to use as <strong>1-2-3</strong>:<br>\n<strong>1.</strong> Write your tests in JS or TypeScript.<br><strong>2.</strong> Execute your tests.<br><strong>3.</strong> View test results.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://testcafe.io\">Homepage</a> &nbsp;&nbsp;\u2022&nbsp;&nbsp;\n  <a href=\"https://testcafe.io/documentation/402635/getting-started\">Documentation</a> &nbsp;&nbsp;\u2022&nbsp;&nbsp;\n  <a href=\"https://testcafe.io/402636/faq\">FAQ</a> &nbsp;&nbsp;\u2022&nbsp;&nbsp;\n  <a href=\"https://testcafe.io/support\">Support</a>\n</p>\n\n* **Works on all popular environments**: TestCafe runs on Windows, MacOS, and Linux. It supports desktop, mobile, remote and cloud [browsers](https://testcafe.io/documentation/402828/guides/concepts/browsers#browser-support) (UI or headless).\n* **1 minute to set up**: You [do not need WebDriver](https://testcafe.io/402636/faq#i-have-heard-that-testcafe-does-not-use-selenium-how-does-it-operate) or any other testing software. Install TestCafe with one command, and you are ready to test: `npm install -g testcafe`\n* **Free and open source**: TestCafe is free to use under the [MIT license](https://github.com/DevExpress/testcafe/blob/master/LICENSE). [Plugins](#plugins) provide custom reports, integration with other tools, launching tests from IDE, etc. You can use the plugins made by the GitHub community or create your own.\n\n![Install TestCafe and Run a Test](https://raw.githubusercontent.com/DevExpress/testcafe/master/media/install-and-run-test.gif)\n\n<p align=\"center\">\n<i>Running a sample test in Safari</i>\n</p>\n\n## Table of contents\n\n* [Features](#features)\n* [TestCafe Studio: IDE for End-to-End Web Testing](#testcafe-studio-ide-for-end-to-end-web-testing)\n* [Getting Started](#getting-started)\n* [Documentation](#documentation)\n* [Get Help](#get-help)\n* [Issue Tracker](#issue-tracker)\n* [Stay in Touch](#stay-in-touch)\n* [Contributing](#contributing)\n* [Plugins](#plugins)\n* [Different Versions of TestCafe](#different-versions-of-testcafe)\n* [Badge](#badge)\n* [License](#license)\n* [Creators](#creators)\n\n## Features\n\n**Stable tests and no manual timeouts**<br/>\nTestCafe automatically waits for page loads and XHRs before the test starts and after each action.\nIt also features smart test actions and assertions that wait for page elements to appear.\nYou can change the maximum wait time.\nIf elements load faster, tests skip the timeout and continue.\n\n**Rapid test development tool**<br/>\nWhen you enable [live mode](https://testcafe.io/documentation/403842/guides/intermediate-guides/live-mode), changes to test code immediately restart the test, and you instantly see the results.\n\n**Latest JS and TypeScript support**<br/>\nTestCafe supports the most recent JavaScript-related features, including ES2017 (async/await). You can also [use TypeScript](https://testcafe.io/documentation/402824/guides/concepts/typescript-and-coffeescript#typescript-support) if you prefer a strongly typed language instead.\n\n**Detects JS errors in your code**<br/>\nTestCafe reports JS errors that it locates on a given webpage. Tests automatically fail if TestCafe encounters such errors.<br />\nYou can, however, disable this option.<br />\n\n**Concurrent test launch**<br/>\nTestCafe can open multiple instances of the same browser and run parallel tests (to help decrease test execution time).\n\n**PageObject pattern support**<br/>\nThe TestCafe's [Test API](https://testcafe.io/documentation/402632/reference) includes a high-level selector library, assertions, etc.\nYou can combine them to implement readable tests with the [PageObject pattern](https://testcafe.io/documentation/402826/guides/concepts/page-model).\n\n```js\nconst macOSInput = Selector('.column').find('label').withT",
     "domain": "qa_testing",
-    "score": 75.0,
+    "score": 71.2,
     "components": {
       "popularity": 0.799,
       "activity": 0.76,
       "health": 0.868,
       "license": 1.0,
-      "fit": 0.566,
+      "fit": 0.36,
       "usefulness": 0.767,
       "language": 0.6
     }
@@ -758,7 +758,7 @@
     "full_name": "DietrichGebert/ponytail",
     "url": "https://github.com/DietrichGebert/ponytail",
     "clone_url": "https://github.com/DietrichGebert/ponytail.git",
-    "stars": 218857,
+    "stars": 219742,
     "license": "MIT",
     "language": "JavaScript",
     "topics": [
@@ -778,13 +778,13 @@
     "skill_name": "dietrichgebert-ponytail",
     "readme_text": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/logo-dark.png\">\n    <img src=\"assets/logo.png\" width=\"220\" alt=\"Ponytail, the lazy senior dev\">\n  </picture>\n</p>\n\n<h1 align=\"center\">Ponytail</h1>\n\n<p align=\"center\">\n  <em>He says nothing. He writes one line. It works.</em>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/50668?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-50668\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/50668\" alt=\"DietrichGebert%2Fponytail | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat-square&color=111111&label=stars\" alt=\"Stars\">\n  <img src=\"https://img.shields.io/github/v/release/DietrichGebert/ponytail?style=flat-square&color=111111&label=release\" alt=\"Release\">\n  <img src=\"https://img.shields.io/npm/v/@dietrichgebert/ponytail?style=flat-square&color=111111&label=npm\" alt=\"npm\">\n  <img src=\"https://img.shields.io/badge/works%20with-20%20agents-111111?style=flat-square\" alt=\"Works with 20 agents\">\n  <img src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\" alt=\"MIT license\">\n</p>\n\n<p align=\"center\">\n  <a href=\"https://ponytail.dev/stories\"><img src=\"assets/stories-banner.png\" alt=\"Using Ponytail at work? Tell us your story\" width=\"760\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/50668\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/50668/daily\" alt=\"DietrichGebert/ponytail | Trendshift\" width=\"250\" height=\"55\"/></a>\n  <a href=\"https://trendshift.io/repositories/50668\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/50668/weekly\" alt=\"DietrichGebert/ponytail | Trendshift\" width=\"250\" height=\"55\"/></a>\n  <a href=\"https://trendshift.io/repositories/50668?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50668\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/50668/monthly?language=JavaScript\" alt=\"DietrichGebert%2Fponytail | Trendshift monthly ranking\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/v5/hero.jpg\" width=\"880\" alt=\"Ponytail 5, rebuilt from the ground up: -53% code, -41% time, -26% cost, -45% tokens. And yet 98% of risky logic ships with a test, without Ponytail 68%.\">\n</p>\n\n<p align=\"center\">\n  <strong>Ponytail 5: rebuilt from the ground up.</strong><br>\n  <strong>-53% code &middot; -41% time &middot; -26% cost &middot; -45% tokens</strong><br>\n  <strong>And yet: 98% of risky logic ships with a test.</strong> Without Ponytail: 68%.<br>\n  <sub>Benchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. <a href=\"#numbers\">Details</a>.</sub>\n</p>\n\n<p align=\"center\">\n  <sub><a href=\"i18n/README.es.md\">Espa\u00f1ol</a> &middot; <a href=\"i18n/README.ko.md\">\ud55c\uad6d\uc5b4</a> &middot; <a href=\"i18n/README.zh-CN.md\">\u7b80\u4f53\u4e2d\u6587</a> &middot; <a href=\"i18n/README.ja.md\">\u65e5\u672c\u8a9e</a></sub>\n</p>\n\n---\n\n<p align=\"center\">\n  <a href=\"https://ponytail.dev/soon\"><img src=\"assets/waitlist-banner.png\" alt=\"Something's coming, join the waitlist\" width=\"760\"></a>\n</p>\n\n## Already built with Ponytail\n\n<a href=\"https://theretriever.app\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/retriever-logo-dark.svg\">\n    <img src=\"assets/retriever-logo-light.svg\" height=\"128\" alt=\"Retriever\">\n  </picture>\n</a>\n<a href=\"https://photoreunion.app/?ref=ponytail-gh\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/photoreunion-logo-dark.svg\">\n    <img src=\"assets/photoreunion-logo-light.svg\" height=\"128\" alt=\"PhotoReunion\">\n  </picture>\n</a>\n<a href=\"https://braids.page/?ref=ponytail-gh\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/braids-logo-dark.svg\">\n    <img src=\"assets/braids-logo-light.svg\" height=\"128\" alt=\"Braids\">\n  </picture>\n</a>\n\n---\n\nYou know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.\n\nPonytail puts him inside your AI agent.\n\n## Numbers\n\n<p align=\"center\">\n  <img src=\"assets/v5/chart.png\" width=\"880\" alt=\"Share of the no-skill baseline. Lines of code: Ponytail v4.13 52%, Ponytail 5 47%. Output tokens: 57% and 55%. Cost: 84% and 74%. Time: 62% and 59%.\">\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/v5/tests.png\" width=\"880\" alt=\"Half the code, and yet better: 98% of risky logic ships with a test (no skill 68%); the agent's own tests catch 66% of injected bugs (no skill 46%).\">\n</p>\n\nTwo things the chart does not show: in a blind comparison, Ponytail 5's replies beat the previous Pony",
     "domain": "ai_agents",
-    "score": 71.0,
+    "score": 67.6,
     "components": {
       "popularity": 1.0,
-      "activity": 0.988,
-      "health": 0.877,
+      "activity": 0.985,
+      "health": 0.875,
       "license": 1.0,
-      "fit": 0.423,
+      "fit": 0.265,
       "usefulness": 0.525,
       "language": 0.6
     }
@@ -794,7 +794,7 @@
     "full_name": "DeadInternetStudios/100x-engineer-skill",
     "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
     "clone_url": "https://github.com/DeadInternetStudios/100x-engineer-skill.git",
-    "stars": 9338,
+    "stars": 9913,
     "license": "MIT",
     "language": "JavaScript",
     "topics": [
@@ -824,13 +824,13 @@
     "skill_name": "deadinternetstudios-100x-engineer-skill",
     "readme_text": "<div align=\"center\">\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/img/brand/mask-dark.png\">\n  <img src=\"docs/img/brand/mask.png\" alt=\"A Guy Fawkes mask\" width=\"220\">\n</picture>\n\n# 100x ENGINEER SKILL\n\n<p align=\"center\">\n  <a href=\"https://upstar.dev/t/agent-skills/week/2026-11-23\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg\"><img alt=\"Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026\" src=\"https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg\" width=\"250\" height=\"55\"></picture></a>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en\">\n    <img alt=\"GitNova: Seismic Peak, Mag 8.3\" src=\"https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en\" width=\"384\">\n  </picture>\n</p>\n\n### No more \"almost works\" agentic coding\n\n[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)\n[![release: 0.1.8](docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)\n[![node: \u2265 22](docs/img/badges/node.svg)](https://nodejs.org/)\n[![license: MIT](docs/img/badges/license.svg)](LICENSE)\n![status: beta](docs/img/badges/status.svg)\n[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)\n[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)\n[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)\n\n[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)\n[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)\n[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)\n[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)\n[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)\n\n*100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code.*\n\n<p align=\"center\">\n  <a href=\"#sponsors-wanted\"><img src=\"docs/img/banners/sponsors.png\" width=\"760\" alt=\"Sponsors: looking for sponsors. Your company's banner on all my skills. Click for details.\"></a>\n</p>\n\n<sub><b>English</b> \u00b7 <a href=\"i18n/README.es.md\">Espa\u00f1ol</a> \u00b7 <a href=\"i18n/README.zh.md\">\u4e2d\u6587</a> \u00b7 <a href=\"i18n/README.pt.md\">Portugu\u00eas</a> \u00b7 <a href=\"i18n/README.ru.md\">\u0420\u0443\u0441\u0441\u043a\u0438\u0439</a> \u00b7 <a href=\"i18n/README.ja.md\">\u65e5\u672c\u8a9e</a> \u00b7 <a href=\"i18n/README.fr.md\">Fran\u00e7ais</a> \u00b7 <a href=\"i18n/README.de.md\">Deutsch</a> \u00b7 <a href=\"i18n/README.ar.md\">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</a> \u00b7 <a href=\"i18n/README.hi.md\">\u0939\u093f\u0928\u094d\u0926\u0940</a> \u00b7 <a href=\"i18n/README.ko.md\">\ud55c\uad6d\uc5b4</a> \u00b7 <a href=\"i18n/README.id.md\">Bahasa Indonesia</a> \u00b7 <a href=\"i18n/README.tr.md\">T\u00fcrk\u00e7e</a> \u00b7 <a href=\"i18n/README.vi.md\">Ti\u1ebfng Vi\u1ec7t</a> \u00b7 <a href=\"i18n/README.bn.md\">\u09ac\u09be\u0982\u09b2\u09be</a> \u00b7 <a href=\"i18n/README.it.md\">Italiano</a> \u00b7 <a href=\"i18n/README.pl.md\">Polski</a> \u00b7 <a href=\"i18n/README.th.md\">\u0e44\u0e17\u0e22</a> \u00b7 <a href=\"i18n/README.uk.md\">\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430</a> \u00b7 <a href=\"i18n/README.nl.md\">Nederlands</a></sub>\n\n</div>\n\nYour agent says it's done. You open it and it *kinda* works. It always looks fine, but it's never quite ready to ship.\n\n**100x makes your coding agent solve the last 10% of development.**\n\n**It splits the work into small blocks, formally verifies e",
     "domain": "qa_testing",
-    "score": 75.0,
+    "score": 73.6,
     "components": {
-      "popularity": 0.794,
+      "popularity": 0.799,
       "activity": 1.0,
-      "health": 0.993,
+      "health": 0.986,
       "license": 1.0,
-      "fit": 0.267,
+      "fit": 0.189,
       "usefulness": 0.805,
       "language": 0.6
     }
@@ -840,7 +840,7 @@
     "full_name": "liam-hq/liam",
     "url": "https://github.com/liam-hq/liam",
     "clone_url": "https://github.com/liam-hq/liam.git",
-    "stars": 5203,
+    "stars": 5204,
     "license": "Apache-2.0",
     "language": "TypeScript",
     "topics": [
@@ -869,13 +869,13 @@
     "default_branch": "main",
     "skill_name": "liam-hq-liam",
     "domain": "diagrams",
-    "score": 63.0,
+    "score": 60.5,
     "components": {
       "popularity": 0.743,
-      "activity": 0.979,
-      "health": 0.506,
+      "activity": 0.98,
+      "health": 0.499,
       "license": 1.0,
-      "fit": 0.33,
+      "fit": 0.209,
       "usefulness": 0.613,
       "language": 0.6
     },
@@ -886,7 +886,7 @@
     "full_name": "lsdefine/GenericAgent",
     "url": "https://github.com/lsdefine/GenericAgent",
     "clone_url": "https://github.com/lsdefine/GenericAgent.git",
-    "stars": 14603,
+    "stars": 14608,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -911,13 +911,13 @@
     "skill_name": "lsdefine-genericagent",
     "readme_text": "<div align=\"center\">\n\n<img src=\"assets/images/bar.jpg\" width=\"880\" alt=\"GenericAgent Banner\"/>\n\n# GenericAgent\n\n**A Minimal, Self-Evolving Autonomous Agent Framework**\n\n*~3K lines of seed code \u00b7 9 atomic tools \u00b7 ~100-line Agent Loop*\n\n<p>\n\n  <a href=\"https://gaagent.ai\"><img src=\"https://img.shields.io/badge/Official_Website-gaagent.ai-00A67E?style=flat-square\" alt=\"Official Website\"/></a>\n  <a href=\"https://arxiv.org/abs/2604.17091\"><img src=\"https://img.shields.io/badge/Technical_Report-PDF-EA4335?style=flat-square&logo=adobeacrobatreader&logoColor=white\" alt=\"Technical Report\"/></a>\n  <a href=\"https://github.com/JinyiHan99/GA-Technical-Report\"><img src=\"https://img.shields.io/badge/Code_%26_Data-Reproduction-181717?style=flat-square&logo=github\" alt=\"Reproduction Repo\"/></a>\n  <a href=\"https://datawhalechina.github.io/hello-generic-agent/\"><img src=\"https://img.shields.io/badge/Tutorial-Datawhale-blue?style=flat-square\" alt=\"Tutorial\"/></a>\n  <a href=\"https://fudankw.cn/sophub\"><img src=\"https://img.shields.io/badge/Skill_Hub-Sophub-purple?style=flat-square\" alt=\"Sophub\"/></a>\n</p>\n\n<p>\n  <a href=\"https://trendshift.io/repositories/25944\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/25944\" alt=\"Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n</p>\n\n**[English](#-english) \u00b7 [\u4e2d\u6587](#-\u4e2d\u6587)**\n\n</div>\n\n> \ud83d\udccc **Official:** GitHub + https://gaagent.ai only. DintalClaw is the sole authorized commercial partner; others are not affiliated.\n\n---\n\n<a id=\"-english\"></a>\n\n## \ud83c\udf1f Overview\n\n**GenericAgent** is a minimal, self-evolving autonomous agent framework. Its core is just **~3K lines of code**. Through **9 atomic tools + a ~100-line Agent Loop**, it grants any LLM system-level control over a local computer \u2014 covering browser, terminal, filesystem, keyboard/mouse input, screen vision, and mobile devices (ADB).\n\n> Design philosophy \u2014 **don't preload skills, evolve them.**\n\nEvery time GenericAgent solves a new task, it automatically crystallizes the execution path into a reusable **Skill**. The longer you use it, the more skills accumulate \u2014 forming a personal skill tree grown entirely from 3K lines of seed code.\n\n> \ud83e\udd16 **Self-Bootstrap Proof** \u2014 Everything in this repository, from installing Git and running `git init` to every commit message, was completed autonomously by GenericAgent. The author never opened a terminal once.\n\n### \ud83d\udcd1 Table of Contents\n\n- [Key Features](#-key-features)\n- [Demo Showcase](#-demo-showcase)\n- [Quick Start](#-quick-start)\n- [Usage](#-usage)\n- [Unlocking Advanced Capabilities](#-unlocking-advanced-capabilities)\n- [Architecture](#-architecture)\n- [Self-Evolution Mechanism](#-self-evolution-mechanism)\n- [Comparison](#-comparison)\n- [Evaluation](#-evaluation)\n- [Roadmap & News](#-roadmap--news)\n- [Community & Support](#-community--support)\n- [License](#-license)\n\n---\n\n## \ud83d\udccb Key Features\n\n| Feature | Description |\n| :--- | :--- |\n| \ud83e\uddec **Self-Evolving** | Automatically crystallizes each task into a Skill. Capabilities grow with every use, forming your personal skill tree. |\n| \ud83e\udeb6 **Minimal Architecture** | ~3K lines of core code. Agent Loop is ~100 lines. No complex dependencies, zero deployment overhead. |\n| \u26a1 **Strong Execution** | **TMWebdriver** injects into a real browser (preserving login sessions). 9 atomic tools take direct control of the system. |\n| \ud83d\udd0c **High Compatibility** | Supports Claude / Gemini / Kimi / MiniMax and other major models. Cross-platform. |\n| \ud83d\udcb0 **Token Efficient** | <30K context window \u2014 a fraction of the 200K\u20131M other agents consume. Less noise, fewer hallucinations, higher success rate, lower cost. |\n\n---\n\n## \ud83c\udfaf Demo Showcase\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"50%\"><b>\ud83d\udee1\ufe0f Real-Browser CAPTCHA Survival</b></td>\n    <td align=\"center\" width=\"50%\"><b>\ud83c\udf10 Autonomous Web Exploration</b></td>\n  </tr>\n  <tr>\n    <td><img src=\"assets/demo/discord_hcaptcha_real_browser.gif\" width=\"100%\" alt=\"Discord hCaptcha passed in real browser\"></td>\n    <td><img src=\"assets/demo/autonomous_explore.png\" width=\"100%\" alt=\"Web Exploration\"></td>\n  </tr>\n  <tr>\n    <td><sub>While configuring a Discord bot, an hCaptcha <i>\"Are you human?\"</i> challenge pops up mid-task \u2014 GA's real browser session passes it and the task continues. See <a href=\"#browser-realness-of-ga-web-tools\">Browser Realness</a>.</sub></td>\n    <td><sub>Autonomously browses and periodically summarizes web content.</sub></td>\n  </tr>\n  <tr>\n    <td align=\"center\"><b>\ud83e\uddcb Food Delivery Order</b></td>\n    <td align=\"center\"><b>\ud83d\udcc8 Quantitative Stock Screening</b></td>\n  </tr>\n  <tr>\n    <td><img src=\"assets/demo/order_tea.gif\" width=\"100%\" alt=\"Order Tea\"></td>\n    <td><img src=\"assets/demo/selectstock.gif\" width=\"100%\" alt=\"Stock Selection\"></td>\n  </tr>\n  <tr>\n    <td><sub><i>\"Order me a milk tea\"</i> \u2014 navigates the delivery app, selects items, completes checkout.</sub></td>\n    <td><sub><i>\"Find GEM stocks with EXPMA golden cross, turnover &gt; 5%\"</i> \u2014 quantitative screening.<",
     "domain": "ai_agents",
-    "score": 69.6,
+    "score": 64.7,
     "components": {
       "popularity": 0.833,
-      "activity": 0.997,
-      "health": 0.587,
+      "activity": 1.0,
+      "health": 0.586,
       "license": 1.0,
-      "fit": 0.575,
+      "fit": 0.332,
       "usefulness": 0.525,
       "language": 1.0
     }
@@ -927,7 +927,7 @@
     "full_name": "langchain-ai/langchain",
     "url": "https://github.com/langchain-ai/langchain",
     "clone_url": "https://github.com/langchain-ai/langchain.git",
-    "stars": 151123,
+    "stars": 151190,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -957,13 +957,13 @@
     "skill_name": "langchain-ai-langchain",
     "readme_text": "<div align=\"center\">\n  <a href=\"https://docs.langchain.com/oss/python/langchain/overview\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\".github/images/logo-dark.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\".github/images/logo-light.svg\">\n      <img alt=\"LangChain Logo\" src=\".github/images/logo-dark.svg\" width=\"50%\">\n    </picture>\n  </a>\n</div>\n\n<div align=\"center\">\n  <h3>The agent engineering platform.</h3>\n</div>\n\n<div align=\"center\">\n  <a href=\"https://opensource.org/licenses/MIT\" target=\"_blank\"><img src=\"https://img.shields.io/pypi/l/langchain\" alt=\"PyPI - License\"></a>\n  <a href=\"https://pypistats.org/packages/langchain\" target=\"_blank\"><img src=\"https://img.shields.io/pepy/dt/langchain\" alt=\"PyPI - Downloads\"></a>\n  <a href=\"https://pypi.org/project/langchain/#history\" target=\"_blank\"><img src=\"https://img.shields.io/pypi/v/langchain?label=%20\" alt=\"Version\"></a>\n  <a href=\"https://x.com/langchain_oss\" target=\"_blank\"><img src=\"https://img.shields.io/twitter/url/https/twitter.com/langchain_oss.svg?style=social&label=Follow%20%40LangChain\" alt=\"Twitter / X\"></a>\n</div>\n\n<br>\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development \u2014 all while future-proofing decisions as the underlying technology evolves.\n\n> [!TIP]\n> Just getting started? Check out **[Deep Agents](https://docs.langchain.com/oss/python/deepagents/)** \u2014 a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\n## Quickstart\n\n```bash\nuv add langchain\n```\n\n```python\nfrom langchain.chat_models import init_chat_model\n\nmodel = init_chat_model(\"openai:gpt-5.5\")\nresult = model.invoke(\"Hello, world!\")\n```\n\nIf you're looking for more advanced customization or agent orchestration, check out [LangGraph](https://github.com/langchain-ai/langgraph), our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out [LangChain.js](https://github.com/langchain-ai/langchainjs).\n\n> [!TIP]\n> For developing, debugging, and deploying AI agents and LLM applications, see [LangSmith](https://docs.langchain.com/langsmith/home).\n\n## LangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.\n\n- **[Deep Agents](https://docs.langchain.com/oss/python/deepagents/)** \u2014 Build agents that can plan, use subagents, and leverage file systems for complex tasks\n- **[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** \u2014 Build agents that can reliably handle complex tasks with our low-level agent orchestration framework\n- **[Integrations](https://docs.langchain.com/oss/python/integrations/providers/overview)** \u2014 Chat & embedding models, tools & toolkits, and more\n- **[LangSmith](https://www.langchain.com/langsmith)** \u2014 Agent evals, observability, and debugging for LLM apps\n- **[LangSmith Deployment](https://docs.langchain.com/langsmith/deployments)** \u2014 Deploy and scale agents with a purpose-built platform for long-running, stateful workflows\n\n## Why use LangChain?\n\nLangChain helps developers build applications powered by LLMs through a standard interface for models, embeddings, vector stores, and more.\n\n- **Real-time data augmentation** \u2014 Easily connect LLMs to diverse data sources and external/internal systems, drawing from LangChain's vast library of integrations with model providers, tools, vector stores, retrievers, and more\n- **Model interoperability** \u2014 Swap models in and out as your engineering team experiments to find the best choice for your application's needs. As the industry frontier evolves, adapt quickly \u2014 LangChain's abstractions keep you moving without losing momentum\n- **Rapid prototyping** \u2014 Quickly build and iterate on LLM applications with LangChain's modular, component-based architecture. Test different approaches and workflows without rebuilding from scratch, accelerating your development cycle\n- **Production-ready features** \u2014 Deploy reliable applications with built-in support for monitoring, evaluation, and debugging through integrations like LangSmith. Scale with confidence using battle-tested patterns and best practices\n- **Vibrant community and ecosystem** \u2014 Leverage a rich ecosystem of integrations, templates, and community-contributed components. Benefit from continuous improvements and stay up-to-date with the latest AI developments through an active open-source community\n- **Flexible abstraction layers** \u2014 Work at the level of abstraction that suits your needs \u2014 from high-level chains for quick starts to low-level components for fine-grained control. LangChain grows with your application's complexity\n\n---\n\n## Resources\n\n- [Documentation](https://docs.langc",
     "domain": "ai_agents",
-    "score": 65.4,
+    "score": 62.9,
     "components": {
       "popularity": 1.0,
       "activity": 1.0,
-      "health": 0.744,
+      "health": 0.743,
       "license": 1.0,
-      "fit": 0.303,
+      "fit": 0.201,
       "usefulness": 0.4,
       "language": 1.0
     }
@@ -973,7 +973,7 @@
     "full_name": "garrytan/gstack",
     "url": "https://github.com/garrytan/gstack",
     "clone_url": "https://github.com/garrytan/gstack.git",
-    "stars": 145565,
+    "stars": 145814,
     "license": "MIT",
     "language": "TypeScript",
     "topics": [
@@ -988,13 +988,13 @@
     "skill_name": "garrytan-gstack",
     "readme_text": "# gstack\n\n**gstack: ship agent-written code you can trust.** Review that catches blocking bugs, a guard that catches destructive commands, and a PR that carries its own evidence. gstack tests itself in public against the same model running without it, and deletes the skills that lose.\n\nInside Claude Code, Codex CLI (`$` mentions), and other coding agents, gstack gives you slash-command roles: `/office-hours` pushes back on your idea, `/review` catches production bugs in your diff, `/qa` tests in a real browser, and `/gstack-ship` runs the review panel, tests, and opens the PR.\n\nStart on any local diff with `/review`, or run `/gstack-ship` when ready to open a PR. Free and MIT-licensed, built by [Garry Tan](https://x.com/garrytan), President & CEO of [Y Combinator](https://www.ycombinator.com/), for daily use.\n\n**Read next:** [Every eval, wins and losses](https://github.com/garrytan/gstack-evals) \u00b7 [Four-week factory audit (4,552 PRs)](docs/research/2026-12-four-week-factory-audit.md) \u00b7 [How one person's agent crews merged 197 PRs in 14 days, and what that number hides](capy/README.md) \u00b7 [Why gstack](docs/why-gstack.md)\n\n## Measured\n\n- **`/gstack-ship` review panel caught 78.9% of planted bugs vs 42.2% for one plain read on Claude Opus 5.5 (Nov 23, 2026).** Across 30 real gstack PRs with planted bugs (3 trials each, 90 per arm), the `/gstack-ship` first-pass review panel caught 71 of 90 (78.9%) on Claude Opus 5.5 against 38 of 90 (42.2%) for one plain review prompt (+36.7 percentage points, 95.2% range +24.6 to +48.7), at $1.60 vs $0.66 per run (~2.4x cost). On GPT-6.2 Sol, the panel caught 58 of 90 (64.4%) against 46 of 90 (51.1%) for one plain read (+13.3 points, 95.2% range \u22122.0 to +28.7, crossing zero) at $1.19 vs $0.50 per run (~2.4x cost). Adding the second-model reviewer alone to two plain reads added +14.4 percentage points on Claude Opus 5.5 (+5.9 to +23.0) and +10.0 on GPT-6.2 Sol (+1.8 to +18.2). Caveats: the preregistered primary test (Nov 22, 2026) compared the panel against two plain reads plus the second-model reviewer (74.4% at $1.61/run on Opus 5.5; 62.2% at $1.41/run on Sol) \u2014 neither model met the no-worse bar and the panel was not shown to beat that substitute either, though swapping saves no money. Planted-bug catch rates come from the preregistered deterministic rule; extra non-planted findings went unscored because their model judge missed its calibration bar. The planted bugs come from gstack PRs, and a frozen GitHub-fetch rule zeroed 36 of 180 Sol plain-read runs. Separately, in a Dec 14, 2026 Stage-0 saturation check on 12 calibration-selected tasks (32 live trials) with GPT-6.3 Astra in Codex CLI, plain Astra matched the v1.111.1.0 shipping workflow on 12 of 12 outcomes while the full workflow ran 7.43x\u201310.99x API cost and 3.85x\u20135.41x wall time (clean deliveries drove 93.6%\u201395.9% of incremental API spend in the two strata with clean deliveries; a feasibility stop on saturated tasks for one model and an older revision, not statistical equivalence, and newer revisions plus Claude/Gemini models are untested there). ([results](docs/evals/ship-panel-plain-reads-results.md) \u00b7 [preregistration](docs/evals/ship-panel-plain-reads-prereg.md) \u00b7 [Dec 14 Stage-0 stop](https://github.com/garrytan/gstack-evals/blob/6f24b9b2f5d125ad78b54bafe1bb95af14c538b9/wiki/board/2026-12-14-shipping-eff-stage0-overhead-stop.md))\n- **The guard caught 98.1% of destructive commands (Nov 21, 2026).** Replaying 254,322 Bash commands agents ran, the guard in v1.102.1.0 caught 930 of 948 destructive ones (95% range 97.0% to 98.8%) and asked on or blocked 981 of 253,084 harmless ones (0.39%). Caveats: an exploratory replay, 98% of the destructive calls came from Terminal-Bench 2 container sysadmin work, and in headless runs its confirmation prompts become warnings; only its hard blocks still stop the agent. ([replay](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-11-21-geva-560-destructive-guard-before-after/README.md) \u00b7 [count verification](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-11-22-geva-560-destructive-guard-counts-correction/README.md))\n- **Calibrated `/review --army` (multi-agent specialist mode) caught blockers on 10 of 30 sealed held-out PRs vs 0 of 30 for two-pass plain Claude Opus 5.5 (Dec 5, 2026).** On 30 fresh sealed gstack PRs (graded deterministically at \u226550% per-PR blocking precision within \u00b125 lines), calibrated `/review --army` (`#5069` + `#5088`, commit `679b8829215f`, `--no-voice`, 3.67 specialists/PR) hit 33.33% (10/30) vs 0.00% (0/30) for two-pass plain Opus (+33.33 percentage points, 95% range +16.67 to +50.00, p = 0.00199; F1 31.33% vs 0.00%), at $2.95 vs $1.17/PR metered API cost ($1.26/PR settled) and 19.5% lower paired cost than the prior Dec 3 redesign ($2.92 vs $3.63/PR, n = 29). Caveats: this run measured `/review --army` (multi-agent specialist mode) before Dec 9 `#5231` switched standalone `/review` to a lean single-pass inline default (0 ",
     "domain": "ai_agents",
-    "score": 68.6,
+    "score": 66.4,
     "components": {
       "popularity": 1.0,
       "activity": 1.0,
-      "health": 0.965,
+      "health": 0.964,
       "license": 1.0,
-      "fit": 0.225,
+      "fit": 0.129,
       "usefulness": 0.525,
       "language": 0.6
     }
@@ -1004,7 +1004,7 @@
     "full_name": "pierridotite/mobile-agent-testers",
     "url": "https://github.com/pierridotite/mobile-agent-testers",
     "clone_url": "https://github.com/pierridotite/mobile-agent-testers.git",
-    "stars": 5289,
+    "stars": 5418,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -1034,13 +1034,13 @@
     "skill_name": "pierridotite-mobile-agent-testers",
     "readme_text": "<div align=\"center\">\n\n<img src=\"assets/logo.svg\" alt=\"\" width=\"96\" height=\"96\">\n\n# mobile-agent-testers\n\n**20 AI testers on 20 different phones, in parallel, on GitHub's free runners.**\n\n[![Tests](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml/badge.svg)](https://github.com/pierridotite/mobile-agent-testers/actions/workflows/tests.yml)\n[![Stars](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat)](https://github.com/pierridotite/mobile-agent-testers/stargazers)\n[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)\n![iOS + Android](https://img.shields.io/badge/platforms-iOS%20%2B%20Android-blue)\n![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)\n[![Paper](https://img.shields.io/badge/paper-Explore--Compile--Replay-18181B)](https://doi.org/10.5281/zenodo.24565285)\n\n**[Examples](docs/examples.md)** \u00b7 **[Dashboard demo](https://pierridotite.github.io/mobile-agent-testers/)** \u00b7 **[Compare](docs/compare.md)** \u00b7 **[FAQ](docs/faq.md)** \u00b7 **[Personas](personas.json)** \u00b7 **[Contributing](CONTRIBUTING.md)**\n\n<sub>English \u00b7 [\u7b80\u4f53\u4e2d\u6587](i18n/zh-CN/README.md) \u00b7 [\u65e5\u672c\u8a9e](i18n/ja/README.md) \u00b7 [Espa\u00f1ol](i18n/es/README.md) \u00b7 [Portugu\u00eas](i18n/pt-BR/README.md) \u00b7 [Ti\u1ebfng Vi\u1ec7t](i18n/vi/README.md) \u00b7 [T\u00fcrk\u00e7e](i18n/tr/README.md) \u00b7 [Deutsch](i18n/de/README.md) \u00b7 [\u0939\u093f\u0928\u094d\u0926\u0940](i18n/hi/README.md) \u00b7 [\ud55c\uad6d\uc5b4](i18n/ko/README.md) \u00b7 [\u0627\u0644\u0639\u0631\u0628\u064a\u0629](i18n/ar/README.md) \u00b7 [\u0420\u0443\u0441\u0441\u043a\u0438\u0439](i18n/ru/README.md) \u00b7 [Bahasa Indonesia](i18n/id/README.md) \u00b7 [Italiano](i18n/it/README.md) \u00b7 [Svenska](i18n/sv/README.md) \u00b7 [Polski](i18n/pl/README.md) \u00b7 [Shqip](i18n/sq/README.md)</sub>\n\n<sub>Part of the agent testers built on ECR: **mobile-agent-testers** \u00b7 [web-agent-testers](https://github.com/pierridotite/web-agent-testers) \u00b7 [Explore-Compile-Replay](https://github.com/pierridotite/explore-compile-replay) \u00b7 [home page](https://pierridotite.github.io/explore-compile-replay/)</sub>\n\n<a href=\"https://www.linkedin.com/in/pierre-raffalli/\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/linkedin-follow-dark.svg\"><img src=\"assets/linkedin-follow-light.svg\" alt=\"Follow Pierre Raffalli on LinkedIn\" width=\"250\" height=\"40\"></picture></a>\n<a href=\"https://doi.org/10.5281/zenodo.24565285\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/paper-button-dark.svg\"><img src=\"assets/paper-button-light.svg\" alt=\"Read the ECR paper on Zenodo\" width=\"250\" height=\"40\"></picture></a><br>\n<a href=\"https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/371956/daily?language=Python\" alt=\"pierridotite%2Fmobile-agent-testers | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/371956?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-371956\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/371956/daily\" alt=\"pierridotite%2Fmobile-agent-testers | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n</div>\n\n<p align=\"center\"><a href=\"assets/launch-video.mp4\"><img src=\"assets/launch-video.gif\" alt=\"Launch video, 26 seconds. First, real screen recordings of 20 AI testers using LocalSend at the same time: 10 Android emulators and 10 iOS Simulators in 14 languages, each phone showing how many issues it reported, 103 in all. Then the dashboard's map of the demo app: every screen, one colored lane per tester, a bug turned into a test, and a path replayed with no model. Opens the video with sound.\" width=\"100%\"></a><br>\n\n**In short.** Each tester is a Claude Code agent with its own Android emulator or iOS Simulator on GitHub Actions. It plays a persona (iPhone SE in Swedish at the largest text size, Pixel 7 at 200%, iPad in German, Arabic right to left...), uses your app like a new user or follows the feature you point it at, and writes a bug report with screenshots. It finds what nobody thought to test. Flutter, React Native, Expo, native Kotlin and Swift, Kotlin Multiplatform, Capacitor and .NET MAUI.\n\n**What it is not.** Not a replacement for the E2E tests of payments, login or data integrity: agent runs are not deterministic and a finding can be wrong, so keep them non-blocking. Not a guarantee of coverage, not a performance or security test of your app, and not maintenance-free: briefs and kept traces follow your app. [docs/scope.md](docs/scope.md)\n\n\n> [!TIP]\n> **Testing a website?** [web-agent-testers](https://github.com/pierridotite/web-agent-testers) runs persona testers in desktop and phone browsers from Claude Code, and turns each path into a Playwright test.\n\n## Quick start\n\n```bash\ngh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone\ncd my-testers && ./setup.sh           # key pair + secrets + Claude token (Windows: .\\setup.",
     "domain": "qa_testing",
-    "score": 67.0,
+    "score": 64.2,
     "components": {
-      "popularity": 0.745,
+      "popularity": 0.747,
       "activity": 1.0,
-      "health": 0.862,
+      "health": 0.873,
       "license": 1.0,
-      "fit": 0.316,
+      "fit": 0.174,
       "usefulness": 0.525,
       "language": 1.0
     }
@@ -1050,7 +1050,7 @@
     "full_name": "coleifer/huey",
     "url": "https://github.com/coleifer/huey",
     "clone_url": "https://github.com/coleifer/huey.git",
-    "stars": 6086,
+    "stars": 6087,
     "license": "MIT",
     "language": "Python",
     "topics": [
@@ -1065,14 +1065,14 @@
     "default_branch": "master",
     "skill_name": "coleifer-huey",
     "domain": "diagrams",
-    "score": 73.9,
+    "score": 73.5,
     "components": {
       "popularity": 0.757,
-      "activity": 0.999,
+      "activity": 0.996,
       "health": 1.0,
       "license": 1.0,
-      "fit": 0.336,
-      "usefulness": 0.675,
+      "fit": 0.25,
+      "usefulness": 0.717,
       "language": 1.0
     },
     "added_for_need": "51b03c07"
@@ -1082,7 +1082,7 @@
     "full_name": "keploy/keploy",
     "url": "https://github.com/keploy/keploy",
     "clone_url": "https://github.com/keploy/keploy.git",
-    "stars": 20478,
+    "stars": 20487,
     "license": "Apache-2.0",
     "language": "Go",
     "topics": [
@@ -1106,14 +1106,14 @@
     "skill_name": "keploy-keploy",
     "readme_text": "<p align=\"center\">\n  <img src=\"https://docs.keploy.io/img/keploy-logo-dark.svg?s=200&v=4\" height=\"80\" alt=\"Keploy Logo\" />\n</p>\n\n<p align=\"center\">\n <a href=\"https://trendshift.io/repositories/3262\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/repositories/3262\" alt=\"keploy%2Fkeploy | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/>\n  </a>\n</p>\n\n<h3 align=\"center\"><b>\u26a1\ufe0f API tests faster than unit tests, from user traffic \u26a1\ufe0f</b></h3>\n<p align=\"center\">\ud83c\udf1f The must-have tool for developers in the AI-Gen era for 90% test coverage \ud83c\udf1f</p>\n\n\n---\n\n<p align=\"center\">\n<a href=\"https://join.slack.com/t/keploy/shared_invite/zt-3zcnuqfgl-WYK1NMhslVHsCtNcA1ULwA\"><img src=\"https://img.shields.io/badge/Slack-4A154B?style=flat&logo=slack&logoColor=white\" alt=\"Slack\" /></a>\n  <a href=\"https://www.linkedin.com/company/keploy/\"><img src=\"https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=flat&logo=linkedin&logoColor=white\" alt=\"LinkedIn\" /></a>\n  <a href=\"https://www.youtube.com/channel/UC6OTg7F4o0WkmNtSoob34lg\"><img src=\"https://img.shields.io/badge/YouTube-%23FF0000.svg?style=flat&logo=YouTube&logoColor=white\" alt=\"YouTube\" /></a>\n  <a href=\"https://x.com/Keployio\"><img src=\"https://img.shields.io/badge/X-%231DA1F2.svg?style=flat&logo=X&logoColor=white\" alt=\"X\" /></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://landscape.cncf.io/?item=app-definition-and-development--continuous-integration-delivery--keploy\">\n    <img src=\"https://img.shields.io/badge/CNCF%20Landscape-5699C6?logo=cncf&style=social\" alt=\"Keploy CNCF Landscape\" />\n  </a>\n<a href=\"https://github.com/Keploy/Keploy/stargazers\"><img src=\"https://img.shields.io/github/stars/keploy/keploy?color=%23EAC54F&logo=github\" alt=\"GitHub Stars\" /></a>\n\n  <a href=\"https://github.com/Keploy/Keploy/\">\n    <img src=\"https://img.shields.io/github/stars/keploy/keploy?color=%23EAC54F&logo=github&label=Help%20us%20reach%2020K%20stars!%20Now%20at:\" alt=\"Help us reach 20k stars!\" />\n  </a>\n</p>\n\n\n[Keploy](https://keploy.io) is a **developer\u2011centric API and integration testing tool** that auto\u2011generates **tests and data\u2011mocks** faster than unit tests.  \n\nIt records API calls, database queries, and streaming events \u2014 then replays them as tests. Under the hood, Keploy **uses eBPF to capture traffic at the network layer,** but for you it\u2019s completely **code\u2011less** and **language\u2011agnostic**.\n\n\n<img align=\"center\" src=\"https://raw.githubusercontent.com/keploy/docs/main/static/gif/record-replay.gif\" width=\"100%\" alt=\"Convert API calls to API tests test cases and Data Mocks using AI\"/>\n\n> \ud83d\udc30 **Fun fact:** Keploy uses itself for testing! Check out our swanky coverage badge: [![Coverage Status](https://coveralls.io/repos/github/keploy/keploy/badge.svg?branch=main&kill_cache=1)](https://coveralls.io/github/keploy/keploy?branch=main&kill_cache=1) &nbsp;\n\n---\n\n# Key Highlights\n\n## \ud83c\udfaf No code changes\n\nJust run your app with `keploy record`. Real API + integration flows are automatically captured as tests and mocks. *(Keploy uses eBPF under the hood to capture traffic, so you **don\u2019t need** to add any SDKs or modify code.)* \n\n## \ud83d\udcf9 Record and Replay complex Flows\nKeploy can record and replay complex, distributed API flows as mocks and stubs.  It's like having a very light-weight time machine for your tests\u2014saving you tons of time!\n\n\ud83d\udc49 [Read the docs on record-replay](https://keploy.io/docs/keploy-explained/introduction/)\n\n<img src=\"https://raw.githubusercontent.com/keploy/docs/main/static/gif/record-tc.gif\" width=\"60%\" alt=\"Convert API calls to test cases\"/>\n\n## \ud83d\udc07 Complete Infra\u2011Virtualization (beyond HTTP mocks)\n\nUnlike tools that only mock HTTP endpoints, Keploy records **databases** (Postgres, MySQL, MongoDB), **streaming/queues** (Kafka, RabbitMQ), external APIs, and more. \n\nIt replays them deterministically so you can run tests without re\u2011provisioning infra.\n\n\ud83d\udc49 [Read the docs on infra virtualisation](https://keploy.io/docs/keploy-explained/how-keploy-works/)\n\n<img src=\"https://keploy-devrel.s3.us-west-2.amazonaws.com/Group+1261152745.png\" width=\"100%\" alt=\"Convert API calls to test cases\"/>\n\n## \ud83e\uddea Combined Test Coverage\n\nIf you\u2019re a **developer**, you probably care about *statement* and *branch* coverage \u2014 Keploy calculates that for you. \n\nIf you\u2019re a **QA**, you focus more on *API schema* and *business use\u2011case coverage* \u2014 Keploy calculates that too. This way coverage isn\u2019t subjective anymore. \n\n\ud83d\udc49 [Read the docs on coverage](https://keploy.io/docs/server/sdk-installation/go/)\n\n<img src=\"https://keploy-devrel.s3.us-west-2.amazonaws.com/keploy+ai+test+gen+for+api+statement+schema+and+branch+coverage.jpg\" width=\"100%\" alt=\"ai test gen for api statement schema and branch coverage\"/>\n\n## \ud83e\udd16 Expand API Coverage using AI\n\nKeploy uses existing recordings, Swagger/OpenAPI Schema to find: boundary values, missing/extra fields, wrong types, out\u2011of\u2011order sequences, retries/timeouts. \n\nThis helps expand API Schema, Statement, and Branch Coverage. \n\n\ud83d\udc49 [Read the docs o",
     "domain": "qa_testing",
-    "score": 60.1,
+    "score": 58.3,
     "components": {
       "popularity": 0.862,
       "activity": 1.0,
       "health": 0.422,
       "license": 1.0,
-      "fit": 0.302,
-      "usefulness": 0.5,
+      "fit": 0.185,
+      "usefulness": 0.525,
       "language": 0.6
     }
   },
@@ -1141,14 +1141,14 @@
     "default_branch": "develop",
     "skill_name": "activiti-activiti",
     "domain": "diagrams",
-    "score": 52.7,
+    "score": 60.6,
     "components": {
       "popularity": 0.805,
-      "activity": 1.0,
-      "health": 0.107,
+      "activity": 0.999,
+      "health": 0.406,
       "license": 1.0,
-      "fit": 0.086,
-      "usefulness": 0.5,
+      "fit": 0.07,
+      "usefulness": 0.701,
       "language": 0.6
     },
     "added_for_need": "524ac803"
