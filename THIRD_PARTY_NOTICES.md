@@ -14,7 +14,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | deadinternetstudios-100x-engineer-skill | [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | MIT | 09aefcb502e0 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| dietrichgebert-ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | 386199a97450 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | garrytan-gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | fab7520ebf22 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -22,7 +21,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | langchain-ai-langchain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | MIT | 849d7189db39 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | liam-hq-liam | [liam-hq/liam](https://github.com/liam-hq/liam) | Apache-2.0 | c138d8d934ff | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| lsdefine-genericagent | [lsdefine/GenericAgent](https://github.com/lsdefine/GenericAgent) | MIT | b7366afc9040 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | mermaid-js-mermaid | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | MIT | 07a4df85aabd | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | microsoft-playwright | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 | 2cfa0bc6777a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | pierridotite-mobile-agent-testers | [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) | MIT | 1fcaed694158 | README_source.md, LICENSE | none (all tools written by Swings AI) |
