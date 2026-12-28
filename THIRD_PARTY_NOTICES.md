@@ -12,6 +12,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | coleifer-huey | [coleifer/huey](https://github.com/coleifer/huey) | MIT | 43a8c3a37aa6 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | dayuanjiang-next-ai-draw-io | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | Apache-2.0 | 88a209da4f3a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deadinternetstudios-100x-engineer-skill | [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | MIT | 09aefcb502e0 | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| deepseek-ai-deepseek-harness | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | MIT | a27af8b2726e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | garrytan-gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | fab7520ebf22 | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -29,6 +30,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | sebastianbergmann-php-code-coverage | [sebastianbergmann/php-code-coverage](https://github.com/sebastianbergmann/php-code-coverage) | BSD-3-Clause | 49ea4372ef9e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | seleniumbase-seleniumbase | [seleniumbase/SeleniumBase](https://github.com/seleniumbase/SeleniumBase) | MIT | effee3f08a37 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sickn33-agentic-awesome-skills | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT | 9e05ce648f14 | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| stefanprodan-podinfo | [stefanprodan/podinfo](https://github.com/stefanprodan/podinfo) | Apache-2.0 | 8d518d18f69d | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | tt-a1i-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | 3dccf8168893 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | yizhiyanhua-ai-fireworks-tech-graph | [yizhiyanhua-ai/fireworks-tech-graph](https://github.com/yizhiyanhua-ai/fireworks-tech-graph) | MIT | 8a6972ba3695 | README_source.md, LICENSE | none (all tools written by Swings AI) |

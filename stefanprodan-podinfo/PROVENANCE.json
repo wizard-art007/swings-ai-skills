@@ -1,0 +1,22 @@
+{
+  "skill": "stefanprodan-podinfo",
+  "source": "https://github.com/stefanprodan/podinfo",
+  "checked": "2026-12-28T01:18",
+  "license": "Apache-2.0",
+  "upstream_commit": "8d518d18f69df320d0ef90f6f668aa7c2a6586ba",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "b0aec66c99ece219c3fa9c4c6f72748c428426ab56497f2bdb5b9dd054371b6b"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "00b6239a0f738010ba96855ac4c63fc221bc2875d9427e815e519ebae4f71bd1"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "skill": "deepseek-ai-deepseek-harness",
+  "source": "https://github.com/deepseek-ai/deepseek-harness",
+  "checked": "2026-12-28T01:18",
+  "license": "MIT",
+  "upstream_commit": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "0f5516be2acde776f05572cbc8c3093c90549afe04ce118e11157d073d5d15f4"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
