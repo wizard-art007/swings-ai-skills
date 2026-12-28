@@ -11,10 +11,25 @@ saved: 2026-12-28
 
 # stefanprodan/podinfo
 
-Use this skill when the task involves: cuelang, e2e-testing, gitops, golang, helm, kubernetes, kustomize, microservice.
+## When to use
+Use this skill when the task involves:
+- Testing or deploying Go microservices designed for Kubernetes.
+- Working with GitOps workflows, Helm charts, or Kustomize manifests.
+- Simulating microservice interactions, HTTP/gRPC APIs, health checks, or fault injection.
+- End-to-end testing scenarios involving service meshes, OpenTelemetry, or Prometheus metrics.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## How to use
+The skill includes simulation and interaction helpers. Use the existing Python script to interact with or test the service behavior:
 
-## Summary from README
-# podinfo [](https://github.com/stefanprodan/podinfo/blob/master/.github/workflows/e2e.yml) [](https://github.com/stefanprodan/podinfo/blob/master/.github/workflows/test.yml) [](https://github.com/stefanprodan/podinfo/blob/master/.github/workflows/cve-scan.yml) [](https://hub.docker.com/r/stefanprodan/podinfo) [](https://github.com/stefanprodan/podinfo/attestations) [](https://deepwiki.com/stefanprodan/podinfo) Podinfo is a tiny web application made with Go that showcases best practices of running microservices in Kubernetes. Podinfo is used by CNCF projects like [Flux](https://github.com/fluxcd/flux2) and [Flagger](https://github.com/fluxcd/flagger) for end-to-end testing and workshops. ### Features * [HTTP and gRPC API](docs/api.md) for testing clients, proxies and service meshes: echo, headers, status codes, delays, chunked responses and WebSockets * [CLI](docs/podcli.md) with health checks for HTTP, TCP, TLS certificates, WebSocket and gRPC, and steady echo traffic over HTTP and gRPC * Chaining of instances over HTTP and gRPC, each one calls its backends and passes on the trace context, to simulate [microservices](docs/microservices.md) * Health checks (readiness and liveness) * Graceful shutdown on interrupt signals * File watcher for secrets and configmaps * Instrumented with Prometheus and [OpenTelemetry](docs/opentelemetry.md) (traces, metrics and logs over OTLP) * Structured logging with zap * 12-factor app with viper * Fault injection (random errors and [...]
+```bash
+# Run the podinfo simulator / helper script
+python3 podinfo_sim.py
+```
+
+To work with the underlying Go source or container manifests (once cloned via `ensure_repo`):
+- Review API endpoints and CLI documentation in `docs/` within the source repository.
+- Inspect Helm charts and Kubernetes manifests for deployment patterns.
+
+## Limitations
+- This skill provides a reference template and testing utility; it requires a Kubernetes cluster or local container environment (such as Kind or Minikube) for full end-to-end GitOps and mesh testing.
+- Heavy load testing or complex fault-injection orchestration should be run within isolated sandbox environments.
