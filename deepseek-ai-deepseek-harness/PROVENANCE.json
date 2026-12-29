@@ -1,7 +1,7 @@
 {
   "skill": "deepseek-ai-deepseek-harness",
   "source": "https://github.com/deepseek-ai/deepseek-harness",
-  "checked": "2026-12-28T01:18",
+  "checked": "2026-12-29T23:51",
   "license": "MIT",
   "upstream_commit": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be"
     }
   ],
-  "tools": {},
+  "tools": {
+    "dsh_harness_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "999cfd48f6f569a55ccd669927321f5ba99b45406e51a1986082932f6847e0b2"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }

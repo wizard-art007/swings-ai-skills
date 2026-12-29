@@ -1,7 +1,7 @@
 {
   "skill": "stefanprodan-podinfo",
   "source": "https://github.com/stefanprodan/podinfo",
-  "checked": "2026-12-28T01:18",
+  "checked": "2026-12-29T23:51",
   "license": "Apache-2.0",
   "upstream_commit": "8d518d18f69df320d0ef90f6f668aa7c2a6586ba",
   "from_upstream": [
@@ -14,9 +14,18 @@
       "sha256": "00b6239a0f738010ba96855ac4c63fc221bc2875d9427e815e519ebae4f71bd1"
     }
   ],
-  "tools": {},
+  "tools": {
+    "podinfo_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "9515fb3ce5a4f4ae3de8cc81b52d0ad63081fd2aabbe5da78778562df2d11366",
+      "copy": "0% shared, longest run 0 lines",
+      "derived": false,
+      "copy_checked": "2026-12-29T23:51"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "done 2026-12-29T23:51"
 }
