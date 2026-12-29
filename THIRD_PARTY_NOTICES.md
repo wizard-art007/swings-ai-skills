@@ -19,7 +19,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | keploy-keploy | [keploy/keploy](https://github.com/keploy/keploy) | Apache-2.0 | a542c081bfba | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| langchain-ai-langchain | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | MIT | 849d7189db39 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | leonxlnx-taste-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 952435f63ace | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | liam-hq-liam | [liam-hq/liam](https://github.com/liam-hq/liam) | Apache-2.0 | c138d8d934ff | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | mermaid-js-mermaid | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | MIT | 07a4df85aabd | README_source.md, LICENSE | none (all tools written by Swings AI) |
@@ -29,7 +28,6 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | plantuml-stdlib-c4-plantuml | [plantuml-stdlib/C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) | MIT | f998c46833da | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | sebastianbergmann-php-code-coverage | [sebastianbergmann/php-code-coverage](https://github.com/sebastianbergmann/php-code-coverage) | BSD-3-Clause | 49ea4372ef9e | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | seleniumbase-seleniumbase | [seleniumbase/SeleniumBase](https://github.com/seleniumbase/SeleniumBase) | MIT | effee3f08a37 | README_source.md, LICENSE | none (all tools written by Swings AI) |
-| sickn33-agentic-awesome-skills | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT | 9e05ce648f14 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | stefanprodan-podinfo | [stefanprodan/podinfo](https://github.com/stefanprodan/podinfo) | Apache-2.0 | 8d518d18f69d | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | the-pr-agent-pr-agent | [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent) | MIT | e34269a5faca | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | tt-a1i-archify | [tt-a1i/archify](https://github.com/tt-a1i/archify) | Apache-2.0 | 3dccf8168893 | README_source.md, LICENSE | none (all tools written by Swings AI) |
