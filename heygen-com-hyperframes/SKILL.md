@@ -11,10 +11,26 @@ saved: 2026-12-30
 
 # heygen-com/hyperframes
 
-Use this skill when the task involves: agent-skills, ai, ai-agents, ai-video, ai-video-editor, animation, claude-code, ffmpeg, gsap, html.
+## Summary
+HyperFrames is HeyGen's open-source AI video editor and rendering framework designed for developers and AI agents. It converts HTML, CSS, JavaScript, media, and seekable animations into deterministic MP4 videos without requiring React.
 
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
+## When to use
+- Programmatically generating and rendering MP4 videos using HTML, CSS, and JS/GSAP animations.
+- Building AI-driven video generation, editing, and remaking pipelines within developer tools or agent workflows.
+- Automating motion graphics, video captions, and browser-based rendering via Puppeteer and FFmpeg.
 
-## Summary from README
-The open-source AI video editor: create, edit, remake. Write HTML. Render video. Built for agents. &nbsp;&nbsp; Quickstart · Showcase · Catalog · Docs · Discord · X · YouTube HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that. Underneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required. ## Four ways to use it | | Best for | Start | | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | | **HyperFrames Studio in your browser** | Anyone, no code, nothing to install. Describe a video or drop in your footage, and the built-in HyperFrames agent makes and edits it. Sign in with a free HeyGen account. | [Try it free in your [...]
+## How to use
+Run the existing simulation script to test the skill environment:
+```bash
+python3 hyperframes_sim.py
+```
+
+Typical programmatic usage patterns involve:
+1. Writing the video layout and animations in HTML/CSS/JS.
+2. Invoking the HyperFrames CLI or API to control playback timing and seekable frames.
+3. Rendering the output into a deterministic MP4 file using Puppeteer and FFmpeg.
+
+## Limitations
+- Requires a functional Node.js runtime, Puppeteer dependencies, and FFmpeg installed on the host system for rendering.
+- Complex browser-based animations must be fully deterministic and seekable to ensure correct frame capture during rendering.
+- Runs within sandbox limitations; external cloud rendering services require valid API tokens or local execution limits apply.
