@@ -16,6 +16,7 @@ Swings AI keeps these files from the open-source projects below, under their lic
 | deepset-ai-haystack | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) | Apache-2.0 | 9ed16e372d84 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | devexpress-testcafe | [DevExpress/testcafe](https://github.com/DevExpress/testcafe) | MIT | 7a10d5c16b8f | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | garrytan-gstack | [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | fab7520ebf22 | README_source.md, LICENSE | none (all tools written by Swings AI) |
+| heygen-com-hyperframes | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Apache-2.0 | a25b04ae40d2 | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | juliusbrussee-caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | 41d4d9afb04a | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | karatelabs-karate | [karatelabs/karate](https://github.com/karatelabs/karate) | MIT | 2afd444ad9eb | README_source.md, LICENSE | none (all tools written by Swings AI) |
 | keploy-keploy | [keploy/keploy](https://github.com/keploy/keploy) | Apache-2.0 | a542c081bfba | README_source.md, LICENSE | none (all tools written by Swings AI) |

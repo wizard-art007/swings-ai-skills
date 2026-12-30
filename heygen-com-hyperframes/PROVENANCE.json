@@ -1,0 +1,24 @@
+{
+  "skill": "heygen-com-hyperframes",
+  "source": "https://github.com/heygen-com/hyperframes",
+  "checked": "2026-12-30T06:43",
+  "license": "Apache-2.0",
+  "upstream_commit": "a25b04ae40d2cc28b3e47722f4d36af6390b8458",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "73336268227a965b54ce5b702aba42e82af18ddfdecb032adc3ebcf7e3d2d077"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": [
+      "warn: README_source.md: active HTML (script, iframe or javascript: link)"
+    ]
+  }
+}
