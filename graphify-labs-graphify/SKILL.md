@@ -11,10 +11,23 @@ saved: 2027-01-01
 
 # Graphify-Labs/graphify
 
-Use this skill when the task involves: ai-agents, antigravity, ast, claude-code, code-analysis, code-search, codex, cursor, developer-tools, gemini.
-
-- Source code: cloned on demand (`ensure_repo(skill)`); licence file(s): see source
-- Original README: `README_source.md`
-
 ## Summary from README
-Website: graphify.com &nbsp;&middot;&nbsp; Docs: docs.graphify.com Read this in other languages English | 简体中文 | 日本語 | 한국어 | Deutsch | Français | Español | हिन्दी | Português | Русский | العربية | فارسی | Italiano | Polski | Nederlands | Türkçe | Українська | Tiếng Việt | Bahasa Indonesia | Svenska | Ελληνικά | Română | Čeština | Suomi | Dansk | Norsk | Magyar | ภาษาไทย | Oʻzbekcha | 繁體中文 | Filipino | עברית Shared codebase context for agents and humans. Turn your codebase into a queryable knowledge graph. Trace dependencies, understand how components connect, and give your coding agent reusable context across sessions. Start free, no card required &rarr; &nbsp;&middot;&nbsp; Graphify keeps that graph always-on across your whole SDLC. Type `/graphify` in your AI coding assistant and it maps your entire project (code, docs, PDFs, images, videos) into a **knowledge graph** you can **query instead of grepping** through files. - **Code maps for free, fully local.** Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine. (Docs, PDFs, images and video use your assistant's model, or a configured API key, for a semantic pass.) - **Every edge is explained.** Each connection is tagged `EXTRACTED` (explicit in the source) or `INFERRED` (resolved by graphify), so you can tell what was read directly from what was inferred. - **Not a vector index.** No embeddings, no vector store: a real graph you traverse. Ask a question, trace the path between two [...]
+Graphify turns codebases, documentation, SQL schemas, configs, and binary assets into a queryable knowledge graph. It provides local deterministic AST parsing via tree-sitter for code, and semantic passes for docs and media, maintaining an always-on graph across the SDLC to replace traditional file grepping with graph traversal and explicit/inferred edge tracking.
+
+## When to use
+- Mapping and querying complex codebases across multiple languages and files without relying on vector embeddings.
+- Tracing explicit (`EXTRACTED`) and inferred (`INFERRED`) dependencies between code components, docs, schemas, and configurations.
+- Providing consistent context for AI coding assistants (Claude Code, Cursor, Codex, Gemini CLI) across sessions.
+- Analyzing repository structures using local deterministic AST parsers.
+
+## How to use
+- Clone or ensure the repository source is available via `ensure_repo(skill)`.
+- Run simulations or verify integration using the provided script:
+  ```bash
+  python graphify_sim.py
+  ```
+- Execute graph generation and query commands within supported assistant environments or CLI interfaces per project configuration.
+
+## Limitations
+- Semantic passes for non-code assets (PDFs, images, videos, docs) require assistant model capabilities or configured API keys.
+- Graph generation performance scales with repository size and complexity during AST parsing and graph traversal operations.
