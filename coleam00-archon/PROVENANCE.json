@@ -1,7 +1,7 @@
 {
   "skill": "coleam00-archon",
   "source": "https://github.com/coleam00/Archon",
-  "checked": "2026-12-30T17:21",
+  "checked": "2027-01-01T07:14",
   "license": "MIT",
   "upstream_commit": "c63ce8f9633c04d42caba446328820cc6029fa70",
   "from_upstream": [
@@ -27,5 +27,5 @@
     "verdict": "pass",
     "issues": []
   },
-  "copy_check": "done 2026-12-30T17:21"
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
