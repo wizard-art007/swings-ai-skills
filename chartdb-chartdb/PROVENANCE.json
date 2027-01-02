@@ -1,0 +1,22 @@
+{
+  "skill": "chartdb-chartdb",
+  "source": "https://github.com/chartdb/chartdb",
+  "checked": "2026-12-18T04:02",
+  "license": "AGPL-3.0",
+  "upstream_commit": "ee95448d154cfdcf65264c45745f440c0480ef84",
+  "from_upstream": [
+    {
+      "file": "README_source.md",
+      "sha256": "73dd0d2b4817959dad0f97bf65b83823b78c081525c86ffad072accc9de94147"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  ],
+  "tools": {},
+  "security": {
+    "verdict": "pass",
+    "issues": []
+  }
+}
