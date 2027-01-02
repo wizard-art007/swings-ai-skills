@@ -1,7 +1,7 @@
 {
   "skill": "graphify-labs-graphify",
   "source": "https://github.com/Graphify-Labs/graphify",
-  "checked": "2027-01-01T07:06",
+  "checked": "2027-01-02T16:23",
   "license": "Apache-2.0",
   "upstream_commit": "ceb04c798b4043608bfa890b1eb2483cd0abc16f",
   "from_upstream": [
@@ -14,9 +14,15 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     }
   ],
-  "tools": {},
+  "tools": {
+    "graphify_sim.py": {
+      "written_by": "Swings AI",
+      "sha256": "ba06a5495bacdad010e55d125a828c2a0529dac7d545749aa13a9f11738e5a86"
+    }
+  },
   "security": {
     "verdict": "pass",
     "issues": []
-  }
+  },
+  "copy_check": "waiting: upstream source not cached yet (or too large to clone)"
 }
